@@ -709,18 +709,47 @@ function toggleMiniScratch() {
   }
 }
 
-// 20. Formatter Rumus Matematika & Pecahan (KaTeX & Fallback)
+// 20. Formatter Rumus Matematika & Pecahan (KaTeX Direct & Fallback)
 function renderMathFormulas(container) {
   if (!container) return;
 
+  // 1. Eksekusi langsung ke semua tag span.math-tex
   const mathSpans = container.querySelectorAll('.math-tex');
   mathSpans.forEach(span => {
-    let raw = span.innerHTML.trim();
-    if (!raw.startsWith('\\(') && !raw.startsWith('$') && !raw.startsWith('\\[')) {
-      span.innerHTML = `\\(${raw}\\)`;
+    let raw = (span.textContent || span.innerText || '').trim();
+    if (!raw) return;
+
+    // Bersihkan delimiter LaTeX jika ada (\( \), \[ \], $$, $)
+    if (raw.startsWith('\\(') && raw.endsWith('\\)')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('\\[') && raw.endsWith('\\]')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$$') && raw.endsWith('$$')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$') && raw.endsWith('$')) {
+      raw = raw.slice(1, -1).trim();
     }
+
+    // Render menggunakan KaTeX jika tersedia
+    if (typeof katex !== 'undefined') {
+      try {
+        span.innerHTML = katex.renderToString(raw, {
+          throwOnError: false,
+          displayMode: false
+        });
+        span.classList.add('katex-rendered');
+        return;
+      } catch (err) {
+        console.warn('KaTeX render error on span:', raw, err);
+      }
+    }
+
+    // Fallback format jika KaTeX tidak aktif
+    span.innerHTML = formatMathStringFallback(raw);
+    span.classList.add('html-math-rendered');
   });
 
+  // 2. Scan teks sisa di luar math-tex yang mengandung delimiter math
   if (typeof renderMathInElement === 'function') {
     try {
       renderMathInElement(container, {
@@ -730,15 +759,32 @@ function renderMathFormulas(container) {
           { left: '\\(', right: '\\)', display: false },
           { left: '$', right: '$', display: false }
         ],
+        ignoredClasses: ['katex-rendered', 'html-fraction', 'html-math-rendered'],
         throwOnError: false
       });
-      return;
     } catch (e) {
       console.warn('KaTeX auto-render error:', e);
     }
   }
 
+  // 3. Fallback traversal untuk teks sisa yang masih memiliki rumus raw
   fallbackMathParser(container);
+}
+
+function formatMathStringFallback(text) {
+  return text
+    .replace(/\\neq/g, '≠')
+    .replace(/\\times/g, '×')
+    .replace(/\\div/g, '÷')
+    .replace(/\\pm/g, '±')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\left\(/g, '(')
+    .replace(/\\right\)/g, ')')
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\\\(/g, '')
+    .replace(/\\\)/g, '')
+    .replace(/\\ /g, ' ');
 }
 
 function fallbackMathParser(container) {
@@ -750,19 +796,9 @@ function fallbackMathParser(container) {
 
   textNodes.forEach(node => {
     let text = node.nodeValue;
-    if (text.includes('\\frac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\(')) {
+    if (text && (text.includes('\\frac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\('))) {
       const span = document.createElement('span');
-      let parsed = text
-        .replace(/\\neq/g, '≠')
-        .replace(/\\times/g, '×')
-        .replace(/\\div/g, '÷')
-        .replace(/\\le/g, '≤')
-        .replace(/\\ge/g, '≥')
-        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
-        .replace(/\\\(/g, '')
-        .replace(/\\\)/g, '')
-        .replace(/\\ /g, ' ');
-      span.innerHTML = parsed;
+      span.innerHTML = formatMathStringFallback(text);
       if (node.parentNode) {
         node.parentNode.replaceChild(span, node);
       }
