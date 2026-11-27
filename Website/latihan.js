@@ -39,16 +39,14 @@ const SUBTOPICS_BY_PILAR = {
   ]
 };
 
-// Quick Mode Config
-let quickCategory = 'ALL';
-let quickCount = 10;
-
 // Normal Mode (Sub-Materi) Config
 let normalPilar = 'TIU';
 let normalSubtopic = 'silogisme_kuantor';
 let normalCount = 10;
 
 // Survival Mode Config
+let survivalPilar = 'ALL'; // 'ALL', 'TIU', 'TWK', 'TKP'
+let survivalSubtopic = 'ALL';
 const SURVIVAL_MAX_HEARTS = 3;
 const SURVIVAL_TIME_PER_Q = 45;
 let survivalHearts = SURVIVAL_MAX_HEARTS;
@@ -81,8 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSurvivalRecord();
   }
 
-  // Populate sub-materi selector awal (TIU)
+  // Populate sub-materi selector awal (TIU untuk Latihan, ALL untuk Survival)
   populateSubtopicOptions('TIU');
+  populateSurvivalSubtopicOptions('ALL');
 });
 
 function loadSurvivalRecord() {
@@ -93,20 +92,7 @@ function loadSurvivalRecord() {
   if (label) label.innerHTML = `Rekor Terbaik: <b>${best} Soal Beruntun</b>`;
 }
 
-// 3. Konfigurasi Mode Cepat
-function setQuickCategory(cat, btn) {
-  quickCategory = cat;
-  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function setQuickCount(count, btn) {
-  quickCount = count;
-  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-// 4. Konfigurasi Mode Normal (Sub-Materi Terarah)
+// 3. Konfigurasi Mode Normal (Sub-Materi Terarah)
 function setNormalPilar(pilar, btn) {
   normalPilar = pilar;
   btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
@@ -170,29 +156,77 @@ function updateSubtopicDescAndPreview() {
   }
 }
 
-// 5. Start Mode Cepat
-function startQuickMode() {
-  currentMode = 'CEPAT';
-  const pool = getFilteredPool(quickCategory);
-  if (pool.length === 0) {
-    alert('Tidak ada soal tersedia untuk kategori ini.');
-    return;
-  }
-
-  // Shuffle & ambil N soal (3, 10, atau 30)
-  sessionQuestions = shuffleArray(pool).slice(0, Math.min(quickCount, pool.length));
-  sessionCurrentIndex = 0;
-  sessionCorrectCount = 0;
-  sessionEarnedExp = 0;
-
-  document.getElementById('sessionModeBadge').innerText = `MODE CEPAT (${quickCategory} • ${sessionQuestions.length} SOAL)`;
-  document.getElementById('survivalIndicators').style.display = 'none';
-
-  enterDrillView();
-  loadDrillQuestion(0);
+// 4. Konfigurasi Survival Mode (Pilar & Sub-Materi)
+function setSurvivalPilar(pilar, btn) {
+  survivalPilar = pilar;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  populateSurvivalSubtopicOptions(pilar);
 }
 
-// 6. Start Mode Normal (Latihan Sub-Materi)
+function populateSurvivalSubtopicOptions(pilar) {
+  const select = document.getElementById('survivalSubtopicSelect');
+  if (!select) return;
+
+  select.innerHTML = '';
+
+  if (pilar === 'ALL') {
+    const opt = document.createElement('option');
+    opt.value = 'ALL';
+    const total = getMasterPool().length;
+    opt.textContent = `🎲 Semua Pilar & Sub-Materi Campuran (${total} Soal)`;
+    select.appendChild(opt);
+    survivalSubtopic = 'ALL';
+  } else {
+    // Tambah opsi "Semua Sub-Materi [Pilar] (Campuran)"
+    const pilarPool = getSubtopicPool(pilar, 'ALL');
+    const optAll = document.createElement('option');
+    optAll.value = 'ALL';
+    optAll.textContent = `🎲 Semua Sub-Materi ${pilar} Campuran (${pilarPool.length} Soal)`;
+    select.appendChild(optAll);
+
+    const subtopics = SUBTOPICS_BY_PILAR[pilar] || [];
+    subtopics.filter(s => s.id !== 'ALL').forEach(sub => {
+      const pool = getSubtopicPool(pilar, sub.id);
+      const opt = document.createElement('option');
+      opt.value = sub.id;
+      opt.textContent = `${sub.name} (${pool.length} Soal)`;
+      select.appendChild(opt);
+    });
+
+    survivalSubtopic = 'ALL';
+  }
+
+  select.value = survivalSubtopic;
+  updateSurvivalPreview();
+}
+
+function onSurvivalSubtopicChange() {
+  const select = document.getElementById('survivalSubtopicSelect');
+  if (!select) return;
+  survivalSubtopic = select.value;
+  updateSurvivalPreview();
+}
+
+function updateSurvivalPreview() {
+  const previewEl = document.getElementById('survivalSelectionPreviewText');
+  if (!previewEl) return;
+
+  if (survivalPilar === 'ALL') {
+    const total = getMasterPool().length;
+    previewEl.textContent = `Campuran Semua Pilar (TIU, TWK, TKP) • ${total} Soal Tersedia`;
+  } else {
+    const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
+    const current = subtopics.find(s => s.id === survivalSubtopic);
+    const subName = (survivalSubtopic === 'ALL') 
+      ? `Semua Sub-Materi ${survivalPilar} (Campuran)` 
+      : (current ? current.name.replace(/^[^\s]+\s/, '') : survivalSubtopic);
+    const pool = (survivalSubtopic === 'ALL') ? getSubtopicPool(survivalPilar, 'ALL') : getSubtopicPool(survivalPilar, survivalSubtopic);
+    previewEl.textContent = `${survivalPilar} • ${subName} • ${pool.length} Soal Tersedia`;
+  }
+}
+
+// 5. Start Mode Normal (Latihan Sub-Materi)
 function startNormalMode() {
   currentMode = 'NORMAL';
   const pool = getSubtopicPool(normalPilar, normalSubtopic);
@@ -219,23 +253,42 @@ function startNormalMode() {
   loadDrillQuestion(0);
 }
 
-// 7. Start Survival Mode
+// 6. Start Survival Mode (Endless Challenge)
 function startSurvivalMode() {
   currentMode = 'SURVIVAL';
-  const pool = getFilteredPool('ALL');
+
+  let pool = [];
+  if (survivalPilar === 'ALL') {
+    pool = getMasterPool();
+  } else {
+    pool = (survivalSubtopic === 'ALL') ? getSubtopicPool(survivalPilar, 'ALL') : getSubtopicPool(survivalPilar, survivalSubtopic);
+  }
+
   if (pool.length === 0) {
-    alert('Tidak ada soal tersedia.');
+    alert('Tidak ada butir soal tersedia untuk kombinasi materi survival ini.');
     return;
   }
 
-  sessionQuestions = shuffleArray(pool); // Endless queue
+  sessionQuestions = shuffleArray(pool); // Endless randomized queue
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
   survivalHearts = SURVIVAL_MAX_HEARTS;
   survivalStreak = 0;
 
-  document.getElementById('sessionModeBadge').innerText = 'SURVIVAL MODE 🔥';
+  let badgeTitle = 'SURVIVAL MODE 🔥';
+  if (survivalPilar === 'ALL') {
+    badgeTitle += ' (SEMUA PILAR)';
+  } else if (survivalSubtopic === 'ALL') {
+    badgeTitle += ` (${survivalPilar} • CAMPURAN)`;
+  } else {
+    const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
+    const cur = subtopics.find(s => s.id === survivalSubtopic);
+    const sName = cur ? cur.name.replace(/^[^\s]+\s/, '') : survivalSubtopic;
+    badgeTitle += ` (${survivalPilar} • ${sName.toUpperCase()})`;
+  }
+
+  document.getElementById('sessionModeBadge').innerText = badgeTitle;
   document.getElementById('survivalIndicators').style.display = 'flex';
   updateHeartsUI();
 
@@ -418,9 +471,10 @@ function nextDrillQuestion() {
       finishDrillSession();
       return;
     }
-    // Jika soal habis, shuffle lagi endless
+    // Jika soal habis, shuffle lagi endless sesuai pilihan pilar & sub-materi survival
     if (sessionCurrentIndex + 1 >= sessionQuestions.length) {
-      sessionQuestions = shuffleArray(getFilteredPool('ALL'));
+      const pool = (survivalPilar === 'ALL') ? getMasterPool() : ((survivalSubtopic === 'ALL') ? getSubtopicPool(survivalPilar, 'ALL') : getSubtopicPool(survivalPilar, survivalSubtopic));
+      sessionQuestions = shuffleArray(pool);
       loadDrillQuestion(0);
       return;
     }
@@ -534,8 +588,7 @@ function finishDrillSession() {
 
 function repeatCurrentDrill() {
   document.getElementById('drillResultView').style.display = 'none';
-  if (currentMode === 'CEPAT') startQuickMode();
-  else if (currentMode === 'NORMAL') startNormalMode();
+  if (currentMode === 'NORMAL') startNormalMode();
   else startSurvivalMode();
 }
 

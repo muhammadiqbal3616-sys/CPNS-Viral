@@ -52,7 +52,7 @@
       <i class="fa-solid fa-stopwatch"></i>
       <span class="dock-label">Simulasi CAT</span>
     </a>
-    <a href="latihan.html" class="dock-item active" title="Latihan Soal (3 Mode)">
+    <a href="latihan.html" class="dock-item active" title="Latihan Soal Adaptif">
       <i class="fa-solid fa-bullseye"></i>
       <span class="dock-label">Latihan Soal</span>
     </a>
@@ -102,8 +102,8 @@
           <i class="fa-solid fa-bolt"></i>
           <span>PILIH GAYA LATIHANMU</span>
         </div>
-        <h2>3 Mode Latihan Adaptif</h2>
-        <p>Latihan tanpa tekanan tryout penuh. Pilih <b>Mode Cepat</b> untuk drill kilat 5-10 menit, <b>Mode Normal</b> untuk penguasaan bab materi, atau <b>Survival Mode</b> untuk uji ketahanan nyawa!</p>
+        <h2>2 Mode Latihan Adaptif</h2>
+        <p>Latihan terarah sesuai target belajarmu. Pilih <b>Latihan Sub-Materi</b> untuk membedah konsep bab materi secara terstruktur (3, 10, atau 30 soal), atau tantang dirimu di <b>Survival Mode</b> dengan 3 nyawa dan timer 45 detik!</p>
       </div>
 
       <div class="hero-mascot-box">
@@ -143,54 +143,19 @@
       </div>
     </section>
 
-    <!-- 3 Mode Cards Grid -->
+    <!-- 2 Mode Cards Grid -->
     <div class="modes-grid">
       
-      <!-- MODE 1: CEPAT -->
-      <div class="mode-card" id="cardModeCepat">
-        <div class="mode-card-top">
-          <div class="mode-icon icon-fast">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
-          <span class="mode-badge badge-peach">Kilat 5-10 Soal</span>
-        </div>
-        <h3>1. Mode Cepat (Quick Drill)</h3>
-        <p>Latihan kilat acak untuk mengisi waktu luang (5–10 menit). Cocok untuk pemanasan harian.</p>
-
-        <!-- Quick Filters -->
-        <div class="mode-filter-box">
-          <label>Pilih Kategori:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" onclick="setQuickCategory('ALL', this)">Campuran</button>
-            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TIU', this)">TIU</button>
-            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TWK', this)">TWK</button>
-            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TKP', this)">TKP</button>
-          </div>
-          
-          <label style="margin-top: 0.6rem;">Jumlah Butir:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill" onclick="setQuickCount(3, this)">⚡ 3 Soal</button>
-            <button type="button" class="btn-sub-pill active" onclick="setQuickCount(10, this)">🎯 10 Soal</button>
-            <button type="button" class="btn-sub-pill" onclick="setQuickCount(30, this)">🏆 30 Soal</button>
-          </div>
-        </div>
-
-        <button type="button" class="btn-start-mode btn-fast" onclick="startQuickMode()">
-          <span>Mulai Mode Cepat</span>
-          <i class="fa-solid fa-bolt"></i>
-        </button>
-      </div>
-
-      <!-- MODE 2: LATIHAN SUB-MATERI TERARAH -->
+      <!-- MODE 1: LATIHAN SUB-MATERI TERARAH -->
       <div class="mode-card" id="cardModeNormal">
         <div class="mode-card-top">
           <div class="mode-icon icon-normal">
             <i class="fa-solid fa-book-open"></i>
           </div>
-          <span class="mode-badge badge-lavender">Spesifik Sub-Materi</span>
+          <span class="mode-badge badge-lavender">Pilihan 3, 10, 30 Soal</span>
         </div>
-        <h3>2. Latihan Sub-Materi Terarah</h3>
-        <p>Latihan fokus per sub-bab tertentu (seperti Hukum Kuantor/Silogisme). Tersedia opsi 3, 10, atau 30 butir soal lengkap dengan pembahasan mendalam.</p>
+        <h3>1. Latihan Sub-Materi Terarah</h3>
+        <p>Latihan fokus per sub-bab materi tanpa timer ketat. Lengkap dengan pembahasan instan dan pilihan 3, 10, atau 30 butir soal.</p>
 
         <!-- Step 1: Pilar Materi -->
         <div class="mode-filter-box">
@@ -237,18 +202,40 @@
         </button>
       </div>
 
-      <!-- MODE 3: SURVIVAL -->
+      <!-- MODE 2: SURVIVAL MODE -->
       <div class="mode-card" id="cardModeSurvival">
         <div class="mode-card-top">
           <div class="mode-icon icon-survival">
             <i class="fa-solid fa-heart-pulse"></i>
           </div>
-          <span class="mode-badge badge-amber">3 Nyawa • Tantangan</span>
+          <span class="mode-badge badge-amber">3 Nyawa • 45s / Soal</span>
         </div>
-        <h3>3. Survival Mode</h3>
-        <p>Uji ketahanan mental! Soal terus berjalan tanpa batas dengan 45 detik/soal. Jangan sampai 3 nyawamu habis!</p>
+        <h3>2. Survival Mode 🔥</h3>
+        <p>Uji ketahanan mental! Soal berjalan tanpa batas dengan 45 detik/soal. Pilih fokus pilar atau sub-materi tertentu, atau uji diri di mode campuran!</p>
 
-        <div class="survival-status-box">
+        <!-- Step 1: Pilar Materi Survival -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-layer-group"></i> 1. Fokus Pilar:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnSurvPilarALL" onclick="setSurvivalPilar('ALL', this)">🎲 Semua Pilar</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvPilarTIU" onclick="setSurvivalPilar('TIU', this)">🧠 TIU</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvPilarTWK" onclick="setSurvivalPilar('TWK', this)">🛡️ TWK</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvPilarTKP" onclick="setSurvivalPilar('TKP', this)">❤️ TKP</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Sub-Materi Survival -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-bullseye"></i> 2. Sub-Materi Tantangan:</label>
+          <div class="subtopic-select-wrapper">
+            <select id="survivalSubtopicSelect" class="subtopic-select-input" onchange="onSurvivalSubtopicChange()">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Status Nyawa & Rekor -->
+        <div class="survival-status-box" style="margin-top: 0.85rem; margin-bottom: 0.85rem;">
           <div class="hearts-preview">
             <i class="fa-solid fa-heart"></i>
             <i class="fa-solid fa-heart"></i>
@@ -258,6 +245,12 @@
           <div class="best-streak-record" id="survivalRecordLabel">
             Rekor Terbaik: <b>0 Soal Beruntun</b>
           </div>
+        </div>
+
+        <!-- Survival Selection Summary Badge -->
+        <div class="drill-selection-preview" id="survivalSelectionPreview" style="background: rgba(255, 178, 56, 0.12); border-color: rgba(255, 178, 56, 0.4); color: #B36800;">
+          <i class="fa-solid fa-fire" style="color: #FF9E1A;"></i>
+          <span id="survivalSelectionPreviewText">Campuran Semua Pilar (TIU, TWK, TKP) • 990 Soal Tersedia</span>
         </div>
 
         <button type="button" class="btn-start-mode btn-survival" onclick="startSurvivalMode()">
