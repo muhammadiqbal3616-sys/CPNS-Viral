@@ -169,40 +169,70 @@
           
           <label style="margin-top: 0.6rem;">Jumlah Butir:</label>
           <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" onclick="setQuickCount(5, this)">5 Soal</button>
-            <button type="button" class="btn-sub-pill" onclick="setQuickCount(10, this)">10 Soal</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCount(3, this)">⚡ 3 Soal</button>
+            <button type="button" class="btn-sub-pill active" onclick="setQuickCount(10, this)">🎯 10 Soal</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCount(30, this)">🏆 30 Soal</button>
           </div>
         </div>
 
         <button type="button" class="btn-start-mode btn-fast" onclick="startQuickMode()">
           <span>Mulai Mode Cepat</span>
-          <i class="fa-solid fa-arrow-right"></i>
+          <i class="fa-solid fa-bolt"></i>
         </button>
       </div>
 
-      <!-- MODE 2: NORMAL -->
+      <!-- MODE 2: LATIHAN SUB-MATERI TERARAH -->
       <div class="mode-card" id="cardModeNormal">
         <div class="mode-card-top">
           <div class="mode-icon icon-normal">
             <i class="fa-solid fa-book-open"></i>
           </div>
-          <span class="mode-badge badge-lavender">Fokus Materi</span>
+          <span class="mode-badge badge-lavender">Spesifik Sub-Materi</span>
         </div>
-        <h3>2. Mode Normal (Topic Practice)</h3>
-        <p>Latihan terstruktur per pilar materi tanpa timer ketat. Lengkap dengan pembahasan mendalam per butir.</p>
+        <h3>2. Latihan Sub-Materi Terarah</h3>
+        <p>Latihan fokus per sub-bab tertentu (seperti Hukum Kuantor/Silogisme). Tersedia opsi 3, 10, atau 30 butir soal lengkap dengan pembahasan mendalam.</p>
 
-        <!-- Topic Selectors -->
+        <!-- Step 1: Pilar Materi -->
         <div class="mode-filter-box">
-          <label>Pilih Pilar Materi:</label>
-          <div class="pill-selector full-width">
-            <button type="button" class="btn-sub-pill active" onclick="setNormalPilar('TIU', this)">🧠 TIU (Logika & Numerik)</button>
-            <button type="button" class="btn-sub-pill" onclick="setNormalPilar('TWK', this)">🛡️ TWK (Pilar Negara)</button>
-            <button type="button" class="btn-sub-pill" onclick="setNormalPilar('TKP', this)">❤️ TKP (Pelayanan Publik)</button>
+          <label><i class="fa-solid fa-layer-group"></i> 1. Pilih Pilar Materi:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnPilarTIU" onclick="setNormalPilar('TIU', this)">🧠 TIU</button>
+            <button type="button" class="btn-sub-pill" id="btnPilarTWK" onclick="setNormalPilar('TWK', this)">🛡️ TWK</button>
+            <button type="button" class="btn-sub-pill" id="btnPilarTKP" onclick="setNormalPilar('TKP', this)">❤️ TKP</button>
           </div>
         </div>
 
+        <!-- Step 2: Sub-Materi -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-bullseye"></i> 2. Pilih Pembahasan / Sub-Materi:</label>
+          <div class="subtopic-select-wrapper">
+            <select id="normalSubtopicSelect" class="subtopic-select-input" onchange="onSubtopicSelectChange()">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </select>
+          </div>
+          <div class="subtopic-chip-desc" id="subtopicChipDesc">
+            Silogisme, Hukum Kuantor Universal & Eksistensial, Modus Ponens/Tollens
+          </div>
+        </div>
+
+        <!-- Step 3: Jumlah Butir Soal (3, 10, 30) -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-list-ol"></i> 3. Jumlah Butir Soal:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill" id="btnCount3" onclick="setNormalCount(3, this)">⚡ 3 Nomor</button>
+            <button type="button" class="btn-sub-pill active" id="btnCount10" onclick="setNormalCount(10, this)">🎯 10 Nomor</button>
+            <button type="button" class="btn-sub-pill" id="btnCount30" onclick="setNormalCount(30, this)">🏆 30 Nomor</button>
+          </div>
+        </div>
+
+        <!-- Selection Summary Badge -->
+        <div class="drill-selection-preview" id="drillSelectionPreview">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="drillSelectionPreviewText">TIU • Silogisme & Hukum Kuantor • 10 Nomor</span>
+        </div>
+
         <button type="button" class="btn-start-mode btn-normal" onclick="startNormalMode()">
-          <span>Mulai Latihan Topik</span>
+          <span>Mulai Latihan Sub-Materi</span>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
@@ -378,6 +408,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="drill_bank.js"></script>
   <script src="tryout_data.js"></script>
   <script src="latihan.js"></script>
 </body>

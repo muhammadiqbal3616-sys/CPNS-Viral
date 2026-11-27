@@ -7,12 +7,46 @@
 let activeUser = null;
 let currentMode = 'CEPAT'; // 'CEPAT', 'NORMAL', 'SURVIVAL'
 
+// Subtopics Metadata per Pilar
+const SUBTOPICS_BY_PILAR = {
+  TIU: [
+    { id: 'silogisme_kuantor', name: '⚖️ Silogisme & Hukum Kuantor', desc: 'Hukum Kuantor Universal & Eksistensial, Penarikan Kesimpulan, Modus Ponens/Tollens' },
+    { id: 'hitung_aljabar', name: '🔢 Berhitung Cepat & Aljabar', desc: 'Operasi Pecahan, Aljabar, Persamaan Linier & Kuadrat, Eksponen' },
+    { id: 'soal_cerita', name: '📊 Soal Cerita & Aritmetika Sosial', desc: 'Kecepatan-Jarak-Waktu, Perbandingan Senilai & Berbalik Nilai, Laba/Rugi' },
+    { id: 'analitis', name: '🧩 Penalaran Analitis & Urutan Posisi', desc: 'Urutan Posisi Duduk, Jadwal, Peringkat & Perbandingan Kuantitatif' },
+    { id: 'analogi_kata', name: '🔗 Analogi Kata', desc: 'Hubungan Hubungan Makna Antarkata & Pasangan Logis' },
+    { id: 'deret_angka', name: '📈 Deret Angka & Huruf', desc: 'Pola Barisan Bilangan & Deret Aritmetika/Geometri' },
+    { id: 'figural', name: '🔲 Kemampuan Figural', desc: 'Analogi Gambar, Serial Gambar & Ketidaksamaan Pola' },
+    { id: 'ALL', name: '🎲 Semua Sub-Materi TIU (Campuran)', desc: 'Kombinasi acak butir soal TIU dari seluruh paket bank soal' }
+  ],
+  TWK: [
+    { id: 'pilar_negara', name: '🏛️ Pilar Negara (Pancasila & UUD 1945)', desc: 'Pengamalan 5 Sila Pancasila, Butir Konstitusi, NKRI, Bhinneka Tunggal Ika' },
+    { id: 'nasionalisme', name: '🇮🇩 Nasionalisme & Persatuan Bangsa', desc: 'Cinta Tanah Air, Integrasi Nasional, Semangat Kebangsaan' },
+    { id: 'bela_negara', name: '🛡️ Bela Negara & Pertahanan', desc: 'Hak & Kewajiban Warga Negara, Sikap Bela Negara, Penanganan Ancaman' },
+    { id: 'integritas', name: '⚖️ Integritas & Anti-Korupsi', desc: 'Kejujuran ASN, Kode Etik, Transparansi & Nilai Integritas KPK' },
+    { id: 'bahasa_indonesia', name: '📖 Bahasa Indonesia', desc: 'EYD/PUEBI, Kalimat Efektif, Ide Pokok Paragraf & Struktur Makna' },
+    { id: 'sejarah_kebangsaan', name: '📜 Sejarah & Tokoh Perjuangan', desc: 'Peristiwa BPUPKI, PPKI, Sumpah Pemuda & Tokoh Kemerdekaan' },
+    { id: 'ALL', name: '🎲 Semua Sub-Materi TWK (Campuran)', desc: 'Kombinasi acak butir soal TWK dari seluruh paket bank soal' }
+  ],
+  TKP: [
+    { id: 'pelayanan_publik', name: '🤝 Pelayanan Publik', desc: 'Orientasi Kepuasan Masyarakat, Solutif, Ramah & Bertanggung Jawab' },
+    { id: 'jejaring_kerja', name: '🌐 Jejaring Kerja & Kolaborasi', desc: 'Kerja Sama Tim, Komunikasi Efektif, Sinergi & Koordinasi' },
+    { id: 'anti_radikalisme', name: '🛡️ Anti Radikalisme', desc: 'Pencegahan Intoleransi, Deteksi Dini Ekstremisme & Moderasi Beragama' },
+    { id: 'tik', name: '💻 TIK (Teknologi Informasi & Komunikasi)', desc: 'Adaptasi Teknologi Digital, Efisiensi Kerja & Inovasi Sistem' },
+    { id: 'sosial_budaya', name: '👥 Sosial Budaya & Keberagaman', desc: 'Toleransi Multikultural, Adaptasi Lingkungan & Penghormatan Adat' },
+    { id: 'profesionalisme', name: '💼 Profesionalisme & Kinerja', desc: 'Integritas Jabatan, Disiplin Kerja & Kinerja Unggul ASN' },
+    { id: 'ALL', name: '🎲 Semua Sub-Materi TKP (Campuran)', desc: 'Kombinasi acak butir soal TKP dari seluruh paket bank soal' }
+  ]
+};
+
 // Quick Mode Config
 let quickCategory = 'ALL';
-let quickCount = 5;
+let quickCount = 10;
 
-// Normal Mode Config
+// Normal Mode (Sub-Materi) Config
 let normalPilar = 'TIU';
+let normalSubtopic = 'silogisme_kuantor';
+let normalCount = 10;
 
 // Survival Mode Config
 const SURVIVAL_MAX_HEARTS = 3;
@@ -46,6 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load survival record
     loadSurvivalRecord();
   }
+
+  // Populate sub-materi selector awal (TIU)
+  populateSubtopicOptions('TIU');
 });
 
 function loadSurvivalRecord() {
@@ -69,11 +106,68 @@ function setQuickCount(count, btn) {
   btn.classList.add('active');
 }
 
-// 4. Konfigurasi Mode Normal
+// 4. Konfigurasi Mode Normal (Sub-Materi Terarah)
 function setNormalPilar(pilar, btn) {
   normalPilar = pilar;
   btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  populateSubtopicOptions(pilar);
+}
+
+function setNormalCount(count, btn) {
+  normalCount = count;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateSubtopicDescAndPreview();
+}
+
+function populateSubtopicOptions(pilar) {
+  const select = document.getElementById('normalSubtopicSelect');
+  if (!select) return;
+
+  const subtopics = SUBTOPICS_BY_PILAR[pilar] || [];
+  select.innerHTML = '';
+
+  subtopics.forEach(sub => {
+    const pool = getSubtopicPool(pilar, sub.id);
+    const opt = document.createElement('option');
+    opt.value = sub.id;
+    opt.textContent = `${sub.name} (${pool.length} Soal)`;
+    select.appendChild(opt);
+  });
+
+  // Default selection jika TIU: silogisme_kuantor
+  if (pilar === 'TIU') {
+    normalSubtopic = 'silogisme_kuantor';
+  } else {
+    normalSubtopic = subtopics[0]?.id || 'ALL';
+  }
+  select.value = normalSubtopic;
+
+  updateSubtopicDescAndPreview();
+}
+
+function onSubtopicSelectChange() {
+  const select = document.getElementById('normalSubtopicSelect');
+  if (!select) return;
+  normalSubtopic = select.value;
+  updateSubtopicDescAndPreview();
+}
+
+function updateSubtopicDescAndPreview() {
+  const subtopics = SUBTOPICS_BY_PILAR[normalPilar] || [];
+  const current = subtopics.find(s => s.id === normalSubtopic) || subtopics[0];
+  const descEl = document.getElementById('subtopicChipDesc');
+  if (descEl && current) {
+    descEl.textContent = current.desc;
+  }
+
+  const pool = getSubtopicPool(normalPilar, normalSubtopic);
+  const previewEl = document.getElementById('drillSelectionPreviewText');
+  if (previewEl && current) {
+    const cleanSubName = current.name.replace(/^[^\s]+\s/, '');
+    previewEl.textContent = `${normalPilar} • ${cleanSubName} • ${normalCount} Nomor (Tersedia ${pool.length} Butir)`;
+  }
 }
 
 // 5. Start Mode Cepat
@@ -85,35 +179,40 @@ function startQuickMode() {
     return;
   }
 
-  // Shuffle & ambil N soal
+  // Shuffle & ambil N soal (3, 10, atau 30)
   sessionQuestions = shuffleArray(pool).slice(0, Math.min(quickCount, pool.length));
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
 
-  document.getElementById('sessionModeBadge').innerText = 'MODE CEPAT';
+  document.getElementById('sessionModeBadge').innerText = `MODE CEPAT (${quickCategory} • ${sessionQuestions.length} SOAL)`;
   document.getElementById('survivalIndicators').style.display = 'none';
 
   enterDrillView();
   loadDrillQuestion(0);
 }
 
-// 6. Start Mode Normal
+// 6. Start Mode Normal (Latihan Sub-Materi)
 function startNormalMode() {
   currentMode = 'NORMAL';
-  const pool = getFilteredPool(normalPilar);
+  const pool = getSubtopicPool(normalPilar, normalSubtopic);
   if (pool.length === 0) {
-    alert('Tidak ada soal tersedia untuk pilar ini.');
+    alert('Tidak ada butir soal tersedia untuk sub-materi ini.');
     return;
   }
 
-  // Ambil 10 butir soal terstruktur
-  sessionQuestions = shuffleArray(pool).slice(0, 10);
+  // Ambil N butir soal (3, 10, atau 30)
+  const targetCount = Math.min(normalCount, pool.length);
+  sessionQuestions = shuffleArray(pool).slice(0, targetCount);
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
 
-  document.getElementById('sessionModeBadge').innerText = `MODE NORMAL (${normalPilar})`;
+  const subtopics = SUBTOPICS_BY_PILAR[normalPilar] || [];
+  const curSub = subtopics.find(s => s.id === normalSubtopic);
+  const subName = curSub ? curSub.name.replace(/^[^\s]+\s/, '') : 'SUB-MATERI';
+
+  document.getElementById('sessionModeBadge').innerText = `LATIHAN SUB-MATERI: ${normalPilar} • ${subName.toUpperCase()}`;
   document.getElementById('survivalIndicators').style.display = 'none';
 
   enterDrillView();
@@ -184,7 +283,8 @@ function loadDrillQuestion(index) {
   }
 
   document.getElementById('drillCatTag').innerText = q.kategori;
-  document.getElementById('drillTopicName').innerText = q.namaKategori;
+  const topicLabel = q.subKategoriNama ? `${q.kategori} • ${q.subKategoriNama}` : (q.namaKategori || 'Sub-Materi');
+  document.getElementById('drillTopicName').innerText = topicLabel;
   document.getElementById('drillQuestionText').innerHTML = q.pertanyaan;
 
   // Hide feedback box
@@ -439,11 +539,30 @@ function repeatCurrentDrill() {
   else startSurvivalMode();
 }
 
-// 14. Helpers
+// 14. Helpers & Master Pool (990 Soal)
+function getMasterPool() {
+  if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
+    return ALL_DRILL_QUESTIONS;
+  }
+  if (typeof TRYOUT_QUESTIONS !== 'undefined' && Array.isArray(TRYOUT_QUESTIONS)) {
+    return TRYOUT_QUESTIONS;
+  }
+  return [];
+}
+
+function getSubtopicPool(pilar, subtopicId) {
+  const master = getMasterPool();
+  let pool = master.filter(q => q.kategori === pilar);
+  if (subtopicId && subtopicId !== 'ALL') {
+    pool = pool.filter(q => q.subKategori === subtopicId);
+  }
+  return pool;
+}
+
 function getFilteredPool(filter) {
-  if (typeof TRYOUT_QUESTIONS === 'undefined' || !Array.isArray(TRYOUT_QUESTIONS)) return [];
-  if (filter === 'ALL') return TRYOUT_QUESTIONS;
-  return TRYOUT_QUESTIONS.filter(q => q.kategori === filter);
+  const master = getMasterPool();
+  if (filter === 'ALL') return master;
+  return master.filter(q => q.kategori === filter);
 }
 
 function shuffleArray(arr) {
