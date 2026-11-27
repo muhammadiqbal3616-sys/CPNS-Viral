@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buku Cakaran - VIRAL CPNS SQUAD</title>
+  
+  <!-- Font Google & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Auth Guard Check -->
+  <script>
+    (function() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        // Jika membuka link room sharing, spectator langsung masuk TANPA perlu login!
+        if (urlParams.has('room')) {
+          return;
+        }
+        const auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <h2>VIRAL CPNS SQUAD</h2>
+            <span>Belajar Kelompok</span>
+          </div>
+        </div>
+        <button class="btn-close-sidebar" id="btnCloseSidebar" aria-label="Tutup Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Menu List -->
+      <nav class="nav-menu">
+        <!-- Tombol Kembali ke Beranda -->
+        <a href="index.html" class="nav-item nav-back-item" style="background: #FFF4EE; border-color: rgba(255,122,69,0.25); margin-bottom: 0.75rem;">
+          <div class="nav-icon" style="color: #FF7A45;"><i class="fa-solid fa-house"></i></div>
+          <div class="nav-info">
+            <span class="nav-title" style="color: #FF7A45; font-weight: 700;">Kembali ke Beranda</span>
+            <span class="nav-desc">Dashboard 4 Menu</span>
+          </div>
+        </a>
+
+        <div class="menu-label">MODUL AKTIF</div>
+        
+        <!-- Menu Aktif: 1. Buku -->
+        <a href="#" class="nav-item active" id="menuBuku">
+          <div class="nav-icon"><i class="fa-solid fa-book-open"></i></div>
+          <div class="nav-info">
+            <span class="nav-title">1. Buku Cakaran</span>
+            <span class="nav-desc">Lembar canvas HVS bebas</span>
+          </div>
+          <span class="badge active-badge">Aktif</span>
+        </a>
+
+        <!-- Menu Mendatang (Sesuai Rancangan Bertahap) -->
+        <div class="menu-label" style="margin-top: 1.5rem;">MENU BERIKUTNYA</div>
+        <div class="nav-item disabled">
+          <div class="nav-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="nav-info">
+            <span class="nav-title">2. Bank Soal & Materi</span>
+            <span class="nav-desc">TWK, TIU, TKP</span>
+          </div>
+          <span class="badge">Nanti</span>
+        </div>
+
+        <div class="nav-item disabled">
+          <div class="nav-icon"><i class="fa-solid fa-stopwatch-20"></i></div>
+          <div class="nav-info">
+            <span class="nav-title">3. Simulasi CAT SKD</span>
+            <span class="nav-desc">Timer 100 menit & CAT BKN</span>
+          </div>
+          <span class="badge">Nanti</span>
+        </div>
+
+        <div class="nav-item disabled">
+          <div class="nav-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="nav-info">
+            <span class="nav-title">4. Ruang Diskusi</span>
+            <span class="nav-desc">Leaderboard & sharing soal</span>
+          </div>
+          <span class="badge">Nanti</span>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer: Info Halaman Buku -->
+      <div class="sidebar-footer">
+        <div class="storage-info">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span id="saveStatus">Tersimpan otomatis di browser</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="index.html" class="btn-action" style="background: #FFF4EE; color: #FF7A45; border: 1px solid rgba(255,122,69,0.25); text-decoration: none; padding: 0.4rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 0.5rem;" title="Kembali ke Beranda">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="hide-mobile">Beranda</span>
+          </a>
+          <button class="btn-menu-toggle" id="btnToggleSidebar" aria-label="Buka Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-title-box">
+            <h1 class="page-title">
+              <i class="fa-solid fa-pen-nib"></i> Buku Cakaran HVS
+            </h1>
+            <span class="page-subtitle" id="pageIndicatorText">Halaman 1 dari 1</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Tombol Navigasi Halaman -->
+          <div class="page-pager">
+            <button class="btn-icon" id="btnPrevPage" title="Halaman Sebelumnya" disabled>
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="page-counter" id="pageNumberDisplay">Hal 1</span>
+            <button class="btn-icon" id="btnNextPage" title="Halaman Selanjutnya" disabled>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="btn-pager-action" id="btnNewPage" title="Tambah Lembar HVS Baru">
+              <i class="fa-solid fa-plus"></i> <span class="hide-mobile">Lembar Baru</span>
+            </button>
+          </div>
+
+          <!-- Aksi Simpan & Ekspor & Live Room & User Profile -->
+          <div class="action-buttons">
+            <!-- Tombol Mode Ruang Cakaran (Solo vs Live) -->
+            <button class="btn-action live-room-btn" id="btnLiveRoomToggle" title="Buka Ruang Cakaran Bersama / Live Sharing">
+              <span class="live-dot-pulse"></span>
+              <i class="fa-solid fa-tower-broadcast"></i> <span class="hide-mobile">Ruang Cakaran</span>
+            </button>
+
+            <button class="btn-action primary" id="btnSaveCanvas" title="Simpan sebagai Gambar PNG (Ctrl+S)">
+              <i class="fa-solid fa-download"></i> <span class="hide-mobile">Simpan Cakaran</span>
+            </button>
+            
+            <!-- User Profile & Ganti Akun -->
+            <div class="user-pill-header" id="userPillHeader" title="Akun Aktif">
+              <span class="user-avatar-tag" id="userAvatarTag">I</span>
+              <span class="user-display-name" id="userDisplayName">Iqbal</span>
+              <button class="btn-user-logout" id="btnLogoutHeader" title="Ganti Akun / Keluar">
+                <i class="fa-solid fa-right-from-bracket"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Sharing Active Banner (Host / Spectator) -->
+      <div class="live-room-banner" id="liveRoomBanner" style="display: none;">
+        <div class="live-banner-left">
+          <span class="live-badge" id="liveBadgeRole"><i class="fa-solid fa-satellite-dish"></i> LIVE HOST</span>
+          <span class="live-room-id-tag" id="liveRoomIdDisplay">Room: CPNS-XXXX</span>
+          <span class="live-spectator-pill" id="liveSpectatorCounter"><i class="fa-solid fa-users"></i> 0 Penonton</span>
+        </div>
+        <div class="live-banner-right">
+          <button class="btn-live-action" id="btnCopyInviteLink" title="Salin Link untuk Dibagikan ke Teman">
+            <i class="fa-solid fa-link"></i> <span>Salin Link</span>
+          </button>
+          <button class="btn-live-action leave" id="btnLeaveLiveRoom" title="Keluar dari Ruang Live">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Tutup Room</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Workspace Container -->
+      <div class="workspace-container" id="workspaceContainer">
+        
+        <!-- Watermark Penonton -->
+        <div class="spectator-watermark-pill" id="spectatorWatermark" style="display: none;">
+          <i class="fa-solid fa-eye"></i> Mode Penonton (Live Sync dari Host)
+        </div>
+        
+        <!-- Floating Drawing Toolbar -->
+        <div class="drawing-toolbar" id="drawingToolbar">
+          
+          <!-- Undo & Redo (Ditaruh paling depan agar langsung terjangkau jempol di HP tanpa scroll) -->
+          <div class="tool-group history-tools">
+            <button class="tool-btn" id="btnUndo" title="Undo / Urungkan (Ctrl+Z)" disabled>
+              <i class="fa-solid fa-rotate-left"></i>
+              <span class="tool-tip">Undo</span>
+            </button>
+            <button class="tool-btn" id="btnRedo" title="Redo / Ulangi (Ctrl+Y)" disabled>
+              <i class="fa-solid fa-rotate-right"></i>
+              <span class="tool-tip">Redo</span>
+            </button>
+          </div>
+
+          <div class="tool-divider"></div>
+
+          <!-- Mode Tools (Grab, Pena, Stabilo, Penghapus, Teks) -->
+          <div class="tool-group">
+            <button class="tool-btn" id="toolGrab" title="Geser Kertas / Grab">
+              <i class="fa-solid fa-hand"></i>
+              <span class="tool-tip">Geser</span>
+            </button>
+            <button class="tool-btn active" id="toolPen" title="Pena Biasa">
+              <i class="fa-solid fa-pen"></i>
+              <span class="tool-tip">Pena</span>
+            </button>
+            <button class="tool-btn" id="toolHighlighter" title="Stabilo / Penanda">
+              <i class="fa-solid fa-highlighter"></i>
+              <span class="tool-tip">Stabilo</span>
+            </button>
+            <button class="tool-btn" id="toolEraser" title="Penghapus (Klik lagi untuk ganti Petak / Bebas)">
+              <i class="fa-solid fa-eraser"></i>
+              <span class="tool-tip">Penghapus</span>
+              <span class="eraser-mode-indicator" id="eraserModeIndicator" title="Sub-mode aktif: Petak">#</span>
+            </button>
+            <button class="tool-btn" id="toolText" title="Mode Teks (Klik lagi untuk ganti Petak / Bebas)">
+              <i class="fa-solid fa-font"></i>
+              <span class="tool-tip">Teks</span>
+              <span class="text-mode-indicator" id="textModeIndicator" title="Sub-mode aktif: Petak">#</span>
+            </button>
+          </div>
+
+          <!-- Switcher Sub-mode Penghapus (Petak vs Bebas) -->
+          <div class="submode-pill" id="eraserSubmodePill">
+            <button class="submode-btn active" id="btnEraserGrid" type="button" title="Hapus Petak (Hapus 1 Kotak Penuh Sekaligus)">
+              <i class="fa-solid fa-table-cells"></i>
+              <span>Petak</span>
+            </button>
+            <button class="submode-btn" id="btnEraserFree" type="button" title="Hapus Bebas (Coretan Biasa)">
+              <i class="fa-solid fa-eraser"></i>
+              <span>Bebas</span>
+            </button>
+          </div>
+
+          <!-- Switcher Sub-mode Teks (Petak vs Bebas) -->
+          <div class="submode-pill" id="textSubmodePill">
+            <button class="submode-btn active" id="btnSubmodeGrid" type="button" title="Teks Petak (Mengikuti Kotak Canvas)">
+              <i class="fa-solid fa-table-cells"></i>
+              <span>Petak</span>
+            </button>
+            <button class="submode-btn" id="btnSubmodeFree" type="button" title="Teks Bebas (Bisa Resize & Pinch)">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+              <span>Bebas</span>
+            </button>
+          </div>
+
+          <div class="tool-divider"></div>
+
+          <!-- Palet Warna Cepat -->
+          <div class="tool-group color-palette">
+            <button class="color-dot active" data-color="#1e293b" style="background: #1e293b;" title="Hitam"></button>
+            <button class="color-dot" data-color="#2563eb" style="background: #2563eb;" title="Biru"></button>
+            <button class="color-dot" data-color="#dc2626" style="background: #dc2626;" title="Merah"></button>
+            <button class="color-dot" data-color="#16a34a" style="background: #16a34a;" title="Hijau"></button>
+            <!-- Custom Color Picker -->
+            <label class="color-picker-label" title="Pilih Warna Lain">
+              <input type="color" id="customColorPicker" value="#1e293b">
+              <i class="fa-solid fa-palette"></i>
+            </label>
+          </div>
+
+          <div class="tool-divider"></div>
+
+          <!-- Ukuran Garis -->
+          <div class="tool-group size-selector">
+            <button class="size-btn active" data-size="2" title="Garis Halus (2px)">
+              <span class="size-preview small"></span>
+            </button>
+            <button class="size-btn" data-size="4" title="Garis Sedang (4px)">
+              <span class="size-preview medium"></span>
+            </button>
+            <button class="size-btn" data-size="8" title="Garis Tebal (8px)">
+              <span class="size-preview large"></span>
+            </button>
+          </div>
+
+          <div class="tool-divider"></div>
+
+          <!-- Fitur Cerdas: Koreksi Bentuk Otomatis -->
+          <div class="tool-group">
+            <button class="tool-btn active" id="btnAutoShape" title="Koreksi Otomatis: Luruskan garis, lingkaran, kotak, dan simbol (Tahan sejenak di ujung coretan)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span class="tool-tip">Auto-Snap</span>
+            </button>
+          </div>
+
+          <div class="tool-divider"></div>
+
+          <!-- Pola Kertas HVS & Hapus Lembar -->
+          <div class="tool-group">
+            <button class="tool-btn" id="btnPaperStyle" title="Ganti Tampilan Kertas (Polos, Garis, Kotak)">
+              <i class="fa-solid fa-table-cells"></i>
+              <span class="tool-tip">Pola Kertas</span>
+            </button>
+            <button class="tool-btn danger" id="btnClearPage" title="Bersihkan Lembar Ini">
+              <i class="fa-solid fa-trash-can"></i>
+              <span class="tool-tip">Bersihkan</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Sheet Canvas Wrapper (Simulasi Kertas HVS) -->
+        <div class="paper-viewport" id="paperViewport">
+          <div class="hvs-sheet" id="hvsSheet">
+            <!-- Canvas Petak & Garis Latar Belakang -->
+            <canvas id="gridCanvas"></canvas>
+            <!-- Canvas Cakaran -->
+            <canvas id="scratchCanvas"></canvas>
+            
+            <!-- Watermark Info Kertas -->
+            <div class="paper-watermark">
+              <span>HVS A4 • CPNS Cakaran</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Zoom Controls (Pinch, Zoom In/Out, Reset) -->
+        <div class="zoom-controls" id="zoomControls">
+          <button class="btn-zoom" id="btnZoomOut" title="Perkecil (Zoom Out)"><i class="fa-solid fa-minus"></i></button>
+          <button class="btn-zoom-reset" id="btnZoomReset" title="Reset Zoom (100%)">100%</button>
+          <button class="btn-zoom" id="btnZoomIn" title="Perbesar (Zoom In)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Konfirmasi Bersihkan -->
+  <div class="modal-overlay" id="clearModal">
+    <div class="modal-box">
+      <div class="modal-icon warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3>Bersihkan Cakaran?</h3>
+      <p>Semua coretan di halaman ini akan dihapus permanen.</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="btnCancelClear">Batal</button>
+        <button class="btn-modal-confirm danger" id="btnConfirmClear">Hapus Bersih</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ruang Cakaran / Live Sharing -->
+  <div class="modal-overlay" id="modalLiveSharing" style="display: none;">
+    <div class="modal-card live-modal-card">
+      <div class="modal-header-live">
+        <div class="live-modal-title">
+          <i class="fa-solid fa-tower-broadcast"></i>
+          <div>
+            <h3>Ruang Cakaran Bersama</h3>
+            <p>Pilih mode ruang kerja cakaran Anda</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btnCloseLiveModal" title="Tutup Modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Tab Selection -->
+      <div class="live-modal-tabs">
+        <button class="live-tab-btn active" id="tabBtnHost" data-tab="tabHost">
+          <i class="fa-solid fa-bullhorn"></i> Buat Room (Host)
+        </button>
+        <button class="live-tab-btn" id="tabBtnJoin" data-tab="tabJoin">
+          <i class="fa-solid fa-users-viewfinder"></i> Gabung Room
+        </button>
+      </div>
+
+      <!-- Tab Content: Host Room -->
+      <div class="live-tab-content active" id="tabHost">
+        <div class="live-info-box">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Sebagai <strong>Host</strong>, seluruh coretan dan catatan Anda disiarkan secara <strong>real-time</strong> ke teman-teman. Anda bisa menyalin link untuk dibagikan.</span>
+        </div>
+        <div class="form-group-live">
+          <label for="inputHostName">Nama Anda (Host)</label>
+          <input type="text" id="inputHostName" class="input-live-text" placeholder="Masukkan nama..." maxlength="25">
+        </div>
+        <div class="form-group-live">
+          <label>Kode Room (Dibuat Acak)</label>
+          <div class="room-code-preview" id="previewRoomCode">CPNS-XXXX</div>
+        </div>
+        <button class="btn-action-primary-live" id="btnStartHostRoom">
+          <i class="fa-solid fa-satellite-dish"></i> Mulai Siaran Cakaran
+        </button>
+      </div>
+
+      <!-- Tab Content: Join Room -->
+      <div class="live-tab-content" id="tabJoin">
+        <div class="live-info-box">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Masuk ke room teman untuk melihat live penjelasan cakaran mereka. <strong>Tidak perlu login</strong> untuk menonton!</span>
+        </div>
+        <div class="form-group-live">
+          <label for="inputJoinRoomCode">Kode Room</label>
+          <input type="text" id="inputJoinRoomCode" class="input-live-text text-uppercase" placeholder="Contoh: CPNS-8291" maxlength="15">
+        </div>
+        <div class="form-group-live">
+          <label for="inputSpectatorName">Nama Anda (Opsional)</label>
+          <input type="text" id="inputSpectatorName" class="input-live-text" placeholder="Nama Penonton..." maxlength="20">
+        </div>
+        <button class="btn-action-primary-live" id="btnJoinRoomSubmit">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk Menonton
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Aplikasi & Weights Neural Network -->
+  <script src="weights.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Auth User Session Header Binder -->
+  <script>
+    (function() {
+      try {
+        const rawAuth = localStorage.getItem('cpns_auth_user');
+        if (rawAuth) {
+          const user = JSON.parse(rawAuth);
+          const avatarTag = document.getElementById('userAvatarTag');
+          const nameTag = document.getElementById('userDisplayName');
+          if (avatarTag && user.displayName) {
+            avatarTag.innerText = user.displayName.charAt(0).toUpperCase();
+            if (user.avatarColor) avatarTag.style.background = user.avatarColor;
+          }
+          if (nameTag && user.displayName) {
+            nameTag.innerText = user.displayName;
+          }
+        }
+
+        const btnLogout = document.getElementById('btnLogoutHeader');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', () => {
+            if (confirm('Ingin ganti akun atau keluar?')) {
+              localStorage.removeItem('cpns_auth_user');
+              window.location.href = 'login.html';
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Auth binder error:', e);
+      }
+    })();
+  </script>
+</body>
+</html>

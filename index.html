@@ -3,298 +3,533 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Buku Cakaran - Belajar Kelompok CPNS</title>
-  
-  <!-- Font Google & Icons -->
+  <title>Beranda (Task Harian) - VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="home.css">
+
+  <!-- Auth Guard Check -->
+  <script>
+    (function() {
+      try {
+        const auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- App Wrapper -->
-  <div class="app-layout">
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK
+       Desktop: Mengambang di kiri layar (Vertical Dock)
+       Mobile: Mengambang di bawah layar (Horizontal Dock) -->
+  <nav class="floating-dock" id="floatingDock">
+    <!-- 1. Beranda (Task Harian) -->
+    <a href="index.html" class="dock-item active" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+
+    <!-- 2. Simulasi CAT -->
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+
+    <!-- 3. Latihan (3 Mode) -->
+    <a href="latihan.html" class="dock-item" title="Latihan Soal (3 Mode)">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+
+    <!-- 4. Profil & Statistik -->
+    <button type="button" class="dock-item" onclick="openModuleNotice('profil')" title="Profil & Statistik Lengkap">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </button>
+
+    <!-- 5. Canvas Cakaran -->
+    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span class="dock-label">Canvas HVS</span>
+    </a>
+  </nav>
+
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-container">
     
-    <!-- Sidebar Navigasi -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="logo">
-          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-          <div class="logo-text">
-            <h2>CPNS Squad</h2>
-            <span>Belajar Kelompok</span>
-          </div>
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
-        <button class="btn-close-sidebar" id="btnCloseSidebar" aria-label="Tutup Menu">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <!-- Menu List -->
-      <nav class="nav-menu">
-        <div class="menu-label">MENU UTAMA</div>
-        
-        <!-- Menu Aktif: 1. Buku -->
-        <a href="#" class="nav-item active" id="menuBuku">
-          <div class="nav-icon"><i class="fa-solid fa-book-open"></i></div>
-          <div class="nav-info">
-            <span class="nav-title">1. Buku Cakaran</span>
-            <span class="nav-desc">Lembar canvas HVS bebas</span>
-          </div>
-          <span class="badge active-badge">Aktif</span>
-        </a>
-
-        <!-- Menu Mendatang (Sesuai Rancangan Bertahap) -->
-        <div class="menu-label" style="margin-top: 1.5rem;">MENU BERIKUTNYA</div>
-        <div class="nav-item disabled">
-          <div class="nav-icon"><i class="fa-solid fa-layer-group"></i></div>
-          <div class="nav-info">
-            <span class="nav-title">2. Bank Soal & Materi</span>
-            <span class="nav-desc">TWK, TIU, TKP</span>
-          </div>
-          <span class="badge">Nanti</span>
-        </div>
-
-        <div class="nav-item disabled">
-          <div class="nav-icon"><i class="fa-solid fa-stopwatch-20"></i></div>
-          <div class="nav-info">
-            <span class="nav-title">3. Simulasi CAT SKD</span>
-            <span class="nav-desc">Timer 100 menit & CAT BKN</span>
-          </div>
-          <span class="badge">Nanti</span>
-        </div>
-
-        <div class="nav-item disabled">
-          <div class="nav-icon"><i class="fa-solid fa-users"></i></div>
-          <div class="nav-info">
-            <span class="nav-title">4. Ruang Diskusi</span>
-            <span class="nav-desc">Leaderboard & sharing soal</span>
-          </div>
-          <span class="badge">Nanti</span>
-        </div>
-      </nav>
-
-      <!-- Sidebar Footer: Info Halaman Buku -->
-      <div class="sidebar-footer">
-        <div class="storage-info">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span id="saveStatus">Tersimpan otomatis di browser</span>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
         </div>
       </div>
-    </aside>
 
-    <!-- Main Content Area -->
-    <main class="main-content">
-      
-      <!-- Top Bar Header -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="btn-menu-toggle" id="btnToggleSidebar" aria-label="Buka Menu">
-            <i class="fa-solid fa-bars"></i>
+      <!-- User Status & Quick Badges -->
+      <div class="nav-user-status">
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">1 Hari</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">I</div>
+          <span class="user-name-label" id="userNameLabel">Iqbal</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
           </button>
-          <div class="page-title-box">
-            <h1 class="page-title">
-              <i class="fa-solid fa-pen-nib"></i> Buku Cakaran HVS
-            </h1>
-            <span class="page-subtitle" id="pageIndicatorText">Halaman 1 dari 1</span>
-          </div>
         </div>
+      </div>
+    </header>
 
-        <div class="topbar-actions">
-          <!-- Tombol Navigasi Halaman -->
-          <div class="page-pager">
-            <button class="btn-icon" id="btnPrevPage" title="Halaman Sebelumnya" disabled>
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <span class="page-counter" id="pageNumberDisplay">Hal 1</span>
-            <button class="btn-icon" id="btnNextPage" title="Halaman Selanjutnya" disabled>
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-            <button class="btn-pager-action" id="btnNewPage" title="Tambah Lembar HVS Baru">
-              <i class="fa-solid fa-plus"></i> <span class="hide-mobile">Lembar Baru</span>
-            </button>
-          </div>
-
-          <!-- Aksi Simpan & Ekspor -->
-          <div class="action-buttons">
-            <button class="btn-action primary" id="btnSaveCanvas" title="Simpan sebagai Gambar PNG (Ctrl+S)">
-              <i class="fa-solid fa-download"></i> <span class="hide-mobile">Simpan Cakaran</span>
-            </button>
-          </div>
+    <!-- Hero Greeting & Mascot Banner -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="badge-welcome">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>TASK HARIAN SQUAD</span>
         </div>
-      </header>
+        <h2 id="greetingTitle">Halo, Pejuang! ✨</h2>
+        <p>Konsistensi kecil setiap hari mengalahkan bakat yang malas. Tuntaskan target misi harian di bawah ini untuk mengumpulkan EXP dan naik pangkat!</p>
+      </div>
 
-      <!-- Canvas Workspace Container -->
-      <div class="workspace-container" id="workspaceContainer">
-        
-        <!-- Floating Drawing Toolbar -->
-        <div class="drawing-toolbar" id="drawingToolbar">
-          
-          <!-- Undo & Redo (Ditaruh paling depan agar langsung terjangkau jempol di HP tanpa scroll) -->
-          <div class="tool-group history-tools">
-            <button class="tool-btn" id="btnUndo" title="Undo / Urungkan (Ctrl+Z)" disabled>
-              <i class="fa-solid fa-rotate-left"></i>
-              <span class="tool-tip">Undo</span>
-            </button>
-            <button class="tool-btn" id="btnRedo" title="Redo / Ulangi (Ctrl+Y)" disabled>
-              <i class="fa-solid fa-rotate-right"></i>
-              <span class="tool-tip">Redo</span>
-            </button>
-          </div>
-
-          <div class="tool-divider"></div>
-
-          <!-- Mode Tools (Grab, Pena, Stabilo, Penghapus, Teks) -->
-          <div class="tool-group">
-            <button class="tool-btn" id="toolGrab" title="Geser Kertas / Grab">
-              <i class="fa-solid fa-hand"></i>
-              <span class="tool-tip">Geser</span>
-            </button>
-            <button class="tool-btn active" id="toolPen" title="Pena Biasa">
-              <i class="fa-solid fa-pen"></i>
-              <span class="tool-tip">Pena</span>
-            </button>
-            <button class="tool-btn" id="toolHighlighter" title="Stabilo / Penanda">
-              <i class="fa-solid fa-highlighter"></i>
-              <span class="tool-tip">Stabilo</span>
-            </button>
-            <button class="tool-btn" id="toolEraser" title="Penghapus (Klik lagi untuk ganti Petak / Bebas)">
-              <i class="fa-solid fa-eraser"></i>
-              <span class="tool-tip">Penghapus</span>
-              <span class="eraser-mode-indicator" id="eraserModeIndicator" title="Sub-mode aktif: Petak">#</span>
-            </button>
-            <button class="tool-btn" id="toolText" title="Mode Teks (Klik lagi untuk ganti Petak / Bebas)">
-              <i class="fa-solid fa-font"></i>
-              <span class="tool-tip">Teks</span>
-              <span class="text-mode-indicator" id="textModeIndicator" title="Sub-mode aktif: Petak">#</span>
-            </button>
-          </div>
-
-          <!-- Switcher Sub-mode Penghapus (Petak vs Bebas) -->
-          <div class="submode-pill" id="eraserSubmodePill">
-            <button class="submode-btn active" id="btnEraserGrid" type="button" title="Hapus Petak (Hapus 1 Kotak Penuh Sekaligus)">
-              <i class="fa-solid fa-table-cells"></i>
-              <span>Petak</span>
-            </button>
-            <button class="submode-btn" id="btnEraserFree" type="button" title="Hapus Bebas (Coretan Biasa)">
-              <i class="fa-solid fa-eraser"></i>
-              <span>Bebas</span>
-            </button>
-          </div>
-
-          <!-- Switcher Sub-mode Teks (Petak vs Bebas) -->
-          <div class="submode-pill" id="textSubmodePill">
-            <button class="submode-btn active" id="btnSubmodeGrid" type="button" title="Teks Petak (Mengikuti Kotak Canvas)">
-              <i class="fa-solid fa-table-cells"></i>
-              <span>Petak</span>
-            </button>
-            <button class="submode-btn" id="btnSubmodeFree" type="button" title="Teks Bebas (Bisa Resize & Pinch)">
-              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-              <span>Bebas</span>
-            </button>
-          </div>
-
-          <div class="tool-divider"></div>
-
-          <!-- Palet Warna Cepat -->
-          <div class="tool-group color-palette">
-            <button class="color-dot active" data-color="#1e293b" style="background: #1e293b;" title="Hitam"></button>
-            <button class="color-dot" data-color="#2563eb" style="background: #2563eb;" title="Biru"></button>
-            <button class="color-dot" data-color="#dc2626" style="background: #dc2626;" title="Merah"></button>
-            <button class="color-dot" data-color="#16a34a" style="background: #16a34a;" title="Hijau"></button>
-            <!-- Custom Color Picker -->
-            <label class="color-picker-label" title="Pilih Warna Lain">
-              <input type="color" id="customColorPicker" value="#1e293b">
-              <i class="fa-solid fa-palette"></i>
-            </label>
-          </div>
-
-          <div class="tool-divider"></div>
-
-          <!-- Ukuran Garis -->
-          <div class="tool-group size-selector">
-            <button class="size-btn active" data-size="2" title="Garis Halus (2px)">
-              <span class="size-preview small"></span>
-            </button>
-            <button class="size-btn" data-size="4" title="Garis Sedang (4px)">
-              <span class="size-preview medium"></span>
-            </button>
-            <button class="size-btn" data-size="8" title="Garis Tebal (8px)">
-              <span class="size-preview large"></span>
-            </button>
-          </div>
-
-          <div class="tool-divider"></div>
-
-          <!-- Fitur Cerdas: Koreksi Bentuk Otomatis -->
-          <div class="tool-group">
-            <button class="tool-btn active" id="btnAutoShape" title="Koreksi Otomatis: Luruskan garis, lingkaran, kotak, dan simbol (Tahan sejenak di ujung coretan)">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-              <span class="tool-tip">Auto-Snap</span>
-            </button>
-          </div>
-
-          <div class="tool-divider"></div>
-
-          <!-- Pola Kertas HVS & Hapus Lembar -->
-          <div class="tool-group">
-            <button class="tool-btn" id="btnPaperStyle" title="Ganti Tampilan Kertas (Polos, Garis, Kotak)">
-              <i class="fa-solid fa-table-cells"></i>
-              <span class="tool-tip">Pola Kertas</span>
-            </button>
-            <button class="tool-btn danger" id="btnClearPage" title="Bersihkan Lembar Ini">
-              <i class="fa-solid fa-trash-can"></i>
-              <span class="tool-tip">Bersihkan</span>
-            </button>
-          </div>
-
-        </div>
-
-        <!-- Sheet Canvas Wrapper (Simulasi Kertas HVS) -->
-        <div class="paper-viewport" id="paperViewport">
-          <div class="hvs-sheet" id="hvsSheet">
-            <!-- Canvas Petak & Garis Latar Belakang -->
-            <canvas id="gridCanvas"></canvas>
-            <!-- Canvas Cakaran -->
-            <canvas id="scratchCanvas"></canvas>
+      <div class="hero-mascot-box">
+        <div class="mascot-avatar-hero" id="heroMascot" onclick="mascotCheer()">
+          <!-- Mascot SVG -->
+          <svg viewBox="0 0 120 100" style="width: 100%; height: 100%; overflow: visible;">
+            <defs>
+              <linearGradient id="cloudGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="60%" stop-color="#FFF2E8" />
+                <stop offset="100%" stop-color="#F2D5FD" />
+              </linearGradient>
+              <linearGradient id="blushGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF9E79" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#FF7A45" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path d="M 30,70 A 20,20 0 0,1 25,40 A 24,24 0 0,1 55,25 A 28,28 0 0,1 92,35 A 22,22 0 0,1 95,70 Z" fill="url(#cloudGradHero)" filter="drop-shadow(0px 8px 16px rgba(255, 138, 80, 0.2))" />
             
-            <!-- Watermark Info Kertas -->
-            <div class="paper-watermark">
-              <span>HVS A4 • CPNS Cakaran</span>
+            <g transform="translate(56, 14) rotate(-10) scale(0.7)">
+              <polygon points="0,15 20,5 40,15 20,25" fill="#4A3E3D" />
+              <rect x="12" y="20" width="16" height="8" rx="3" fill="#362B2A" />
+              <circle cx="20" cy="15" r="2.5" fill="#FFB238" />
+              <path d="M 20,15 Q 32,20 34,28" stroke="#FFB238" stroke-width="2" fill="none" />
+              <circle cx="34" cy="28" r="2.5" fill="#FFB238" />
+            </g>
+
+            <circle cx="48" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="72" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="49.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="73.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="40" cy="58" r="6" fill="url(#blushGradHero)" />
+            <circle cx="80" cy="58" r="6" fill="url(#blushGradHero)" />
+            <path id="heroMascotMouth" d="M 54,54 Q 60,66 66,54" stroke="#3D3130" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="hero-speech" id="heroSpeech">
+          <span>Hari ini ada 4 misi belajar yuk! 🎯</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Harian Section -->
+    <main class="task-section">
+      
+      <!-- Card Progres Target Hari Ini -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-title-box">
+            <h3>Target Belajar Hari Ini</h3>
+            <span>Selesaikan misi untuk mempertahankan streak belajar</span>
+          </div>
+          <div class="exp-reward-tag" id="expRewardTag">
+            <i class="fa-solid fa-gift"></i>
+            <span id="expEarnedLabel">+35 / 70 EXP</span>
+          </div>
+        </div>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width: 50%;"></div>
+        </div>
+
+        <div class="progress-status-row">
+          <span id="tasksCompletedCount">2 dari 4 Misi Selesai</span>
+          <span id="percentText">50% Selesai</span>
+        </div>
+      </div>
+
+      <!-- Checklist Daftar Task Harian -->
+      <div class="quest-list-box" id="questListBox">
+        
+        <!-- Task 1: TIU -->
+        <div class="quest-item" id="taskItem1" data-exp="25">
+          <div class="quest-left">
+            <div class="quest-checkbox" onclick="toggleTask(1)" id="checkBtn1">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="quest-icon icon-tiu">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div class="quest-details">
+              <div class="quest-title-row">
+                <span class="quest-category cat-tiu">TIU NUMERIK</span>
+                <span class="quest-title">Hitung Cepat & Deret Angka</span>
+              </div>
+              <span class="quest-desc">Latih ketajaman berhitung cepat 10 soal pola bilangan & aljabar pecahan.</span>
             </div>
           </div>
+          <div class="quest-right">
+            <span class="quest-exp">+25 EXP</span>
+            <a href="latihan.html" class="btn-quest-action">
+              <span>Latihan</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <!-- Floating Zoom Controls (Pinch, Zoom In/Out, Reset) -->
-        <div class="zoom-controls" id="zoomControls">
-          <button class="btn-zoom" id="btnZoomOut" title="Perkecil (Zoom Out)"><i class="fa-solid fa-minus"></i></button>
-          <button class="btn-zoom-reset" id="btnZoomReset" title="Reset Zoom (100%)">100%</button>
-          <button class="btn-zoom" id="btnZoomIn" title="Perbesar (Zoom In)"><i class="fa-solid fa-plus"></i></button>
+        <!-- Task 2: TWK -->
+        <div class="quest-item" id="taskItem2" data-exp="15">
+          <div class="quest-left">
+            <div class="quest-checkbox" onclick="toggleTask(2)" id="checkBtn2">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="quest-icon icon-twk">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="quest-details">
+              <div class="quest-title-row">
+                <span class="quest-category cat-twk">TWK PILAR</span>
+                <span class="quest-title">Bedah Pasal UUD 1945 & Integritas</span>
+              </div>
+              <span class="quest-desc">Pelajari 5 butir pengamalan Pancasila dan pasal krusial konstitusi.</span>
+            </div>
+          </div>
+          <div class="quest-right">
+            <span class="quest-exp">+15 EXP</span>
+            <a href="latihan.html" class="btn-quest-action">
+              <span>Latihan</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
+        <!-- Task 3: TKP -->
+        <div class="quest-item" id="taskItem3" data-exp="20">
+          <div class="quest-left">
+            <div class="quest-checkbox" onclick="toggleTask(3)" id="checkBtn3">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="quest-icon icon-tkp">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <div class="quest-details">
+              <div class="quest-title-row">
+                <span class="quest-category cat-tkp">TKP PELAYANAN</span>
+                <span class="quest-title">Studi Kasus Orientasi Pelayanan</span>
+              </div>
+              <span class="quest-desc">Selesaikan 5 studi kasus ASN berintegritas dan profesionalisme kerja.</span>
+            </div>
+          </div>
+          <div class="quest-right">
+            <span class="quest-exp">+20 EXP</span>
+            <a href="latihan.html" class="btn-quest-action">
+              <span>Drill TKP</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Task 4: Canvas Cakaran -->
+        <div class="quest-item" id="taskItem4" data-exp="10">
+          <div class="quest-left">
+            <div class="quest-checkbox" onclick="toggleTask(4)" id="checkBtn4">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="quest-icon icon-canvas">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div class="quest-details">
+              <div class="quest-title-row">
+                <span class="quest-category cat-canvas">CAKARAN HVS</span>
+                <span class="quest-title">Corat-Coret Rumus di Canvas</span>
+              </div>
+              <span class="quest-desc">Buat 1 halaman cakaran rumus hitungan atau silogisme di buku digital.</span>
+            </div>
+          </div>
+          <div class="quest-right">
+            <span class="quest-exp">+10 EXP</span>
+            <a href="canvas.html" class="btn-quest-action" style="color: #D97706; border-color: #FFB347;">
+              <span>Buka Canvas</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Streak 7-Day Habit Tracker Card -->
+      <div class="streak-card">
+        <div class="streak-card-header">
+          <h4><i class="fa-solid fa-calendar-check" style="color: #FFB347; margin-right: 0.35rem;"></i> Habit Belajar Mingguan</h4>
+          <span style="font-size: 0.78rem; font-weight: 700; color: #D97706;">🔥 Aktif 7 Hari Beruntun</span>
+        </div>
+
+        <div class="streak-pills-row">
+          <div class="day-pill active">
+            <span class="day-name">Sen</span>
+            <div class="day-check"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="day-pill active">
+            <span class="day-name">Sel</span>
+            <div class="day-check"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="day-pill active">
+            <span class="day-name">Rab</span>
+            <div class="day-check"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="day-pill active">
+            <span class="day-name">Kam</span>
+            <div class="day-check"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="day-pill active">
+            <span class="day-name">Jum</span>
+            <div class="day-check"><i class="fa-solid fa-check"></i></div>
+          </div>
+          <div class="day-pill active">
+            <span class="day-name">Sab</span>
+            <div class="day-check"><i class="fa-solid fa-fire"></i></div>
+          </div>
+          <div class="day-pill">
+            <span class="day-name">Min</span>
+            <div class="day-check"><i class="fa-regular fa-circle"></i></div>
+          </div>
+        </div>
       </div>
 
     </main>
+
+    <!-- Dashboard Footer -->
+    <footer class="dashboard-footer">
+      <p><i class="fa-solid fa-shield-halved"></i> VIRAL CPNS SQUAD • Platform Belajar Mandiri & Kelompok Menuju NIP 2026</p>
+    </footer>
+
   </div>
 
-  <!-- Modal Konfirmasi Bersihkan -->
-  <div class="modal-overlay" id="clearModal">
-    <div class="modal-box">
-      <div class="modal-icon warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
-      <h3>Bersihkan Cakaran?</h3>
-      <p>Semua coretan di halaman ini akan dihapus permanen.</p>
-      <div class="modal-actions">
-        <button class="btn-modal-cancel" id="btnCancelClear">Batal</button>
-        <button class="btn-modal-confirm danger" id="btnConfirmClear">Hapus Bersih</button>
-      </div>
+  <!-- Modal Dialog Info (Next Step Notice) -->
+  <div class="modal-info-overlay" id="infoModal">
+    <div class="modal-info-card">
+      <div id="modalIcon" style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
+      <h3 id="modalTitle">Modul Siap Dikonstruksi</h3>
+      <p id="modalDesc">Menu ini adalah tahap pengerjaan berikutnya sesuai alur step-by-step kita.</p>
+      <button class="btn-close-modal" onclick="closeModal()">Kembali ke Task Harian</button>
     </div>
   </div>
 
-  <!-- Script Aplikasi & Weights Neural Network -->
-  <script src="weights.js"></script>
-  <script src="app.js"></script>
+  <!-- Script Dashboard & Task Management -->
+  <script>
+    const TOTAL_TASKS = 4;
+    const TASK_EXPS = { 1: 25, 2: 15, 3: 20, 4: 10 };
+    const TOTAL_EXP = 70;
+
+    let activeUser = null;
+    let completedTasks = new Set();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const rawAuth = localStorage.getItem('cpns_auth_user');
+        if (rawAuth) {
+          activeUser = JSON.parse(rawAuth);
+
+          // Render User Info
+          const nameLabel = document.getElementById('userNameLabel');
+          const avatarCircle = document.getElementById('userAvatarCircle');
+          const greetingTitle = document.getElementById('greetingTitle');
+          const heroSpeech = document.getElementById('heroSpeech');
+
+          if (nameLabel && activeUser.displayName) nameLabel.innerText = activeUser.displayName;
+          if (greetingTitle && activeUser.displayName) greetingTitle.innerText = `Halo, ${activeUser.displayName}! ✨`;
+          if (avatarCircle && activeUser.displayName) {
+            avatarCircle.innerText = activeUser.displayName.charAt(0).toUpperCase();
+            if (activeUser.avatarColor) avatarCircle.style.background = activeUser.avatarColor;
+          }
+          if (heroSpeech && activeUser.displayName) {
+            heroSpeech.innerHTML = `<span>Hari ini ada 4 misi untukmu, ${activeUser.displayName}! 🎯</span>`;
+          }
+
+          // Load profile stats
+          const profileKey = `cpns_profile_${activeUser.username}`;
+          const rawProfile = localStorage.getItem(profileKey);
+          if (rawProfile) {
+            const profile = JSON.parse(rawProfile);
+            const levelLabel = document.getElementById('levelLabel');
+            const streakCount = document.getElementById('streakCount');
+            if (levelLabel && profile.level) levelLabel.innerText = `Lv. ${profile.level} Pejuang`;
+            if (streakCount && profile.streakDays) streakCount.innerText = `${profile.streakDays} Hari`;
+          }
+
+          // Load Saved Daily Tasks State
+          loadTasksState();
+        }
+
+        // Logout
+        const btnLogout = document.getElementById('btnLogout');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', () => {
+            if (confirm('Keluar dari sesi belajar dan ganti akun?')) {
+              localStorage.removeItem('cpns_auth_user');
+              window.location.href = 'login.html';
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Error init:', e);
+      }
+    });
+
+    // Load Task Check State
+    function loadTasksState() {
+      if (!activeUser) return;
+      const today = new Date().toISOString().split('T')[0];
+      const storageKey = `cpns_tasks_${activeUser.username}_${today}`;
+      const saved = localStorage.getItem(storageKey);
+
+      if (saved) {
+        try {
+          const arr = JSON.parse(saved);
+          completedTasks = new Set(arr);
+        } catch (e) {}
+      } else {
+        // Default awal: beri 1 task selesai agar menyenangkan
+        completedTasks = new Set([1]);
+        saveTasksState();
+      }
+
+      renderTasksUI();
+    }
+
+    function saveTasksState() {
+      if (!activeUser) return;
+      const today = new Date().toISOString().split('T')[0];
+      const storageKey = `cpns_tasks_${activeUser.username}_${today}`;
+      localStorage.setItem(storageKey, JSON.stringify(Array.from(completedTasks)));
+    }
+
+    // Toggle Task
+    function toggleTask(taskId) {
+      if (completedTasks.has(taskId)) {
+        completedTasks.delete(taskId);
+      } else {
+        completedTasks.add(taskId);
+        mascotCheer();
+      }
+      saveTasksState();
+      renderTasksUI();
+    }
+
+    // Render Tasks UI
+    function renderTasksUI() {
+      let earnedExp = 0;
+      for (let i = 1; i <= TOTAL_TASKS; i++) {
+        const item = document.getElementById(`taskItem${i}`);
+        const isDone = completedTasks.has(i);
+        if (item) {
+          item.classList.toggle('completed', isDone);
+        }
+        if (isDone) {
+          earnedExp += (TASK_EXPS[i] || 0);
+        }
+      }
+
+      const count = completedTasks.size;
+      const percent = Math.round((count / TOTAL_TASKS) * 100);
+
+      // Update Bar & Labels
+      const progressBarFill = document.getElementById('progressBarFill');
+      const tasksCompletedCount = document.getElementById('tasksCompletedCount');
+      const percentText = document.getElementById('percentText');
+      const expEarnedLabel = document.getElementById('expEarnedLabel');
+
+      if (progressBarFill) progressBarFill.style.width = `${percent}%`;
+      if (tasksCompletedCount) tasksCompletedCount.innerText = `${count} dari ${TOTAL_TASKS} Misi Selesai`;
+      if (percentText) percentText.innerText = `${percent}% Selesai`;
+      if (expEarnedLabel) expEarnedLabel.innerText = `+${earnedExp} / ${TOTAL_EXP} EXP`;
+
+      // Update Mascot Speech
+      const heroSpeech = document.getElementById('heroSpeech');
+      if (heroSpeech) {
+        if (count === TOTAL_TASKS) {
+          heroSpeech.innerHTML = `<span>Luar biasa! Semua misi hari ini tuntas! 🏆</span>`;
+        } else if (count > 0) {
+          heroSpeech.innerHTML = `<span>Keren! Sudah ${count} misi selesai, lanjutkan! 🔥</span>`;
+        } else {
+          heroSpeech.innerHTML = `<span>Yuk selesaikan misi pertamamu hari ini! 🎯</span>`;
+        }
+      }
+    }
+
+    function mascotCheer() {
+      const mouth = document.getElementById('heroMascotMouth');
+      if (mouth) {
+        mouth.setAttribute('d', 'M 52,52 Q 60,68 68,52');
+        setTimeout(() => {
+          mouth.setAttribute('d', 'M 54,54 Q 60,66 66,54');
+        }, 1200);
+      }
+    }
+
+    // Modal Notice
+    function openModuleNotice(moduleKey) {
+      const modal = document.getElementById('infoModal');
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const icon = document.getElementById('modalIcon');
+
+      if (moduleKey === 'simulasi') {
+        icon.innerHTML = '⏱️';
+        title.innerText = 'Simulasi CAT SKD';
+        desc.innerText = 'Tryout resmi 110 Soal / 100 Menit dengan passing grade BKN siap kita bangun di tahap pengerjaan berikutnya!';
+      } else if (moduleKey === 'latihan') {
+        icon.innerHTML = '🎯';
+        title.innerText = 'Latihan Soal (3 Mode)';
+        desc.innerText = 'Mode Cepat, Mode Normal, dan Survival Mode siap dikonstruksi satu per satu!';
+      } else if (moduleKey === 'profil') {
+        icon.innerHTML = '📊';
+        title.innerText = 'Profil & Statistik Detail';
+        desc.innerText = 'Laporan analitik mendalam dari berbagai sektor pengguna siap kita bangun!';
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+  </script>
 </body>
 </html>
