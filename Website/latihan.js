@@ -1,0 +1,533 @@
+/**
+ * VIRAL CPNS SQUAD - Latihan Soal Engine
+ * 3 Mode: Cepat (Quick Drill), Normal (Topic Practice), Survival Mode
+ */
+
+// 1. Global State
+let activeUser = null;
+let currentMode = 'CEPAT'; // 'CEPAT', 'NORMAL', 'SURVIVAL'
+
+// Quick Mode Config
+let quickCategory = 'ALL';
+let quickCount = 5;
+
+// Normal Mode Config
+let normalPilar = 'TIU';
+
+// Survival Mode Config
+const SURVIVAL_MAX_HEARTS = 3;
+const SURVIVAL_TIME_PER_Q = 45;
+let survivalHearts = SURVIVAL_MAX_HEARTS;
+let survivalTimer = SURVIVAL_TIME_PER_Q;
+let survivalInterval = null;
+let survivalStreak = 0;
+
+// Active Drill Session State
+let sessionQuestions = [];
+let sessionCurrentIndex = 0;
+let sessionCorrectCount = 0;
+let sessionEarnedExp = 0;
+let isOptionLocked = false;
+
+// 2. Inisialisasi DOM
+document.addEventListener('DOMContentLoaded', () => {
+  // Load Auth User
+  const rawAuth = localStorage.getItem('cpns_auth_user');
+  if (rawAuth) {
+    activeUser = JSON.parse(rawAuth);
+    const nameLabel = document.getElementById('latihanUserName');
+    const avatarCircle = document.getElementById('latihanAvatarCircle');
+    if (nameLabel && activeUser.displayName) nameLabel.innerText = activeUser.displayName;
+    if (avatarCircle && activeUser.displayName) {
+      avatarCircle.innerText = activeUser.displayName.charAt(0).toUpperCase();
+      if (activeUser.avatarColor) avatarCircle.style.background = activeUser.avatarColor;
+    }
+
+    // Load survival record
+    loadSurvivalRecord();
+  }
+});
+
+function loadSurvivalRecord() {
+  if (!activeUser) return;
+  const key = `cpns_survival_record_${activeUser.username}`;
+  const best = parseInt(localStorage.getItem(key)) || 0;
+  const label = document.getElementById('survivalRecordLabel');
+  if (label) label.innerHTML = `Rekor Terbaik: <b>${best} Soal Beruntun</b>`;
+}
+
+// 3. Konfigurasi Mode Cepat
+function setQuickCategory(cat, btn) {
+  quickCategory = cat;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function setQuickCount(count, btn) {
+  quickCount = count;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// 4. Konfigurasi Mode Normal
+function setNormalPilar(pilar, btn) {
+  normalPilar = pilar;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// 5. Start Mode Cepat
+function startQuickMode() {
+  currentMode = 'CEPAT';
+  const pool = getFilteredPool(quickCategory);
+  if (pool.length === 0) {
+    alert('Tidak ada soal tersedia untuk kategori ini.');
+    return;
+  }
+
+  // Shuffle & ambil N soal
+  sessionQuestions = shuffleArray(pool).slice(0, Math.min(quickCount, pool.length));
+  sessionCurrentIndex = 0;
+  sessionCorrectCount = 0;
+  sessionEarnedExp = 0;
+
+  document.getElementById('sessionModeBadge').innerText = 'MODE CEPAT';
+  document.getElementById('survivalIndicators').style.display = 'none';
+
+  enterDrillView();
+  loadDrillQuestion(0);
+}
+
+// 6. Start Mode Normal
+function startNormalMode() {
+  currentMode = 'NORMAL';
+  const pool = getFilteredPool(normalPilar);
+  if (pool.length === 0) {
+    alert('Tidak ada soal tersedia untuk pilar ini.');
+    return;
+  }
+
+  // Ambil 10 butir soal terstruktur
+  sessionQuestions = shuffleArray(pool).slice(0, 10);
+  sessionCurrentIndex = 0;
+  sessionCorrectCount = 0;
+  sessionEarnedExp = 0;
+
+  document.getElementById('sessionModeBadge').innerText = `MODE NORMAL (${normalPilar})`;
+  document.getElementById('survivalIndicators').style.display = 'none';
+
+  enterDrillView();
+  loadDrillQuestion(0);
+}
+
+// 7. Start Survival Mode
+function startSurvivalMode() {
+  currentMode = 'SURVIVAL';
+  const pool = getFilteredPool('ALL');
+  if (pool.length === 0) {
+    alert('Tidak ada soal tersedia.');
+    return;
+  }
+
+  sessionQuestions = shuffleArray(pool); // Endless queue
+  sessionCurrentIndex = 0;
+  sessionCorrectCount = 0;
+  sessionEarnedExp = 0;
+  survivalHearts = SURVIVAL_MAX_HEARTS;
+  survivalStreak = 0;
+
+  document.getElementById('sessionModeBadge').innerText = 'SURVIVAL MODE 🔥';
+  document.getElementById('survivalIndicators').style.display = 'flex';
+  updateHeartsUI();
+
+  enterDrillView();
+  loadDrillQuestion(0);
+}
+
+// 8. View Switcher
+function enterDrillView() {
+  document.getElementById('latihanBody').className = 'state-drill-active';
+}
+
+function backToModeSelection() {
+  clearInterval(survivalInterval);
+  document.getElementById('drillResultView').style.display = 'none';
+  document.getElementById('latihanBody').className = 'state-select-mode';
+  loadSurvivalRecord();
+}
+
+function exitDrillSession() {
+  if (confirm('Keluar dari sesi latihan ini sekarang?')) {
+    backToModeSelection();
+  }
+}
+
+// 9. Load & Render Soal Drill
+function loadDrillQuestion(index) {
+  if (index >= sessionQuestions.length) {
+    finishDrillSession();
+    return;
+  }
+
+  sessionCurrentIndex = index;
+  isOptionLocked = false;
+
+  const q = sessionQuestions[index];
+  const qNum = index + 1;
+
+  // Header info
+  const progressText = document.getElementById('sessionProgressText');
+  if (currentMode === 'SURVIVAL') {
+    progressText.innerText = `Streak: ${survivalStreak} Soal • No. ${qNum}`;
+  } else {
+    progressText.innerText = `Soal ${qNum} dari ${sessionQuestions.length}`;
+  }
+
+  document.getElementById('drillCatTag').innerText = q.kategori;
+  document.getElementById('drillTopicName').innerText = q.namaKategori;
+  document.getElementById('drillQuestionText').innerHTML = q.pertanyaan;
+
+  // Hide feedback box
+  document.getElementById('drillFeedbackBox').style.display = 'none';
+
+  // Render Options
+  const optionsList = document.getElementById('drillOptionsList');
+  optionsList.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  q.pilihan.forEach((choiceHtml, i) => {
+    const choiceNum = i + 1;
+    const opt = document.createElement('div');
+    opt.className = 'drill-option';
+    opt.dataset.choice = choiceNum;
+
+    opt.innerHTML = `
+      <div class="drill-option-badge">${letters[i]}</div>
+      <div class="drill-option-text">${choiceHtml}</div>
+    `;
+
+    opt.addEventListener('click', () => handleOptionClick(choiceNum, opt));
+    optionsList.appendChild(opt);
+  });
+
+  // Render Rumus Matematika & Pecahan (KaTeX / Math Formatter)
+  renderMathFormulas(document.querySelector('.drill-card'));
+
+  // Survival Timer per soal
+  if (currentMode === 'SURVIVAL') {
+    startSurvivalTimer();
+  }
+}
+
+// 10. Handler Klik Opsi Jawaban
+function handleOptionClick(selectedChoice, optionElement) {
+  if (isOptionLocked) return;
+  isOptionLocked = true;
+  clearInterval(survivalInterval);
+
+  const q = sessionQuestions[sessionCurrentIndex];
+  const isTKP = (q.kategori === 'TKP');
+  const isCorrect = (selectedChoice === q.kunci);
+
+  // Lock options
+  document.querySelectorAll('.drill-option').forEach(el => el.classList.add('locked'));
+
+  const feedbackBox = document.getElementById('drillFeedbackBox');
+  const feedbackBanner = document.getElementById('feedbackBanner');
+  const feedbackIcon = document.getElementById('feedbackIcon');
+  const feedbackTitle = document.getElementById('feedbackTitle');
+  const feedbackDesc = document.getElementById('feedbackDesc');
+  const discussionContent = document.getElementById('discussionContent');
+
+  if (isTKP) {
+    // Mode TKP: selalu beri poin (skala 1-5)
+    const dist = Math.abs(selectedChoice - q.kunci);
+    const score = (selectedChoice === q.kunci) ? 5 : Math.max(1, 5 - dist);
+
+    optionElement.classList.add('correct');
+    optionElement.innerHTML += `<span class="tkp-score-pill score-${score}">Poin: ${score}</span>`;
+
+    feedbackBanner.className = 'feedback-banner tkp';
+    feedbackIcon.innerHTML = `<i class="fa-solid fa-star"></i>`;
+    feedbackTitle.innerText = `Poin Diperoleh: +${score}`;
+    feedbackDesc.innerText = (score === 5) 
+      ? 'Hebat! Anda memilih opsi bernilai 5 poin sempurna.' 
+      : `Opsi ini bernilai ${score} poin. Simak pembahasannya di bawah.`;
+
+    sessionCorrectCount++;
+    sessionEarnedExp += (score * 2);
+
+    if (currentMode === 'SURVIVAL') {
+      if (score >= 4) {
+        survivalStreak++;
+      } else {
+        loseHeart();
+      }
+    }
+  } else {
+    // Mode TWK & TIU
+    if (isCorrect) {
+      optionElement.classList.add('correct');
+      feedbackBanner.className = 'feedback-banner correct';
+      feedbackIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+      feedbackTitle.innerText = 'Jawabanmu Benar! 🎯';
+      feedbackDesc.innerText = `Mantap! Kunci jawaban adalah Opsi ${getLetter(q.kunci)}.`;
+
+      sessionCorrectCount++;
+      sessionEarnedExp += 10;
+
+      if (currentMode === 'SURVIVAL') {
+        survivalStreak++;
+      }
+    } else {
+      optionElement.classList.add('wrong');
+      
+      // Highlight kunci yang benar
+      const correctEl = document.querySelector(`.drill-option[data-choice="${q.kunci}"]`);
+      if (correctEl) correctEl.classList.add('correct');
+
+      feedbackBanner.className = 'feedback-banner wrong';
+      feedbackIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
+      feedbackTitle.innerText = 'Kurang Tepat';
+      feedbackDesc.innerText = `Kunci jawaban yang tepat adalah Opsi ${getLetter(q.kunci)}.`;
+
+      if (currentMode === 'SURVIVAL') {
+        loseHeart();
+      }
+    }
+  }
+
+  // Isi pembahasan
+  discussionContent.innerHTML = q.pembahasan || '<p>Tidak ada pembahasan tambahan.</p>';
+  renderMathFormulas(discussionContent);
+  feedbackBox.style.display = 'block';
+
+  // Update button text jika soal terakhir
+  const btnNext = document.getElementById('btnNextDrill');
+  if (currentMode !== 'SURVIVAL' && sessionCurrentIndex === sessionQuestions.length - 1) {
+    btnNext.innerHTML = `<span>Lihat Hasil Akhir</span> <i class="fa-solid fa-trophy"></i>`;
+  } else {
+    btnNext.innerHTML = `<span>Lanjut ke Soal Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>`;
+  }
+}
+
+// 11. Next Drill Question
+function nextDrillQuestion() {
+  if (currentMode === 'SURVIVAL') {
+    if (survivalHearts <= 0) {
+      finishDrillSession();
+      return;
+    }
+    // Jika soal habis, shuffle lagi endless
+    if (sessionCurrentIndex + 1 >= sessionQuestions.length) {
+      sessionQuestions = shuffleArray(getFilteredPool('ALL'));
+      loadDrillQuestion(0);
+      return;
+    }
+  }
+
+  loadDrillQuestion(sessionCurrentIndex + 1);
+}
+
+// 12. Survival Mode Hearts & Timer
+function startSurvivalTimer() {
+  clearInterval(survivalInterval);
+  survivalTimer = SURVIVAL_TIME_PER_Q;
+  const label = document.getElementById('survivalTimerSeconds');
+  if (label) label.innerText = `${survivalTimer}s`;
+
+  survivalInterval = setInterval(() => {
+    survivalTimer--;
+    if (label) label.innerText = `${survivalTimer}s`;
+
+    if (survivalTimer <= 0) {
+      clearInterval(survivalInterval);
+      alert('Waktu 45 detik untuk soal ini habis! Anda kehilangan 1 nyawa 💔');
+      loseHeart();
+      // Auto highlight & buka pembahasan
+      const q = sessionQuestions[sessionCurrentIndex];
+      const correctEl = document.querySelector(`.drill-option[data-choice="${q.kunci}"]`);
+      if (correctEl) correctEl.classList.add('correct');
+      nextDrillQuestion();
+    }
+  }, 1000);
+}
+
+function loseHeart() {
+  survivalHearts--;
+  updateHeartsUI();
+
+  if (survivalHearts <= 0) {
+    clearInterval(survivalInterval);
+    setTimeout(() => {
+      alert('Semua nyawa habis! Game Over 💔');
+      finishDrillSession();
+    }, 400);
+  }
+}
+
+function updateHeartsUI() {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById(`heart${i}`);
+    if (el) {
+      if (i <= survivalHearts) {
+        el.className = 'fa-solid fa-heart heart-active';
+      } else {
+        el.className = 'fa-solid fa-heart heart-lost';
+      }
+    }
+  }
+}
+
+// 13. Selesai Sesi Latihan
+function finishDrillSession() {
+  clearInterval(survivalInterval);
+
+  const total = (currentMode === 'SURVIVAL') ? (sessionCurrentIndex + 1) : sessionQuestions.length;
+  const accuracy = Math.round((sessionCorrectCount / Math.max(1, total)) * 100);
+
+  document.getElementById('metricAccuracy').innerText = `${accuracy}%`;
+  document.getElementById('metricScore').innerText = `${sessionCorrectCount} / ${total}`;
+  document.getElementById('metricExp').innerText = `+${sessionEarnedExp} EXP`;
+
+  const title = document.getElementById('drillResultTitle');
+  const sub = document.getElementById('drillResultSubtitle');
+
+  if (currentMode === 'SURVIVAL') {
+    title.innerText = 'Survival Mode Selesai!';
+    sub.innerText = `Kamu berhasil bertahan hingga ${survivalStreak} soal berturut-turut!`;
+
+    // Save record jika lebih tinggi
+    if (activeUser) {
+      const key = `cpns_survival_record_${activeUser.username}`;
+      const prevBest = parseInt(localStorage.getItem(key)) || 0;
+      if (survivalStreak > prevBest) {
+        localStorage.setItem(key, survivalStreak);
+      }
+    }
+  } else {
+    title.innerText = 'Sesi Latihan Selesai!';
+    sub.innerText = 'Hebat! Konsistensi latihanmu menambah poin EXP akun.';
+  }
+
+  // Tambahkan EXP ke profil
+  if (activeUser && sessionEarnedExp > 0) {
+    const profileKey = `cpns_profile_${activeUser.username}`;
+    let profile = localStorage.getItem(profileKey);
+    if (profile) {
+      let pData = JSON.parse(profile);
+      pData.currentExp = (pData.currentExp || 0) + sessionEarnedExp;
+      pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + total;
+      pData.totalCorrect = (pData.totalCorrect || 0) + sessionCorrectCount;
+
+      while (pData.currentExp >= (pData.nextLevelExp || 100)) {
+        pData.level = (pData.level || 1) + 1;
+        pData.nextLevelExp = pData.level * 150;
+      }
+      localStorage.setItem(profileKey, JSON.stringify(pData));
+    }
+  }
+
+  // Tampilkan Screen Hasil
+  document.getElementById('drillResultView').style.display = 'flex';
+}
+
+function repeatCurrentDrill() {
+  document.getElementById('drillResultView').style.display = 'none';
+  if (currentMode === 'CEPAT') startQuickMode();
+  else if (currentMode === 'NORMAL') startNormalMode();
+  else startSurvivalMode();
+}
+
+// 14. Helpers
+function getFilteredPool(filter) {
+  if (typeof TRYOUT_QUESTIONS === 'undefined' || !Array.isArray(TRYOUT_QUESTIONS)) return [];
+  if (filter === 'ALL') return TRYOUT_QUESTIONS;
+  return TRYOUT_QUESTIONS.filter(q => q.kategori === filter);
+}
+
+function shuffleArray(arr) {
+  const clone = [...arr];
+  for (let i = clone.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [clone[i], clone[j]] = [clone[j], clone[i]];
+  }
+  return clone;
+}
+
+function getLetter(num) {
+  return ['A', 'B', 'C', 'D', 'E'][num - 1] || 'A';
+}
+
+function openProfileNotice() {
+  document.getElementById('noticeModal').style.display = 'flex';
+}
+
+function closeNoticeModal() {
+  document.getElementById('noticeModal').style.display = 'none';
+}
+
+// 15. Formatter Rumus Matematika & Pecahan (KaTeX & Fallback)
+function renderMathFormulas(container) {
+  if (!container) return;
+
+  // Tangani tag span class="math-tex"
+  const mathSpans = container.querySelectorAll('.math-tex');
+  mathSpans.forEach(span => {
+    let raw = span.innerHTML.trim();
+    if (!raw.startsWith('\\(') && !raw.startsWith('$') && !raw.startsWith('\\[')) {
+      span.innerHTML = `\\(${raw}\\)`;
+    }
+  });
+
+  // Jika KaTeX tersedia di browser
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(container, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+      return;
+    } catch (e) {
+      console.warn('KaTeX auto-render error:', e);
+    }
+  }
+
+  // Fallback jika KaTeX belum/gagal dimuat
+  fallbackMathParser(container);
+}
+
+function fallbackMathParser(container) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    textNodes.push(walker.currentNode);
+  }
+
+  textNodes.forEach(node => {
+    let text = node.nodeValue;
+    if (text.includes('\\frac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\(')) {
+      const span = document.createElement('span');
+      let parsed = text
+        .replace(/\\neq/g, '≠')
+        .replace(/\\times/g, '×')
+        .replace(/\\div/g, '÷')
+        .replace(/\\le/g, '≤')
+        .replace(/\\ge/g, '≥')
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+        .replace(/\\\(/g, '')
+        .replace(/\\\)/g, '')
+        .replace(/\\ /g, ' ');
+      span.innerHTML = parsed;
+      if (node.parentNode) {
+        node.parentNode.replaceChild(span, node);
+      }
+    }
+  });
+}
+

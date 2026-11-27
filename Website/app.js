@@ -260,6 +260,11 @@
       page.dataUrl = canvas.toDataURL('image/png');
       page.paperStyle = state.paperStyle;
       savePagesToDB();
+
+      // Siarkan update canvas secara real-time ke penonton jika bertindak sebagai Host
+      if (typeof liveManager !== 'undefined' && liveManager.role === 'host') {
+        liveManager.broadcastCanvasUpdate();
+      }
     }
   }
 
@@ -1443,6 +1448,8 @@
   }
 
   function startDrawing(e) {
+    // Mode Penonton: Hanya melihat penjelasan host, tidak dapat mencoret
+    if (typeof liveManager !== 'undefined' && liveManager.role === 'spectator') return;
     if (state.currentTool === 'grab') return;
     if (zoomState.isPinching || (e.touches && e.touches.length > 1)) return;
 
@@ -2042,6 +2049,9 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     pushUndoState();
     saveCurrentPageData();
+    if (typeof liveManager !== 'undefined' && liveManager.role === 'host') {
+      liveManager.broadcastClearCanvas();
+    }
     clearModal.classList.remove('active');
   });
 
@@ -2248,6 +2258,516 @@
     }, { passive: false });
   }
 
+  // ==========================================
+  // --- TOAST NOTIFICATION HELPER ---
+  // ==========================================
+  function showToast(message, type = 'info') {
+    let container = document.getElementById('liveToastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'liveToastContainer';
+      container.style.cssText = `
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      `;
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    const bgMap = {
+      success: 'linear-gradient(135deg, #10b981, #059669)',
+      warning: 'linear-gradient(135deg, #f59e0b, #d97706)',
+      danger: 'linear-gradient(135deg, #ef4444, #dc2626)',
+      info: 'linear-gradient(135deg, #3b82f6, #2563eb)'
+    };
+    const iconMap = {
+      success: 'fa-circle-check',
+      warning: 'fa-triangle-exclamation',
+      danger: 'fa-circle-xmark',
+      info: 'fa-circle-info'
+    };
+
+    toast.style.cssText = `
+      background: ${bgMap[type] || bgMap.info};
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastFadeIn 0.25s ease-out;
+      pointer-events: auto;
+    `;
+    toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i> <span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(10px)';
+      toast.style.transition = 'all 0.3s ease';
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+
+  // ==========================================
+  // --- REAL-TIME LIVE SHARING & ROOM ENGINE ---
+  // ==========================================
+  const liveManager = {
+    role: 'solo', // 'solo', 'host', 'spectator'
+    roomId: null,
+    hostName: null,
+    spectatorCount: 0,
+    ws: null,
+    networkInfo: { localIp: window.location.hostname || '127.0.0.1', port: window.location.port || 3000 },
+    updateDebounceTimer: null,
+
+    init() {
+      this.fetchNetworkInfo();
+      this.bindDOMEvents();
+      this.checkUrlAutoJoin();
+    },
+
+    async fetchNetworkInfo() {
+      try {
+        const res = await fetch('/api/network-info');
+        if (res.ok) {
+          const data = await res.json();
+          this.networkInfo = data;
+        }
+      } catch (e) {
+        console.warn('Gagal mengambil network info:', e);
+      }
+    },
+
+    getWsUrl() {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${protocol}//${window.location.host}`;
+    },
+
+    connectWS(callback) {
+      if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
+        if (this.ws.readyState === WebSocket.OPEN && callback) callback();
+        return;
+      }
+
+      try {
+        this.ws = new WebSocket(this.getWsUrl());
+
+        this.ws.onopen = () => {
+          console.log('[Live] WebSocket terhubung.');
+          if (callback) callback();
+        };
+
+        this.ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            this.handleServerMessage(data);
+          } catch (err) {
+            console.error('[Live] Gagal parsing pesan server:', err);
+          }
+        };
+
+        this.ws.onclose = () => {
+          console.log('[Live] WebSocket terputus.');
+          if (this.role !== 'solo') {
+            showToast('Koneksi siaran terputus. Mencoba menghubungkan kembali...', 'warning');
+            setTimeout(() => {
+              if (this.role !== 'solo') this.connectWS();
+            }, 3000);
+          }
+        };
+
+        this.ws.onerror = (err) => {
+          console.error('[Live] WebSocket error:', err);
+        };
+      } catch (e) {
+        console.error('[Live] Gagal inisialisasi WebSocket:', e);
+      }
+    },
+
+    handleServerMessage(data) {
+      switch (data.type) {
+        case 'ROOM_CREATED':
+          this.onRoomCreated(data);
+          break;
+        case 'ROOM_JOINED':
+          this.onRoomJoined(data);
+          break;
+        case 'CANVAS_UPDATE':
+          this.onCanvasUpdateReceived(data);
+          break;
+        case 'CANVAS_CLEARED':
+          this.onCanvasClearedReceived();
+          break;
+        case 'SPECTATOR_COUNT':
+          this.onSpectatorCountUpdate(data.count);
+          break;
+        case 'ROOM_CLOSED':
+          this.onRoomClosed(data.message);
+          break;
+        case 'ERROR':
+          showToast(data.message || 'Terjadi kesalahan pada room.', 'danger');
+          break;
+      }
+    },
+
+    createRoom(hostName) {
+      this.connectWS(() => {
+        this.ws.send(JSON.stringify({
+          type: 'CREATE_ROOM',
+          hostName: hostName || 'Host Cakaran'
+        }));
+      });
+    },
+
+    onRoomCreated(data) {
+      this.role = 'host';
+      this.roomId = data.roomId;
+      this.hostName = data.hostName;
+      this.spectatorCount = 0;
+
+      // Tutup modal
+      const modal = document.getElementById('modalLiveSharing');
+      if (modal) modal.style.display = 'none';
+
+      // Update UI Banner
+      this.updateBannerUI();
+      document.body.classList.remove('is-spectator');
+
+      // Segera siarkan canvas saat ini ke room
+      this.broadcastCanvasUpdate();
+
+      showToast(`Room siaran berhasil dibuat! Kode: ${this.roomId}`, 'success');
+      this.copyInviteLink(false); // Salin link otomatis
+    },
+
+    joinRoom(roomId, userName) {
+      if (!roomId) {
+        showToast('Masukkan kode room terlebih dahulu!', 'warning');
+        return;
+      }
+      this.connectWS(() => {
+        this.ws.send(JSON.stringify({
+          type: 'JOIN_ROOM',
+          roomId: roomId.trim().toUpperCase(),
+          userName: userName || 'Penonton'
+        }));
+      });
+    },
+
+    onRoomJoined(data) {
+      this.role = 'spectator';
+      this.roomId = data.roomId;
+      this.hostName = data.hostName;
+
+      // Tutup modal
+      const modal = document.getElementById('modalLiveSharing');
+      if (modal) modal.style.display = 'none';
+
+      // Aktifkan mode penonton
+      document.body.classList.add('is-spectator');
+      this.updateBannerUI();
+
+      // Render canvas awal dari host
+      if (data.activePageData) {
+        this.renderHostSnapshot(data.activePageData, data.paperStyle, data.pageIndex, data.totalPages);
+      }
+
+      showToast(`Berhasil bergabung ke room cakaran ${this.hostName}!`, 'success');
+    },
+
+    onCanvasUpdateReceived(data) {
+      if (this.role !== 'spectator') return;
+      this.renderHostSnapshot(data.activePageData, data.paperStyle, data.pageIndex, data.totalPages);
+    },
+
+    renderHostSnapshot(dataUrl, paperStyle, pageIndex, totalPages) {
+      if (paperStyle && paperStyle !== state.paperStyle) {
+        setPaperStyle(paperStyle, false);
+      }
+
+      if (typeof pageIndex === 'number' && typeof totalPages === 'number') {
+        pageNumberDisplay.textContent = `Hal ${pageIndex + 1} / ${totalPages} (Host)`;
+        pageIndicatorText.textContent = `Halaman ${pageIndex + 1} dari ${totalPages} (Host: ${this.hostName || 'Live'})`;
+      }
+
+      if (dataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+        };
+        img.src = dataUrl;
+      }
+    },
+
+    onCanvasClearedReceived() {
+      if (this.role !== 'spectator') return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    },
+
+    onSpectatorCountUpdate(count) {
+      this.spectatorCount = count;
+      const counterEl = document.getElementById('liveSpectatorCounter');
+      if (counterEl) {
+        counterEl.innerHTML = `<i class="fa-solid fa-users"></i> ${count} Penonton`;
+      }
+    },
+
+    onRoomClosed(message) {
+      alert(message || 'Host telah mengakhiri sesi ruang cakaran ini.');
+      this.leaveRoom(true);
+    },
+
+    broadcastCanvasUpdate() {
+      if (this.role !== 'host' || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+
+      if (this.updateDebounceTimer) clearTimeout(this.updateDebounceTimer);
+      this.updateDebounceTimer = setTimeout(() => {
+        try {
+          const payload = {
+            type: 'HOST_CANVAS_UPDATE',
+            activePageData: canvas.toDataURL('image/png'),
+            paperStyle: state.paperStyle,
+            pageIndex: state.activePageIndex,
+            totalPages: state.pages.length
+          };
+          this.ws.send(JSON.stringify(payload));
+        } catch (e) {
+          console.error('[Live] Gagal broadcast canvas update:', e);
+        }
+      }, 70); // Debounce halus 70ms
+    },
+
+    broadcastClearCanvas() {
+      if (this.role !== 'host' || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+      this.ws.send(JSON.stringify({ type: 'HOST_CLEAR_CANVAS' }));
+    },
+
+    copyInviteLink(showToastConfirm = true) {
+      if (!this.roomId) return;
+      // Gunakan IP lokal jika penonton di jaringan Wi-Fi lokal, atau origin saat ini
+      let hostAddress = window.location.host;
+      if (this.networkInfo && this.networkInfo.localIp && this.networkInfo.localIp !== '127.0.0.1') {
+        const port = this.networkInfo.port || window.location.port || 3000;
+        hostAddress = `${this.networkInfo.localIp}:${port}`;
+      }
+      const inviteUrl = `${window.location.protocol}//${hostAddress}/canvas.html?room=${this.roomId}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inviteUrl).then(() => {
+          if (showToastConfirm) {
+            showToast('Link room berhasil disalin! Bagikan ke teman (bisa dibuka tanpa login).', 'success');
+          }
+        }).catch(() => {
+          prompt('Salin link berikut untuk mengundang teman:', inviteUrl);
+        });
+      } else {
+        prompt('Salin link berikut untuk mengundang teman:', inviteUrl);
+      }
+    },
+
+    leaveRoom(isServerClosed = false) {
+      if (this.ws && this.ws.readyState === WebSocket.OPEN && !isServerClosed) {
+        this.ws.send(JSON.stringify({ type: 'LEAVE_ROOM' }));
+        this.ws.close();
+      }
+
+      this.role = 'solo';
+      this.roomId = null;
+      this.hostName = null;
+      this.spectatorCount = 0;
+
+      document.body.classList.remove('is-spectator');
+      const banner = document.getElementById('liveRoomBanner');
+      if (banner) banner.style.display = 'none';
+
+      // Bersihkan parameter room dari URL tanpa refresh
+      const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+      window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+
+      // Render kembali halaman pribadi
+      renderCurrentPage();
+      updatePagerUI();
+
+      showToast('Kembali ke mode Ruang Cakaran Pribadi (Catatan Sendiri).', 'info');
+    },
+
+    updateBannerUI() {
+      const banner = document.getElementById('liveRoomBanner');
+      const badgeRole = document.getElementById('liveBadgeRole');
+      const idDisplay = document.getElementById('liveRoomIdDisplay');
+      const counterEl = document.getElementById('liveSpectatorCounter');
+      const watermark = document.getElementById('spectatorWatermark');
+      const btnLeave = document.getElementById('btnLeaveLiveRoom');
+
+      if (!banner) return;
+
+      if (this.role === 'host') {
+        banner.style.display = 'flex';
+        banner.className = 'live-room-banner host-mode';
+        if (badgeRole) badgeRole.innerHTML = '<i class="fa-solid fa-satellite-dish"></i> LIVE HOST';
+        if (idDisplay) idDisplay.textContent = `Room: ${this.roomId}`;
+        if (counterEl) {
+          counterEl.style.display = 'inline-flex';
+          counterEl.innerHTML = `<i class="fa-solid fa-users"></i> ${this.spectatorCount} Penonton`;
+        }
+        if (watermark) watermark.style.display = 'none';
+        if (btnLeave) btnLeave.innerHTML = '<i class="fa-solid fa-power-off"></i> <span>Tutup Room</span>';
+      } else if (this.role === 'spectator') {
+        banner.style.display = 'flex';
+        banner.className = 'live-room-banner spectator-mode';
+        if (badgeRole) badgeRole.innerHTML = '<i class="fa-solid fa-eye"></i> PENONTON';
+        if (idDisplay) idDisplay.textContent = `Host: ${this.hostName || 'Teman'} (${this.roomId})`;
+        if (counterEl) counterEl.style.display = 'none';
+        if (watermark) watermark.style.display = 'block';
+        if (btnLeave) btnLeave.innerHTML = '<i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Keluar</span>';
+      } else {
+        banner.style.display = 'none';
+        if (watermark) watermark.style.display = 'none';
+      }
+    },
+
+    bindDOMEvents() {
+      const btnToggle = document.getElementById('btnLiveRoomToggle');
+      const modal = document.getElementById('modalLiveSharing');
+      const btnClose = document.getElementById('btnCloseLiveModal');
+      const tabHost = document.getElementById('tabBtnHost');
+      const tabJoin = document.getElementById('tabBtnJoin');
+      const contentHost = document.getElementById('tabHost');
+      const contentJoin = document.getElementById('tabJoin');
+      const inputHost = document.getElementById('inputHostName');
+      const btnStart = document.getElementById('btnStartHostRoom');
+      const inputJoinCode = document.getElementById('inputJoinRoomCode');
+      const inputSpectator = document.getElementById('inputSpectatorName');
+      const btnJoinSubmit = document.getElementById('btnJoinRoomSubmit');
+      const btnCopyLink = document.getElementById('btnCopyInviteLink');
+      const btnLeave = document.getElementById('btnLeaveLiveRoom');
+      const previewCode = document.getElementById('previewRoomCode');
+
+      // Prefill nama dari session auth jika ada
+      let authUser = null;
+      try {
+        const rawAuth = localStorage.getItem('cpns_auth_user');
+        if (rawAuth) authUser = JSON.parse(rawAuth);
+      } catch (e) {}
+
+      if (authUser && authUser.displayName) {
+        if (inputHost) inputHost.value = authUser.displayName;
+        if (inputSpectator) inputSpectator.value = authUser.displayName;
+      }
+
+      if (btnToggle && modal) {
+        btnToggle.addEventListener('click', () => {
+          if (this.role === 'host' || this.role === 'spectator') {
+            // Jika sudah di room, klik tombol ini untuk salin link
+            this.copyInviteLink(true);
+            return;
+          }
+          // Acak preview room code
+          if (previewCode) {
+            previewCode.textContent = 'CPNS-' + Math.floor(1000 + Math.random() * 9000);
+          }
+          modal.style.display = 'flex';
+        });
+      }
+
+      if (btnClose && modal) {
+        btnClose.addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.style.display = 'none';
+        });
+      }
+
+      // Tab switching
+      if (tabHost && tabJoin && contentHost && contentJoin) {
+        tabHost.addEventListener('click', () => {
+          tabHost.classList.add('active');
+          tabJoin.classList.remove('active');
+          contentHost.classList.add('active');
+          contentJoin.classList.remove('active');
+        });
+        tabJoin.addEventListener('click', () => {
+          tabJoin.classList.add('active');
+          tabHost.classList.remove('active');
+          contentJoin.classList.add('active');
+          contentHost.classList.remove('active');
+        });
+      }
+
+      // Action Host
+      if (btnStart) {
+        btnStart.addEventListener('click', () => {
+          const name = inputHost ? inputHost.value.trim() : 'Host Cakaran';
+          this.createRoom(name);
+        });
+      }
+
+      // Action Join
+      if (btnJoinSubmit) {
+        btnJoinSubmit.addEventListener('click', () => {
+          const code = inputJoinCode ? inputJoinCode.value.trim() : '';
+          const spectatorName = inputSpectator ? inputSpectator.value.trim() : 'Penonton';
+          if (!code) {
+            alert('Silakan masukkan kode room terlebih dahulu.');
+            return;
+          }
+          this.joinRoom(code, spectatorName);
+        });
+      }
+
+      // Action Copy Link
+      if (btnCopyLink) {
+        btnCopyLink.addEventListener('click', () => this.copyInviteLink(true));
+      }
+
+      // Action Leave Room
+      if (btnLeave) {
+        btnLeave.addEventListener('click', () => {
+          const confirmMsg = this.role === 'host' 
+            ? 'Tutup siaran cakaran ini? Semua penonton akan otomatis terputus.' 
+            : 'Keluar dari ruang siaran teman ini?';
+          if (confirm(confirmMsg)) {
+            this.leaveRoom();
+          }
+        });
+      }
+    },
+
+    checkUrlAutoJoin() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const roomParam = urlParams.get('room');
+      if (roomParam) {
+        let defaultName = 'Penonton';
+        try {
+          const raw = localStorage.getItem('cpns_auth_user');
+          if (raw) defaultName = JSON.parse(raw).displayName || 'Penonton';
+        } catch (e) {}
+
+        // Otomatis join room sebagai spectator tanpa login!
+        setTimeout(() => {
+          this.joinRoom(roomParam, defaultName);
+        }, 300);
+      }
+    }
+  };
+
   // Jalankan inisialisasi awal
   initBook();
+  liveManager.init();
 })();

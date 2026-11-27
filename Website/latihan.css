@@ -1,0 +1,760 @@
+/* ==========================================================================
+   VIRAL CPNS SQUAD - Latihan Soal Stylesheet
+   Ref: design.md (3 Mode: Cepat, Normal, Survival Mode)
+   ========================================================================== */
+
+:root {
+  --bg-porcelain: #FAF8F5;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-border: rgba(255, 255, 255, 0.75);
+
+  --peach-500: #FF7A45;
+  --peach-400: #FF9466;
+  --peach-200: #FFE2D4;
+  --peach-100: #FFF4EE;
+
+  --lavender-500: #9B8BE8;
+  --lavender-400: #ADA0EE;
+  --lavender-100: #F3F0FD;
+
+  --emerald-500: #2EC4B6;
+  --emerald-100: #E6FAF8;
+
+  --amber-500: #FFB347;
+  --amber-100: #FFF6E7;
+
+  --danger-500: #EF4444;
+  --danger-100: #FEE2E2;
+
+  --text-main: #2D2424;
+  --text-muted: #7A6F6E;
+  --text-light: #A39796;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 18px 45px -10px rgba(92, 60, 52, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+  --shadow-card-hover: 0 22px 50px -10px rgba(255, 122, 69, 0.2);
+
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body.state-select-mode #floatingDock {
+  display: flex !important;
+}
+
+body.state-select-mode #modeSelectionView {
+  display: block !important;
+}
+
+body.state-select-mode #drillSessionView {
+  display: none !important;
+}
+
+/* KETIKA SESI LATIHAN BERJALAN: Floating dock disembunyikan agar fokus */
+body.state-drill-active #floatingDock {
+  display: none !important;
+}
+
+body.state-drill-active #modeSelectionView {
+  display: none !important;
+}
+
+body.state-drill-active #drillSessionView {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. PILIH MODE LATIHAN VIEW
+   ========================================================================== */
+
+.latihan-main-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+@media (min-width: 769px) {
+  .latihan-main-container {
+    padding-left: 5.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .latihan-main-container {
+    padding-bottom: 6rem;
+  }
+}
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.mode-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--peach-300);
+}
+
+.mode-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+.mode-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.icon-fast { background: var(--peach-100); color: var(--peach-500); }
+.icon-normal { background: var(--lavender-100); color: var(--lavender-500); }
+.icon-survival { background: var(--amber-100); color: #D97706; }
+
+.mode-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.mode-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+}
+
+.mode-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+/* Mode Filter Selectors */
+.mode-filter-box {
+  background: #FAF8F5;
+  border: 1px solid #EFEAE5;
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.mode-filter-box label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill-selector.full-width {
+  flex-direction: column;
+}
+
+.btn-sub-pill {
+  background: white;
+  border: 1px solid #DDD4CC;
+  border-radius: var(--radius-full);
+  padding: 0.35rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.btn-sub-pill:hover {
+  border-color: var(--peach-400);
+}
+
+.btn-sub-pill.active {
+  background: var(--peach-500);
+  border-color: var(--peach-500);
+  color: white;
+}
+
+/* Survival Status Box */
+.survival-status-box {
+  background: #FFFDF9;
+  border: 1.5px dashed rgba(255, 179, 71, 0.5);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hearts-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #EF4444;
+  font-size: 1.1rem;
+}
+
+.hearts-preview span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-left: 0.35rem;
+}
+
+.best-streak-record {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.best-streak-record b {
+  color: #D97706;
+}
+
+/* Action Buttons */
+.btn-start-mode {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.85rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+  transition: all 0.25s;
+}
+
+.btn-fast {
+  background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+  box-shadow: 0 4px 14px rgba(255, 122, 69, 0.3);
+}
+
+.btn-normal {
+  background: linear-gradient(135deg, var(--lavender-400), var(--lavender-500));
+  box-shadow: 0 4px 14px rgba(155, 139, 232, 0.3);
+}
+
+.btn-survival {
+  background: linear-gradient(135deg, #FFB347, #FF7A45);
+  box-shadow: 0 4px 14px rgba(255, 122, 69, 0.3);
+}
+
+.btn-start-mode:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* ==========================================================================
+   2. LAYAR SESI DRILL INTERAKTIF
+   ========================================================================== */
+
+.drill-session-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.drill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--bg-card-border);
+  border-radius: var(--radius-full);
+  padding: 0.65rem 1.25rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+}
+
+.drill-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drill-mode-badge {
+  background: var(--peach-100);
+  color: var(--peach-500);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+}
+
+.drill-progress-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Survival Indicators in Header */
+.survival-indicators {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hearts-display {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 1.2rem;
+}
+
+.heart-active { color: #EF4444; }
+.heart-lost { color: #D1D5DB; }
+
+.survival-timer {
+  background: #FFF3E8;
+  color: #D97706;
+  border: 1px solid rgba(255, 179, 71, 0.4);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.drill-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-drill-scratch {
+  background: var(--peach-100);
+  color: var(--peach-500);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s;
+}
+
+.btn-drill-scratch:hover {
+  background: var(--peach-500);
+  color: white;
+}
+
+.btn-exit-drill {
+  background: white;
+  border: 1px solid #DDD4CC;
+  color: var(--text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.2s;
+}
+
+.btn-exit-drill:hover {
+  color: var(--danger-500);
+  border-color: var(--danger-500);
+}
+
+/* Drill Card Lembar Soal */
+.drill-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--bg-card-border);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.drill-q-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.q-cat-tag {
+  background: var(--peach-100);
+  color: var(--peach-500);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.q-topic-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.drill-question-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+}
+
+.drill-question-text img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 0.75rem 0;
+}
+
+/* Options */
+.drill-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.drill-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: #FAF8F6;
+  border: 1.5px solid #EDE7E1;
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.drill-option:hover:not(.locked) {
+  background: white;
+  border-color: var(--peach-300);
+  transform: translateX(3px);
+}
+
+.drill-option-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #D5CBC6;
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drill-option-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  padding-top: 0.2rem;
+  flex: 1;
+}
+
+/* Jawaban Benar & Salah */
+.drill-option.correct {
+  background: var(--emerald-100) !important;
+  border-color: var(--emerald-500) !important;
+}
+
+.drill-option.correct .drill-option-badge {
+  background: var(--emerald-500) !important;
+  border-color: var(--emerald-500) !important;
+  color: white !important;
+}
+
+.drill-option.wrong {
+  background: var(--danger-100) !important;
+  border-color: var(--danger-500) !important;
+}
+
+.drill-option.wrong .drill-option-badge {
+  background: var(--danger-500) !important;
+  border-color: var(--danger-500) !important;
+  color: white !important;
+}
+
+.tkp-score-pill {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  margin-left: auto;
+  align-self: center;
+}
+
+.tkp-score-pill.score-5 { background: #D1FAE5; color: #065F46; }
+.tkp-score-pill.score-4 { background: #E0F2FE; color: #0369A1; }
+.tkp-score-pill.score-3 { background: #FEF3C7; color: #92400E; }
+.tkp-score-pill.score-2 { background: #FFEDD5; color: #9A3412; }
+.tkp-score-pill.score-1 { background: #FEE2E2; color: #991B1B; }
+
+/* Feedback Box */
+.drill-feedback-box {
+  margin-top: 2rem;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.feedback-banner.correct {
+  background: var(--emerald-100);
+  border: 1.5px solid var(--emerald-500);
+  color: #0E7066;
+}
+
+.feedback-banner.wrong {
+  background: var(--danger-100);
+  border: 1.5px solid var(--danger-500);
+  color: #B91C1C;
+}
+
+.feedback-banner.tkp {
+  background: var(--lavender-100);
+  border: 1.5px solid var(--lavender-500);
+  color: #4C3FA8;
+}
+
+.feedback-icon {
+  font-size: 1.6rem;
+}
+
+.feedback-text h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+.feedback-text p {
+  font-size: 0.84rem;
+}
+
+.discussion-content {
+  background: #FAF8F5;
+  border: 1px solid #EDE7E1;
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+
+.discussion-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+
+.feedback-action-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-next-drill {
+  background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.85rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(255, 122, 69, 0.35);
+  transition: all 0.2s;
+}
+
+.btn-next-drill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 122, 69, 0.45);
+}
+
+/* ==========================================================================
+   3. RESULT SCREEN MODAL
+   ========================================================================== */
+
+.drill-result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(45, 36, 36, 0.55);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.drill-result-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  max-width: 540px;
+  width: 100%;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-badge-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--peach-100);
+  color: var(--peach-500);
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.drill-result-card h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.drill-result-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.drill-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.metric-card {
+  background: #FAF8F5;
+  border: 1px solid #EFEAE5;
+  border-radius: var(--radius-md);
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.metric-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .modes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MATHEMATICAL FRACTIONS & FORMULA RENDERING (KaTeX & Fallback)
+   ========================================================================== */
+.katex {
+  font-size: 1.12em !important;
+}
+
+.katex-display {
+  margin: 0.6em 0 !important;
+}
+
+/* Fallback Fraction */
+.html-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.9em;
+  padding: 0 0.2em;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.html-fraction .html-num {
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 1px;
+}
+
+.html-fraction .html-denom {
+  padding-top: 2px;
+}
+

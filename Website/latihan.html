@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Latihan Soal - VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="latihan.css">
+
+  <!-- KaTeX for High Quality Math & Fractions -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Auth Guard Check -->
+  <script>
+    (function() {
+      try {
+        const auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="state-select-mode" id="latihanBody">
+
+  <!-- Ambient Grain & Blobs Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK
+       (Aktif saat di menu pilih mode latihan, otomatis tersembunyi saat sesi drill berjalan) -->
+  <nav class="floating-dock" id="floatingDock">
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+    <a href="latihan.html" class="dock-item active" title="Latihan Soal (3 Mode)">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+    <button type="button" class="dock-item" onclick="openProfileNotice()" title="Profil & Statistik">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </button>
+    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span class="dock-label">Canvas HVS</span>
+    </a>
+  </nav>
+
+  <!-- =====================================================================
+       1. LAYAR PILIH MODE LATIHAN (3 MODE: CEPAT, NORMAL, SURVIVAL)
+       ===================================================================== -->
+  <div class="latihan-main-container" id="modeSelectionView">
+    
+    <!-- Topbar -->
+    <header class="navbar-top">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+        <div class="brand-text">
+          <h1>LATIHAN SOAL</h1>
+          <span>Asah Konsep & Kecepatan</span>
+        </div>
+      </div>
+
+      <div class="nav-user-status">
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="latihanAvatarCircle">I</div>
+          <span class="user-name-label" id="latihanUserName">Iqbal</span>
+        </div>
+        <a href="index.html" class="stat-pill" style="text-decoration: none; color: var(--text-main);" title="Kembali ke Beranda">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="badge-welcome">
+          <i class="fa-solid fa-bolt"></i>
+          <span>PILIH GAYA LATIHANMU</span>
+        </div>
+        <h2>3 Mode Latihan Adaptif</h2>
+        <p>Latihan tanpa tekanan tryout penuh. Pilih <b>Mode Cepat</b> untuk drill kilat 5-10 menit, <b>Mode Normal</b> untuk penguasaan bab materi, atau <b>Survival Mode</b> untuk uji ketahanan nyawa!</p>
+      </div>
+
+      <div class="hero-mascot-box">
+        <div class="mascot-avatar-hero">
+          <svg viewBox="0 0 120 100" style="width: 100%; height: 100%; overflow: visible;">
+            <defs>
+              <linearGradient id="cloudGradHeroLatihan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="60%" stop-color="#FFF2E8" />
+                <stop offset="100%" stop-color="#F2D5FD" />
+              </linearGradient>
+              <linearGradient id="blushGradHeroLatihan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF9E79" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#FF7A45" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path d="M 30,70 A 20,20 0 0,1 25,40 A 24,24 0 0,1 55,25 A 28,28 0 0,1 92,35 A 22,22 0 0,1 95,70 Z" fill="url(#cloudGradHeroLatihan)" filter="drop-shadow(0px 8px 16px rgba(255, 138, 80, 0.2))" />
+            <g transform="translate(56, 14) rotate(-10) scale(0.7)">
+              <polygon points="0,15 20,5 40,15 20,25" fill="#4A3E3D" />
+              <rect x="12" y="20" width="16" height="8" rx="3" fill="#362B2A" />
+              <circle cx="20" cy="15" r="2.5" fill="#FFB238" />
+              <path d="M 20,15 Q 32,20 34,28" stroke="#FFB238" stroke-width="2" fill="none" />
+              <circle cx="34" cy="28" r="2.5" fill="#FFB238" />
+            </g>
+            <circle cx="48" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="72" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="49.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="73.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="40" cy="58" r="6" fill="url(#blushGradHeroLatihan)" />
+            <circle cx="80" cy="58" r="6" fill="url(#blushGradHeroLatihan)" />
+            <path d="M 54,54 Q 60,66 66,54" stroke="#3D3130" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="hero-speech">
+          <span>Siap asah skill hari ini? 🎯</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mode Cards Grid -->
+    <div class="modes-grid">
+      
+      <!-- MODE 1: CEPAT -->
+      <div class="mode-card" id="cardModeCepat">
+        <div class="mode-card-top">
+          <div class="mode-icon icon-fast">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="mode-badge badge-peach">Kilat 5-10 Soal</span>
+        </div>
+        <h3>1. Mode Cepat (Quick Drill)</h3>
+        <p>Latihan kilat acak untuk mengisi waktu luang (5–10 menit). Cocok untuk pemanasan harian.</p>
+
+        <!-- Quick Filters -->
+        <div class="mode-filter-box">
+          <label>Pilih Kategori:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" onclick="setQuickCategory('ALL', this)">Campuran</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TIU', this)">TIU</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TWK', this)">TWK</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCategory('TKP', this)">TKP</button>
+          </div>
+          
+          <label style="margin-top: 0.6rem;">Jumlah Butir:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" onclick="setQuickCount(5, this)">5 Soal</button>
+            <button type="button" class="btn-sub-pill" onclick="setQuickCount(10, this)">10 Soal</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-start-mode btn-fast" onclick="startQuickMode()">
+          <span>Mulai Mode Cepat</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- MODE 2: NORMAL -->
+      <div class="mode-card" id="cardModeNormal">
+        <div class="mode-card-top">
+          <div class="mode-icon icon-normal">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <span class="mode-badge badge-lavender">Fokus Materi</span>
+        </div>
+        <h3>2. Mode Normal (Topic Practice)</h3>
+        <p>Latihan terstruktur per pilar materi tanpa timer ketat. Lengkap dengan pembahasan mendalam per butir.</p>
+
+        <!-- Topic Selectors -->
+        <div class="mode-filter-box">
+          <label>Pilih Pilar Materi:</label>
+          <div class="pill-selector full-width">
+            <button type="button" class="btn-sub-pill active" onclick="setNormalPilar('TIU', this)">🧠 TIU (Logika & Numerik)</button>
+            <button type="button" class="btn-sub-pill" onclick="setNormalPilar('TWK', this)">🛡️ TWK (Pilar Negara)</button>
+            <button type="button" class="btn-sub-pill" onclick="setNormalPilar('TKP', this)">❤️ TKP (Pelayanan Publik)</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-start-mode btn-normal" onclick="startNormalMode()">
+          <span>Mulai Latihan Topik</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- MODE 3: SURVIVAL -->
+      <div class="mode-card" id="cardModeSurvival">
+        <div class="mode-card-top">
+          <div class="mode-icon icon-survival">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <span class="mode-badge badge-amber">3 Nyawa • Tantangan</span>
+        </div>
+        <h3>3. Survival Mode</h3>
+        <p>Uji ketahanan mental! Soal terus berjalan tanpa batas dengan 45 detik/soal. Jangan sampai 3 nyawamu habis!</p>
+
+        <div class="survival-status-box">
+          <div class="hearts-preview">
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <span>3 Nyawa</span>
+          </div>
+          <div class="best-streak-record" id="survivalRecordLabel">
+            Rekor Terbaik: <b>0 Soal Beruntun</b>
+          </div>
+        </div>
+
+        <button type="button" class="btn-start-mode btn-survival" onclick="startSurvivalMode()">
+          <span>Mulai Survival Mode 🔥</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       2. LAYAR SESI DRILL INTERAKTIF
+       ===================================================================== -->
+  <div class="drill-session-container" id="drillSessionView" style="display: none;">
+    
+    <!-- Header Sesi Drill -->
+    <header class="drill-header">
+      <div class="drill-header-left">
+        <span class="drill-mode-badge" id="sessionModeBadge">MODE CEPAT</span>
+        <span class="drill-progress-text" id="sessionProgressText">Soal 1 dari 5</span>
+      </div>
+
+      <!-- Survival Mode Indicator (Hearts & Timer) -->
+      <div class="survival-indicators" id="survivalIndicators" style="display: none;">
+        <div class="hearts-display" id="heartsDisplay">
+          <i class="fa-solid fa-heart heart-active" id="heart1"></i>
+          <i class="fa-solid fa-heart heart-active" id="heart2"></i>
+          <i class="fa-solid fa-heart heart-active" id="heart3"></i>
+        </div>
+        <div class="survival-timer" id="survivalTimerBox">
+          <i class="fa-solid fa-stopwatch"></i>
+          <span id="survivalTimerSeconds">45s</span>
+        </div>
+      </div>
+
+      <!-- Header Right: Cakaran & Selesai -->
+      <div class="drill-header-right">
+        <a href="canvas.html" target="_blank" class="btn-drill-scratch" title="Buka Cakaran HVS di Tab Baru">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span class="hide-mobile">Cakaran HVS</span>
+        </a>
+        <button type="button" class="btn-exit-drill" onclick="exitDrillSession()">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Keluar Sesi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Question Box -->
+    <main class="drill-card">
+      
+      <div class="drill-q-meta">
+        <div class="q-cat-tag" id="drillCatTag">TIU</div>
+        <span class="q-topic-name" id="drillTopicName">Tes Intelegensi Umum</span>
+      </div>
+
+      <!-- Question Text -->
+      <div class="drill-question-text" id="drillQuestionText">
+        Memuat butir pertanyaan...
+      </div>
+
+      <!-- Multiple Choice Options (A, B, C, D, E) -->
+      <div class="drill-options-list" id="drillOptionsList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Instant Feedback & Discussion Box -->
+      <div class="drill-feedback-box" id="drillFeedbackBox" style="display: none;">
+        <div class="feedback-banner" id="feedbackBanner">
+          <div class="feedback-icon" id="feedbackIcon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="feedback-text">
+            <h4 id="feedbackTitle">Jawabanmu Benar! +10 EXP</h4>
+            <p id="feedbackDesc">Penalaran yang tepat. Kunci jawaban: Opsi B.</p>
+          </div>
+        </div>
+
+        <div class="discussion-content" id="discussionContent"></div>
+
+        <div class="feedback-action-row">
+          <button type="button" class="btn-next-drill" id="btnNextDrill" onclick="nextDrillQuestion()">
+            <span>Lanjut ke Soal Berikutnya</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- =====================================================================
+       3. LAYAR REKAP HASIL LATIHAN
+       ===================================================================== -->
+  <section class="drill-result-overlay" id="drillResultView" style="display: none;">
+    <div class="drill-result-card">
+      
+      <div class="result-badge-icon" id="drillResultIcon">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h2 id="drillResultTitle">Sesi Latihan Selesai!</h2>
+      <p id="drillResultSubtitle">Kerja bagus! Konsistensi latihanmu menambah poin EXP akun.</p>
+
+      <!-- Stat Metrics Grid -->
+      <div class="drill-metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Akurasi</span>
+          <span class="metric-val" id="metricAccuracy">80%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Skor Terjawab</span>
+          <span class="metric-val" id="metricScore">4 / 5</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">EXP Diperoleh</span>
+          <span class="metric-val" id="metricExp" style="color: var(--peach-500);">+25 EXP</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions" style="margin-top: 1.5rem;">
+        <button type="button" class="btn-result btn-review" onclick="repeatCurrentDrill()">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Latihan Lagi</span>
+        </button>
+        <button type="button" class="btn-result btn-retry" onclick="backToModeSelection()">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Pilih Mode Lain</span>
+        </button>
+        <a href="index.html" class="btn-result btn-home">
+          <i class="fa-solid fa-house"></i>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Notice Modal -->
+  <div class="modal-info-overlay" id="noticeModal">
+    <div class="modal-info-card">
+      <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📊</div>
+      <h3>Profil & Statistik Detail</h3>
+      <p>Modul statistik komprehensif sedang disiapkan untuk tahap pengerjaan berikutnya!</p>
+      <button class="btn-close-modal" onclick="closeNoticeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="tryout_data.js"></script>
+  <script src="latihan.js"></script>
+</body>
+</html>

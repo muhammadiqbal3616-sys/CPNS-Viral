@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Simulasi CAT SKD - VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="simulasi.css">
+
+  <!-- KaTeX for High Quality Math & Fractions -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Auth Guard Check -->
+  <script>
+    (function() {
+      try {
+        const auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="mode-select-pkg" id="simulasiBody">
+
+  <!-- Ambient Grain & Background Blobs -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK
+       (Hanya muncul saat di halaman Pilih Paket, otomatis disembunyikan saat ujian dimulai) -->
+  <nav class="floating-dock" id="floatingDock">
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+    <a href="simulasi.html" class="dock-item active" title="Simulasi CAT SKD">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+    <a href="latihan.html" class="dock-item" title="Latihan Soal (3 Mode)">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+    <button type="button" class="dock-item" onclick="openModuleNotice('profil')" title="Profil & Statistik">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </button>
+    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span class="dock-label">Canvas HVS</span>
+    </a>
+  </nav>
+
+  <!-- =====================================================================
+       1. TAMPILAN PILIH PAKET SIMULASI (SEBELUM UJIAN DIMULAI)
+       ===================================================================== -->
+  <div class="package-selection-container" id="packageSelectionView">
+    
+    <!-- Topbar -->
+    <header class="navbar-top">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-stopwatch"></i>
+        </div>
+        <div class="brand-text">
+          <h1>SIMULASI CAT SKD</h1>
+          <span>Pilih Paket Tryout Resmi BKN</span>
+        </div>
+      </div>
+
+      <div class="nav-user-status">
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="pkgAvatarCircle">I</div>
+          <span class="user-name-label" id="pkgUserNameLabel">Iqbal</span>
+        </div>
+        <a href="index.html" class="stat-pill" style="text-decoration: none; color: var(--text-main);" title="Kembali ke Beranda">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Banner Pilih Paket -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="badge-welcome">
+          <i class="fa-solid fa-award"></i>
+          <span>TRYOUT STANDAR PERMENPAN-RB</span>
+        </div>
+        <h2>Pilih Paket Simulasi Ujian CAT</h2>
+        <p>Setiap paket berisi 110 butir soal lengkap (30 TWK, 35 TIU, 45 TKP) dengan durasi 100 menit dan evaluasi passing grade resmi. Pilih paket untuk memulai.</p>
+      </div>
+
+      <div class="hero-mascot-box">
+        <div class="mascot-avatar-hero">
+          <svg viewBox="0 0 120 100" style="width: 100%; height: 100%; overflow: visible;">
+            <defs>
+              <linearGradient id="cloudGradHeroPkg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="60%" stop-color="#FFF2E8" />
+                <stop offset="100%" stop-color="#F2D5FD" />
+              </linearGradient>
+              <linearGradient id="blushGradHeroPkg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF9E79" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#FF7A45" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path d="M 30,70 A 20,20 0 0,1 25,40 A 24,24 0 0,1 55,25 A 28,28 0 0,1 92,35 A 22,22 0 0,1 95,70 Z" fill="url(#cloudGradHeroPkg)" filter="drop-shadow(0px 8px 16px rgba(255, 138, 80, 0.2))" />
+            <g transform="translate(56, 14) rotate(-10) scale(0.7)">
+              <polygon points="0,15 20,5 40,15 20,25" fill="#4A3E3D" />
+              <rect x="12" y="20" width="16" height="8" rx="3" fill="#362B2A" />
+              <circle cx="20" cy="15" r="2.5" fill="#FFB238" />
+              <path d="M 20,15 Q 32,20 34,28" stroke="#FFB238" stroke-width="2" fill="none" />
+              <circle cx="34" cy="28" r="2.5" fill="#FFB238" />
+            </g>
+            <circle cx="48" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="72" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="49.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="73.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="40" cy="58" r="6" fill="url(#blushGradHeroPkg)" />
+            <circle cx="80" cy="58" r="6" fill="url(#blushGradHeroPkg)" />
+            <path d="M 54,54 Q 60,66 66,54" stroke="#3D3130" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="hero-speech">
+          <span>Siap taklukkan passing grade? 🎯</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Daftar Paket -->
+    <div class="packages-grid" id="packagesGrid">
+      <!-- Di-render dinamis oleh JavaScript berdasarkan packages_catalog.js -->
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       2. TAMPILAN UJIAN CAT BERJALAN (100% DISTRACTION-FREE FULLSCREEN)
+       ===================================================================== -->
+  <div class="exam-fullscreen-container" id="examFullscreenView" style="display: none;">
+    
+    <!-- Header Ujian CAT BKN Profesional -->
+    <header class="cat-header">
+      <div class="header-left">
+        <div class="brand-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>CAT BKN</span>
+        </div>
+        <div class="exam-title-box">
+          <h2 id="activeExamTitle">SIMULASI SKD CASN 2026</h2>
+          <span class="exam-subtitle">Standar PermenPAN-RB • 110 Butir • 100 Menit</span>
+        </div>
+      </div>
+
+      <!-- Countdown Timer Digital -->
+      <div class="header-center">
+        <div class="timer-box" id="timerBox">
+          <i class="fa-solid fa-stopwatch timer-icon"></i>
+          <div class="timer-display">
+            <span class="timer-label">SISA WAKTU</span>
+            <span class="timer-countdown" id="timerCountdown">01:40:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Right: User Info & Actions -->
+      <div class="header-right">
+        <div class="user-id-box">
+          <div class="user-avatar-tag" id="examUserAvatar">I</div>
+          <div class="user-meta">
+            <span class="user-display-name" id="examUserName">Iqbal</span>
+            <span class="user-pin-text" id="examUserPin">KANDIDAT NIP</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn-header-scratch" id="btnOpenMiniScratch" title="Buka Lembar Cakaran">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span class="hide-mobile">Cakaran</span>
+          </button>
+
+          <button type="button" class="btn-finish-exam" id="btnFinishExam" onclick="confirmFinishExam()">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Selesai Ujian</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dual Pane Exam Workspace -->
+    <div class="exam-layout" id="examLayout">
+      
+      <!-- PANE KIRI: Lembar Soal -->
+      <main class="question-pane">
+        
+        <div class="question-header">
+          <div class="question-number-box">
+            <span class="q-label">SOAL NO.</span>
+            <span class="q-number" id="currentQuestionNumber">1</span>
+            <span class="q-total">/ 110</span>
+          </div>
+
+          <div class="category-indicator-box">
+            <span class="category-pill" id="currentCategoryPill">TWK</span>
+            <span class="category-name" id="currentCategoryName">Tes Wawasan Kebangsaan</span>
+            <span class="scoring-pill" id="currentScoringRule">Benar +5 • Salah 0</span>
+          </div>
+
+          <div class="question-tools">
+            <button type="button" class="btn-text-size" onclick="adjustFontSize(-1)" title="Perkecil Font">A-</button>
+            <button type="button" class="btn-text-size" onclick="adjustFontSize(1)" title="Perbesar Font">A+</button>
+          </div>
+        </div>
+
+        <!-- Question Body Text -->
+        <div class="question-body-container" id="questionBodyContainer">
+          <div class="question-text" id="questionText">
+            Memuat butir soal...
+          </div>
+
+          <!-- Opsi Jawaban (A, B, C, D, E) -->
+          <div class="options-container" id="optionsContainer">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Pembahasan Box (Review Mode) -->
+          <div class="pembahasan-box" id="pembahasanBox" style="display: none;">
+            <div class="pembahasan-header">
+              <i class="fa-solid fa-lightbulb"></i>
+              <h4>Kunci Jawaban & Pembahasan Lengkap</h4>
+            </div>
+            <div class="pembahasan-content" id="pembahasanContent"></div>
+          </div>
+        </div>
+
+        <!-- Navigation Footer -->
+        <footer class="question-footer">
+          <button type="button" class="btn-nav btn-prev" id="btnPrev" onclick="navPrev()">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <label class="doubt-toggle-label" id="doubtToggleLabel">
+            <input type="checkbox" id="doubtCheckbox" onchange="toggleDoubt()">
+            <span class="doubt-checkmark"><i class="fa-solid fa-flag"></i></span>
+            <span class="doubt-text">Ragu-ragu</span>
+          </label>
+
+          <button type="button" class="btn-nav btn-next" id="btnNext" onclick="navNext()">
+            <span>Simpan & Lanjutkan</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </footer>
+
+      </main>
+
+      <!-- PANE KANAN: Grid 110 Nomor Soal -->
+      <aside class="sidebar-grid-pane" id="sidebarGridPane">
+        
+        <div class="grid-pane-header">
+          <h3>Navigasi Soal</h3>
+          <button type="button" class="btn-toggle-grid-mobile" onclick="toggleMobileGrid()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter Tab Kategori -->
+        <div class="category-filter-tabs">
+          <button type="button" class="cat-tab active" onclick="filterGrid('ALL')" id="tabAll">Semua (110)</button>
+          <button type="button" class="cat-tab" onclick="filterGrid('TWK')" id="tabTWK">TWK (1-30)</button>
+          <button type="button" class="cat-tab" onclick="filterGrid('TIU')" id="tabTIU">TIU (31-65)</button>
+          <button type="button" class="cat-tab" onclick="filterGrid('TKP')" id="tabTKP">TKP (66-110)</button>
+        </div>
+
+        <!-- Grid Status Legend -->
+        <div class="grid-legend">
+          <div class="legend-item">
+            <span class="legend-box answered"></span>
+            <span>Dijawab (<b id="countAnswered">0</b>)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box doubt"></span>
+            <span>Ragu (<b id="countDoubt">0</b>)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box empty"></span>
+            <span>Belum (<b id="countEmpty">110</b>)</span>
+          </div>
+        </div>
+
+        <!-- 110 Numbers Grid -->
+        <div class="question-numbers-grid" id="questionNumbersGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- Mobile Trigger Button to Open Number Grid Drawer -->
+    <button type="button" class="btn-floating-grid-toggle" id="btnFloatingGridToggle" onclick="toggleMobileGrid()">
+      <i class="fa-solid fa-table-cells"></i>
+      <span>Daftar Soal (<span id="mobileAnsweredBadge">0/110</span>)</span>
+    </button>
+
+  </div>
+
+  <!-- =====================================================================
+       3. MODAL KONFIRMASI MULAI TRYOUT
+       ===================================================================== -->
+  <div class="modal-overlay" id="confirmStartModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-icon start" style="background: var(--peach-100); color: var(--peach-500); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem;">
+        <i class="fa-solid fa-play"></i>
+      </div>
+      <h3 id="modalStartPkgTitle">Mulai Try Out SKD?</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1.25rem;">
+        Simulasi resmi akan segera dimulai dengan waktu <b>100 Menit</b> untuk <b>110 Butir Soal</b>. Navigasi akan disembunyikan agar Anda fokus penuh seperti kondisi ujian CAT BKN sesungguhnya.
+      </p>
+
+      <div class="modal-summary-grid" style="margin-bottom: 1.5rem;">
+        <div class="summary-pill gray">30 TWK (PG: 65)</div>
+        <div class="summary-pill gray">35 TIU (PG: 80)</div>
+        <div class="summary-pill gray">45 TKP (PG: 166)</div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button type="button" class="btn-modal btn-cancel" onclick="closeStartModal()">Batal</button>
+        <button type="button" class="btn-modal btn-confirm-danger" onclick="executeStartExam()">Mulai Sekarang →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. SCREEN HASIL SIMULASI (SCORECARD & EVALUASI BKN)
+       ===================================================================== -->
+  <section class="result-screen-overlay" id="resultScreen" style="display: none;">
+    <div class="result-card">
+      
+      <div class="result-header">
+        <div class="result-badge-icon" id="resultBadgeIcon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h2 id="resultTitle">HASIL SIMULASI CAT SKD</h2>
+        <p id="resultSubtitle">Evaluasi kelulusan resmi sesuai regulasi PermenPAN-RB</p>
+      </div>
+
+      <!-- Status Kelulusan Banner -->
+      <div class="status-banner" id="statusBanner">
+        <div class="status-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div class="status-info">
+          <h3 id="passStatusTitle">MEMENUHI AMBANG BATAS (LULUS PG)</h3>
+          <p id="passStatusDesc">Selamat! Nilai TWK, TIU, dan TKP Anda berhasil melampaui seluruh nilai ambang batas resmi BKN.</p>
+        </div>
+      </div>
+
+      <!-- Score Breakdown Trio Cards -->
+      <div class="score-cards-grid">
+        <!-- TWK -->
+        <div class="score-card" id="scoreCardTWK">
+          <div class="score-card-top">
+            <span class="cat-pill twk">TWK</span>
+            <span class="pass-tag" id="tagPassTWK">LULUS</span>
+          </div>
+          <h4>Tes Wawasan Kebangsaan</h4>
+          <div class="score-val" id="scoreTWK">0</div>
+          <div class="score-target">Passing Grade: <b>65</b> / Maks 150</div>
+          <div class="score-stats" id="statsTWK">Benar: 0 • Salah: 0</div>
+        </div>
+
+        <!-- TIU -->
+        <div class="score-card" id="scoreCardTIU">
+          <div class="score-card-top">
+            <span class="cat-pill tiu">TIU</span>
+            <span class="pass-tag" id="tagPassTIU">LULUS</span>
+          </div>
+          <h4>Tes Inteligensia Umum</h4>
+          <div class="score-val" id="scoreTIU">0</div>
+          <div class="score-target">Passing Grade: <b>80</b> / Maks 175</div>
+          <div class="score-stats" id="statsTIU">Benar: 0 • Salah: 0</div>
+        </div>
+
+        <!-- TKP -->
+        <div class="score-card" id="scoreCardTKP">
+          <div class="score-card-top">
+            <span class="cat-pill tkp">TKP</span>
+            <span class="pass-tag" id="tagPassTKP">LULUS</span>
+          </div>
+          <h4>Tes Karakteristik Pribadi</h4>
+          <div class="score-val" id="scoreTKP">0</div>
+          <div class="score-target">Passing Grade: <b>166</b> / Maks 225</div>
+          <div class="score-stats" id="statsTKP">Rata-rata: 0.0 • Opsi 5: 0</div>
+        </div>
+      </div>
+
+      <!-- Grand Total Bar -->
+      <div class="grand-total-box">
+        <div class="total-text">
+          <span>TOTAL SKOR SKD AKHIR</span>
+          <small>Maksimal Nilai Sempurna: 550 Poin</small>
+        </div>
+        <div class="total-score-number" id="grandTotalScore">0</div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button type="button" class="btn-result btn-review" onclick="enterReviewMode()">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Lihat Kunci & Pembahasan</span>
+        </button>
+
+        <button type="button" class="btn-result btn-retry" onclick="backToPackageSelection()">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Pilih Paket Lain</span>
+        </button>
+
+        <a href="index.html" class="btn-result btn-home">
+          <i class="fa-solid fa-house"></i>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. MODAL KONFIRMASI SELESAI UJIAN
+       ===================================================================== -->
+  <div class="modal-overlay" id="confirmFinishModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-icon warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3>Akhiri Ujian Sekarang?</h3>
+      <p id="finishModalSummary">Pastikan seluruh soal telah Anda periksa dengan seksama.</p>
+      
+      <div class="modal-summary-grid">
+        <div class="summary-pill green"><b id="modalAnsCount">0</b> Terjawab</div>
+        <div class="summary-pill yellow"><b id="modalDoubtCount">0</b> Ragu-ragu</div>
+        <div class="summary-pill gray"><b id="modalEmptyCount">110</b> Belum Dijawab</div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button type="button" class="btn-modal btn-cancel" onclick="closeFinishModal()">Kembali Periksa</button>
+        <button type="button" class="btn-modal btn-confirm-danger" onclick="submitExamNow()">Ya, Kumpulkan Jawaban</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. POPUP MINI SCRATCHPAD (CAKARAN RUMUS CEPAT SAAT UJIAN)
+       ===================================================================== -->
+  <div class="mini-scratch-overlay" id="miniScratchOverlay" style="display: none;">
+    <div class="mini-scratch-window">
+      <div class="mini-scratch-header">
+        <div class="scratch-title">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>Lembar Cakaran Cepat TIU</span>
+        </div>
+        <div class="scratch-actions">
+          <button type="button" class="btn-scratch-tool" id="btnClearMiniScratch" title="Hapus Coretan">
+            <i class="fa-solid fa-eraser"></i> Bersihkan
+          </button>
+          <button type="button" class="btn-close-scratch" onclick="toggleMiniScratch()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="mini-scratch-body">
+        <canvas id="miniScratchCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="packages_catalog.js"></script>
+  <script src="simulasi.js"></script>
+</body>
+</html>
