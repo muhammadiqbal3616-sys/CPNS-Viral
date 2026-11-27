@@ -719,6 +719,118 @@ body.state-drill-active #drillSessionView {
   color: var(--text-main);
 }
 
+/* ==========================================================================
+   DRILL RECAP ACTION BUTTONS (GORGEOUS WARM-MINIMALIST PILLS)
+   ========================================================================== */
+.result-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(221, 212, 204, 0.7);
+}
+
+.btn-result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  outline: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn-icon-svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* 1. Latihan Lagi (Primary Warm Peach Gradient) */
+.btn-result.btn-review {
+  background: linear-gradient(135deg, #FF7A45 0%, #FF9E79 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(255, 122, 69, 0.35);
+  border: none;
+}
+
+.btn-result.btn-review:hover {
+  background: linear-gradient(135deg, #FF662A 0%, #FF8F66 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 122, 69, 0.45);
+}
+
+.btn-result.btn-review:hover .btn-icon-svg {
+  transform: rotate(45deg);
+}
+
+.btn-result.btn-review:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 122, 69, 0.3);
+}
+
+/* 2. Pilih Mode Lain (Soft Peach Porcelain Pill) */
+.btn-result.btn-retry {
+  background: #FFF4EE;
+  color: #C84A1A !important;
+  border: 1.5px solid rgba(255, 122, 69, 0.32);
+}
+
+.btn-result.btn-retry:hover {
+  background: #FFE9DE;
+  border-color: #FF7A45;
+  color: #B53B0C !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255, 122, 69, 0.16);
+}
+
+.btn-result.btn-retry:active {
+  transform: translateY(0);
+}
+
+/* 3. Kembali ke Beranda (Neutral White Card Pill) */
+.btn-result.btn-home {
+  background: #FFFFFF;
+  color: #6E5F57 !important;
+  border: 1.5px solid #DDD4CC;
+}
+
+.btn-result.btn-home:hover {
+  background: #FAF7F5;
+  color: #2D2320 !important;
+  border-color: #9E8F86;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.btn-result.btn-home:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 540px) {
+  .result-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-result {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+  }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .modes-grid {
