@@ -56,13 +56,17 @@
       <i class="fa-solid fa-bullseye"></i>
       <span class="dock-label">Latihan Soal</span>
     </a>
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
     <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
       <i class="fa-solid fa-chart-pie"></i>
       <span class="dock-label">Profil & Stats</span>
-    </a>
-    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
-      <i class="fa-solid fa-pen-nib"></i>
-      <span class="dock-label">Canvas HVS</span>
     </a>
   </nav>
 
@@ -143,6 +147,9 @@
       </div>
     </section>
 
+    <!-- Active Session Resume Banner (Jika ada sesi tryout tersimpan yang belum selesai) -->
+    <div id="activeSessionBannerContainer"></div>
+
     <!-- Filter Tabs Kategori Paket: Semua | Terverifikasi (Resmi) | Unverified (Draft) -->
     <div class="package-filter-bar">
       <button type="button" class="pkg-filter-tab active" onclick="switchPackageFilter('ALL')" id="pkgTabAll">
@@ -203,7 +210,19 @@
         </div>
 
         <div class="header-actions">
-          <button type="button" class="btn-header-scratch" id="btnOpenMiniScratch" title="Buka Lembar Cakaran">
+          <!-- Indikator Auto-Save Real-time -->
+          <div class="autosave-indicator" id="autosaveIndicator" title="Jawaban otomatis tersimpan real-time">
+            <i class="fa-solid fa-cloud-check"></i>
+            <span id="autosaveLabel" class="hide-mobile">Tersimpan</span>
+          </div>
+
+          <!-- Tombol Tinggalkan / Keluar Ujian Sementara -->
+          <button type="button" class="btn-header-exit" id="btnExitExam" onclick="promptExitExam()" title="Tinggalkan Ujian (Progres Tetap Tersimpan)">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span class="hide-mobile">Keluar</span>
+          </button>
+
+          <button type="button" class="btn-header-scratch" id="btnOpenMiniScratch" title="Buka Lembar Cakaran" style="display: none;">
             <i class="fa-solid fa-pen-nib"></i>
             <span class="hide-mobile">Cakaran</span>
           </button>
@@ -528,6 +547,96 @@
       <div class="modal-actions-row">
         <button type="button" class="btn-modal btn-cancel" onclick="closeFinishModal()">Kembali Periksa</button>
         <button type="button" class="btn-modal btn-confirm-danger" onclick="submitExamNow()">Ya, Kumpulkan Jawaban</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5A. MODAL KONFIRMASI KELUAR / TINGGALKAN UJIAN SEMENTARA
+       ===================================================================== -->
+  <div class="modal-overlay" id="confirmExitModal" style="display: none; z-index: 10001;">
+    <div class="modal-card">
+      <div class="modal-icon safe" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem;">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+      </div>
+      <h3>Tinggalkan Tryout Sementara?</h3>
+      <p>Tenang! Seluruh progres jawaban dan sisa waktu Anda <b>otomatis tersimpan aman</b> di perangkat ini. Anda bisa melanjutkannya kapan saja tanpa kehilangan progres.</p>
+      
+      <div class="modal-summary-grid">
+        <div class="summary-pill green"><b id="exitAnsCount">0</b> Terjawab</div>
+        <div class="summary-pill yellow"><b id="exitDoubtCount">0</b> Ragu-ragu</div>
+        <div class="summary-pill gray"><b id="exitTimeLeft">00:00</b> Sisa Waktu</div>
+      </div>
+
+      <div class="modal-actions-row" style="flex-direction: column; gap: 0.6rem;">
+        <button type="button" class="btn-modal btn-confirm-success" onclick="closeExitModal()" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem;">
+          <i class="fa-solid fa-play"></i> Lanjutkan Ujian (Tetap di Sini)
+        </button>
+        <button type="button" class="btn-modal btn-cancel" onclick="exitExamToMenu()" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+          <i class="fa-solid fa-bookmark"></i> Simpan & Keluar ke Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5B. MODAL PEMULIHAN SESI TRYOUT (CRASH / REFRESH / LAPTOP MATI)
+       ===================================================================== -->
+  <div class="modal-overlay" id="sessionRecoveryModal" style="display: none; z-index: 10002;">
+    <div class="modal-card">
+      <div class="modal-icon recovery" style="background: rgba(16, 185, 129, 0.15); color: #10B981; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem;">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+      </div>
+      <h3>Sesi Tryout Ditemukan!</h3>
+      <p>Sistem mendeteksi ada simulasi yang belum selesai (terpotong karena browser tertutup, tidak sengaja refresh, atau laptop mati).</p>
+      
+      <div class="recovery-detail-box">
+        <div class="recov-item">
+          <span class="recov-label">Paket Soal</span>
+          <span class="recov-val" id="recovPkgTitle">-</span>
+        </div>
+        <div class="recov-item">
+          <span class="recov-label">Mode Tryout</span>
+          <span class="recov-val" id="recovPillarMode">-</span>
+        </div>
+        <div class="recov-item">
+          <span class="recov-label">Progres Terjawab</span>
+          <span class="recov-val highlight-green" id="recovProgressText">0 dari 110 Soal</span>
+        </div>
+        <div class="recov-item">
+          <span class="recov-label">Sisa Waktu Tersimpan</span>
+          <span class="recov-val highlight-yellow" id="recovTimeLeftText">00:00:00</span>
+        </div>
+        <div class="recov-item">
+          <span class="recov-label">Terakhir Tersimpan</span>
+          <span class="recov-val" id="recovSavedTimeText">Baru saja</span>
+        </div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button type="button" class="btn-modal btn-cancel" onclick="promptDiscardSession()">
+          <i class="fa-solid fa-trash-can"></i> Hapus Sesi
+        </button>
+        <button type="button" class="btn-modal btn-confirm-success" onclick="resumeActiveExamSession()">
+          <i class="fa-solid fa-play"></i> Lanjutkan Ujian →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5C. MODAL KONFIRMASI HAPUS SESI LAMA (SAFETY DOUBLE-CHECK)
+       ===================================================================== -->
+  <div class="modal-overlay" id="confirmDiscardModal" style="display: none; z-index: 10005;">
+    <div class="modal-card">
+      <div class="modal-icon warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3>Hapus Sesi Tryout Ini?</h3>
+      <p>Semua progres dan jawaban yang telah Anda pilih pada sesi ini akan <b>dihapus permanen</b> dan tidak dapat dikembalikan.</p>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-modal btn-cancel" onclick="closeDiscardModal()">Batal</button>
+        <button type="button" class="btn-modal btn-confirm-danger" onclick="confirmDiscardSession()">Ya, Hapus Sesi</button>
       </div>
     </div>
   </div>

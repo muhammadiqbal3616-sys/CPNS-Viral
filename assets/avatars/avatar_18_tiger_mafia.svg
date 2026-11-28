@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bgGrad18" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </radialGradient>
+  </defs>
+  <!-- Circle BG -->
+  <circle cx="200" cy="200" r="185" fill="url(#bgGrad18)" stroke="#F59E0B" stroke-width="4"/>
+  <!-- Tiger Ears -->
+  <circle cx="120" cy="140" r="35" fill="#F97316"/>
+  <circle cx="120" cy="140" r="20" fill="#FEF08A"/>
+  <circle cx="280" cy="140" r="35" fill="#F97316"/>
+  <circle cx="280" cy="140" r="20" fill="#FEF08A"/>
+  <!-- Suit Body -->
+  <path d="M 110 350 L 140 260 L 260 260 L 290 350 Z" fill="#0F172A"/>
+  <!-- White Shirt & Red Bowtie -->
+  <polygon points="175,260 225,260 200,310" fill="#F8FAFC"/>
+  <!-- Red Bowtie -->
+  <polygon points="180,265 195,275 180,285" fill="#DC2626"/>
+  <polygon points="220,265 205,275 220,285" fill="#DC2626"/>
+  <circle cx="200" cy="275" r="5" fill="#B91C1C"/>
+  <!-- Tiger Head -->
+  <circle cx="200" cy="195" r="78" fill="#FB923C"/>
+  <!-- White Muzzle -->
+  <ellipse cx="200" cy="225" rx="38" ry="24" fill="#FFFFFF"/>
+  <polygon points="190,210 210,210 200,222" fill="#78350F"/>
+  <path d="M 190 225 Q 200 232 210 225" stroke="#78350F" stroke-width="3" fill="none"/>
+  <!-- Whiskers -->
+  <line x1="140" y1="220" x2="110" y2="215" stroke="#78350F" stroke-width="2.5"/>
+  <line x1="140" y1="228" x2="110" y2="232" stroke="#78350F" stroke-width="2.5"/>
+  <line x1="260" y1="220" x2="290" y2="215" stroke="#78350F" stroke-width="2.5"/>
+  <line x1="260" y1="228" x2="290" y2="232" stroke="#78350F" stroke-width="2.5"/>
+  <!-- Tiger Stripes -->
+  <polygon points="195,120 205,120 200,140" fill="#1E293B"/>
+  <polygon points="170,128 178,128 175,145" fill="#1E293B"/>
+  <polygon points="230,128 222,128 225,145" fill="#1E293B"/>
+  <polygon points="125,185 145,188 125,192" fill="#1E293B"/>
+  <polygon points="275,185 255,188 275,192" fill="#1E293B"/>
+  <!-- Mafia Cool Sunglasses -->
+  <rect x="145" y="172" width="48" height="28" rx="8" fill="#020617"/>
+  <rect x="207" y="172" width="48" height="28" rx="8" fill="#020617"/>
+  <rect x="190" y="178" width="20" height="6" fill="#020617"/>
+  <line x1="150" y1="178" x2="185" y2="192" stroke="#64748B" stroke-width="3" opacity="0.6"/>
+  <line x1="212" y1="178" x2="247" y2="192" stroke="#64748B" stroke-width="3" opacity="0.6"/>
+</svg>

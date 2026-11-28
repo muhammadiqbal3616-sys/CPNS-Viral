@@ -19,6 +19,17 @@ const SQUAD_MEMBERS = [
 
 const DEFAULT_PASSWORD = 'lulus';
 
+// Helper ambil kata sandi akun (kustom atau bawaan)
+function getUserPassword(username) {
+  try {
+    const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+    if (creds && creds[username.toLowerCase()]) {
+      return creds[username.toLowerCase()];
+    }
+  } catch (e) {}
+  return DEFAULT_PASSWORD;
+}
+
 // Helper ambil semua anggota squad (termasuk yang ditambahkan Admin)
 function getSquadMembers() {
   let list = [...SQUAD_MEMBERS];
@@ -128,8 +139,24 @@ async function handleLogin(event) {
   // 2. Validasi Akun Internal Anggota Squad (Default + Custom Admin)
   const allMembers = getSquadMembers();
   const member = allMembers.find(m => m.username.toLowerCase() === enteredUsername);
+  let expectedPassword = getUserPassword(enteredUsername);
 
-  if (!member || enteredPassword !== DEFAULT_PASSWORD) {
+  // Jika password berbeda di lokal, sinkronkan pengecekan ke Supabase jika baru saja diubah oleh Admin
+  if (enteredPassword !== expectedPassword && typeof fetchProfileFromSupabase === 'function') {
+    try {
+      const remote = await fetchProfileFromSupabase(enteredUsername);
+      if (remote && remote.password) {
+        expectedPassword = remote.password;
+        try {
+          const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+          creds[enteredUsername.toLowerCase()] = remote.password;
+          localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  if (!member || enteredPassword !== expectedPassword) {
     showAlert('Username atau password salah. Pastikan kamu anggota resmi VIRAL CPNS SQUAD atau Admin.');
     passwordInput.value = '';
     passwordInput.focus();

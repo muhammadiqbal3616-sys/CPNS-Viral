@@ -277,6 +277,53 @@ body {
   box-shadow: 0 6px 18px rgba(255, 122, 69, 0.45);
 }
 
+.btn-header-exit {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: var(--radius-full);
+  padding: 0.45rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s;
+}
+
+.btn-header-exit:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #FFF;
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.autosave-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-full);
+  color: #34D399;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+}
+
+.autosave-indicator.saving {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #FBBF24;
+}
+
+.autosave-indicator i {
+  font-size: 0.85rem;
+}
+
 /* ==========================================================================
    EXAM LAYOUT (DUAL PANE)
    ========================================================================== */
@@ -1292,6 +1339,170 @@ body {
   background: var(--peach-400);
 }
 
+.btn-confirm-success {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-confirm-success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+}
+
+.recovery-detail-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.recov-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.recov-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.recov-val {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.recov-val.highlight-green {
+  color: #059669;
+}
+
+.recov-val.highlight-yellow {
+  color: #D97706;
+}
+
+/* ==========================================================================
+   ACTIVE SESSION BANNER (RESUME TRYOUT DI HALAMAN PILIH PAKET)
+   ========================================================================== */
+
+.active-session-banner {
+  background: linear-gradient(135deg, #1E293B, #0F172A);
+  color: white;
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: popIn 0.35s ease;
+}
+
+.active-session-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.active-session-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.active-session-text h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+
+.active-session-meta {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.active-session-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.active-session-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-resume-session {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-resume-session:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+}
+
+.btn-discard-session-mini {
+  background: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-discard-session-mini:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+@media (max-width: 768px) {
+  .active-session-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .active-session-actions {
+    justify-content: flex-end;
+  }
+}
+
 /* ==========================================================================
    MINI SCRATCHPAD POPUP (CAKARAN RUMUS CEPAT)
    ========================================================================== */
@@ -1535,6 +1746,29 @@ body.mode-exam-running .btn-header-scratch {
 
 body.mode-exam-running .btn-header-scratch:hover {
   background: #3F3F46 !important;
+}
+
+body.mode-exam-running .btn-header-exit {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+  color: #F87171 !important;
+}
+
+body.mode-exam-running .btn-header-exit:hover {
+  background: rgba(239, 68, 68, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+body.mode-exam-running .autosave-indicator {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #34D399 !important;
+}
+
+body.mode-exam-running .autosave-indicator.saving {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  color: #FBBF24 !important;
 }
 
 body.mode-exam-running .btn-finish-exam {

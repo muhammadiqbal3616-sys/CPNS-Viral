@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bgGrad20" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#C7D2FE"/>
+    </radialGradient>
+  </defs>
+  <!-- Circle BG -->
+  <circle cx="200" cy="200" r="185" fill="url(#bgGrad20)" stroke="#6366F1" stroke-width="4"/>
+  <!-- Detective Trench Coat Body -->
+  <path d="M 120 350 L 145 250 L 255 250 L 280 350 Z" fill="#854D0E"/>
+  <!-- Collar & Tie -->
+  <polygon points="175,250 200,290 185,250" fill="#FEF08A"/>
+  <polygon points="225,250 200,290 215,250" fill="#FEF08A"/>
+  <polygon points="195,250 205,250 203,285 200,295 197,285" fill="#DC2626"/>
+  <!-- Platypus Teal Body & Head -->
+  <rect x="140" y="160" width="120" height="110" rx="40" fill="#0D9488"/>
+  <!-- Platypus Wide Duck Bill -->
+  <ellipse cx="200" cy="235" rx="55" ry="26" fill="#CA8A04"/>
+  <ellipse cx="185" cy="230" rx="3.5" ry="6" fill="#713F12"/>
+  <ellipse cx="215" cy="230" rx="3.5" ry="6" fill="#713F12"/>
+  <!-- Eyes -->
+  <circle cx="165" cy="195" r="14" fill="#042F2E"/>
+  <circle cx="235" cy="195" r="14" fill="#042F2E"/>
+  <circle cx="168" cy="190" r="5" fill="#FFFFFF"/>
+  <circle cx="238" cy="190" r="5" fill="#FFFFFF"/>
+  <!-- Secret Agent Brown Fedora Hat -->
+  <ellipse cx="200" cy="165" rx="95" ry="18" fill="#78350F"/>
+  <path d="M 140 162 C 145 105 160 100 200 100 C 240 100 255 105 260 162 Z" fill="#92400E"/>
+  <!-- Hat Dark Band -->
+  <path d="M 141 155 C 160 152 240 152 259 155 L 260 163 C 240 160 160 160 140 163 Z" fill="#1C1917"/>
+  <!-- Mini Secret Agent Suitcase / Walkie Talkie -->
+  <g transform="translate(265, 230) rotate(10)">
+    <rect x="0" y="15" width="45" height="32" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <rect x="15" y="8" width="15" height="10" rx="3" fill="none" stroke="#CBD5E1" stroke-width="3"/>
+    <line x1="8" y1="2" x2="8" y2="15" stroke="#94A3B8" stroke-width="3"/>
+    <circle cx="35" cy="25" r="3" fill="#22C55E"/>
+  </g>
+</svg>

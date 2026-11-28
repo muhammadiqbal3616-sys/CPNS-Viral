@@ -26,6 +26,8 @@ let isExamSubmitted = false;
 let isReviewMode = false;
 let activeGridFilter = 'ALL';
 let fontSizeLevel = 0;
+const EXAM_SESSION_STORAGE_KEY = 'cpns_active_exam_session';
+let isExamRunning = false;
 
 // 3. Inisialisasi Saat Halaman Dimuat
 document.addEventListener('DOMContentLoaded', () => {
@@ -65,8 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (reviewHistoryId || (reviewPackageId && (isReviewParam === '1' || isReviewParam === 'true'))) {
     loadReviewFromHistory(reviewHistoryId, reviewPackageId);
   } else {
-    // Render Daftar 9 Paket Tryout
+    // Render Daftar Paket Tryout
     renderPackageSelection();
+    // Cek Pemulihan Sesi Ujian Aktif (Crash / Laptop Mati / Refresh)
+    checkActiveExamRecovery();
   }
 });
 
@@ -88,6 +92,9 @@ function switchPackageFilter(tabKey) {
 }
 
 function renderPackageSelection() {
+  // Render Banner Resume jika ada sesi tryout tersimpan
+  renderActiveSessionBanner();
+
   const container = document.getElementById('packagesGrid');
   if (!container) return;
   container.innerHTML = '';
@@ -362,6 +369,11 @@ async function executeStartExam() {
 
   // Mulai Countdown Timer
   startTimer();
+
+  // Aktifkan Status Ujian Berjalan & Auto-Save
+  isExamRunning = true;
+  saveActiveExamSession();
+  pushExamHistoryState();
 }
 
 function updateSidebarCategoryTabs() {
@@ -408,6 +420,11 @@ function startTimer() {
     }
 
     timeRemaining--;
+
+    // Auto-save progres ujian setiap 5 detik ke localStorage
+    if (timeRemaining % 5 === 0) {
+      saveActiveExamSession();
+    }
 
     const h = Math.floor(timeRemaining / 3600);
     const m = Math.floor((timeRemaining % 3600) / 60);
@@ -598,6 +615,9 @@ function loadQuestion(index) {
   renderMathFormulas(document.getElementById('questionBodyContainer'));
 
   updateGridActiveState();
+  if (!isExamSubmitted && !isReviewMode) {
+    saveActiveExamSession();
+  }
 }
 
 // 10. Handler Opsi Jawaban
@@ -612,6 +632,7 @@ function selectChoice(choiceNum) {
 
   loadQuestion(currentIndex);
   updateGridStats();
+  saveActiveExamSession();
 }
 
 // 11. Handler Ragu-ragu
@@ -625,6 +646,7 @@ function toggleDoubt() {
 
   loadQuestion(currentIndex);
   updateGridStats();
+  saveActiveExamSession();
 }
 
 // 12. Navigasi Soal
@@ -886,6 +908,8 @@ function calculateTimeAnalytics(qTimes, qList) {
 function submitExamNow() {
   closeFinishModal();
   isExamSubmitted = true;
+  isExamRunning = false;
+  clearActiveExamSession();
   clearInterval(timerInterval);
   recordCurrentQuestionTime();
   questionStartTime = null;
@@ -1161,6 +1185,12 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
       totalQuestions: questions.length,
       totalAnswered: Object.keys(userAnswers).length
     });
+  }
+
+  // Serang Raid Boss Mingguan Grup dari Hasil Tryout
+  if (typeof attackGroupBoss === 'function' && activeUser) {
+    const bossDmg = Math.round((total || 0) / 4);
+    attackGroupBoss(null, activeUser.username, activeUser.displayName, bossDmg, `Simulasi CAT (${titleWithPillar})`);
   }
 }
 
@@ -1471,4 +1501,351 @@ function fallbackMathParser(container) {
     }
   });
 }
+
+// =========================================================================
+// 21. ENGINE AUTO-SAVE REAL-TIME & PEMULIHAN SESI (ANTI CRASH / LAPTOP MATI)
+// =========================================================================
+
+function saveActiveExamSession() {
+  if (!currentPackage || isExamSubmitted || isReviewMode || questions.length === 0) return;
+
+  // Akumulasikan waktu soal aktif saat ini
+  let currentElapsed = 0;
+  if (questionStartTime) {
+    currentElapsed = Math.max(0, Math.round((Date.now() - questionStartTime) / 1000));
+  }
+  const updatedQuestionTimes = { ...questionTimes };
+  if (currentElapsed > 0) {
+    updatedQuestionTimes[currentIndex] = (updatedQuestionTimes[currentIndex] || 0) + currentElapsed;
+  }
+
+  const sessionData = {
+    packageId: currentPackage.id,
+    packageTitle: currentPackage.title,
+    packageFile: currentPackage.file,
+    selectedPillarMode: selectedPillarMode,
+    currentExamTotalSeconds: currentExamTotalSeconds,
+    timeRemaining: timeRemaining,
+    currentIndex: currentIndex,
+    userAnswers: userAnswers,
+    doubtStatus: doubtStatus,
+    questionTimes: updatedQuestionTimes,
+    questions: questions,
+    lastSavedTimestamp: Date.now()
+  };
+
+  try {
+    localStorage.setItem(EXAM_SESSION_STORAGE_KEY, JSON.stringify(sessionData));
+    flashAutosaveIndicator();
+  } catch (e) {
+    console.warn('Gagal menyimpan sesi tryout ke localStorage:', e);
+  }
+}
+
+function clearActiveExamSession() {
+  try {
+    localStorage.removeItem(EXAM_SESSION_STORAGE_KEY);
+    renderActiveSessionBanner();
+  } catch (e) {}
+}
+
+let autosaveTimeout = null;
+function flashAutosaveIndicator() {
+  const pill = document.getElementById('autosaveIndicator');
+  const label = document.getElementById('autosaveLabel');
+  if (!pill) return;
+
+  pill.classList.add('saving');
+  if (label) label.innerText = 'Menyimpan...';
+
+  clearTimeout(autosaveTimeout);
+  autosaveTimeout = setTimeout(() => {
+    pill.classList.remove('saving');
+    if (label) label.innerText = 'Tersimpan';
+  }, 600);
+}
+
+// Cek dan tampilkan modal pemulihan sesi jika ada data pengerjaan yang belum selesai
+function checkActiveExamRecovery() {
+  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!raw) return;
+
+  try {
+    const session = JSON.parse(raw);
+    if (!session || !session.questions || session.questions.length === 0) {
+      clearActiveExamSession();
+      return;
+    }
+
+    const pkgTitleEl = document.getElementById('recovPkgTitle');
+    const modeEl = document.getElementById('recovPillarMode');
+    const progEl = document.getElementById('recovProgressText');
+    const timeEl = document.getElementById('recovTimeLeftText');
+    const savedEl = document.getElementById('recovSavedTimeText');
+
+    if (pkgTitleEl) pkgTitleEl.innerText = session.packageTitle || 'Simulasi SKD';
+    if (modeEl) {
+      modeEl.innerText = session.selectedPillarMode === 'FULL'
+        ? 'Simulasi Standar (110 Soal)'
+        : `Drill Fokus ${session.selectedPillarMode}`;
+    }
+
+    const answeredCount = Object.keys(session.userAnswers || {}).length;
+    if (progEl) progEl.innerText = `${answeredCount} dari ${session.questions.length} Soal Terjawab`;
+
+    const tRem = session.timeRemaining || 0;
+    const h = Math.floor(tRem / 3600);
+    const m = Math.floor((tRem % 3600) / 60);
+    const s = tRem % 60;
+    if (timeEl) {
+      timeEl.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    if (savedEl && session.lastSavedTimestamp) {
+      const diffSecs = Math.floor((Date.now() - session.lastSavedTimestamp) / 1000);
+      if (diffSecs < 60) {
+        savedEl.innerText = 'Baru saja';
+      } else if (diffSecs < 3600) {
+        savedEl.innerText = `${Math.floor(diffSecs / 60)} menit yang lalu`;
+      } else {
+        const d = new Date(session.lastSavedTimestamp);
+        savedEl.innerText = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} WIB`;
+      }
+    }
+
+    const modal = document.getElementById('sessionRecoveryModal');
+    if (modal) modal.style.display = 'flex';
+  } catch (err) {
+    console.warn('Gagal membaca sesi tryout tersimpan:', err);
+    clearActiveExamSession();
+  }
+}
+
+function closeRecoveryModal() {
+  const modal = document.getElementById('sessionRecoveryModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function resumeActiveExamSession() {
+  const rawSession = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!rawSession) {
+    closeRecoveryModal();
+    return;
+  }
+
+  try {
+    const session = JSON.parse(rawSession);
+
+    currentPackage = {
+      id: session.packageId,
+      title: session.packageTitle,
+      file: session.packageFile
+    };
+    selectedPillarMode = session.selectedPillarMode || 'FULL';
+    questions = session.questions || [];
+    currentExamTotalSeconds = session.currentExamTotalSeconds || (100 * 60);
+
+    currentIndex = session.currentIndex || 0;
+    userAnswers = session.userAnswers || {};
+    doubtStatus = session.doubtStatus || {};
+    questionTimes = session.questionTimes || {};
+    questionStartTime = Date.now();
+    isExamSubmitted = false;
+    isReviewMode = false;
+    isExamRunning = true;
+
+    timeRemaining = session.timeRemaining || currentExamTotalSeconds;
+
+    closeRecoveryModal();
+
+    // Masuk ke mode fullscreen ujian
+    document.getElementById('simulasiBody').className = 'mode-exam-running';
+
+    const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL • ${Math.round(currentExamTotalSeconds / 60)}M)`;
+    document.getElementById('activeExamTitle').innerText = `${currentPackage.title}${pillarTag}`;
+
+    const subTitleEl = document.getElementById('activeExamSubtitle');
+    if (subTitleEl) {
+      subTitleEl.innerText = selectedPillarMode === 'FULL'
+        ? 'Standar PermenPAN-RB • 110 Butir • 100 Menit (Sesi Dipulihkan)'
+        : `Drill Fokus ${selectedPillarMode} • ${questions.length} Butir • ${Math.round(currentExamTotalSeconds / 60)} Menit (Sesi Dipulihkan)`;
+    }
+
+    const totalDisplay = document.getElementById('currentQuestionTotal');
+    if (totalDisplay) totalDisplay.innerText = `/ ${questions.length}`;
+
+    updateSidebarCategoryTabs();
+    renderNumbersGrid();
+    loadQuestion(currentIndex);
+    startTimer();
+    pushExamHistoryState();
+
+    saveActiveExamSession();
+  } catch (err) {
+    console.error('Gagal memulihkan sesi ujian:', err);
+    alert('Maaf, file sesi tryout rusak. Sesi akan direset.');
+    clearActiveExamSession();
+    closeRecoveryModal();
+    renderPackageSelection();
+  }
+}
+
+function promptDiscardSession() {
+  const modal = document.getElementById('confirmDiscardModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeDiscardModal() {
+  const modal = document.getElementById('confirmDiscardModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function confirmDiscardSession() {
+  clearActiveExamSession();
+  closeDiscardModal();
+  closeRecoveryModal();
+  renderPackageSelection();
+}
+
+function renderActiveSessionBanner() {
+  const container = document.getElementById('activeSessionBannerContainer');
+  if (!container) return;
+
+  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!raw) {
+    container.innerHTML = '';
+    return;
+  }
+
+  try {
+    const session = JSON.parse(raw);
+    if (!session || !session.questions || session.questions.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const answeredCount = Object.keys(session.userAnswers || {}).length;
+    const tRem = session.timeRemaining || 0;
+    const m = Math.floor(tRem / 60);
+    const s = tRem % 60;
+
+    container.innerHTML = `
+      <div class="active-session-banner">
+        <div class="active-session-info">
+          <div class="active-session-icon">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div class="active-session-text">
+            <h4>Simulasi Sedang Berjalan: ${session.packageTitle}</h4>
+            <div class="active-session-meta">
+              <span><i class="fa-solid fa-circle-check" style="color: #34D399;"></i> Terjawab: <b>${answeredCount}/${session.questions.length}</b></span>
+              <span><i class="fa-solid fa-stopwatch" style="color: #FBBF24;"></i> Sisa Waktu: <b>${m}m ${s}s</b></span>
+              <span><i class="fa-solid fa-shield-halved" style="color: #60A5FA;"></i> Progres Tersimpan Aman</span>
+            </div>
+          </div>
+        </div>
+        <div class="active-session-actions">
+          <button type="button" class="btn-resume-session" onclick="resumeActiveExamSession()">
+            <i class="fa-solid fa-play"></i> Lanjutkan Ujian →
+          </button>
+          <button type="button" class="btn-discard-session-mini" onclick="promptDiscardSession()" title="Hapus sesi ini">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    container.innerHTML = '';
+  }
+}
+
+// =========================================================================
+// 22. PROTEKSI TOMBOL BACK, MISS-KLIK & UNLOAD BROWSER
+// =========================================================================
+
+function pushExamHistoryState() {
+  try {
+    window.history.pushState({ cpnsExamRunning: true }, '', window.location.href);
+  } catch (e) {}
+}
+
+function promptExitExam() {
+  if (isExamSubmitted || isReviewMode) {
+    backToPackageSelection();
+    return;
+  }
+
+  saveActiveExamSession();
+
+  const countAnswered = Object.keys(userAnswers).length;
+  const countDoubt = Object.values(doubtStatus).filter(Boolean).length;
+
+  const elAns = document.getElementById('exitAnsCount');
+  const elDoubt = document.getElementById('exitDoubtCount');
+  const elTime = document.getElementById('exitTimeLeft');
+
+  if (elAns) elAns.innerText = countAnswered;
+  if (elDoubt) elDoubt.innerText = countDoubt;
+  if (elTime) {
+    const m = Math.floor(timeRemaining / 60);
+    const s = timeRemaining % 60;
+    elTime.innerText = `${m}m ${s}s`;
+  }
+
+  document.getElementById('confirmExitModal').style.display = 'flex';
+}
+
+function closeExitModal() {
+  document.getElementById('confirmExitModal').style.display = 'none';
+}
+
+function exitExamToMenu() {
+  saveActiveExamSession();
+  closeExitModal();
+  clearInterval(timerInterval);
+  isExamRunning = false;
+  document.getElementById('simulasiBody').className = 'mode-select-pkg';
+  renderPackageSelection();
+}
+
+// Tangkap tombol Back di Browser atau Gesture Swipe Back di Mobile
+window.addEventListener('popstate', (e) => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+
+  if (isRunning) {
+    // Segera dorong kembali state history agar pengguna tetap di halaman ini
+    try {
+      window.history.pushState({ cpnsExamRunning: true }, '', window.location.href);
+    } catch (err) {}
+
+    // Buka modal konfirmasi keluar dengan opsi simpan
+    promptExitExam();
+  }
+});
+
+// Peringatan saat browser di-refresh atau tab ditutup
+window.addEventListener('beforeunload', (e) => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+
+  if (isRunning) {
+    saveActiveExamSession();
+    e.preventDefault();
+    e.returnValue = 'Simulasi tryout sedang berlangsung! Seluruh progres Anda otomatis tersimpan.';
+    return e.returnValue;
+  }
+});
+
+// Cadangan simpan saat tab berganti / disembunyikan
+window.addEventListener('pagehide', () => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+  if (isRunning) {
+    saveActiveExamSession();
+  }
+});
 

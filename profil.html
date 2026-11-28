@@ -55,16 +55,22 @@
       <span class="dock-label">Latihan Soal</span>
     </a>
 
-    <!-- 4. Profil & Statistik (ACTIVE) -->
+    <!-- 4. Quiz Interaktif (Multiplayer) -->
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+
+    <!-- 5. Grup Belajar & Komunitas -->
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+
+    <!-- 6. Profil & Statistik (ACTIVE) -->
     <a href="profil.html" class="dock-item active" title="Profil & Statistik RPG">
       <i class="fa-solid fa-chart-pie"></i>
       <span class="dock-label">Profil & Stats</span>
-    </a>
-
-    <!-- 5. Canvas Cakaran -->
-    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
-      <i class="fa-solid fa-pen-nib"></i>
-      <span class="dock-label">Canvas HVS</span>
     </a>
   </nav>
 
@@ -88,10 +94,6 @@
           <i class="fa-solid fa-clock-rotate-left"></i>
           <span>Riwayat TO</span>
         </a>
-        <button type="button" class="btn-pill-action" onclick="resetAllStatsToZero()" title="Reset Semua Data ke 0" style="color: #DC2626; border-color: rgba(239, 68, 68, 0.35);">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span>Reset ke 0</span>
-        </button>
         <button type="button" class="btn-pill-action" onclick="handleLogout()" title="Keluar / Ganti Akun">
           <i class="fa-solid fa-right-from-bracket" style="color: var(--peach-500);"></i>
           <span>Logout</span>
@@ -106,14 +108,26 @@
     <!-- 1. HERO RPG CHARACTER STATUS CARD -->
     <section class="hero-profile-card" id="heroProfileCard">
       <div class="profile-avatar-container">
-        <div class="avatar-ring">
+        <div class="avatar-ring" onclick="openAvatarModal()" title="Klik untuk mengganti avatar hewan karakter">
+          <img id="heroAvatarImg" class="avatar-img-view" src="assets/avatars/avatar_01_pig_soldier.jpg" alt="Avatar" style="display: none;">
           <div class="avatar-core" id="heroAvatarCore">I</div>
+          <button type="button" class="btn-avatar-badge-edit" title="Ganti Avatar (20 Pilihan)">
+            <i class="fa-solid fa-camera"></i>
+          </button>
         </div>
         <div class="level-badge-float" id="heroLevelBadge">Lv. 3</div>
       </div>
 
       <div class="profile-info-col">
-        <h2 id="heroDisplayName">Iqbal</h2>
+        <div class="profile-header-meta">
+          <h2 id="heroDisplayName">Iqbal</h2>
+          <div class="equipped-title-pill" id="heroEquippedTitle" onclick="openTitleModal()" title="Klik untuk mengganti gelar yang disematkan">
+            <i class="fa-solid fa-crown" style="color: #F59E0B;"></i>
+            <span id="heroTitleText">Kandidat NIP</span>
+            <i class="fa-solid fa-pen-to-square" style="font-size: 0.72rem; opacity: 0.65; margin-left: 4px;"></i>
+          </div>
+        </div>
+
         <div class="profile-title-tag" id="heroRoleTag">
           Tier 2: Calon Terlatih ⚔️
         </div>
@@ -130,14 +144,60 @@
       </div>
 
       <div class="profile-actions-col">
-        <button type="button" class="btn-reset-squad" onclick="resetAllStatsToZero()">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span>Reset Data ke 0</span>
+        <button type="button" class="btn-action-hero settings" onclick="openSettingsModal()" title="Ubah Nama, Username & Kata Sandi">
+          <i class="fa-solid fa-gear"></i>
+          <span>Pengaturan Akun</span>
         </button>
-        <button type="button" class="btn-switch-squad" onclick="handleLogout()" title="Keluar untuk login ke akun lain">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Logout (Ganti Akun)</span>
+        <button type="button" class="btn-action-hero avatar" onclick="openAvatarModal()" title="Pilih 20 Karakter Avatar Hewan Lucu">
+          <i class="fa-solid fa-masks-theater"></i>
+          <span>Pilih Avatar (20)</span>
         </button>
+        <button type="button" class="btn-action-hero title" onclick="openTitleModal()" title="Koleksi & Sematkan Gelar Prestasi">
+          <i class="fa-solid fa-award"></i>
+          <span>Sematkan Gelar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1.5 MULTI-SOURCE ACTIVITY FILTER BAR -->
+    <section class="stats-filter-container">
+      <div class="stats-filter-bar">
+        <div class="filter-bar-header">
+          <i class="fa-solid fa-filter" style="color: #0D9488;"></i>
+          <span>Filter Sumber Data:</span>
+        </div>
+        <div class="filter-pills-list">
+          <button class="filter-pill active" id="pill_ALL" onclick="setStatsFilter('ALL')">
+            <span class="pill-icon">🌐</span>
+            <span class="pill-name">Semua Sumber</span>
+            <span class="pill-count" id="count_ALL">0</span>
+          </button>
+          <button class="filter-pill" id="pill_TO_ALL" onclick="setStatsFilter('TO_ALL')">
+            <span class="pill-icon">⏱️</span>
+            <span class="pill-name">Semua TO</span>
+            <span class="pill-count" id="count_TO_ALL">0</span>
+          </button>
+          <button class="filter-pill" id="pill_TO_VERIFIED" onclick="setStatsFilter('TO_VERIFIED')">
+            <span class="pill-icon">🛡️</span>
+            <span class="pill-name">TO Verified</span>
+            <span class="pill-count" id="count_TO_VERIFIED">0</span>
+          </button>
+          <button class="filter-pill" id="pill_TO_UNVERIFIED" onclick="setStatsFilter('TO_UNVERIFIED')">
+            <span class="pill-icon">🧪</span>
+            <span class="pill-name">TO Unverified</span>
+            <span class="pill-count" id="count_TO_UNVERIFIED">0</span>
+          </button>
+          <button class="filter-pill" id="pill_LATIHAN" onclick="setStatsFilter('LATIHAN')">
+            <span class="pill-icon">🎯</span>
+            <span class="pill-name">Soal Latihan</span>
+            <span class="pill-count" id="count_LATIHAN">0</span>
+          </button>
+          <button class="filter-pill" id="pill_QUIZ" onclick="setStatsFilter('QUIZ')">
+            <span class="pill-icon">⚔️</span>
+            <span class="pill-name">Quiz Arena</span>
+            <span class="pill-count" id="count_QUIZ">0</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -338,12 +398,170 @@
       </div>
     </section>
 
+    <!-- =====================================================================
+         MODAL 1: PENGATURAN AKUN (UBAH NAMA, USERNAME & PASSWORD)
+         ===================================================================== -->
+    <div class="modal-backdrop-custom" id="modalSettings" style="display: none;">
+      <div class="modal-card-custom">
+        <div class="modal-card-header">
+          <div class="modal-title-group">
+            <div class="modal-icon-badge settings">
+              <i class="fa-solid fa-gear"></i>
+            </div>
+            <div>
+              <h3>Pengaturan Akun & Keamanan</h3>
+              <p>Kelola nama tampilan, username login, dan kata sandi akunmu.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-modal-close" onclick="closeSettingsModal()" title="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="formAccountSettings" onsubmit="handleSaveAccountSettings(event)">
+          <div class="modal-card-body">
+            <!-- Alert message -->
+            <div class="settings-alert" id="settingsAlert" style="display: none;"></div>
+
+            <div class="form-group-custom">
+              <label for="inputDisplayName"><i class="fa-regular fa-user"></i> Nama Tampilan (Display Name)</label>
+              <input type="text" id="inputDisplayName" class="input-custom" placeholder="Nama panggilanmu di leaderboard" required maxlength="30">
+              <span class="field-hint">Nama ini akan muncul di sertifikat tryout, leaderboard squad, dan duel kuis.</span>
+            </div>
+
+            <div class="form-group-custom">
+              <label for="inputUsername"><i class="fa-solid fa-at"></i> Username Akun Login</label>
+              <input type="text" id="inputUsername" class="input-custom" placeholder="contoh: iqbal_asn" required maxlength="25" pattern="[a-zA-Z0-9_]+" title="Hanya huruf, angka, dan underscore">
+              <span class="field-hint">Digunakan saat form login. Seluruh data & riwayat belajar akan otomatis dimigrasi secara aman.</span>
+            </div>
+
+            <div class="divider-form">
+              <span>GANTI KATA SANDI (OPSIONAL)</span>
+            </div>
+
+            <div class="form-group-custom">
+              <label for="inputOldPassword"><i class="fa-solid fa-lock"></i> Kata Sandi Saat Ini</label>
+              <div class="input-password-wrapper">
+                <input type="password" id="inputOldPassword" class="input-custom" placeholder="Password lama (bawaan: lulus)">
+                <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('inputOldPassword', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="field-hint">Wajib diisi jika kamu ingin mengganti password baru atau mengubah username.</span>
+            </div>
+
+            <div class="form-row-custom">
+              <div class="form-group-custom">
+                <label for="inputNewPassword"><i class="fa-solid fa-key"></i> Kata Sandi Baru</label>
+                <div class="input-password-wrapper">
+                  <input type="password" id="inputNewPassword" class="input-custom" placeholder="Minimal 4 karakter">
+                  <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('inputNewPassword', this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="inputConfirmPassword"><i class="fa-solid fa-shield-check"></i> Konfirmasi Sandi Baru</label>
+                <div class="input-password-wrapper">
+                  <input type="password" id="inputConfirmPassword" class="input-custom" placeholder="Ulangi sandi baru">
+                  <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('inputConfirmPassword', this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-card-footer">
+            <button type="button" class="btn-modal-cancel" onclick="closeSettingsModal()">Batal</button>
+            <button type="submit" class="btn-modal-save" id="btnSaveSettings">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: PILIH AVATAR HEWAN KARAKTER (20 KOLEKSI)
+         ===================================================================== -->
+    <div class="modal-backdrop-custom" id="modalAvatarPicker" style="display: none;">
+      <div class="modal-card-custom modal-card-lg">
+        <div class="modal-card-header">
+          <div class="modal-title-group">
+            <div class="modal-icon-badge avatar">
+              <i class="fa-solid fa-masks-theater"></i>
+            </div>
+            <div>
+              <h3>Koleksi Avatar Hewan Karakter (20 Pilihan)</h3>
+              <p>Pilih avatar unik & lucu favoritmu untuk mempercantik profil RPG pejuang!</p>
+            </div>
+          </div>
+          <button type="button" class="btn-modal-close" onclick="closeAvatarModal()" title="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-card-body">
+          <div class="avatar-selection-grid" id="avatarGridList">
+            <!-- Diisi otomatis oleh Javascript dari AVATAR_CATALOG -->
+          </div>
+        </div>
+
+        <div class="modal-card-footer">
+          <div class="avatar-selected-preview" id="avatarSelectedInfo">
+            <span>Pilih salah satu karakter hewan di atas</span>
+          </div>
+          <div class="avatar-footer-actions">
+            <button type="button" class="btn-modal-cancel" onclick="closeAvatarModal()">Batal</button>
+            <button type="button" class="btn-modal-save" id="btnConfirmAvatar" onclick="handleConfirmAvatarSelection()" disabled>
+              <i class="fa-solid fa-check"></i> Pasang Sebagai Avatar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: KOLEKSI & SEMATKAN GELAR (EQUIPPABLE TITLES)
+         ===================================================================== -->
+    <div class="modal-backdrop-custom" id="modalTitlePicker" style="display: none;">
+      <div class="modal-card-custom">
+        <div class="modal-card-header">
+          <div class="modal-title-group">
+            <div class="modal-icon-badge title">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <h3>Koleksi Gelar Pemain (*Equippable Titles*)</h3>
+              <p>Sematkan 1 gelar aktif untuk dipamerkan di profil, duel kuis, dan leaderboard!</p>
+            </div>
+          </div>
+          <button type="button" class="btn-modal-close" onclick="closeTitleModal()" title="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-card-body">
+          <div class="title-cards-list" id="titleCardsContainer">
+            <!-- Diisi otomatis oleh Javascript -->
+          </div>
+        </div>
+
+        <div class="modal-card-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeTitleModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_client.js"></script>
   <script src="packages_catalog.js"></script>
+  <script src="avatars_catalog.js"></script>
   <script src="profil.js"></script>
 </body>
 </html>
