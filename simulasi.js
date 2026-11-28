@@ -70,7 +70,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// 4. Render Layar Pilih Paket (9 Paket Resmi)
+// 4. Render Layar Pilih Paket (Group By: Verified vs Unverified)
+let currentPackageFilter = 'ALL';
+
+function switchPackageFilter(tabKey) {
+  currentPackageFilter = tabKey;
+  
+  const tabAll = document.getElementById('pkgTabAll');
+  const tabVer = document.getElementById('pkgTabVerified');
+  const tabUnver = document.getElementById('pkgTabUnverified');
+
+  if (tabAll) tabAll.classList.toggle('active', tabKey === 'ALL');
+  if (tabVer) tabVer.classList.toggle('active', tabKey === 'VERIFIED');
+  if (tabUnver) tabUnver.classList.toggle('active', tabKey === 'UNVERIFIED');
+
+  renderPackageSelection();
+}
+
 function renderPackageSelection() {
   const container = document.getElementById('packagesGrid');
   if (!container) return;
@@ -81,6 +97,18 @@ function renderPackageSelection() {
     return;
   }
 
+  // Pisahkan paket Verified dan Unverified
+  const verifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified !== false);
+  const unverifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified === false);
+
+  // Update Badge Counts di Tab Filter
+  const elAll = document.getElementById('pkgCountAll');
+  const elVer = document.getElementById('pkgCountVerified');
+  const elUnver = document.getElementById('pkgCountUnverified');
+  if (elAll) elAll.innerText = TRYOUT_PACKAGES.length;
+  if (elVer) elVer.innerText = verifiedList.length;
+  if (elUnver) elUnver.innerText = unverifiedList.length;
+
   // Ambil data riwayat pengerjaan user aktif
   const recordsKey = activeUser ? `cpns_tryout_records_${activeUser.username}` : 'cpns_tryout_records';
   let userRecords = {};
@@ -89,9 +117,10 @@ function renderPackageSelection() {
     if (rawRec) userRecords = JSON.parse(rawRec);
   } catch (e) {}
 
-  TRYOUT_PACKAGES.forEach((pkg, idx) => {
+  // Helper render kartu paket
+  const renderCard = (pkg, idx, isVerified) => {
     const card = document.createElement('div');
-    card.className = 'package-card';
+    card.className = `package-card ${isVerified ? 'verified-card' : 'unverified-card'}`;
 
     const record = userRecords[pkg.id];
     let recordBadge = '<span>Status: <b>Belum Dikerjakan</b></span>';
@@ -100,16 +129,29 @@ function renderPackageSelection() {
       recordBadge = `<span>Skor: <b>${record.totalScore}</b> (${passTag})</span>`;
     }
 
+    const typeBadge = isVerified 
+      ? `<span class="pkg-verified-badge"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>`
+      : `<span class="pkg-unverified-badge"><i class="fa-solid fa-flask-vial"></i> Unverified / Draft</span>`;
+
+    const descText = isVerified
+      ? 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.'
+      : 'Paket pengayaan soal baru hasil generate AI / input Admin yang sedang ditinjau.';
+
+    const numberTag = isVerified ? `PAKET 0${idx + 1}` : `DRAFT 0${idx + 1}`;
+
     card.innerHTML = `
       <div>
         <div class="package-card-header">
-          <div class="package-icon">
-            <i class="fa-solid fa-file-signature"></i>
+          <div class="package-icon" style="${isVerified ? '' : 'background: rgba(245, 158, 11, 0.15); color: #D97706;'}">
+            <i class="fa-solid ${isVerified ? 'fa-file-signature' : 'fa-flask'}"></i>
           </div>
-          <span class="package-number-badge">PAKET 0${idx + 1}</span>
+          <div style="display: flex; gap: 0.4rem; align-items: center;">
+            ${typeBadge}
+            <span class="package-number-badge">${numberTag}</span>
+          </div>
         </div>
         <h3>${pkg.title}</h3>
-        <p>Simulasi lengkap SKD 110 butir soal standar CAT BKN PermenPAN-RB terbaru.</p>
+        <p>${descText}</p>
         
         <div class="package-specs">
           <span class="pkg-spec-tag"><i class="fa-solid fa-list-check"></i> ${pkg.totalSoal} Butir</span>
@@ -123,14 +165,74 @@ function renderPackageSelection() {
         </div>
       </div>
 
-      <button type="button" class="btn-start-pkg" onclick="openStartModal('${pkg.id}')">
+      <button type="button" class="btn-start-pkg" style="${isVerified ? '' : 'background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);'}" onclick="openStartModal('${pkg.id}')">
         <span>Mulai Tryout</span>
         <i class="fa-solid fa-arrow-right"></i>
       </button>
     `;
+    return card;
+  };
 
-    container.appendChild(card);
-  });
+  // Logika Render berdasarkan Tab Aktif
+  if (currentPackageFilter === 'ALL') {
+    // 1. Group Header Verified
+    if (verifiedList.length > 0) {
+      const gVer = document.createElement('div');
+      gVer.className = 'pkg-group-header verified';
+      gVer.innerHTML = `
+        <span class="pkg-group-title">
+          <i class="fa-solid fa-shield-halved"></i> Paket Resmi Terverifikasi (BKN Scrapped)
+        </span>
+        <span class="pkg-group-badge-count" style="color: #065F46;">${verifiedList.length} Paket Siap Ujian</span>
+      `;
+      container.appendChild(gVer);
+      verifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, true)));
+    }
+
+    // 2. Group Header Unverified
+    if (unverifiedList.length > 0) {
+      const gUnver = document.createElement('div');
+      gUnver.className = 'pkg-group-header unverified';
+      gUnver.innerHTML = `
+        <span class="pkg-group-title">
+          <i class="fa-solid fa-flask-vial"></i> Paket Pengayaan & Latihan (Unverified / AI Draft)
+        </span>
+        <span class="pkg-group-badge-count" style="color: #92400E;">${unverifiedList.length} Paket Draft</span>
+      `;
+      container.appendChild(gUnver);
+      unverifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, false)));
+    }
+  } else if (currentPackageFilter === 'VERIFIED') {
+    const gVer = document.createElement('div');
+    gVer.className = 'pkg-group-header verified';
+    gVer.innerHTML = `
+      <span class="pkg-group-title"><i class="fa-solid fa-shield-halved"></i> Paket Resmi Terverifikasi BKN</span>
+      <span class="pkg-group-badge-count" style="color: #065F46;">${verifiedList.length} Paket</span>
+    `;
+    container.appendChild(gVer);
+    verifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, true)));
+  } else if (currentPackageFilter === 'UNVERIFIED') {
+    const gUnver = document.createElement('div');
+    gUnver.className = 'pkg-group-header unverified';
+    gUnver.innerHTML = `
+      <span class="pkg-group-title"><i class="fa-solid fa-flask-vial"></i> Paket Latihan Unverified (Draft)</span>
+      <span class="pkg-group-badge-count" style="color: #92400E;">${unverifiedList.length} Paket</span>
+    `;
+    container.appendChild(gUnver);
+    if (unverifiedList.length === 0) {
+      const emptyNote = document.createElement('div');
+      emptyNote.style.gridColumn = '1 / -1';
+      emptyNote.style.padding = '2rem';
+      emptyNote.style.textAlign = 'center';
+      emptyNote.style.background = '#FFFBEB';
+      emptyNote.style.borderRadius = '12px';
+      emptyNote.style.color = '#92400E';
+      emptyNote.innerHTML = '<i class="fa-solid fa-circle-info" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i><p>Belum ada paket soal unverified. Paket baru yang di-generate via Q-Gen atau Admin akan otomatis tampil di sini.</p>';
+      container.appendChild(emptyNote);
+    } else {
+      unverifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, false)));
+    }
+  }
 }
 
 // 5. Modal Konfirmasi Mulai Tryout
