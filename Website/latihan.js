@@ -10,16 +10,17 @@ let currentMode = 'CEPAT'; // 'CEPAT', 'NORMAL', 'SURVIVAL'
 // Subtopics Metadata per Pilar
 const SUBTOPICS_BY_PILAR = {
   DASAR: [
+    { id: 'pecahan_dasar', name: '🍰 Operasi Pecahan Murni', desc: 'Murni Hitungan Pecahan Biasa, Campuran, KPK Penyebut, dan Bentuk Desimal (30 Soal)' },
     { id: 'penjumlahan', name: '➕ Penjumlahan Bersusun', desc: 'Operasi Penjumlahan Bersusun ke Bawah & Teknik Menyimpan (Carrying)' },
     { id: 'pengurangan', name: '➖ Pengurangan Bersusun', desc: 'Operasi Pengurangan Bersusun ke Bawah & Teknik Meminjam (Borrowing)' },
     { id: 'perkalian', name: '✖️ Perkalian Bersusun', desc: 'Operasi Perkalian Bersusun ke Bawah per Digit & Pergeseran Puluhan' },
     { id: 'pembagian', name: '➗ Pembagian Bersusun (Porogapit)', desc: 'Pembagian Bersusun ke Bawah (Bagi, Kali, Kurang, Turunkan Angka)' },
-    { id: 'pecahan_dasar', name: '🍰 Pecahan Dasar', desc: 'Operasi Pecahan Biasa & Campuran, KPK Penyebut, Sederhana FPB' },
     { id: 'ALL', name: '🎲 Semua Operasi Dasar (Campuran)', desc: 'Kombinasi acak latihan operasi dasar matematika' }
   ],
   TIU: [
+    { id: 'operasi_pecahan', name: '🍰 Operasi Pecahan Murni', desc: 'Murni Operasi Hitung Pecahan Biasa, Campuran, Desimal & Persen (Tanpa Soal Cerita / Tabel)' },
     { id: 'silogisme_kuantor', name: '⚖️ Silogisme & Hukum Kuantor', desc: 'Hukum Kuantor Universal & Eksistensial, Penarikan Kesimpulan, Modus Ponens/Tollens' },
-    { id: 'hitung_aljabar', name: '🔢 Berhitung Cepat & Aljabar', desc: 'Operasi Pecahan, Aljabar, Persamaan Linier & Kuadrat, Eksponen' },
+    { id: 'hitung_aljabar', name: '🔢 Aljabar & Perbandingan', desc: 'Operasi Aljabar, Persamaan Linier & Kuadrat, Eksponen, Perbandingan Kuantitatif' },
     { id: 'soal_cerita', name: '📊 Soal Cerita & Aritmetika Sosial', desc: 'Kecepatan-Jarak-Waktu, Perbandingan Senilai & Berbalik Nilai, Laba/Rugi' },
     { id: 'analitis', name: '🧩 Penalaran Analitis & Urutan Posisi', desc: 'Urutan Posisi Duduk, Jadwal, Peringkat & Perbandingan Kuantitatif' },
     { id: 'analogi_kata', name: '🔗 Analogi Kata', desc: 'Hubungan Hubungan Makna Antarkata & Pasangan Logis' },

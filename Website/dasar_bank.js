@@ -1080,11 +1080,335 @@ const DASAR_DRILL_QUESTIONS = [
     ],
     "kunci": 1,
     "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Operasi Hitung Kurung & Perkalian Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li><strong>Kerjakan operasi di dalam kurung terlebih dahulu:</strong>\n            <br /><span class=\"math-tex\">\\frac{3}{4} + \\frac{1}{2} = \\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4}</span>\n          </li>\n          <li><strong>Kalikan dengan <span class=\"math-tex\">\\frac{2}{3}</span>:</strong>\n            <br /><span class=\"math-tex\">\\frac{2}{3} \\times \\frac{5}{4} = \\frac{2 \\times 5}{3 \\times 4} = \\frac{10}{12}</span>\n          </li>\n          <li><strong>Sederhanakan bagi 2:</strong>\n            <br /><span class=\"math-tex\">\\frac{10 \\div 2}{12 \\div 2} = \\frac{5}{6}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: A (<span class=\"math-tex\">\\frac{5}{6}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900061,
+    "no": 61,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari operasi penjumlahan pecahan murni berikut?<br /><span class=\"math-tex\">\\frac{5}{12} + \\frac{7}{18} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{27}{36}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{29}{36}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{31}{36}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{12}{30}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{25}{36}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Langkah Operasi Penjumlahan Pecahan Murni:</div>\n        <ol class=\"bersusun-steps\">\n          <li><strong>Cari KPK dari 12 dan 18:</strong>\n            <br />- 12 = 2² × 3\n            <br />- 18 = 2 × 3²\n            <br />- KPK = 2² × 3² = 4 × 9 = <strong>36</strong>.\n          </li>\n          <li><strong>Samakan penyebut ke 36:</strong>\n            <br /><span class=\"math-tex\">\\frac{5 \\times 3}{12 \\times 3} = \\frac{15}{36}</span>\n            <br /><span class=\"math-tex\">\\frac{7 \\times 2}{18 \\times 2} = \\frac{14}{36}</span>\n          </li>\n          <li><strong>Jumlahkan pembilang:</strong>\n            <br /><span class=\"math-tex\">\\frac{15 + 14}{36} = \\frac{29}{36}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{29}{36}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900062,
+    "no": 62,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari operasi pengurangan pecahan murni berikut:<br /><span class=\"math-tex\">\\frac{7}{10} - \\frac{4}{15} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{11}{30}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{13}{30}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{17}{30}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{5}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{1}{10}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Langkah Operasi Pengurangan Pecahan Murni:</div>\n        <ol class=\"bersusun-steps\">\n          <li><strong>KPK dari 10 dan 15:</strong> KPK = <strong>30</strong>.</li>\n          <li><span class=\"math-tex\">\\frac{7 \\times 3}{10 \\times 3} = \\frac{21}{30}</span></li>\n          <li><span class=\"math-tex\">\\frac{4 \\times 2}{15 \\times 2} = \\frac{8}{30}</span></li>\n          <li><span class=\"math-tex\">\\frac{21 - 8}{30} = \\frac{13}{30}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{13}{30}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900063,
+    "no": 63,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari perkalian pecahan murni berikut?<br /><span class=\"math-tex\">\\frac{9}{14} \\times \\frac{21}{27} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{1}{3}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{2}{3}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{7}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{5}{9}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Langkah Perkalian Sistem Coret FPB:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Coret 9 dan 27 sama-sama dibagi 9: 9 jadi <strong>1</strong>, 27 jadi <strong>3</strong>.</li>\n          <li>Coret 21 dan 14 sama-sama dibagi 7: 21 jadi <strong>3</strong>, 14 jadi <strong>2</strong>.</li>\n          <li>Coret angka 3 di pembilang dengan 3 di penyebut (keduanya jadi 1).</li>\n          <li>Tersisa: <span class=\"math-tex\">\\frac{1 \\times 1}{2 \\times 1} = \\frac{1}{2}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{1}{2}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900064,
+    "no": 64,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari pembagian pecahan murni berikut:<br /><span class=\"math-tex\">\\frac{8}{15} \\div \\frac{12}{25} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">1\\frac{1}{9}</span></p>",
+      "<p><span class=\"math-tex\">1\\frac{2}{9}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{8}{9}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{5}{6}</span></p>",
+      "<p><span class=\"math-tex\">1\\frac{1}{6}</span></p>"
+    ],
+    "kunci": 1,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Langkah Pembagian Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah pembagian ke perkalian dibalik:\n            <br /><span class=\"math-tex\">\\frac{8}{15} \\times \\frac{25}{12}</span>\n          </li>\n          <li>Sederhanakan silang:\n            <br />- 8 dan 12 dibagi 4 → 8 jadi 2, 12 jadi 3.\n            <br />- 25 dan 15 dibagi 5 → 25 jadi 5, 15 jadi 3.\n          </li>\n          <li>Hasil kali: <span class=\"math-tex\">\\frac{2 \\times 5}{3 \\times 3} = \\frac{10}{9} = 1\\frac{1}{9}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: A (<span class=\"math-tex\">1\\frac{1}{9}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900065,
+    "no": 65,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari penjumlahan pecahan campuran berikut?<br /><span class=\"math-tex\">2\\frac{2}{5} + 3\\frac{1}{3} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">5\\frac{7}{15}</span></p>",
+      "<p><span class=\"math-tex\">5\\frac{11}{15}</span></p>",
+      "<p><span class=\"math-tex\">6\\frac{1}{15}</span></p>",
+      "<p><span class=\"math-tex\">5\\frac{8}{15}</span></p>",
+      "<p><span class=\"math-tex\">6\\frac{2}{15}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Penjumlahan Pecahan Campuran:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Jumlahkan bagian bulat: 2 + 3 = <strong>5</strong>.</li>\n          <li>Jumlahkan pecahan: <span class=\"math-tex\">\\frac{2}{5} + \\frac{1}{3} = \\frac{6 + 5}{15} = \\frac{11}{15}</span>.</li>\n          <li>Gabungkan: <span class=\"math-tex\">5\\frac{11}{15}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">5\\frac{11}{15}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900066,
+    "no": 66,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari pengurangan pecahan campuran berikut:<br /><span class=\"math-tex\">4\\frac{1}{2} - 1\\frac{3}{4} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">2\\frac{1}{4}</span></p>",
+      "<p><span class=\"math-tex\">2\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">2\\frac{3}{4}</span></p>",
+      "<p><span class=\"math-tex\">3\\frac{1}{4}</span></p>",
+      "<p><span class=\"math-tex\">2\\frac{2}{3}</span></p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Pengurangan Pecahan Campuran:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah ke pecahan biasa:\n            <br /><span class=\"math-tex\">4\\frac{1}{2} = \\frac{9}{2} = \\frac{18}{4}</span>\n            <br /><span class=\"math-tex\">1\\frac{3}{4} = \\frac{7}{4}</span>\n          </li>\n          <li>Kurangkan: <span class=\"math-tex\">\\frac{18 - 7}{4} = \\frac{11}{4} = 2\\frac{3}{4}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (<span class=\"math-tex\">2\\frac{3}{4}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900067,
+    "no": 67,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari perkalian pecahan campuran berikut?<br /><span class=\"math-tex\">1\\frac{2}{3} \\times 2\\frac{1}{4} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">3\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">3\\frac{3}{4}</span></p>",
+      "<p><span class=\"math-tex\">4</span></p>",
+      "<p><span class=\"math-tex\">4\\frac{1}{4}</span></p>",
+      "<p><span class=\"math-tex\">3\\frac{1}{4}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Perkalian Pecahan Campuran:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah ke pecahan biasa:\n            <br /><span class=\"math-tex\">1\\frac{2}{3} = \\frac{5}{3}</span>\n            <br /><span class=\"math-tex\">2\\frac{1}{4} = \\frac{9}{4}</span>\n          </li>\n          <li>Kalikan: <span class=\"math-tex\">\\frac{5}{3} \\times \\frac{9}{4}</span></li>\n          <li>Coret 9 dan 3 (9 dibagi 3 = 3):\n            <br /><span class=\"math-tex\">\\frac{5 \\times 3}{1 \\times 4} = \\frac{15}{4} = 3\\frac{3}{4}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">3\\frac{3}{4}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900068,
+    "no": 68,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari:<br /><span class=\"math-tex\">3\\frac{1}{2} \\div 1\\frac{1}{6} = ...</span></p>",
+    "pilihan": [
+      "<p>2,5</p>",
+      "<p>3</p>",
+      "<p>3,5</p>",
+      "<p>4</p>",
+      "<p>2</p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Pembagian Pecahan Campuran:</div>\n        <ol class=\"bersusun-steps\">\n          <li><span class=\"math-tex\">3\\frac{1}{2} = \\frac{7}{2}</span></li>\n          <li><span class=\"math-tex\">1\\frac{1}{6} = \\frac{7}{6}</span></li>\n          <li><span class=\"math-tex\">\\frac{7}{2} \\div \\frac{7}{6} = \\frac{7}{2} \\times \\frac{6}{7}</span></li>\n          <li>Coret 7 dengan 7 (jadi 1), dan 6 dibagi 2 = 3.\n            <br /><span class=\"math-tex\">\\frac{1 \\times 3}{1 \\times 1} = 3</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (3)</strong></p>\n    "
+  },
+  {
+    "id": 900069,
+    "no": 69,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari operasi campuran pecahan berikut?<br /><span class=\"math-tex\">\\frac{3}{4} \\times \\frac{8}{9} + \\frac{1}{6} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{2}{3}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{4}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{5}{6}</span></p>",
+      "<p><span class=\"math-tex\">1</span></p>",
+      "<p><span class=\"math-tex\">\\frac{7}{12}</span></p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Operasi Campuran Perkalian & Penjumlahan Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Kerjakan perkalian terlebih dahulu:\n            <br /><span class=\"math-tex\">\\frac{3}{4} \\times \\frac{8}{9}</span>\n            <br />Coret 3 dengan 9 (jadi 3), 8 dengan 4 (jadi 2): <span class=\"math-tex\">\\frac{2}{3}</span>.\n          </li>\n          <li>Lanjutkan penjumlahan:\n            <br /><span class=\"math-tex\">\\frac{2}{3} + \\frac{1}{6} = \\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (<span class=\"math-tex\">\\frac{5}{6}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900070,
+    "no": 70,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari:<br /><span class=\"math-tex\">\\frac{5}{6} \\div \\frac{2}{3} - \\frac{3}{4} = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{1}{4}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{4}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{2}{3}</span></p>",
+      "<p><span class=\"math-tex\">1</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Operasi Pembagian & Pengurangan Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Kerjakan pembagian terlebih dahulu:\n            <br /><span class=\"math-tex\">\\frac{5}{6} \\times \\frac{3}{2} = \\frac{5 \\times 1}{2 \\times 2} = \\frac{5}{4}</span>.\n          </li>\n          <li>Kurangkan:\n            <br /><span class=\"math-tex\">\\frac{5}{4} - \\frac{3}{4} = \\frac{2}{4} = \\frac{1}{2}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{1}{2}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900071,
+    "no": 71,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari penjumlahan desimal dan pecahan berikut?<br /><span class=\"math-tex\">0,625 + \\frac{3}{8} = ...</span></p>",
+    "pilihan": [
+      "<p>0,75</p>",
+      "<p>0,875</p>",
+      "<p>1</p>",
+      "<p>1,25</p>",
+      "<p>0,95</p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Penjumlahan Pecahan & Desimal:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ingat bentuk pecahan istimewa CPNS: <span class=\"math-tex\">0,625 = \\frac{5}{8}</span>.</li>\n          <li>Maka: <span class=\"math-tex\">\\frac{5}{8} + \\frac{3}{8} = \\frac{8}{8} = 1</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (1)</strong></p>\n    "
+  },
+  {
+    "id": 900072,
+    "no": 72,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari:<br /><span class=\"math-tex\">1,75 - \\frac{2}{5} = ...</span></p>",
+    "pilihan": [
+      "<p>1,25</p>",
+      "<p>1,35</p>",
+      "<p>1,45</p>",
+      "<p>1,15</p>",
+      "<p>1,50</p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Pengurangan Desimal & Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah <span class=\"math-tex\">\\frac{2}{5}</span> ke desimal: <span class=\"math-tex\">\\frac{2 \\times 2}{5 \\times 2} = \\frac{4}{10} = 0,40</span>.</li>\n          <li>Hitung pengurangan: 1,75 - 0,40 = <strong>1,35</strong>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (1,35)</strong></p>\n    "
+  },
+  {
+    "id": 900073,
+    "no": 73,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari perkalian berikut?<br /><span class=\"math-tex\">\\frac{3}{5} \\times 0,85 = ...</span></p>",
+    "pilihan": [
+      "<p>0,45</p>",
+      "<p>0,51</p>",
+      "<p>0,55</p>",
+      "<p>0,61</p>",
+      "<p>0,48</p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Perkalian Pecahan Biasa dengan Desimal:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah 0,85 menjadi <span class=\"math-tex\">\\frac{85}{100} = \\frac{17}{20}</span>.</li>\n          <li>Kalikan: <span class=\"math-tex\">\\frac{3}{5} \\times \\frac{17}{20} = \\frac{51}{100} = 0,51</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (0,51)</strong></p>\n    "
+  },
+  {
+    "id": 900074,
+    "no": 74,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari:<br /><span class=\"math-tex\">0,72 \\div \\frac{9}{25} = ...</span></p>",
+    "pilihan": [
+      "<p>1,5</p>",
+      "<p>1,8</p>",
+      "<p>2</p>",
+      "<p>2,2</p>",
+      "<p>2,5</p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Pembagian Desimal dengan Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Ubah 0,72 menjadi pecahan: <span class=\"math-tex\">\\frac{72}{100}</span>.</li>\n          <li>Ubah pembagian ke perkalian dibalik:\n            <br /><span class=\"math-tex\">\\frac{72}{100} \\times \\frac{25}{9}</span>\n          </li>\n          <li>Sederhanakan silang:\n            <br />- 72 ÷ 9 = 8\n            <br />- 25 ÷ 100 = 1 / 4\n          </li>\n          <li>Hasil: <span class=\"math-tex\">8 \\times \\frac{1}{4} = 2</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (2)</strong></p>\n    "
+  },
+  {
+    "id": 900075,
+    "no": 75,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Bentuk persen dari pecahan <span class=\"math-tex\">\\frac{7}{20}</span> adalah ...</p>",
+    "pilihan": [
+      "<p>30%</p>",
+      "<p>32%</p>",
+      "<p>35%</p>",
+      "<p>38%</p>",
+      "<p>40%</p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Mengubah Pecahan ke Persen:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Kalikan dengan 100%:\n            <br /><span class=\"math-tex\">\\frac{7}{20} \\times 100\\% = 7 \\times 5\\% = 35\\%</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (35%)</strong></p>\n    "
+  },
+  {
+    "id": 900076,
+    "no": 76,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Bentuk pecahan biasa paling sederhana dari <strong>62,5%</strong> adalah ...</p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{5}{8}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{5}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{7}{8}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{5}{6}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Mengubah Persen ke Pecahan Biasa:</div>\n        <ol class=\"bersusun-steps\">\n          <li><span class=\"math-tex\">62,5\\% = \\frac{62,5}{100} = \\frac{625}{1000}</span>.</li>\n          <li>Bagi pembilang dan penyebut dengan FPB 125:\n            <br />- 625 ÷ 125 = 5\n            <br />- 1000 ÷ 125 = 8\n          </li>\n          <li>Hasil sederhana: <span class=\"math-tex\">\\frac{5}{8}</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{5}{8}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900077,
+    "no": 77,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Berapakah hasil dari:<br /><span class=\"math-tex\">\\left(\\frac{2}{3} + \\frac{1}{6}\\right) \\times \\left(\\frac{4}{5} - \\frac{1}{5}\\right) = ...</span></p>",
+    "pilihan": [
+      "<p><span class=\"math-tex\">\\frac{1}{3}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{1}{2}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{2}{5}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{5}</span></p>",
+      "<p><span class=\"math-tex\">\\frac{3}{4}</span></p>"
+    ],
+    "kunci": 2,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Operasi Dua Kurung Pecahan:</div>\n        <ol class=\"bersusun-steps\">\n          <li>Kurung 1: <span class=\"math-tex\">\\frac{2}{3} + \\frac{1}{6} = \\frac{4 + 1}{6} = \\frac{5}{6}</span>.</li>\n          <li>Kurung 2: <span class=\"math-tex\">\\frac{4}{5} - \\frac{1}{5} = \\frac{3}{5}</span>.</li>\n          <li>Kalikan kedua hasil:\n            <br /><span class=\"math-tex\">\\frac{5}{6} \\times \\frac{3}{5}</span>\n            <br />Coret 5 dengan 5 (jadi 1), dan 3 dengan 6 (jadi 1/2).\n            <br />Hasil: <span class=\"math-tex\">\\frac{1}{2}</span>.\n          </li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: B (<span class=\"math-tex\">\\frac{1}{2}</span>)</strong></p>\n    "
+  },
+  {
+    "id": 900078,
+    "no": 78,
+    "kategori": "DASAR",
+    "namaKategori": "Matematika Dasar",
+    "subKategori": "pecahan_dasar",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "<p>Hitunglah hasil dari penjumlahan 3 pecahan berikut:<br /><span class=\"math-tex\">\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = ...</span></p>",
+    "pilihan": [
+      "<p>0,75</p>",
+      "<p>0,85</p>",
+      "<p>1</p>",
+      "<p>1,25</p>",
+      "<p>1,50</p>"
+    ],
+    "kunci": 3,
+    "pembahasan": "\n      <div class=\"langkah-bersusun\">\n        <div class=\"bersusun-title\">🍰 Penjumlahan Tiga Pecahan Biasa:</div>\n        <ol class=\"bersusun-steps\">\n          <li>KPK dari 2, 3, dan 6 adalah <strong>6</strong>.</li>\n          <li><span class=\"math-tex\">\\frac{1 \\times 3}{6} + \\frac{1 \\times 2}{6} + \\frac{1 \\times 1}{6} = \\frac{3 + 2 + 1}{6} = \\frac{6}{6} = 1</span>.</li>\n        </ol>\n      </div>\n      <p><strong>Jawaban: C (1)</strong></p>\n    "
   }
 ];
 
 // Merge otomatis ke ALL_DRILL_QUESTIONS jika ada
 if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS)) {
   ALL_DRILL_QUESTIONS.push(...DASAR_DRILL_QUESTIONS);
-  console.log('✅ [Bank Soal] 60 Butir Soal Matematika Dasar Berhasil Dimuat!');
+  console.log('✅ [Bank Soal] ' + DASAR_DRILL_QUESTIONS.length + ' Butir Soal Matematika Dasar Berhasil Dimuat!');
 }
