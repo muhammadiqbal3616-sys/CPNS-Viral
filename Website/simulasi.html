@@ -143,6 +143,19 @@
       </div>
     </section>
 
+    <!-- Filter Tabs Kategori Paket: Semua | Terverifikasi (Resmi) | Unverified (Draft) -->
+    <div class="package-filter-bar">
+      <button type="button" class="pkg-filter-tab active" onclick="switchPackageFilter('ALL')" id="pkgTabAll">
+        <i class="fa-solid fa-layer-group"></i> <span>Semua Paket (<b id="pkgCountAll">10</b>)</span>
+      </button>
+      <button type="button" class="pkg-filter-tab" onclick="switchPackageFilter('VERIFIED')" id="pkgTabVerified">
+        <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <span>Paket Terverifikasi (<b id="pkgCountVerified">9</b>)</span>
+      </button>
+      <button type="button" class="pkg-filter-tab" onclick="switchPackageFilter('UNVERIFIED')" id="pkgTabUnverified">
+        <i class="fa-solid fa-flask-vial" style="color: #F59E0B;"></i> <span>Unverified / Draft (<b id="pkgCountUnverified">1</b>)</span>
+      </button>
+    </div>
+
     <!-- Grid Daftar Paket -->
     <div class="packages-grid" id="packagesGrid">
       <!-- Di-render dinamis oleh JavaScript berdasarkan packages_catalog.js -->
