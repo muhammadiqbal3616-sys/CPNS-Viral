@@ -18,6 +18,22 @@ const SQUAD_MEMBERS = [
 
 const DEFAULT_PASSWORD = 'lulus';
 
+// Helper ambil semua anggota squad (termasuk yang ditambahkan Admin)
+function getSquadMembers() {
+  let list = [...SQUAD_MEMBERS];
+  try {
+    const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+    if (Array.isArray(custom)) {
+      custom.forEach(c => {
+        if (!list.some(m => m.username === c.username)) {
+          list.push(c);
+        }
+      });
+    }
+  } catch (e) {}
+  return list;
+}
+
 // 2. DOM Elements
 const usernameInput = document.getElementById('usernameInput');
 const passwordInput = document.getElementById('passwordInput');
@@ -81,11 +97,39 @@ function handleLogin(event) {
   const enteredUsername = usernameInput.value.trim().toLowerCase();
   const enteredPassword = passwordInput.value.trim();
 
-  // Validasi Akun Internal
-  const member = SQUAD_MEMBERS.find(m => m.username === enteredUsername);
+  // 1. Validasi Akun Super Admin
+  if (enteredUsername === 'admin' && enteredPassword === 'lulus1') {
+    setMascotSpeech(`Selamat datang, <b>Administrator</b>! Membuka Portal Admin 🛡️`, 'happy');
+
+    const adminPayload = {
+      username: 'admin',
+      displayName: 'Administrator CPNS',
+      role: 'Super Admin',
+      color: '#10B981',
+      bg: '#D1FAE5',
+      isAdmin: true,
+      loginAt: new Date().toISOString()
+    };
+
+    localStorage.setItem('cpns_auth_user', JSON.stringify(adminPayload));
+    initUserProfileData('admin', 'Administrator CPNS');
+
+    const submitBtn = document.getElementById('btnSubmit');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>Membuka Portal Admin...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+
+    setTimeout(() => {
+      window.location.href = 'admin.html';
+    }, 600);
+    return;
+  }
+
+  // 2. Validasi Akun Internal Anggota Squad (Default + Custom Admin)
+  const allMembers = getSquadMembers();
+  const member = allMembers.find(m => m.username.toLowerCase() === enteredUsername);
 
   if (!member || enteredPassword !== DEFAULT_PASSWORD) {
-    showAlert('Username atau password salah. Pastikan kamu anggota resmi VIRAL CPNS SQUAD.');
+    showAlert('Username atau password salah. Pastikan kamu anggota resmi VIRAL CPNS SQUAD atau Admin.');
     passwordInput.value = '';
     passwordInput.focus();
     return;

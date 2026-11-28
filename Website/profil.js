@@ -16,6 +16,22 @@ const SQUAD_LIST = [
   { username: 'rendy', displayName: 'Rendy', role: 'Kandidat NIP', color: '#57D9A3', bg: '#E3FCEF' },
 ];
 
+// Helper ambil seluruh squad (default + custom dari admin)
+function getAllSquadList() {
+  let list = [...SQUAD_LIST];
+  try {
+    const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+    if (Array.isArray(custom)) {
+      custom.forEach(c => {
+        if (!list.some(m => m.username === c.username)) {
+          list.push(c);
+        }
+      });
+    }
+  } catch (e) {}
+  return list;
+}
+
 let activeUser = null;
 let userProfile = null;
 
@@ -424,7 +440,7 @@ async function renderSquadLeaderboard() {
 
   // Fallback lokal jika remote kosong
   if (squadProfiles.length === 0) {
-    squadProfiles = SQUAD_LIST.map((mem, idx) => {
+    squadProfiles = getAllSquadList().map((mem, idx) => {
       const key = `cpns_profile_${mem.username}`;
       const saved = localStorage.getItem(key);
       if (saved) {
@@ -490,7 +506,8 @@ function openSwitchProfileModal() {
   const grid = document.getElementById('squadSwitchGrid');
   if (!modal || !grid) return;
 
-  grid.innerHTML = SQUAD_LIST.map(mem => {
+  const squadList = getAllSquadList();
+  grid.innerHTML = squadList.map(mem => {
     const isCurrent = (mem.username === activeUser.username);
     return `
       <button type="button" class="btn-squad-choice ${isCurrent ? 'active' : ''}" onclick="selectSquadProfile('${mem.username}')">
@@ -512,7 +529,7 @@ function closeSwitchProfileModal() {
 }
 
 function selectSquadProfile(username) {
-  const target = SQUAD_LIST.find(m => m.username === username);
+  const target = getAllSquadList().find(m => m.username === username);
   if (!target) return;
 
   const authPayload = {

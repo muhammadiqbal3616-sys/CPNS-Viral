@@ -914,15 +914,51 @@ function repeatCurrentDrill() {
   else startSurvivalMode();
 }
 
-// 14. Helpers & Master Pool (990 Soal)
+// 14. Helpers & Master Pool (990+ Soal + Dasar + Custom Admin)
 function getMasterPool() {
+  let list = [];
   if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
-    return ALL_DRILL_QUESTIONS;
+    list = [...ALL_DRILL_QUESTIONS];
+  } else if (typeof TRYOUT_QUESTIONS !== 'undefined' && Array.isArray(TRYOUT_QUESTIONS)) {
+    list = [...TRYOUT_QUESTIONS];
   }
-  if (typeof TRYOUT_QUESTIONS !== 'undefined' && Array.isArray(TRYOUT_QUESTIONS)) {
-    return TRYOUT_QUESTIONS;
+
+  // Tambahkan butir soal DASAR jika belum tergabung
+  if (typeof DASAR_QUESTIONS !== 'undefined' && typeof DASAR_QUESTIONS === 'object') {
+    Object.keys(DASAR_QUESTIONS).forEach(k => {
+      const arr = DASAR_QUESTIONS[k];
+      if (Array.isArray(arr)) {
+        arr.forEach(q => {
+          if (!list.some(existing => existing.id === q.id)) {
+            list.push(q);
+          }
+        });
+      }
+    });
   }
-  return [];
+
+  // Tambahkan butir soal kustom dari Admin / Q-Gen
+  try {
+    const custom = JSON.parse(localStorage.getItem('cpns_custom_questions') || '[]');
+    if (Array.isArray(custom) && custom.length > 0) {
+      custom.forEach(q => {
+        if (!list.some(existing => existing.id === q.id)) {
+          list.push(q);
+        }
+      });
+    }
+  } catch (e) {}
+
+  // Filter butir soal yang dihapus oleh Admin
+  try {
+    const deleted = JSON.parse(localStorage.getItem('cpns_deleted_question_ids') || '[]');
+    if (Array.isArray(deleted) && deleted.length > 0) {
+      const delSet = new Set(deleted);
+      list = list.filter(q => !delSet.has(q.id));
+    }
+  } catch (e) {}
+
+  return list;
 }
 
 function getSubtopicPool(pilar, subtopicId) {

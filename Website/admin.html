@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrator - VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- KaTeX Math Engine -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script src="katex/katex.min.js"></script>
+
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body id="adminBody">
+
+  <!-- =====================================================================
+       TOPBAR ADMINISTRATOR
+       ===================================================================== -->
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <div class="admin-brand-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="admin-brand-text">
+        <div class="admin-brand-title">VIRAL CPNS SQUAD</div>
+        <div class="admin-brand-subtitle">PORTAL PENGELOLA & ADMINISTRATOR SISTEM</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="admin-profile-pill">
+        <div class="admin-avatar">A</div>
+        <div class="admin-meta">
+          <span class="admin-name" id="adminDisplayName">Administrator</span>
+          <span class="admin-role-badge">Super Admin</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-topbar-link" title="Buka Aplikasi Web Belajar">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>Ke Web Belajar</span>
+      </a>
+
+      <button type="button" class="btn-topbar-logout" onclick="handleAdminLogout()" title="Keluar dari Panel Admin">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN ADMIN CONTAINER
+       ===================================================================== -->
+  <div class="admin-container">
+
+    <!-- HERO / STATS CARDS OVERVIEW -->
+    <section class="admin-stats-grid">
+      <!-- Card 1: Total Akun -->
+      <div class="admin-stat-card">
+        <div class="stat-icon-box icon-users">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Total Akun Squad</span>
+          <h3 class="stat-number" id="statTotalUsers">9 Akun</h3>
+          <span class="stat-desc" id="statUsersDesc">Semua anggota aktif</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Soal Verified -->
+      <div class="admin-stat-card">
+        <div class="stat-icon-box icon-verified">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Soal Verified (Resmi)</span>
+          <h3 class="stat-number" id="statVerifiedQuestions">1.068</h3>
+          <span class="stat-desc">Paket Tryout Scrapped</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Soal Unverified -->
+      <div class="admin-stat-card">
+        <div class="stat-icon-box icon-unverified">
+          <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Soal Unverified (Draft)</span>
+          <h3 class="stat-number" id="statUnverifiedQuestions">0</h3>
+          <span class="stat-desc">Hasil AI Generate / Review</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Total Bank Soal -->
+      <div class="admin-stat-card">
+        <div class="stat-icon-box icon-total">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Total Butir Soal</span>
+          <h3 class="stat-number" id="statTotalQuestions">1.068</h3>
+          <span class="stat-desc">Tersedia di Drill & Simulasi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN TABS NAVIGATION -->
+    <nav class="admin-tabs-nav">
+      <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+        <i class="fa-solid fa-users-gear"></i>
+        <span>Kelola Akun & Reset Data</span>
+      </button>
+      <button type="button" class="admin-tab-btn" id="tabBtnQuestions" onclick="switchAdminTab('questions')">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <span>Bank Soal (Verified & Unverified)</span>
+      </button>
+      <button type="button" class="admin-tab-btn" id="tabBtnAdd" onclick="switchAdminTab('add')">
+        <i class="fa-solid fa-plus-circle"></i>
+        <span>Tambah & Import Soal</span>
+      </button>
+      <button type="button" class="admin-tab-btn" id="tabBtnClean" onclick="switchAdminTab('clean')">
+        <i class="fa-solid fa-broom"></i>
+        <span>Pembersih Data Dummy & Backup</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: KELOLA AKUN & RESET DATA
+         ===================================================================== -->
+    <section class="admin-tab-pane active" id="paneUsers">
+      <div class="pane-header-row">
+        <div>
+          <h2>👥 Manajemen Akun Anggota Squad</h2>
+          <p>Pantau progres, tambahkan anggota baru, atau reset statistik akun tertentu kembali ke 0.</p>
+        </div>
+        <div class="pane-actions-group">
+          <button type="button" class="btn-admin-danger" onclick="confirmResetAllUsers()">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Reset SEMUA Akun ke 0</span>
+          </button>
+          <button type="button" class="btn-admin-primary" onclick="openAddUserModal()">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Tambah Akun Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="admin-table-container">
+        <table class="admin-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>Anggota Squad</th>
+              <th>Username</th>
+              <th>Peran / Role</th>
+              <th>Level & EXP</th>
+              <th>Total Soal</th>
+              <th>Akurasi</th>
+              <th>Tipe Akun</th>
+              <th>Aksi Pengelolaan</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: BANK SOAL (VERIFIED & UNVERIFIED)
+         ===================================================================== -->
+    <section class="admin-tab-pane" id="paneQuestions">
+      <div class="pane-header-row">
+        <div>
+          <h2>📚 Bank Soal: Verified vs Unverified</h2>
+          <p>Tinjau soal resmi hasil scrapping maupun soal baru hasil AI generate (Q-Gen) sebelum disajikan ke pengguna.</p>
+        </div>
+        <div class="pane-actions-group">
+          <button type="button" class="btn-admin-primary" onclick="switchAdminTab('add')">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tambah Butir Soal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <div class="admin-filter-bar">
+        <div class="filter-col">
+          <label><i class="fa-solid fa-shield"></i> Status Soal:</label>
+          <select id="filterQuestionStatus" class="admin-select" onchange="renderQuestionsTable()">
+            <option value="ALL">Semua Status (Verified & Unverified)</option>
+            <option value="VERIFIED">✅ Hanya Verified (Resmi)</option>
+            <option value="UNVERIFIED">⏳ Hanya Unverified (Draft / AI Generate)</option>
+          </select>
+        </div>
+
+        <div class="filter-col">
+          <label><i class="fa-solid fa-layer-group"></i> Pilar Materi:</label>
+          <select id="filterQuestionPilar" class="admin-select" onchange="renderQuestionsTable()">
+            <option value="ALL">Semua Pilar</option>
+            <option value="DASAR">📐 DASAR</option>
+            <option value="TIU">🧠 TIU</option>
+            <option value="TWK">🛡️ TWK</option>
+            <option value="TKP">❤️ TKP</option>
+          </select>
+        </div>
+
+        <div class="filter-col search-col">
+          <label><i class="fa-solid fa-magnifying-glass"></i> Cari Pertanyaan / Kata Kunci:</label>
+          <input type="text" id="filterQuestionSearch" class="admin-input" placeholder="Ketik kata kunci soal..." oninput="renderQuestionsTable()">
+        </div>
+      </div>
+
+      <!-- Question Counter Status -->
+      <div class="questions-status-summary" id="questionsStatusSummary">
+        Memuat data bank soal...
+      </div>
+
+      <!-- Questions Table -->
+      <div class="admin-table-container">
+        <table class="admin-table" id="questionsTable">
+          <thead>
+            <tr>
+              <th style="width: 70px;">ID</th>
+              <th style="width: 140px;">Pilar & Bab</th>
+              <th style="width: 130px;">Status</th>
+              <th>Pratinjau Pertanyaan</th>
+              <th style="width: 100px;">Kunci</th>
+              <th style="width: 160px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="questionsTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="admin-pagination-bar" id="questionsPagination">
+        <button type="button" class="btn-page" id="btnPrevPage" onclick="prevQuestionPage()"><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+        <span class="page-info" id="questionPageInfo">Halaman 1 dari 1</span>
+        <button type="button" class="btn-page" id="btnNextPage" onclick="nextQuestionPage()">Berikutnya <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: TAMBAH & IMPORT SOAL
+         ===================================================================== -->
+    <section class="admin-tab-pane" id="paneAdd">
+      <div class="pane-header-row">
+        <div>
+          <h2>➕ Tambah & Import Butir Soal Baru</h2>
+          <p>Perkaya bank soal dengan memasukkan soal baru secara manual atau impor massal JSON hasil generate AI (Q-Gen).</p>
+        </div>
+      </div>
+
+      <div class="add-modes-layout">
+        <!-- FORM INPUT MANUAL -->
+        <div class="admin-card add-card">
+          <div class="card-header-badge">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Mode 1: Formulir Input Butir Soal Tunggal</span>
+          </div>
+
+          <form id="formAddQuestion" onsubmit="handleManualAddQuestion(event)">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>1. Pilar Materi:</label>
+                <select id="addPilar" class="admin-select" required onchange="onAddPilarChange()">
+                  <option value="DASAR">📐 DASAR (Matematika Dasar & Pecahan)</option>
+                  <option value="TIU" selected>🧠 TIU (Tes Inteligensia Umum)</option>
+                  <option value="TWK">🛡️ TWK (Tes Wawasan Kebangsaan)</option>
+                  <option value="TKP">❤️ TKP (Tes Karakteristik Pribadi)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>2. Status Verifikasi Awal:</label>
+                <select id="addStatus" class="admin-select" required>
+                  <option value="true">✅ Verified (Resmi / Sudah Dicek)</option>
+                  <option value="false" selected>⏳ Unverified (Draft / Butuh Review)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>3. Sub-Kategori / Bab Materi:</label>
+              <input type="text" id="addSubKategoriNama" class="admin-input" placeholder="Contoh: Operasi Pecahan Murni, Silogisme, dll" required>
+            </div>
+
+            <div class="form-group">
+              <label>4. Butir Pertanyaan (Mendukung HTML & KaTeX seperti &lt;span class="math-tex"&gt;\frac{a}{b}&lt;/span&gt;):</label>
+              <textarea id="addPertanyaan" class="admin-textarea" rows="4" placeholder="Ketik butir soal..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>5. Pilihan Ganda A–E:</label>
+              <div class="options-inputs-list">
+                <div class="opt-input-row">
+                  <span class="opt-badge">A</span>
+                  <input type="text" id="addOpt1" class="admin-input" placeholder="Pilihan A..." required>
+                </div>
+                <div class="opt-input-row">
+                  <span class="opt-badge">B</span>
+                  <input type="text" id="addOpt2" class="admin-input" placeholder="Pilihan B..." required>
+                </div>
+                <div class="opt-input-row">
+                  <span class="opt-badge">C</span>
+                  <input type="text" id="addOpt3" class="admin-input" placeholder="Pilihan C..." required>
+                </div>
+                <div class="opt-input-row">
+                  <span class="opt-badge">D</span>
+                  <input type="text" id="addOpt4" class="admin-input" placeholder="Pilihan D..." required>
+                </div>
+                <div class="opt-input-row">
+                  <span class="opt-badge">E</span>
+                  <input type="text" id="addOpt5" class="admin-input" placeholder="Pilihan E..." required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>6. Kunci Jawaban Benar:</label>
+                <select id="addKunci" class="admin-select" required>
+                  <option value="1">Opsi A</option>
+                  <option value="2">Opsi B</option>
+                  <option value="3">Opsi C</option>
+                  <option value="4">Opsi D</option>
+                  <option value="5">Opsi E</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>7. Pembahasan Lengkap & Trik Singkat:</label>
+              <textarea id="addPembahasan" class="admin-textarea" rows="4" placeholder="Tuliskan langkah-langkah penyelesaian atau trik cerdas..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-admin-submit">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Simpan ke Bank Soal</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- BULK IMPORT JSON -->
+        <div class="admin-card add-card">
+          <div class="card-header-badge badge-lavender">
+            <i class="fa-solid fa-file-import"></i>
+            <span>Mode 2: Impor Massal JSON (Q-Gen Integration)</span>
+          </div>
+
+          <p class="import-hint-text">
+            Tempelkan format JSON Array butir soal (misalnya hasil dari generator soal Q-Gen). Soal yang diimpor akan otomatis diberi label <b>Unverified ⏳</b> agar bisa Anda review terlebih dahulu.
+          </p>
+
+          <div class="form-group">
+            <label>Tempel JSON Array Soal:</label>
+            <textarea id="importJsonArea" class="admin-textarea code-font" rows="14" placeholder='[
+  {
+    "kategori": "TIU",
+    "subKategori": "operasi_pecahan",
+    "subKategoriNama": "Operasi Pecahan Murni",
+    "pertanyaan": "Berapakah hasil dari ...",
+    "pilihan": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D", "Pilihan E"],
+    "kunci": 2,
+    "pembahasan": "Langkah pembahasan...",
+    "isVerified": false
+  }
+]'></textarea>
+          </div>
+
+          <div class="import-action-row">
+            <button type="button" class="btn-admin-primary" onclick="handleBulkImport()">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Validasi & Impor Semua Soal</span>
+            </button>
+            <button type="button" class="btn-admin-secondary" onclick="insertExampleJson()">
+              <i class="fa-solid fa-code"></i>
+              <span>Isi Contoh Format JSON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: PEMBERSIH DATA DUMMY & MAINTENANCE
+         ===================================================================== -->
+    <section class="admin-tab-pane" id="paneClean">
+      <div class="pane-header-row">
+        <div>
+          <h2>🧹 Pembersih Data Dummy & Pemeliharaan Sistem</h2>
+          <p>Kelola pembersihan data uji coba, reset global, dan pencadangan (backup) bank soal.</p>
+        </div>
+      </div>
+
+      <div class="maintenance-grid">
+        <!-- 1. Bersihkan Dummy Data -->
+        <div class="maintenance-card">
+          <div class="maint-icon icon-warn">
+            <i class="fa-solid fa-broom"></i>
+          </div>
+          <h3>1. Bersihkan Data Dummy Akun</h3>
+          <p>Me-reset semua data statistik uji coba (Level, EXP, jumlah soal diselesaikan, streak) di semua akun squad kembali ke <b>0 semula</b>, sehingga progres belajar anggota dimulai dari titik nol yang sesungguhnya.</p>
+          <button type="button" class="btn-admin-danger" onclick="confirmResetAllUsers()">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Bersihkan & Reset Semua Akun ke 0</span>
+          </button>
+        </div>
+
+        <!-- 2. Ekspor & Backup Data -->
+        <div class="maintenance-card">
+          <div class="maint-icon icon-info">
+            <i class="fa-solid fa-download"></i>
+          </div>
+          <h3>2. Cadangkan (Backup) Data</h3>
+          <p>Unduh salinan lengkap bank soal kustom, daftar akun anggota, dan riwayat belajar ke dalam berkas JSON untuk disimpan secara aman.</p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn-admin-secondary" onclick="exportBackupData()">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>Download Backup JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Hapus Soal Kustom / Unverified -->
+        <div class="maintenance-card">
+          <div class="maint-icon icon-danger">
+            <i class="fa-solid fa-trash-can"></i>
+          </div>
+          <h3>3. Hapus Semua Soal Unverified</h3>
+          <p>Membersihkan semua draft soal unverified yang belum disetujui. Soal resmi (verified) dari paket scrapping tidak akan terpengaruh.</p>
+          <button type="button" class="btn-admin-danger" onclick="confirmDeleteAllUnverified()">
+            <i class="fa-solid fa-trash"></i>
+            <span>Hapus Semua Draft Unverified</span>
+          </button>
+        </div>
+
+        <!-- 4. Factory Reset LocalStorage -->
+        <div class="maintenance-card">
+          <div class="maint-icon icon-dark">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h3>4. Reset Total Memori Browser (Factory Reset)</h3>
+          <p>Menghapus seluruh cache data lokal aplikasi di browser ini (`localStorage.clear()`). Gunakan hanya jika Anda ingin menginstal ulang status dari awal.</p>
+          <button type="button" class="btn-admin-danger" onclick="confirmFactoryReset()">
+            <i class="fa-solid fa-skull"></i>
+            <span>Reset Total LocalStorage</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: TAMBAH / EDIT AKUN
+       ===================================================================== -->
+  <div class="admin-modal-overlay" id="userModal" style="display: none;">
+    <div class="admin-modal-card">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Tambah Akun Anggota Baru</h3>
+        <button type="button" class="btn-modal-close" onclick="closeUserModal()">&times;</button>
+      </div>
+
+      <form id="formUserModal" onsubmit="handleSaveUser(event)">
+        <input type="hidden" id="modalUserIsEdit" value="false">
+
+        <div class="form-group">
+          <label>Username (Huruf kecil, tanpa spasi):</label>
+          <input type="text" id="modalUsername" class="admin-input" placeholder="contoh: budi" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Tampilan / Panggilan:</label>
+          <input type="text" id="modalDisplayName" class="admin-input" placeholder="contoh: Budi Setiawan" required>
+        </div>
+
+        <div class="form-group">
+          <label>Peran / Role:</label>
+          <input type="text" id="modalRole" class="admin-input" value="Kandidat NIP" required>
+        </div>
+
+        <div class="form-group">
+          <label>Warna Avatar:</label>
+          <div class="color-picker-row">
+            <input type="color" id="modalColor" value="#9B8BE8" class="admin-color-input">
+            <span style="font-size: 0.8rem; color: #666;">Pilih warna identitas profil</span>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-admin-secondary" onclick="closeUserModal()">Batal</button>
+          <button type="submit" class="btn-admin-primary">
+            <i class="fa-solid fa-check"></i>
+            <span>Simpan Akun</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: PRATINJAU & EDIT BUTIR SOAL
+       ===================================================================== -->
+  <div class="admin-modal-overlay" id="questionModal" style="display: none;">
+    <div class="admin-modal-card large">
+      <div class="modal-header">
+        <h3 id="questionModalTitle">Detail Butir Soal</h3>
+        <button type="button" class="btn-modal-close" onclick="closeQuestionModal()">&times;</button>
+      </div>
+
+      <form id="formEditQuestion" onsubmit="handleSaveEditedQuestion(event)">
+        <input type="hidden" id="editQuestionId">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Pilar Materi:</label>
+            <select id="editPilar" class="admin-select" required>
+              <option value="DASAR">📐 DASAR</option>
+              <option value="TIU">🧠 TIU</option>
+              <option value="TWK">🛡️ TWK</option>
+              <option value="TKP">❤️ TKP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status Verifikasi:</label>
+            <select id="editStatus" class="admin-select" required>
+              <option value="true">✅ Verified (Resmi)</option>
+              <option value="false">⏳ Unverified (Draft / Butuh Review)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sub-Kategori / Bab:</label>
+          <input type="text" id="editSubKategoriNama" class="admin-input" required>
+        </div>
+
+        <div class="form-group">
+          <label>Butir Pertanyaan:</label>
+          <textarea id="editPertanyaan" class="admin-textarea" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Pilihan Ganda A–E:</label>
+          <div class="options-inputs-list">
+            <div class="opt-input-row"><span class="opt-badge">A</span><input type="text" id="editOpt1" class="admin-input" required></div>
+            <div class="opt-input-row"><span class="opt-badge">B</span><input type="text" id="editOpt2" class="admin-input" required></div>
+            <div class="opt-input-row"><span class="opt-badge">C</span><input type="text" id="editOpt3" class="admin-input" required></div>
+            <div class="opt-input-row"><span class="opt-badge">D</span><input type="text" id="editOpt4" class="admin-input" required></div>
+            <div class="opt-input-row"><span class="opt-badge">E</span><input type="text" id="editOpt5" class="admin-input" required></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Kunci Jawaban Benar:</label>
+          <select id="editKunci" class="admin-select" required>
+            <option value="1">Opsi A</option>
+            <option value="2">Opsi B</option>
+            <option value="3">Opsi C</option>
+            <option value="4">Opsi D</option>
+            <option value="5">Opsi E</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Pembahasan Lengkap:</label>
+          <textarea id="editPembahasan" class="admin-textarea" rows="4"></textarea>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-admin-secondary" onclick="closeQuestionModal()">Batal</button>
+          <button type="submit" class="btn-admin-primary">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="drill_bank.js"></script>
+  <script src="dasar_bank.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
