@@ -6,8 +6,8 @@
 
 // Ganti nilai di bawah ini dengan URL dan Anon Key dari Dashboard Supabase Anda:
 const SUPABASE_CONFIG = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",      // Masukkan Supabase Project URL Anda
-  anonKey: "YOUR_SUPABASE_ANON_KEY_HERE"           // Masukkan Anon Public Key Anda
+  url: "https://ilthrficrsoxcwvjmniy.supabase.co",
+  anonKey: "sb_publishable_2jjfEsJIzhOZ-uknP2cz8A_va687JSt"
 };
 
 let _supabaseInstance = null;
