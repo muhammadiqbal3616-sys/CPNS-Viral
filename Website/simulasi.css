@@ -1668,7 +1668,16 @@ body.mode-exam-running .grid-num-btn.active-view {
    MATHEMATICAL FRACTIONS & FORMULA RENDERING (KaTeX & Fallback)
    ========================================================================== */
 .katex {
-  font-size: 1.12em !important;
+  font-size: 1.2em !important;
+}
+
+.katex .mfrac .frac-line {
+  border-bottom: 2px solid currentColor !important;
+  min-height: 2px !important;
+}
+
+.katex .mfrac {
+  padding: 0 2px !important;
 }
 
 .katex-display {

@@ -842,7 +842,16 @@ body.state-drill-active #drillSessionView {
    MATHEMATICAL FRACTIONS & FORMULA RENDERING (KaTeX & Fallback)
    ========================================================================== */
 .katex {
-  font-size: 1.12em !important;
+  font-size: 1.2em !important;
+}
+
+.katex .mfrac .frac-line {
+  border-bottom: 2px solid currentColor !important;
+  min-height: 2px !important;
+}
+
+.katex .mfrac {
+  padding: 0 2px !important;
 }
 
 .katex-display {
@@ -855,15 +864,15 @@ body.state-drill-active #drillSessionView {
   flex-direction: column;
   vertical-align: middle;
   text-align: center;
-  font-size: 0.9em;
-  padding: 0 0.2em;
-  line-height: 1.1;
+  font-size: 1em;
+  padding: 0 0.25em;
+  line-height: 1.15;
   font-weight: 700;
 }
 
 .html-fraction .html-num {
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 1px;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
 }
 
 .html-fraction .html-denom {
