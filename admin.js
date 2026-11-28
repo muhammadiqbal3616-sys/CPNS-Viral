@@ -14,6 +14,7 @@ const DEFAULT_SQUAD_MEMBERS = [
   { username: 'ariq', displayName: 'Ariq', role: 'Kandidat NIP', color: '#FF5630', bg: '#FFEBE6' },
   { username: 'sul', displayName: 'Sul', role: 'Kandidat NIP', color: '#0065FF', bg: '#DEEBFF' },
   { username: 'rendy', displayName: 'Rendy', role: 'Kandidat NIP', color: '#57D9A3', bg: '#E3FCEF' },
+  { username: 'fudhol', displayName: 'Fudhol', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
 ];
 
 // State Global Admin
@@ -185,9 +186,7 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        ${isCustom 
-          ? '<span class="badge-status badge-squad-custom"><i class="fa-solid fa-user-tag"></i> Custom</span>' 
-          : '<span class="badge-status badge-squad-default"><i class="fa-solid fa-users"></i> Default Squad</span>'}
+        <span class="badge-status badge-squad-default"><i class="fa-solid fa-users"></i> Anggota Squad</span>
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
