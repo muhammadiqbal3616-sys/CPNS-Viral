@@ -63,6 +63,14 @@ let survivalTimer = SURVIVAL_TIME_PER_Q;
 let survivalInterval = null;
 let survivalStreak = 0;
 
+// Time Attack Mode Config (3m, 5m, 10m)
+let timeAttackDuration = 300; // in seconds: 180 (3m), 300 (5m), 600 (10m)
+let timeAttackPilar = 'ALL';
+let timeAttackSubtopic = 'ALL';
+let timeAttackTimer = 300;
+let timeAttackInterval = null;
+let timeAttackQuestionsAnswered = 0;
+
 // Active Drill Session State
 let sessionQuestions = [];
 let sessionCurrentIndex = 0;
@@ -84,13 +92,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeUser.avatarColor) avatarCircle.style.background = activeUser.avatarColor;
     }
 
-    // Load survival record
+    // Load survival & time attack records
     loadSurvivalRecord();
+    loadTimeAttackRecord();
   }
 
-  // Populate sub-materi selector awal (TIU untuk Latihan, ALL untuk Survival)
+  // Populate sub-materi selector awal (TIU untuk Latihan, ALL untuk Survival & Time Attack)
   populateSubtopicOptions('TIU');
   populateSurvivalSubtopicOptions('ALL');
+  populateTimeAttackSubtopicOptions('ALL');
+  loadTimeAttackRecord();
 });
 
 function loadSurvivalRecord() {
@@ -99,6 +110,15 @@ function loadSurvivalRecord() {
   const best = parseInt(localStorage.getItem(key)) || 0;
   const label = document.getElementById('survivalRecordLabel');
   if (label) label.innerHTML = `Rekor Terbaik: <b>${best} Soal Beruntun</b>`;
+}
+
+function loadTimeAttackRecord() {
+  const username = activeUser ? activeUser.username : 'guest';
+  const key = `cpns_ta_record_${timeAttackDuration}_${username}`;
+  const best = parseInt(localStorage.getItem(key)) || 0;
+  const label = document.getElementById('timeAttackRecordLabel');
+  const durMinutes = Math.round(timeAttackDuration / 60);
+  if (label) label.innerHTML = `Rekor Terbaik (${durMinutes}m): <b>${best} Soal Terjawab</b>`;
 }
 
 // 3. Konfigurasi Mode Normal (Sub-Materi Terarah)
@@ -235,6 +255,90 @@ function updateSurvivalPreview() {
   }
 }
 
+// 4b. Konfigurasi Mode Time Attack (Durasi, Pilar & Sub-Materi)
+function setTimeAttackDuration(seconds, btn) {
+  timeAttackDuration = seconds;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const durMinutes = Math.round(seconds / 60);
+  const durLabel = document.getElementById('taDurationLabel');
+  if (durLabel) durLabel.innerText = `${durMinutes} Menit (${seconds} Detik)`;
+
+  loadTimeAttackRecord();
+  updateTimeAttackPreview();
+}
+
+function setTimeAttackPilar(pilar, btn) {
+  timeAttackPilar = pilar;
+  btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  populateTimeAttackSubtopicOptions(pilar);
+}
+
+function populateTimeAttackSubtopicOptions(pilar) {
+  const select = document.getElementById('timeAttackSubtopicSelect');
+  if (!select) return;
+
+  select.innerHTML = '';
+
+  if (pilar === 'ALL') {
+    const opt = document.createElement('option');
+    opt.value = 'ALL';
+    const total = getMasterPool().length;
+    opt.textContent = `🎲 Semua Pilar & Sub-Materi Campuran (${total} Soal)`;
+    select.appendChild(opt);
+    timeAttackSubtopic = 'ALL';
+  } else {
+    const pilarPool = getSubtopicPool(pilar, 'ALL');
+    const optAll = document.createElement('option');
+    optAll.value = 'ALL';
+    optAll.textContent = `🎲 Semua Sub-Materi ${pilar} Campuran (${pilarPool.length} Soal)`;
+    select.appendChild(optAll);
+
+    const subtopics = SUBTOPICS_BY_PILAR[pilar] || [];
+    subtopics.filter(s => s.id !== 'ALL').forEach(sub => {
+      const pool = getSubtopicPool(pilar, sub.id);
+      const opt = document.createElement('option');
+      opt.value = sub.id;
+      opt.textContent = `${sub.name} (${pool.length} Soal)`;
+      select.appendChild(opt);
+    });
+
+    timeAttackSubtopic = 'ALL';
+  }
+
+  select.value = timeAttackSubtopic;
+  updateTimeAttackPreview();
+}
+
+function onTimeAttackSubtopicChange() {
+  const select = document.getElementById('timeAttackSubtopicSelect');
+  if (!select) return;
+  timeAttackSubtopic = select.value;
+  updateTimeAttackPreview();
+}
+
+function updateTimeAttackPreview() {
+  const previewEl = document.getElementById('timeAttackSelectionPreviewText');
+  if (!previewEl) return;
+
+  const durMinutes = Math.round(timeAttackDuration / 60);
+
+  if (timeAttackPilar === 'ALL') {
+    const total = getMasterPool().length;
+    previewEl.textContent = `${durMinutes} Menit • Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${total} Soal Siap`;
+  } else {
+    const subtopics = SUBTOPICS_BY_PILAR[timeAttackPilar] || [];
+    const current = subtopics.find(s => s.id === timeAttackSubtopic);
+    const subName = (timeAttackSubtopic === 'ALL') 
+      ? `Semua Sub-Materi ${timeAttackPilar} (Campuran)` 
+      : (current ? current.name.replace(/^[^\s]+\s/, '') : timeAttackSubtopic);
+    const pool = (timeAttackSubtopic === 'ALL') ? getSubtopicPool(timeAttackPilar, 'ALL') : getSubtopicPool(timeAttackPilar, timeAttackSubtopic);
+    previewEl.textContent = `${durMinutes} Menit • ${timeAttackPilar} • ${subName} • ${pool.length} Soal Tersedia`;
+  }
+}
+
 // 5. Start Mode Normal (Latihan Sub-Materi)
 function startNormalMode() {
   currentMode = 'NORMAL';
@@ -255,14 +359,115 @@ function startNormalMode() {
   const curSub = subtopics.find(s => s.id === normalSubtopic);
   const subName = curSub ? curSub.name.replace(/^[^\s]+\s/, '') : 'SUB-MATERI';
 
-  document.getElementById('sessionModeBadge').innerText = `LATIHAN SUB-MATERI: ${normalPilar} • ${subName.toUpperCase()}`;
+  const badge = document.getElementById('sessionModeBadge');
+  badge.className = 'drill-mode-badge';
+  badge.style.background = '';
+  badge.style.color = '';
+  badge.innerText = `LATIHAN SUB-MATERI: ${normalPilar} • ${subName.toUpperCase()}`;
+
   document.getElementById('survivalIndicators').style.display = 'none';
+  document.getElementById('timeAttackIndicators').style.display = 'none';
 
   enterDrillView();
   loadDrillQuestion(0);
 }
 
-// 6. Start Survival Mode (Endless Challenge)
+// 6. Start Time Attack Mode (Speed Run: 3m, 5m, 10m)
+function startTimeAttackMode() {
+  currentMode = 'TIME_ATTACK';
+
+  let pool = [];
+  if (timeAttackPilar === 'ALL') {
+    pool = getMasterPool();
+  } else if (timeAttackSubtopic === 'ALL') {
+    pool = getSubtopicPool(timeAttackPilar, 'ALL');
+  } else {
+    pool = getSubtopicPool(timeAttackPilar, timeAttackSubtopic);
+  }
+
+  if (pool.length === 0) {
+    alert('Tidak ada butir soal tersedia untuk filter Time Attack ini.');
+    return;
+  }
+
+  sessionQuestions = shuffleArray(pool); // Endless randomized queue
+  sessionCurrentIndex = 0;
+  sessionCorrectCount = 0;
+  sessionEarnedExp = 0;
+  timeAttackQuestionsAnswered = 0;
+  timeAttackTimer = timeAttackDuration;
+
+  const durMinutes = Math.round(timeAttackDuration / 60);
+  let badgeTitle = `TIME ATTACK ⚡ (${durMinutes} MENIT)`;
+  if (timeAttackPilar === 'ALL') {
+    badgeTitle += ' • CAMPURAN';
+  } else if (timeAttackSubtopic === 'ALL') {
+    badgeTitle += ` • ${timeAttackPilar}`;
+  } else {
+    const subtopics = SUBTOPICS_BY_PILAR[timeAttackPilar] || [];
+    const cur = subtopics.find(s => s.id === timeAttackSubtopic);
+    const sName = cur ? cur.name.replace(/^[^\s]+\s/, '') : timeAttackSubtopic;
+    badgeTitle += ` • ${timeAttackPilar} (${sName.toUpperCase()})`;
+  }
+
+  const badge = document.getElementById('sessionModeBadge');
+  badge.className = 'drill-mode-badge';
+  badge.style.background = 'rgba(0, 180, 216, 0.15)';
+  badge.style.color = '#0077B6';
+  badge.innerText = badgeTitle;
+
+  document.getElementById('survivalIndicators').style.display = 'none';
+  document.getElementById('timeAttackIndicators').style.display = 'flex';
+  updateTimeAttackCounterDisplay();
+  updateTimeAttackTimerDisplay();
+
+  enterDrillView();
+  startTimeAttackGlobalTimer();
+  loadDrillQuestion(0);
+}
+
+function updateTimeAttackCounterDisplay() {
+  const el = document.getElementById('taAnsweredCountDisplay');
+  if (el) el.innerText = `${timeAttackQuestionsAnswered} Soal`;
+}
+
+function updateTimeAttackTimerDisplay() {
+  const el = document.getElementById('timeAttackTimerDisplay');
+  const timerBox = document.getElementById('taTimerBox');
+  if (!el) return;
+
+  const m = Math.floor(timeAttackTimer / 60);
+  const s = timeAttackTimer % 60;
+  el.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+  if (timerBox) {
+    if (timeAttackTimer <= 30 && timeAttackTimer > 0) {
+      timerBox.classList.add('urgent');
+    } else {
+      timerBox.classList.remove('urgent');
+    }
+  }
+}
+
+function startTimeAttackGlobalTimer() {
+  clearInterval(timeAttackInterval);
+  updateTimeAttackTimerDisplay();
+
+  timeAttackInterval = setInterval(() => {
+    timeAttackTimer--;
+    updateTimeAttackTimerDisplay();
+
+    if (timeAttackTimer <= 0) {
+      clearInterval(timeAttackInterval);
+      setTimeout(() => {
+        alert('⏰ WAKTU HABIS! Sesi Time Attack kamu telah selesai.');
+        finishDrillSession();
+      }, 150);
+    }
+  }, 1000);
+}
+
+// 7. Start Survival Mode (Endless Challenge)
 function startSurvivalMode() {
   currentMode = 'SURVIVAL';
 
@@ -297,8 +502,14 @@ function startSurvivalMode() {
     badgeTitle += ` (${survivalPilar} • ${sName.toUpperCase()})`;
   }
 
-  document.getElementById('sessionModeBadge').innerText = badgeTitle;
+  const badge = document.getElementById('sessionModeBadge');
+  badge.className = 'drill-mode-badge';
+  badge.style.background = '';
+  badge.style.color = '';
+  badge.innerText = badgeTitle;
+
   document.getElementById('survivalIndicators').style.display = 'flex';
+  document.getElementById('timeAttackIndicators').style.display = 'none';
   updateHeartsUI();
 
   enterDrillView();
@@ -312,14 +523,27 @@ function enterDrillView() {
 
 function backToModeSelection() {
   clearInterval(survivalInterval);
+  clearInterval(timeAttackInterval);
   document.getElementById('drillResultView').style.display = 'none';
   document.getElementById('latihanBody').className = 'state-select-mode';
   loadSurvivalRecord();
+  loadTimeAttackRecord();
 }
 
 function exitDrillSession() {
-  if (confirm('Keluar dari sesi latihan ini sekarang?')) {
-    backToModeSelection();
+  const isTimeAttack = (currentMode === 'TIME_ATTACK');
+  const msg = isTimeAttack 
+    ? 'Akhiri sesi Time Attack dan lihat hasil rekap perolehan skor?' 
+    : 'Keluar dari sesi latihan ini sekarang?';
+
+  if (confirm(msg)) {
+    clearInterval(survivalInterval);
+    clearInterval(timeAttackInterval);
+    if (isTimeAttack || sessionCorrectCount > 0 || (currentMode === 'SURVIVAL' && survivalStreak > 0)) {
+      finishDrillSession();
+    } else {
+      backToModeSelection();
+    }
   }
 }
 
@@ -340,6 +564,8 @@ function loadDrillQuestion(index) {
   const progressText = document.getElementById('sessionProgressText');
   if (currentMode === 'SURVIVAL') {
     progressText.innerText = `Streak: ${survivalStreak} Soal • No. ${qNum}`;
+  } else if (currentMode === 'TIME_ATTACK') {
+    progressText.innerText = `Soal No. ${timeAttackQuestionsAnswered + 1} (Terjawab: ${timeAttackQuestionsAnswered})`;
   } else {
     progressText.innerText = `Soal ${qNum} dari ${sessionQuestions.length}`;
   }
@@ -393,6 +619,11 @@ function handleOptionClick(selectedChoice, optionElement) {
 
   // Lock options
   document.querySelectorAll('.drill-option').forEach(el => el.classList.add('locked'));
+
+  if (currentMode === 'TIME_ATTACK') {
+    timeAttackQuestionsAnswered++;
+    updateTimeAttackCounterDisplay();
+  }
 
   const feedbackBox = document.getElementById('drillFeedbackBox');
   const feedbackBanner = document.getElementById('feedbackBanner');
@@ -466,7 +697,9 @@ function handleOptionClick(selectedChoice, optionElement) {
 
   // Update button text jika soal terakhir
   const btnNext = document.getElementById('btnNextDrill');
-  if (currentMode !== 'SURVIVAL' && sessionCurrentIndex === sessionQuestions.length - 1) {
+  if (currentMode === 'TIME_ATTACK') {
+    btnNext.innerHTML = `<span>Lanjut ke Soal #${timeAttackQuestionsAnswered + 1} ⚡</span> <i class="fa-solid fa-bolt"></i>`;
+  } else if (currentMode !== 'SURVIVAL' && sessionCurrentIndex === sessionQuestions.length - 1) {
     btnNext.innerHTML = `<span>Lihat Hasil Akhir</span> <i class="fa-solid fa-trophy"></i>`;
   } else {
     btnNext.innerHTML = `<span>Lanjut ke Soal Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>`;
@@ -475,7 +708,26 @@ function handleOptionClick(selectedChoice, optionElement) {
 
 // 11. Next Drill Question
 function nextDrillQuestion() {
-  if (currentMode === 'SURVIVAL') {
+  if (currentMode === 'TIME_ATTACK') {
+    if (timeAttackTimer <= 0) {
+      finishDrillSession();
+      return;
+    }
+    // Jika soal habis di queue, shuffle lagi agar endless nonstop selama waktu masih ada
+    if (sessionCurrentIndex + 1 >= sessionQuestions.length) {
+      let pool = [];
+      if (timeAttackPilar === 'ALL') {
+        pool = getMasterPool();
+      } else if (timeAttackSubtopic === 'ALL') {
+        pool = getSubtopicPool(timeAttackPilar, 'ALL');
+      } else {
+        pool = getSubtopicPool(timeAttackPilar, timeAttackSubtopic);
+      }
+      sessionQuestions = shuffleArray(pool);
+      loadDrillQuestion(0);
+      return;
+    }
+  } else if (currentMode === 'SURVIVAL') {
     if (survivalHearts <= 0) {
       finishDrillSession();
       return;
@@ -545,32 +797,89 @@ function updateHeartsUI() {
 // 13. Selesai Sesi Latihan
 function finishDrillSession() {
   clearInterval(survivalInterval);
+  clearInterval(timeAttackInterval);
 
-  const total = (currentMode === 'SURVIVAL') ? (sessionCurrentIndex + 1) : sessionQuestions.length;
+  let total = sessionQuestions.length;
+  if (currentMode === 'SURVIVAL') {
+    total = sessionCurrentIndex + 1;
+  } else if (currentMode === 'TIME_ATTACK') {
+    total = timeAttackQuestionsAnswered;
+  }
+
   const accuracy = Math.round((sessionCorrectCount / Math.max(1, total)) * 100);
 
-  document.getElementById('metricAccuracy').innerText = `${accuracy}%`;
-  document.getElementById('metricScore').innerText = `${sessionCorrectCount} / ${total}`;
-  document.getElementById('metricExp').innerText = `+${sessionEarnedExp} EXP`;
+  const speedCard = document.getElementById('metricSpeedCard');
+  const metricSpeed = document.getElementById('metricSpeed');
+  const scoreLabel = document.getElementById('metricScoreLabel');
 
   const title = document.getElementById('drillResultTitle');
   const sub = document.getElementById('drillResultSubtitle');
+  const resultIcon = document.getElementById('drillResultIcon');
 
-  if (currentMode === 'SURVIVAL') {
-    title.innerText = 'Survival Mode Selesai!';
-    sub.innerText = `Kamu berhasil bertahan hingga ${survivalStreak} soal berturut-turut!`;
+  if (currentMode === 'TIME_ATTACK') {
+    const elapsed = Math.max(1, timeAttackDuration - Math.max(0, timeAttackTimer));
+    const pace = (elapsed / Math.max(1, timeAttackQuestionsAnswered)).toFixed(1);
+    const durMinutes = Math.round(timeAttackDuration / 60);
 
-    // Save record jika lebih tinggi
-    if (activeUser) {
-      const key = `cpns_survival_record_${activeUser.username}`;
-      const prevBest = parseInt(localStorage.getItem(key)) || 0;
-      if (survivalStreak > prevBest) {
-        localStorage.setItem(key, survivalStreak);
-      }
+    if (scoreLabel) scoreLabel.innerText = 'Total Selesai';
+    document.getElementById('metricScore').innerText = `${timeAttackQuestionsAnswered} Soal`;
+    document.getElementById('metricAccuracy').innerText = `${accuracy}% (${sessionCorrectCount} Benar)`;
+    document.getElementById('metricExp').innerText = `+${sessionEarnedExp} EXP`;
+
+    if (speedCard && metricSpeed) {
+      speedCard.style.display = 'block';
+      metricSpeed.innerText = `~${pace}s / soal`;
+    }
+
+    if (resultIcon) {
+      resultIcon.innerHTML = `<i class="fa-solid fa-bolt-lightning" style="color: #00B4D8;"></i>`;
+    }
+
+    // Check & Save High-score Record
+    let isNewRecord = false;
+    let prevBest = 0;
+    const username = activeUser ? activeUser.username : 'guest';
+    const key = `cpns_ta_record_${timeAttackDuration}_${username}`;
+    prevBest = parseInt(localStorage.getItem(key)) || 0;
+    if (timeAttackQuestionsAnswered > prevBest) {
+      localStorage.setItem(key, timeAttackQuestionsAnswered);
+      isNewRecord = true;
+    }
+
+    if (isNewRecord && timeAttackQuestionsAnswered > 0) {
+      title.innerText = '⚡ REKOR BARU TIME ATTACK! 🏆';
+      sub.innerHTML = `Luar biasa! Dalam durasi <b>${durMinutes} menit</b> kamu memecahkan rekor kecepatan dengan menyelesaikan <b>${timeAttackQuestionsAnswered} soal</b> (Rekor lalu: ${prevBest} soal)!`;
+    } else {
+      title.innerText = '⚡ Time Attack Selesai!';
+      sub.innerHTML = `Dalam durasi <b>${durMinutes} menit</b> kamu berhasil menyelesaikan <b>${timeAttackQuestionsAnswered} butir soal</b> (${sessionCorrectCount} benar, akurasi ${accuracy}%)!`;
     }
   } else {
-    title.innerText = 'Sesi Latihan Selesai!';
-    sub.innerText = 'Hebat! Konsistensi latihanmu menambah poin EXP akun.';
+    if (speedCard) speedCard.style.display = 'none';
+    if (scoreLabel) scoreLabel.innerText = 'Skor Terjawab';
+    if (resultIcon) {
+      resultIcon.innerHTML = `<i class="fa-solid fa-trophy"></i>`;
+    }
+
+    document.getElementById('metricAccuracy').innerText = `${accuracy}%`;
+    document.getElementById('metricScore').innerText = `${sessionCorrectCount} / ${total}`;
+    document.getElementById('metricExp').innerText = `+${sessionEarnedExp} EXP`;
+
+    if (currentMode === 'SURVIVAL') {
+      title.innerText = 'Survival Mode Selesai!';
+      sub.innerText = `Kamu berhasil bertahan hingga ${survivalStreak} soal berturut-turut!`;
+
+      // Save record jika lebih tinggi
+      if (activeUser) {
+        const key = `cpns_survival_record_${activeUser.username}`;
+        const prevBest = parseInt(localStorage.getItem(key)) || 0;
+        if (survivalStreak > prevBest) {
+          localStorage.setItem(key, survivalStreak);
+        }
+      }
+    } else {
+      title.innerText = 'Sesi Latihan Selesai!';
+      sub.innerText = 'Hebat! Konsistensi latihanmu menambah poin EXP akun.';
+    }
   }
 
   // Tambahkan EXP ke profil
@@ -601,6 +910,7 @@ function finishDrillSession() {
 function repeatCurrentDrill() {
   document.getElementById('drillResultView').style.display = 'none';
   if (currentMode === 'NORMAL') startNormalMode();
+  else if (currentMode === 'TIME_ATTACK') startTimeAttackMode();
   else startSurvivalMode();
 }
 

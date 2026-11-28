@@ -96,8 +96,20 @@ body.state-drill-active #drillSessionView {
 
 .modes-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .modes-grid {
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .modes-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .mode-card {
@@ -139,7 +151,14 @@ body.state-drill-active #drillSessionView {
 
 .icon-fast { background: var(--peach-100); color: var(--peach-500); }
 .icon-normal { background: var(--lavender-100); color: var(--lavender-500); }
+.icon-timeattack { background: rgba(0, 180, 216, 0.15); color: #0096C7; }
 .icon-survival { background: var(--amber-100); color: #D97706; }
+
+.badge-cyan {
+  background: rgba(0, 180, 216, 0.15);
+  color: #0077B6;
+  border: 1px solid rgba(0, 180, 216, 0.35);
+}
 
 .mode-badge {
   font-size: 0.72rem;
@@ -214,6 +233,27 @@ body.state-drill-active #drillSessionView {
   color: white;
 }
 
+/* Time Attack Status Box */
+.timeattack-status-box {
+  background: #F4FBFF;
+  border: 1.5px dashed rgba(0, 180, 216, 0.45);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ta-duration-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #0077B6;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 /* Survival Status Box */
 .survival-status-box {
   background: #FFFDF9;
@@ -276,6 +316,11 @@ body.state-drill-active #drillSessionView {
 .btn-normal {
   background: linear-gradient(135deg, var(--lavender-400), var(--lavender-500));
   box-shadow: 0 4px 14px rgba(155, 139, 232, 0.3);
+}
+
+.btn-timeattack {
+  background: linear-gradient(135deg, #00B4D8, #0077B6);
+  box-shadow: 0 4px 14px rgba(0, 180, 216, 0.35);
 }
 
 .btn-survival {
@@ -362,6 +407,53 @@ body.state-drill-active #drillSessionView {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Time Attack Indicators in Header */
+.timeattack-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ta-timer-box {
+  background: #EBF8FF;
+  color: #0077B6;
+  border: 1.5px solid rgba(0, 180, 216, 0.4);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 2px 6px rgba(0, 180, 216, 0.15);
+  transition: all 0.25s ease;
+}
+
+.ta-timer-box.urgent {
+  background: #FEE2E2;
+  color: #DC2626;
+  border-color: #EF4444;
+  animation: pulseUrgent 0.8s infinite alternate;
+}
+
+@keyframes pulseUrgent {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  100% { transform: scale(1.05); box-shadow: 0 0 10px 4px rgba(239, 68, 68, 0.25); }
+}
+
+.ta-counter-badge {
+  background: rgba(0, 180, 216, 0.12);
+  color: #0077B6;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   gap: 0.35rem;

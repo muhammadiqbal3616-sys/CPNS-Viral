@@ -102,8 +102,8 @@
           <i class="fa-solid fa-bolt"></i>
           <span>PILIH GAYA LATIHANMU</span>
         </div>
-        <h2>2 Mode Latihan Adaptif</h2>
-        <p>Latihan terarah sesuai target belajarmu. Pilih <b>Latihan Sub-Materi</b> untuk membedah konsep bab materi secara terstruktur (3, 10, atau 30 soal), atau tantang dirimu di <b>Survival Mode</b> dengan 3 nyawa dan timer 45 detik!</p>
+        <h2>3 Mode Latihan Adaptif</h2>
+        <p>Latihan terarah sesuai target belajarmu. Pilih <b>Latihan Sub-Materi</b> untuk membedah konsep materi secara terstruktur, pacu kecepatan di <b>Time Attack ⚡</b> (3, 5, 10 menit), atau tantang dirimu di <b>Survival Mode 🔥</b> dengan 3 nyawa!</p>
       </div>
 
       <div class="hero-mascot-box">
@@ -203,7 +203,73 @@
         </button>
       </div>
 
-      <!-- MODE 2: SURVIVAL MODE -->
+      <!-- MODE 2: TIME ATTACK SPEED CHALLENGE -->
+      <div class="mode-card" id="cardModeTimeAttack">
+        <div class="mode-card-top">
+          <div class="mode-icon icon-timeattack">
+            <i class="fa-solid fa-bolt-lightning"></i>
+          </div>
+          <span class="mode-badge badge-cyan">3, 5, 10 Menit • Speed Challenge</span>
+        </div>
+        <h3>2. Time Attack ⚡</h3>
+        <p>Pacu kecepatan berpikirmu! Selesaikan soal sebanyak mungkin dalam kurun waktu 3, 5, atau 10 menit. Uji refleks dan insting hitung cepatmu!</p>
+
+        <!-- Step 1: Durasi Waktu (3m, 5m, 10m) -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-stopwatch"></i> 1. Pilih Durasi Waktu:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill" id="btnTimeAttack3m" onclick="setTimeAttackDuration(180, this)">⚡ 3 Menit</button>
+            <button type="button" class="btn-sub-pill active" id="btnTimeAttack5m" onclick="setTimeAttackDuration(300, this)">🎯 5 Menit</button>
+            <button type="button" class="btn-sub-pill" id="btnTimeAttack10m" onclick="setTimeAttackDuration(600, this)">🏆 10 Menit</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Fokus Pilar Materi -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-layer-group"></i> 2. Fokus Pilar:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnTAPilarALL" onclick="setTimeAttackPilar('ALL', this)">🎲 Semua Pilar</button>
+            <button type="button" class="btn-sub-pill" id="btnTAPilarDASAR" onclick="setTimeAttackPilar('DASAR', this)">📐 DASAR</button>
+            <button type="button" class="btn-sub-pill" id="btnTAPilarTIU" onclick="setTimeAttackPilar('TIU', this)">🧠 TIU</button>
+            <button type="button" class="btn-sub-pill" id="btnTAPilarTWK" onclick="setTimeAttackPilar('TWK', this)">🛡️ TWK</button>
+            <button type="button" class="btn-sub-pill" id="btnTAPilarTKP" onclick="setTimeAttackPilar('TKP', this)">❤️ TKP</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Sub-Materi Tantangan -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-bullseye"></i> 3. Sub-Materi Tantangan:</label>
+          <div class="subtopic-select-wrapper">
+            <select id="timeAttackSubtopicSelect" class="subtopic-select-input" onchange="onTimeAttackSubtopicChange()">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Rekor Pribadi Time Attack -->
+        <div class="timeattack-status-box" style="margin-top: 0.85rem; margin-bottom: 0.85rem;">
+          <div class="ta-duration-preview">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span id="taDurationLabel">5 Menit (300 Detik)</span>
+          </div>
+          <div class="best-streak-record" id="timeAttackRecordLabel">
+            Rekor Terbaik: <b>0 Soal Terjawab</b>
+          </div>
+        </div>
+
+        <!-- Selection Summary Badge -->
+        <div class="drill-selection-preview" id="timeAttackSelectionPreview" style="background: rgba(0, 194, 255, 0.1); border-color: rgba(0, 194, 255, 0.35); color: #0077B6;">
+          <i class="fa-solid fa-bolt" style="color: #00B4D8;"></i>
+          <span id="timeAttackSelectionPreviewText">5 Menit • Campuran Semua Pilar • 1.050+ Soal Tersedia</span>
+        </div>
+
+        <button type="button" class="btn-start-mode btn-timeattack" onclick="startTimeAttackMode()">
+          <span>Mulai Time Attack ⚡</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- MODE 3: SURVIVAL MODE -->
       <div class="mode-card" id="cardModeSurvival">
         <div class="mode-card-top">
           <div class="mode-icon icon-survival">
@@ -211,7 +277,7 @@
           </div>
           <span class="mode-badge badge-amber">3 Nyawa • 45s / Soal</span>
         </div>
-        <h3>2. Survival Mode 🔥</h3>
+        <h3>3. Survival Mode 🔥</h3>
         <p>Uji ketahanan mental! Soal berjalan tanpa batas dengan 45 detik/soal. Pilih fokus pilar atau sub-materi tertentu, atau uji diri di mode campuran!</p>
 
         <!-- Step 1: Pilar Materi Survival -->
@@ -290,6 +356,18 @@
         </div>
       </div>
 
+      <!-- Time Attack Indicator (Global Countdown Timer & Question Counter) -->
+      <div class="timeattack-indicators" id="timeAttackIndicators" style="display: none;">
+        <div class="ta-timer-box" id="taTimerBox">
+          <i class="fa-solid fa-stopwatch"></i>
+          <span id="timeAttackTimerDisplay">05:00</span>
+        </div>
+        <div class="ta-counter-badge" id="taCounterBadge">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="taAnsweredCountDisplay">0 Soal</span>
+        </div>
+      </div>
+
       <!-- Header Right: Cakaran & Selesai -->
       <div class="drill-header-right">
         <a href="canvas.html" target="_blank" class="btn-drill-scratch" title="Buka Cakaran HVS di Tab Baru">
@@ -358,17 +436,21 @@
       <p id="drillResultSubtitle">Kerja bagus! Konsistensi latihanmu menambah poin EXP akun.</p>
 
       <!-- Stat Metrics Grid -->
-      <div class="drill-metrics-grid">
+      <div class="drill-metrics-grid" id="drillMetricsGrid">
         <div class="metric-card">
-          <span class="metric-label">Akurasi</span>
+          <span class="metric-label" id="metricAccuracyLabel">Akurasi</span>
           <span class="metric-val" id="metricAccuracy">80%</span>
         </div>
         <div class="metric-card">
-          <span class="metric-label">Skor Terjawab</span>
+          <span class="metric-label" id="metricScoreLabel">Skor Terjawab</span>
           <span class="metric-val" id="metricScore">4 / 5</span>
         </div>
+        <div class="metric-card" id="metricSpeedCard" style="display: none;">
+          <span class="metric-label" id="metricSpeedLabel">Kecepatan Rata-rata</span>
+          <span class="metric-val" id="metricSpeed" style="color: #0077B6;">-- s/soal</span>
+        </div>
         <div class="metric-card">
-          <span class="metric-label">EXP Diperoleh</span>
+          <span class="metric-label" id="metricExpLabel">EXP Diperoleh</span>
           <span class="metric-val" id="metricExp" style="color: var(--peach-500);">+25 EXP</span>
         </div>
       </div>
