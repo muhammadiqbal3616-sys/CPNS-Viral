@@ -1870,3 +1870,131 @@ body.mode-exam-running .grid-num-btn.active-view {
   }
 }
 
+/* ==========================================================================
+   REVIEW MODE GRID NUMBER STYLES & OPTIONS HIGHLIGHTING
+   ========================================================================== */
+
+/* Grid Number Button: Correct Answer (Emerald Green) */
+body.mode-exam-running .grid-num-btn.review-correct,
+.grid-num-btn.review-correct {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+  border-color: #059669 !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.25) !important;
+}
+
+body.mode-exam-running .grid-num-btn.review-correct.active-view,
+.grid-num-btn.review-correct.active-view {
+  outline: 3px solid #047857 !important;
+  outline-offset: 2px !important;
+}
+
+/* Grid Number Button: Wrong Answer (Vibrant Red) */
+body.mode-exam-running .grid-num-btn.review-wrong,
+.grid-num-btn.review-wrong {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-color: #DC2626 !important;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25) !important;
+}
+
+body.mode-exam-running .grid-num-btn.review-wrong.active-view,
+.grid-num-btn.review-wrong.active-view {
+  outline: 3px solid #B91C1C !important;
+  outline-offset: 2px !important;
+}
+
+/* Grid Number Button: TKP Partial Score (Amber) */
+body.mode-exam-running .grid-num-btn.review-partial,
+.grid-num-btn.review-partial {
+  background: #F59E0B !important;
+  color: #FFFFFF !important;
+  border-color: #D97706 !important;
+}
+
+body.mode-exam-running .grid-num-btn.review-partial.active-view,
+.grid-num-btn.review-partial.active-view {
+  outline: 3px solid #B45309 !important;
+  outline-offset: 2px !important;
+}
+
+/* Grid Number Button: Unanswered / Empty (Muted Gray) */
+body.mode-exam-running .grid-num-btn.review-empty,
+.grid-num-btn.review-empty {
+  background: #F8FAFC !important;
+  color: #94A3B8 !important;
+  border: 1.5px dashed #CBD5E1 !important;
+}
+
+/* Legend Box Colors in Review Mode */
+.legend-box.review-correct {
+  background: #10B981 !important;
+  border-color: #059669 !important;
+}
+
+.legend-box.review-wrong {
+  background: #EF4444 !important;
+  border-color: #DC2626 !important;
+}
+
+.legend-box.review-empty {
+  background: #CBD5E1 !important;
+  border-color: #94A3B8 !important;
+}
+
+/* Review Mode Option Card Badges & Highlights */
+body.mode-exam-running .option-card.correct-answer,
+.option-card.correct-answer {
+  background: #ECFDF5 !important;
+  border: 2px solid #10B981 !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15) !important;
+}
+
+body.mode-exam-running .option-card.correct-answer .option-letter-badge,
+.option-card.correct-answer .option-letter-badge {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+  border-color: #059669 !important;
+  font-weight: 800 !important;
+}
+
+body.mode-exam-running .option-card.wrong-answer,
+.option-card.wrong-answer {
+  background: #FEF2F2 !important;
+  border: 2px solid #EF4444 !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15) !important;
+}
+
+body.mode-exam-running .option-card.wrong-answer .option-letter-badge,
+.option-card.wrong-answer .option-letter-badge {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-color: #DC2626 !important;
+  font-weight: 800 !important;
+}
+
+.review-choice-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.review-choice-tag.correct {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.review-choice-tag.wrong {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+
