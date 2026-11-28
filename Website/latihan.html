@@ -161,6 +161,7 @@
         <div class="mode-filter-box">
           <label><i class="fa-solid fa-layer-group"></i> 1. Pilih Pilar Materi:</label>
           <div class="pill-selector">
+            <button type="button" class="btn-sub-pill" id="btnPilarDASAR" onclick="setNormalPilar('DASAR', this)">📐 DASAR</button>
             <button type="button" class="btn-sub-pill active" id="btnPilarTIU" onclick="setNormalPilar('TIU', this)">🧠 TIU</button>
             <button type="button" class="btn-sub-pill" id="btnPilarTWK" onclick="setNormalPilar('TWK', this)">🛡️ TWK</button>
             <button type="button" class="btn-sub-pill" id="btnPilarTKP" onclick="setNormalPilar('TKP', this)">❤️ TKP</button>
@@ -218,6 +219,7 @@
           <label><i class="fa-solid fa-layer-group"></i> 1. Fokus Pilar:</label>
           <div class="pill-selector">
             <button type="button" class="btn-sub-pill active" id="btnSurvPilarALL" onclick="setSurvivalPilar('ALL', this)">🎲 Semua Pilar</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvPilarDASAR" onclick="setSurvivalPilar('DASAR', this)">📐 DASAR</button>
             <button type="button" class="btn-sub-pill" id="btnSurvPilarTIU" onclick="setSurvivalPilar('TIU', this)">🧠 TIU</button>
             <button type="button" class="btn-sub-pill" id="btnSurvPilarTWK" onclick="setSurvivalPilar('TWK', this)">🛡️ TWK</button>
             <button type="button" class="btn-sub-pill" id="btnSurvPilarTKP" onclick="setSurvivalPilar('TKP', this)">❤️ TKP</button>
@@ -250,7 +252,7 @@
         <!-- Survival Selection Summary Badge -->
         <div class="drill-selection-preview" id="survivalSelectionPreview" style="background: rgba(255, 178, 56, 0.12); border-color: rgba(255, 178, 56, 0.4); color: #B36800;">
           <i class="fa-solid fa-fire" style="color: #FF9E1A;"></i>
-          <span id="survivalSelectionPreviewText">Campuran Semua Pilar (TIU, TWK, TKP) • 990 Soal Tersedia</span>
+          <span id="survivalSelectionPreviewText">Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • 1.050 Soal Tersedia</span>
         </div>
 
         <button type="button" class="btn-start-mode btn-survival" onclick="startSurvivalMode()">
@@ -419,6 +421,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_client.js"></script>
   <script src="drill_bank.js"></script>
+  <script src="dasar_bank.js"></script>
   <script src="tryout_data.js"></script>
   <script src="latihan.js"></script>
 </body>

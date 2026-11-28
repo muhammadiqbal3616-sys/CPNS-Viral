@@ -934,4 +934,56 @@ body.state-drill-active #drillSessionView {
   color: var(--peach-500);
 }
 
+/* ==========================================================================
+   4. TAMPILAN OPERASI BERSUSUN & MATEMATIKA DASAR
+   ========================================================================== */
+
+.langkah-bersusun {
+  background: #FFFFFF;
+  border: 1.5px solid #F0E6DD;
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin: 1rem 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.bersusun-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: var(--peach-500);
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
+}
+
+.bersusun-calc {
+  background: #FFFDF9;
+  color: #2D2424;
+  font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1.5px solid #FFE4D6;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+  white-space: pre;
+  box-shadow: 0 2px 8px rgba(255, 122, 69, 0.06);
+}
+
+.bersusun-steps {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  color: #4A3E3D;
+  line-height: 1.6;
+}
+
+.bersusun-steps li {
+  margin-bottom: 0.45rem;
+}
+
+
 
