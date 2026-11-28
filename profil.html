@@ -88,9 +88,9 @@
           <i class="fa-solid fa-rotate-left"></i>
           <span>Reset ke 0</span>
         </button>
-        <button type="button" class="btn-pill-action" onclick="openSwitchProfileModal()" title="Ganti Profil Squad">
-          <i class="fa-solid fa-user-group" style="color: var(--peach-500);"></i>
-          <span>Ganti Profil</span>
+        <button type="button" class="btn-pill-action" onclick="handleLogout()" title="Keluar / Ganti Akun">
+          <i class="fa-solid fa-right-from-bracket" style="color: var(--peach-500);"></i>
+          <span>Logout</span>
         </button>
         <a href="index.html" class="btn-pill-action" title="Kembali ke Beranda">
           <i class="fa-solid fa-arrow-left"></i>
@@ -126,13 +126,13 @@
       </div>
 
       <div class="profile-actions-col">
-        <button type="button" class="btn-switch-squad" onclick="openSwitchProfileModal()">
-          <i class="fa-solid fa-users"></i>
-          <span>Beralih Anggota</span>
-        </button>
         <button type="button" class="btn-reset-squad" onclick="resetAllStatsToZero()">
           <i class="fa-solid fa-rotate-left"></i>
           <span>Reset Data ke 0</span>
+        </button>
+        <button type="button" class="btn-switch-squad" onclick="handleLogout()" title="Keluar untuk login ke akun lain">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout (Ganti Akun)</span>
         </button>
       </div>
     </section>
@@ -312,25 +312,6 @@
     </section>
 
   </main>
-
-  <!-- MODAL GANTI PROFIL SQUAD -->
-  <div class="modal-overlay" id="switchProfileModal">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <h3>Pilih Anggota Squad</h3>
-        <button type="button" style="border:none; background:none; font-size:1.2rem; cursor:pointer;" onclick="closeSwitchProfileModal()">✕</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
-        Pilih profil salah satu dari 9 pejuang di bawah ini untuk melihat status atau melanjutkan belajar dengan akun tersebut:
-      </p>
-
-      <div class="squad-switch-grid" id="squadSwitchGrid">
-        <!-- Diisi otomatis oleh JavaScript -->
-      </div>
-
-      <button type="button" class="btn-modal-close" onclick="closeSwitchProfileModal()">Batal</button>
-    </div>
-  </div>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

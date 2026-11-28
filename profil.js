@@ -500,51 +500,14 @@ async function renderSquadLeaderboard() {
   }).join('');
 }
 
-// 13. Modal Ganti Profil Squad
-function openSwitchProfileModal() {
-  const modal = document.getElementById('switchProfileModal');
-  const grid = document.getElementById('squadSwitchGrid');
-  if (!modal || !grid) return;
-
-  const squadList = getAllSquadList();
-  grid.innerHTML = squadList.map(mem => {
-    const isCurrent = (mem.username === activeUser.username);
-    return `
-      <button type="button" class="btn-squad-choice ${isCurrent ? 'active' : ''}" onclick="selectSquadProfile('${mem.username}')">
-        <div class="squad-avatar-small" style="background: ${mem.color}; width: 40px; height: 40px; font-size: 1.1rem;">
-          ${mem.displayName.charAt(0)}
-        </div>
-        <span style="font-size: 0.825rem; font-weight: 800;">${mem.displayName}</span>
-        ${isCurrent ? '<span style="font-size: 0.65rem; color: var(--peach-500); font-weight: 700;">Aktif</span>' : ''}
-      </button>
-    `;
-  }).join('');
-
-  modal.style.display = 'flex';
+// 13. Logout / Ganti Akun Pengguna
+function handleLogout() {
+  if (confirm('Keluar dari sesi ini dan login ke akun yang diinginkan?')) {
+    localStorage.removeItem('cpns_auth_user');
+    window.location.href = 'login.html';
+  }
 }
-
-function closeSwitchProfileModal() {
-  const modal = document.getElementById('switchProfileModal');
-  if (modal) modal.style.display = 'none';
-}
-
-function selectSquadProfile(username) {
-  const target = getAllSquadList().find(m => m.username === username);
-  if (!target) return;
-
-  const authPayload = {
-    username: target.username,
-    displayName: target.displayName,
-    role: target.role,
-    avatarColor: target.color,
-    avatarBg: target.bg,
-    loginAt: new Date().toISOString()
-  };
-
-  localStorage.setItem('cpns_auth_user', JSON.stringify(authPayload));
-  closeSwitchProfileModal();
-  window.location.reload();
-}
+window.handleLogout = handleLogout;
 
 // 15. Reset Semua Data Statistik Menjadi 0 Semula
 function resetAllStatsToZero() {
