@@ -437,12 +437,31 @@
           </div>
         </div>
 
-        <!-- 3. Hapus Soal Kustom / Unverified -->
+        <!-- 3. Supabase Cloud Sync & Cross-Device Management -->
+        <div class="maintenance-card" style="border-left: 4px solid #0D9488;">
+          <div class="maint-icon" style="background: rgba(13, 148, 136, 0.15); color: #0D9488;">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <h3>3. Database Cloud Supabase (Cross-Device)</h3>
+          <p>Sinkronkan seluruh data profil, progres, dan riwayat Try Out semua anggota ke database Supabase agar data langsung muncul di laptop mana pun.</p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.75rem;">
+            <button type="button" class="btn-admin-primary" id="btnSyncAllCloud" onclick="syncAllSquadToCloud()" style="background: #0D9488;">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Unggah Semua Data Lokal ke Cloud</span>
+            </button>
+            <button type="button" class="btn-admin-secondary" onclick="copySupabaseSQLScript()" style="color: #0D9488; border-color: rgba(13, 148, 136, 0.4);">
+              <i class="fa-solid fa-copy"></i>
+              <span>Salin SQL Izin Akses Supabase</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Hapus Soal Kustom / Unverified -->
         <div class="maintenance-card">
           <div class="maint-icon icon-danger">
             <i class="fa-solid fa-trash-can"></i>
           </div>
-          <h3>3. Hapus Semua Soal Unverified</h3>
+          <h3>4. Hapus Semua Soal Unverified</h3>
           <p>Membersihkan semua draft soal unverified yang belum disetujui. Soal resmi (verified) dari paket scrapping tidak akan terpengaruh.</p>
           <button type="button" class="btn-admin-danger" onclick="confirmDeleteAllUnverified()">
             <i class="fa-solid fa-trash"></i>
@@ -450,12 +469,12 @@
           </button>
         </div>
 
-        <!-- 4. Factory Reset LocalStorage -->
+        <!-- 5. Factory Reset LocalStorage -->
         <div class="maintenance-card">
           <div class="maint-icon icon-dark">
             <i class="fa-solid fa-triangle-exclamation"></i>
           </div>
-          <h3>4. Reset Total Memori Browser (Factory Reset)</h3>
+          <h3>5. Reset Total Memori Browser (Factory Reset)</h3>
           <p>Menghapus seluruh cache data lokal aplikasi di browser ini (`localStorage.clear()`). Gunakan hanya jika Anda ingin menginstal ulang status dari awal.</p>
           <button type="button" class="btn-admin-danger" onclick="confirmFactoryReset()">
             <i class="fa-solid fa-skull"></i>
@@ -590,6 +609,8 @@
   </div>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js"></script>
   <script src="drill_bank.js"></script>
   <script src="dasar_bank.js"></script>
   <script src="admin.js"></script>

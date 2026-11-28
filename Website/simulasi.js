@@ -18,6 +18,8 @@ let questions = [];
 let currentIndex = 0;
 let userAnswers = {}; // { index: choiceNum } (1=A, 2=B, 3=C, 4=D, 5=E)
 let doubtStatus = {}; // { index: boolean }
+let questionTimes = {}; // { index: secondsSpent } (Deteksi waktu pengerjaan per soal)
+let questionStartTime = null;
 let timeRemaining = TOTAL_EXAM_TIME_SECONDS;
 let timerInterval = null;
 let isExamSubmitted = false;
@@ -180,6 +182,8 @@ async function executeStartExam() {
   currentIndex = 0;
   userAnswers = {};
   doubtStatus = {};
+  questionTimes = {};
+  questionStartTime = Date.now();
   timeRemaining = TOTAL_EXAM_TIME_SECONDS;
   isExamSubmitted = false;
   isReviewMode = false;
@@ -232,9 +236,21 @@ function startTimer() {
   }, 1000);
 }
 
+// Rekam waktu pengerjaan butir soal sebelumnya
+function recordCurrentQuestionTime() {
+  if (questionStartTime && !isExamSubmitted) {
+    const elapsed = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+    questionTimes[currentIndex] = (questionTimes[currentIndex] || 0) + elapsed;
+  }
+  questionStartTime = Date.now();
+}
+
 // 9. Load & Render Soal Aktif
 function loadQuestion(index) {
   if (index < 0 || index >= questions.length) return;
+  if (!isExamSubmitted) {
+    recordCurrentQuestionTime();
+  }
   currentIndex = index;
 
   const q = questions[index];
@@ -253,6 +269,21 @@ function loadQuestion(index) {
     scoringRule.innerText = 'Skala 1 s.d. 5 (Tidak ada nilai salah)';
   } else {
     scoringRule.innerText = 'Benar +5 • Salah / Kosong 0';
+  }
+
+  // Tampilkan waktu pengerjaan per soal di mode review
+  const timeBadge = document.getElementById('questionTimeSpentBadge');
+  if (timeBadge) {
+    const secs = (questionTimes && questionTimes[index] !== undefined) ? questionTimes[index] : null;
+    if (isReviewMode && secs !== null && secs > 0) {
+      const mins = Math.floor(secs / 60);
+      const remSecs = secs % 60;
+      const formatted = mins > 0 ? `${mins}m ${remSecs}s` : `${secs} detik`;
+      timeBadge.style.display = 'inline-flex';
+      timeBadge.innerHTML = `<i class="fa-regular fa-clock"></i> <span>Waktu: <b>${formatted}</b></span>`;
+    } else {
+      timeBadge.style.display = 'none';
+    }
   }
 
   document.getElementById('questionText').innerHTML = q.pertanyaan;
@@ -483,11 +514,76 @@ function closeFinishModal() {
   document.getElementById('confirmFinishModal').style.display = 'none';
 }
 
-// 15. Submit Ujian & Evaluasi Passing Grade BKN
+// 15. Hitung Statistik Waktu Pengerjaan Soal (Rata-rata, pilar terlama, top soal terlama)
+function calculateTimeAnalytics(qTimes, qList) {
+  let totalSecs = 0;
+  let twkSecs = 0, twkCount = 0;
+  let tiuSecs = 0, tiuCount = 0;
+  let tkpSecs = 0, tkpCount = 0;
+  const breakdown = [];
+
+  qList.forEach((q, idx) => {
+    const t = qTimes[idx] || 0;
+    totalSecs += t;
+
+    if (q.kategori === 'TWK') {
+      twkSecs += t;
+      twkCount++;
+    } else if (q.kategori === 'TIU') {
+      tiuSecs += t;
+      tiuCount++;
+    } else if (q.kategori === 'TKP') {
+      tkpSecs += t;
+      tkpCount++;
+    }
+
+    if (t > 0) {
+      breakdown.push({
+        index: idx,
+        number: idx + 1,
+        kategori: q.kategori,
+        seconds: t
+      });
+    }
+  });
+
+  const avgPace = qList.length > 0 ? Math.round(totalSecs / qList.length) : 0;
+  const avgTwk = twkCount > 0 ? Math.round(twkSecs / twkCount) : 0;
+  const avgTiu = tiuCount > 0 ? Math.round(tiuSecs / tiuCount) : 0;
+  const avgTkp = tkpCount > 0 ? Math.round(tkpSecs / tkpCount) : 0;
+
+  let slowestPillar = 'TIU';
+  let slowestPillarAvg = avgTiu;
+  if (avgTwk > slowestPillarAvg) {
+    slowestPillar = 'TWK';
+    slowestPillarAvg = avgTwk;
+  }
+  if (avgTkp > slowestPillarAvg) {
+    slowestPillar = 'TKP';
+    slowestPillarAvg = avgTkp;
+  }
+
+  const topSlowest = [...breakdown].sort((a, b) => b.seconds - a.seconds).slice(0, 3);
+
+  return {
+    totalSeconds: totalSecs,
+    avgSecondsPerQuestion: avgPace,
+    twk: { totalSeconds: twkSecs, avgSeconds: avgTwk, count: twkCount },
+    tiu: { totalSeconds: tiuSecs, avgSeconds: avgTiu, count: tiuCount },
+    tkp: { totalSeconds: tkpSecs, avgSeconds: avgTkp, count: tkpCount },
+    slowestPillar: slowestPillar,
+    slowestPillarAvg: slowestPillarAvg,
+    topSlowestQuestions: topSlowest
+  };
+}
+
+// 16. Submit Ujian & Evaluasi Passing Grade BKN
 function submitExamNow() {
   closeFinishModal();
   isExamSubmitted = true;
   clearInterval(timerInterval);
+  recordCurrentQuestionTime();
+  questionStartTime = null;
 
   let twkScore = 0, tiuScore = 0, tkpScore = 0;
   let twkCorrect = 0, twkWrong = 0;
@@ -618,6 +714,8 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     if (rawH) historyList = JSON.parse(rawH);
   } catch (e) {}
 
+  const timeAnalytics = calculateTimeAnalytics(questionTimes, questions);
+
   const historyItem = {
     id: 'to_' + Date.now(),
     packageId: currentPackage.id,
@@ -637,6 +735,8 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     totalAnswered: Object.keys(userAnswers).length,
     isPass: isPass,
     durationSeconds: durationUsed,
+    questionTimes: { ...questionTimes },
+    timeAnalytics: timeAnalytics,
     userAnswers: { ...userAnswers },
     doubtStatus: { ...doubtStatus }
   };
@@ -687,11 +787,11 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
 
   localStorage.setItem(profileKey, JSON.stringify(pData));
 
+  // Sinkronkan ke Supabase Cloud Database (Profil & Hasil Tryout)
   if (typeof syncProfileToSupabase === 'function') {
     syncProfileToSupabase(pData);
   }
 
-  // Sinkronkan hasil tryout ke Supabase
   if (typeof recordTryoutToSupabase === 'function') {
     recordTryoutToSupabase({
       username: activeUser.username,
@@ -702,7 +802,16 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
       tkpScore: tkp,
       totalScore: total,
       isPass: isPass,
-      durationSeconds: durationUsed
+      durationSeconds: durationUsed,
+      questionTimes: questionTimes,
+      timeAnalytics: timeAnalytics,
+      userAnswers: userAnswers,
+      doubtStatus: doubtStatus,
+      twkCorrect: twkCorrect,
+      tiuCorrect: tiuCorrect,
+      tkpPerfectFives: tkpPerfectFives,
+      totalQuestions: questions.length,
+      totalAnswered: Object.keys(userAnswers).length
     });
   }
 }
@@ -789,9 +898,10 @@ async function loadReviewFromHistory(historyId, packageId) {
     }
   }
 
-  // Restore user answers & doubt
+  // Restore user answers, doubt & question times
   userAnswers = (item && item.userAnswers) ? item.userAnswers : {};
   doubtStatus = (item && item.doubtStatus) ? item.doubtStatus : {};
+  questionTimes = (item && item.questionTimes) ? item.questionTimes : {};
   isExamSubmitted = true;
   isReviewMode = true;
 
