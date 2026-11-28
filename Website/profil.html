@@ -84,6 +84,10 @@
       </div>
 
       <div class="nav-user-actions">
+        <a href="#riwayatSection" class="btn-pill-action" title="Lihat Riwayat & Pembahasan Try Out" style="color: #0D9488; border-color: rgba(13, 148, 136, 0.35);">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Riwayat TO</span>
+        </a>
         <button type="button" class="btn-pill-action" onclick="resetAllStatsToZero()" title="Reset Semua Data ke 0" style="color: #DC2626; border-color: rgba(239, 68, 68, 0.35);">
           <i class="fa-solid fa-rotate-left"></i>
           <span>Reset ke 0</span>
@@ -282,12 +286,35 @@
       </div>
     </section>
 
-    <!-- 6. SQUAD LEADERBOARD TABLE (9 PEJUANG) -->
+    <!-- =====================================================================
+         6. RIWAYAT SIMULASI TRY OUT & PEMBAHASAN DETAIL
+         ===================================================================== -->
+    <section class="riwayat-section" id="riwayatSection">
+      <div class="card-header-styled">
+        <div class="card-title-group">
+          <i class="fa-solid fa-clock-rotate-left" style="color: #0D9488;"></i>
+          <h3>Riwayat Simulasi Try Out & Pembahasan</h3>
+        </div>
+        <div class="riwayat-header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
+          <span class="badge-tag-soft" id="riwayatCountBadge">0 Sesi Try Out</span>
+          <a href="simulasi.html" class="btn-sm-action-link" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 9999px; background: #0D9488; color: white; text-decoration: none; font-size: 0.78rem; font-weight: 700;">
+            <i class="fa-solid fa-play"></i> Mulai Try Out
+          </a>
+        </div>
+      </div>
+
+      <!-- Container Riwayat Cards -->
+      <div class="riwayat-cards-container" id="riwayatCardsContainer">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 7. SQUAD LEADERBOARD TABLE -->
     <section class="squad-leaderboard-section">
       <div class="card-header-styled">
         <div class="card-title-group">
           <i class="fa-solid fa-trophy" style="color: #EAB308;"></i>
-          <h3>Klasemen Squad Belajar (9 Pejuang)</h3>
+          <h3>Klasemen Squad Belajar (10 Pejuang)</h3>
         </div>
         <span class="badge-tag-soft">Realtime Ranking</span>
       </div>
@@ -316,6 +343,7 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_client.js"></script>
+  <script src="packages_catalog.js"></script>
   <script src="profil.js"></script>
 </body>
 </html>

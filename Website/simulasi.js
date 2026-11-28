@@ -51,11 +51,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Render Daftar 9 Paket Tryout
-  renderPackageSelection();
-
   // Inisialisasi Mini Scratchpad
   initMiniScratchpad();
+
+  // Cek apakah ada parameter Review dari Riwayat
+  const urlParams = new URLSearchParams(window.location.search);
+  const reviewHistoryId = urlParams.get('reviewHistoryId');
+  const reviewPackageId = urlParams.get('packageId');
+  const isReviewParam = urlParams.get('review');
+
+  if (reviewHistoryId || (reviewPackageId && (isReviewParam === '1' || isReviewParam === 'true'))) {
+    loadReviewFromHistory(reviewHistoryId, reviewPackageId);
+  } else {
+    // Render Daftar 9 Paket Tryout
+    renderPackageSelection();
+  }
 });
 
 // 4. Render Layar Pilih Paket (9 Paket Resmi)
@@ -564,18 +574,22 @@ function submitExamNow() {
     passStatusDesc.innerText = `Anda belum memenuhi passing grade pada sektor: ${failedSectors.join(', ')}. Terus drill kelemahan ini untuk meraih tiket perankingan!`;
   }
 
-  // Simpan record tryout ke localStorage
-  saveTryoutRecord(totalScore, twkScore, tiuScore, tkpScore, isAllPass);
+  // Simpan record & riwayat tryout lengkap ke localStorage
+  saveTryoutRecord(totalScore, twkScore, tiuScore, tkpScore, isAllPass, twkCorrect, twkWrong, tiuCorrect, tiuWrong, tkpPerfectFives);
 
   // Tampilkan layar hasil
   document.getElementById('resultScreen').style.display = 'flex';
 }
 
-// 16. Simpan Record Tryout
-function saveTryoutRecord(total, twk, tiu, tkp, isPass) {
+// 16. Simpan Record & Riwayat Lengkap Tryout
+function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, tiuCorrect, tiuWrong, tkpPerfectFives) {
   if (!activeUser || !currentPackage) return;
 
-  const recordsKey = `cpns_tryout_records_${activeUser.username}`;
+  const username = activeUser.username;
+  const durationUsed = Math.max(0, TOTAL_EXAM_TIME_SECONDS - timeRemaining);
+
+  // 1. Simpan ke cpns_tryout_records_${username} (Kompatibilitas kartu pilih paket)
+  const recordsKey = `cpns_tryout_records_${username}`;
   let userRecords = {};
   try {
     const raw = localStorage.getItem(recordsKey);
@@ -590,26 +604,91 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass) {
     twkScore: twk,
     tiuScore: tiu,
     tkpScore: tkp,
-    isPass: isPass
+    isPass: isPass,
+    durationSeconds: durationUsed
   };
 
   localStorage.setItem(recordsKey, JSON.stringify(userRecords));
 
-  // Berikan EXP (+200 EXP) ke profil
-  const profileKey = `cpns_profile_${activeUser.username}`;
+  // 2. Simpan ke Riwayat Terperinci cpns_tryout_history_${username}
+  const historyKey = `cpns_tryout_history_${username}`;
+  let historyList = [];
+  try {
+    const rawH = localStorage.getItem(historyKey);
+    if (rawH) historyList = JSON.parse(rawH);
+  } catch (e) {}
+
+  const historyItem = {
+    id: 'to_' + Date.now(),
+    packageId: currentPackage.id,
+    packageTitle: currentPackage.title,
+    packageFile: currentPackage.file,
+    date: new Date().toISOString(),
+    totalScore: total,
+    twkScore: twk,
+    tiuScore: tiu,
+    tkpScore: tkp,
+    twkCorrect: twkCorrect || 0,
+    twkWrong: twkWrong || 0,
+    tiuCorrect: tiuCorrect || 0,
+    tiuWrong: tiuWrong || 0,
+    tkpPerfectFives: tkpPerfectFives || 0,
+    totalQuestions: questions.length,
+    totalAnswered: Object.keys(userAnswers).length,
+    isPass: isPass,
+    durationSeconds: durationUsed,
+    userAnswers: { ...userAnswers },
+    doubtStatus: { ...doubtStatus }
+  };
+
+  historyList.unshift(historyItem);
+  localStorage.setItem(historyKey, JSON.stringify(historyList));
+
+  // 3. Update Profil Pengguna (Membaca aktivitas Try Out!)
+  const profileKey = `cpns_profile_${username}`;
   let profile = localStorage.getItem(profileKey);
-  if (profile) {
-    let pData = JSON.parse(profile);
-    pData.currentExp = (pData.currentExp || 0) + 200;
-    if (isPass) pData.currentExp += 100;
-    while (pData.currentExp >= (pData.nextLevelExp || 100)) {
-      pData.level = (pData.level || 1) + 1;
-      pData.nextLevelExp = pData.level * 150;
-    }
-    localStorage.setItem(profileKey, JSON.stringify(pData));
-    if (typeof syncProfileToSupabase === 'function') {
-      syncProfileToSupabase(pData);
-    }
+  let pData = profile ? JSON.parse(profile) : {
+    username: username,
+    displayName: activeUser.displayName,
+    level: 1,
+    currentExp: 0,
+    nextLevelExp: 150,
+    streakDays: 1,
+    totalQuestionsSolved: 0,
+    totalCorrect: 0
+  };
+
+  // Tambahkan soal selesai dan benar ke akumulasi profil
+  const solvedCount = Object.keys(userAnswers).length || questions.length;
+  pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + solvedCount;
+  const correctCount = (twkCorrect || 0) + (tiuCorrect || 0) + (tkpPerfectFives || 0);
+  pData.totalCorrect = (pData.totalCorrect || 0) + correctCount;
+
+  // Catat tryout terakhir ke profil
+  pData.lastTryout = {
+    packageId: currentPackage.id,
+    packageTitle: currentPackage.title,
+    date: new Date().toISOString(),
+    totalScore: total,
+    twkScore: twk,
+    tiuScore: tiu,
+    tkpScore: tkp,
+    isPass: isPass
+  };
+
+  // Berikan EXP (+200 EXP, +100 bonus jika lulus PG)
+  pData.currentExp = (pData.currentExp || 0) + 200;
+  if (isPass) pData.currentExp += 100;
+  while (pData.currentExp >= (pData.nextLevelExp || 150)) {
+    pData.level = (pData.level || 1) + 1;
+    pData.nextLevelExp = pData.level * 150;
+  }
+  pData.lastActiveDate = new Date().toISOString().split('T')[0];
+
+  localStorage.setItem(profileKey, JSON.stringify(pData));
+
+  if (typeof syncProfileToSupabase === 'function') {
+    syncProfileToSupabase(pData);
   }
 
   // Sinkronkan hasil tryout ke Supabase
@@ -623,12 +702,104 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass) {
       tkpScore: tkp,
       totalScore: total,
       isPass: isPass,
-      durationSeconds: Math.max(0, (100 * 60) - timeRemaining)
+      durationSeconds: durationUsed
     });
   }
 }
 
-// 17. Review Mode
+// 17. Review Mode & Akses Pembahasan dari Riwayat
+async function loadReviewFromHistory(historyId, packageId) {
+  if (!activeUser) {
+    const rawAuth = localStorage.getItem('cpns_auth_user');
+    if (rawAuth) activeUser = JSON.parse(rawAuth);
+  }
+  const username = activeUser ? activeUser.username : 'pejuang';
+
+  const historyKey = `cpns_tryout_history_${username}`;
+  let historyList = [];
+  try {
+    const raw = localStorage.getItem(historyKey);
+    if (raw) historyList = JSON.parse(raw);
+  } catch (e) {}
+
+  let item = null;
+  if (historyId) {
+    item = historyList.find(h => h.id === historyId);
+  }
+  if (!item && packageId) {
+    item = historyList.find(h => h.packageId === packageId);
+  }
+
+  // Fallback ke cpns_tryout_records jika belum di history
+  if (!item && packageId) {
+    const recKey = `cpns_tryout_records_${username}`;
+    try {
+      const recs = JSON.parse(localStorage.getItem(recKey) || '{}');
+      if (recs && recs[packageId]) item = recs[packageId];
+    } catch (e) {}
+  }
+
+  // Tentukan package
+  const targetPkgId = (item && item.packageId) ? item.packageId : (packageId || 'TO_SKD_CASN_2027_PART_29');
+  let pkg = null;
+  if (typeof TRYOUT_PACKAGES !== 'undefined') {
+    pkg = TRYOUT_PACKAGES.find(p => p.id === targetPkgId);
+  }
+  if (!pkg) {
+    pkg = {
+      id: targetPkgId,
+      title: (item && item.packageTitle) ? item.packageTitle : 'TRY OUT SKD CASN 2027 - PART 29',
+      file: `data/${targetPkgId}.json`
+    };
+  }
+
+  currentPackage = pkg;
+
+  // Ubah UI ke tampilan exam
+  document.getElementById('simulasiBody').className = 'mode-exam-running';
+  const examTitle = document.getElementById('activeExamTitle');
+  if (examTitle) {
+    examTitle.innerHTML = `${pkg.title} <span style="background: #2EC4B6; color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-left: 8px;">PEMBAHASAN RESMI</span>`;
+  }
+
+  // Ubah tombol "Selesai Ujian" jadi "Kembali ke Riwayat"
+  const btnFinish = document.getElementById('btnFinishExam');
+  if (btnFinish) {
+    btnFinish.innerHTML = `<i class="fa-solid fa-arrow-left"></i> <span>Kembali ke Riwayat</span>`;
+    btnFinish.onclick = () => { window.location.href = 'profil.html#riwayatSection'; };
+  }
+
+  // Countdown diubah jadi mode label
+  clearInterval(timerInterval);
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) timerCountdown.innerText = 'MODE PEMBAHASAN';
+
+  // Load file soal
+  try {
+    const res = await fetch(pkg.file);
+    if (!res.ok) throw new Error('Fetch failed');
+    questions = await res.json();
+  } catch (err) {
+    if (typeof TRYOUT_QUESTIONS !== 'undefined') {
+      questions = TRYOUT_QUESTIONS;
+    } else {
+      alert('Maaf, tidak dapat memuat file butir soal untuk pembahasan.');
+      backToPackageSelection();
+      return;
+    }
+  }
+
+  // Restore user answers & doubt
+  userAnswers = (item && item.userAnswers) ? item.userAnswers : {};
+  doubtStatus = (item && item.doubtStatus) ? item.doubtStatus : {};
+  isExamSubmitted = true;
+  isReviewMode = true;
+
+  // Render navigasi soal & buka nomor 1
+  renderNumbersGrid();
+  loadQuestion(0);
+}
+
 function enterReviewMode() {
   isReviewMode = true;
   document.getElementById('resultScreen').style.display = 'none';
