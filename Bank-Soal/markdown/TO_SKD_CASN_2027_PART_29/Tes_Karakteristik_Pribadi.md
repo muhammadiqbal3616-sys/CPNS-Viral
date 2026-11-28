@@ -16,7 +16,7 @@ Anda adalah pimpinan perusahaan yang akan membuka proyek baru di lingkungan warg
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BB9F2B95D0D24A7B8BA38D1029114A81.png)
+![](../../Website/assets/images/soal/BB9F2B95D0D24A7B8BA38D1029114A81.png)
 Profesionalisme dalam kepemimpinan proyek menuntut keseimbangan antara orientasi hasil dan tanggung jawab sosial. Nilai BerAKHLAK yang relevan adalah Akuntabel, Kolaboratif, dan Berorientasi Pelayanan karena keputusan berdampak langsung pada masyarakat. Pilihan A paling tepat karena mengajak perwakilan warga berdiskusi menunjukkan keterbukaan, tanggung jawab, dan kemauan mencari solusi bersama sehingga mencerminkan Kolaboratif dan Akuntabel serta mendapat skor 5. Pilihan E juga sangat baik karena menyesuaikan proyek dengan prinsip keberlanjutan menunjukkan integritas dan tanggung jawab jangka panjang sehingga mendapat skor 4. Pilihan D cukup baik karena berkoordinasi dengan pemerintah daerah mencerminkan Loyal terhadap regulasi namun belum menyentuh partisipasi langsung masyarakat sehingga mendapat skor 3. Pilihan C menunjukkan kepedulian sosial tetapi belum menyelesaikan kekhawatiran utama warga sehingga mendapat skor 2. Pilihan B paling tidak tepat karena hanya fokus pada keuntungan tanpa mempertimbangkan dampak sosial sehingga tidak mencerminkan Berorientasi Pelayanan dan mendapat skor 1.
 
 </details>
@@ -39,7 +39,7 @@ Anda adalah mahasiswa baru yang ingin cepat beradaptasi dan meningkatkan produkt
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3E7D8403CF4A493A800B26705CF03949.png)
+![](../../Website/assets/images/soal/3E7D8403CF4A493A800B26705CF03949.png)
 Sebagai mahasiswa, profesionalisme tercermin dalam pengelolaan diri yang disiplin dan berkelanjutan. Nilai BerAKHLAK yang relevan adalah Kompeten dan Adaptif karena peningkatan hasil belajar memerlukan strategi efektif dan kolaboratif. Pilihan E paling tepat karena bergabung dalam kelompok belajar menunjukkan kemauan meningkatkan kompetensi melalui diskusi dan kerja sama sehingga mencerminkan Kompeten dan Kolaboratif serta mendapat skor 5. Pilihan C juga baik karena memprioritaskan akademik menunjukkan komitmen terhadap tanggung jawab utama sehingga mendapat skor 4. Pilihan A cukup tepat karena menjaga motivasi belajar namun tidak secara langsung meningkatkan kualitas pemahaman sehingga mendapat skor 3. Pilihan B kurang tepat karena menunda tugas berpotensi menurunkan disiplin sehingga mendapat skor 2. Pilihan D paling tidak tepat karena mengurangi waktu istirahat dapat menurunkan efektivitas dan kesehatan sehingga tidak mencerminkan pengelolaan diri yang baik dan mendapat skor 1.
 
 </details>
@@ -62,7 +62,7 @@ Anda adalah ketua panitia sebuah acara kampus besar yang melibatkan banyak divis
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9A683A0FDEA548E68F60825DE645148F.png)
+![](../../Website/assets/images/soal/9A683A0FDEA548E68F60825DE645148F.png)
 Dalam kepemimpinan organisasi, profesionalisme ditunjukkan melalui perencanaan terstruktur dan pengendalian kerja yang sistematis. Nilai BerAKHLAK yang dominan adalah Akuntabel dan Kompeten karena pemimpin harus memastikan pekerjaan berjalan efektif dan terukur. Pilihan B paling tepat karena membagi tugas menjadi bagian kecil dan menyusun jadwal jelas menunjukkan manajemen yang terencana dan tanggung jawab yang kuat sehingga mendapat skor 5. Pilihan E juga baik karena membangun motivasi tim melalui strategi bertahap namun belum menekankan pengendalian menyeluruh sehingga mendapat skor 4. Pilihan A cukup baik karena memperhatikan daya tarik acara tetapi berisiko kurang seimbang dalam perencanaan teknis sehingga mendapat skor 3. Pilihan D kurang tepat karena kepercayaan tanpa pengawasan berpotensi mengurangi akuntabilitas sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menambah konsep baru tanpa penguatan sistem dapat mengganggu stabilitas kerja sehingga mendapat skor 1.
 
 </details>
@@ -85,7 +85,7 @@ Anda adalah seorang perawat di rumah sakit yang merasa kemampuan Anda perlu diti
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2373195179DB4D2992B888A6FA993351.png)
+![](../../Website/assets/images/soal/2373195179DB4D2992B888A6FA993351.png)
 Sebagai tenaga kesehatan, profesionalisme erat kaitannya dengan peningkatan kompetensi berkelanjutan demi pelayanan optimal. Nilai BerAKHLAK yang relevan adalah Kompeten dan Berorientasi Pelayanan karena kualitas layanan berdampak langsung pada keselamatan pasien. Pilihan A paling tepat karena mengikuti pelatihan atau seminar menunjukkan komitmen sistematis meningkatkan keterampilan sesuai standar profesi sehingga mendapat skor 5. Pilihan D juga baik karena belajar dari praktik senior mencerminkan sikap reflektif dan adaptif sehingga mendapat skor 4. Pilihan B cukup baik karena membaca jurnal menambah wawasan namun belum tentu terimplementasi secara praktis sehingga mendapat skor 3. Pilihan C kurang tepat karena mencoba alat baru tanpa peningkatan kompetensi mendalam berpotensi kurang efektif sehingga mendapat skor 2. Pilihan E paling tidak tepat karena hanya mengandalkan video tanpa pembinaan profesional kurang komprehensif sehingga mendapat skor 1.
 
 </details>
@@ -108,7 +108,7 @@ Anda bekerja sebagai staf pengelola data di sebuah perusahaan transportasi. Suat
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3BE5BCFC1E5D40CAB7C81265F94A4F09.png)
+![](../../Website/assets/images/soal/3BE5BCFC1E5D40CAB7C81265F94A4F09.png)
 Pengelolaan data menuntut integritas dan kepatuhan pada aturan karena berkaitan dengan keamanan informasi. Nilai BerAKHLAK yang utama adalah Akuntabel dan Loyal karena setiap keputusan harus sesuai kebijakan dan melindungi kepentingan organisasi. Pilihan D paling tepat karena memilah data sesuai aturan menunjukkan integritas serta kepatuhan regulasi sehingga mendapat skor 5. Pilihan E juga baik karena berdiskusi dengan atasan menunjukkan kehati-hatian dan tanggung jawab sebelum mengambil keputusan sehingga mendapat skor 4. Pilihan A cukup baik karena mengusulkan prosedur tertulis menunjukkan perbaikan sistem namun belum menjawab situasi langsung sehingga mendapat skor 3. Pilihan C kurang tepat karena memberikan seluruh data berisiko melanggar kerahasiaan sehingga mendapat skor 2. Pilihan B paling tidak tepat karena menolak seluruh permintaan tanpa pertimbangan proporsional tidak mencerminkan pelayanan profesional sehingga mendapat skor 1.
 
 </details>
@@ -131,7 +131,7 @@ Anda adalah manajer di sebuah perusahaan milik pemerintah yang ingin meningkatka
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5576E53D742D47D7B451319AD185CF7E.png)
+![](../../Website/assets/images/soal/5576E53D742D47D7B451319AD185CF7E.png)
 Profesionalisme dalam pengembangan SDM menuntut program yang terarah, terukur, dan mampu mempercepat adaptasi kerja. Nilai BerAKHLAK yang relevan adalah Kompeten, Kolaboratif, dan Akuntabel karena peningkatan kapasitas karyawan harus dilakukan secara sistematis dan bertanggung jawab. Pilihan A paling tepat karena menyediakan program pendampingan dengan mentor senior menunjukkan transfer pengetahuan yang terstruktur serta membangun budaya kolaboratif sehingga karyawan baru lebih cepat memahami standar kerja dan mendapat skor 5. Pilihan E juga sangat baik karena melakukan evaluasi rutin dan menyesuaikan materi mencerminkan sikap adaptif dan akuntabel terhadap kebutuhan tim sehingga mendapat skor 4. Pilihan D cukup baik karena mewajibkan pelatihan tambahan setelah penilaian awal menunjukkan pendekatan berbasis kebutuhan namun belum menyentuh aspek pendampingan langsung sehingga mendapat skor 3. Pilihan B bermanfaat karena praktik langsung memperkuat pemahaman namun tanpa sistem pendampingan berkelanjutan hasilnya kurang optimal sehingga mendapat skor 2. Pilihan C paling tidak tepat karena hanya mengandalkan pembelajaran daring tanpa kontrol kualitas dan pendampingan aktif kurang efektif dalam percepatan adaptasi sehingga mendapat skor 1.
 
 </details>
@@ -154,7 +154,7 @@ Anda adalah staf pengadaan di sebuah perusahaan dan menemukan dokumen persetujua
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3511C2299F6F490E82FDD598162347C2.png)
+![](../../Website/assets/images/soal/3511C2299F6F490E82FDD598162347C2.png)
 Profesionalisme dalam pengadaan sangat berkaitan dengan integritas dan kepatuhan hukum. Nilai BerAKHLAK yang dominan adalah Akuntabel dan Loyal karena ASN atau pegawai BUMN wajib menjaga kepercayaan publik dan mematuhi aturan. Pilihan D paling tepat karena menolak dokumen dan melaporkannya melalui mekanisme internal menunjukkan keberanian moral serta kepatuhan terhadap sistem pengendalian sehingga mendapat skor 5. Pilihan E juga baik karena menolak dan meminta pendapat bagian hukum menunjukkan kehati-hatian serta tanggung jawab profesional sehingga mendapat skor 4. Pilihan A kurang tepat karena tetap menyetujui dokumen meski berencana membahasnya kemudian tetap membuka risiko pelanggaran sehingga mendapat skor 3. Pilihan B lebih lemah karena menyetujui demi kelancaran pekerjaan menunjukkan kompromi terhadap integritas sehingga mendapat skor 2. Pilihan C paling tidak tepat karena membiarkan praktik tersebut berjalan dengan harapan perbaikan bertahap tidak mencerminkan sikap tegas terhadap pelanggaran sehingga mendapat skor 1.
 
 </details>
@@ -177,7 +177,7 @@ Anda adalah supervisor di sebuah pusat layanan pelanggan dan sedang memimpin bri
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1B92329BFD7642CDAB68A5C4F6B5AD1C.png)
+![](../../Website/assets/images/soal/1B92329BFD7642CDAB68A5C4F6B5AD1C.png)
 Profesionalisme dalam layanan pelanggan menuntut kemampuan mengelola prioritas tanpa mengabaikan tanggung jawab utama. Nilai BerAKHLAK yang relevan adalah Berorientasi Pelayanan, Akuntabel, dan Adaptif karena kepuasan klien harus ditangani cepat dan tepat. Pilihan D paling tepat karena menginformasikan pimpinan rapat lalu meminta izin menunjukkan koordinasi yang tertib sekaligus responsif terhadap komplain penting sehingga mendapat skor 5. Pilihan A juga baik karena mendelegasikan kepada staf lain mencerminkan manajemen tugas yang efektif sehingga mendapat skor 4. Pilihan E cukup baik karena menyelesaikan briefing terlebih dahulu menunjukkan tanggung jawab terhadap forum namun respons terhadap komplain menjadi kurang cepat sehingga mendapat skor 3. Pilihan B kurang tepat karena membahas komplain di tengah briefing dapat mengganggu fokus tim sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menunda tanpa tindakan tambahan tidak mencerminkan orientasi pelayanan sehingga mendapat skor 1.
 
 </details>
@@ -200,7 +200,7 @@ Anda adalah manajer sebuah toko retail dan ingin menanamkan sikap profesional ke
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/057FC884564341C882DF206216EF0589.png)
+![](../../Website/assets/images/soal/057FC884564341C882DF206216EF0589.png)
 Menanamkan profesionalisme membutuhkan pembelajaran aktif yang mendorong refleksi dan penerapan nyata. Nilai BerAKHLAK yang menonjol adalah Kompeten dan Berorientasi Pelayanan karena karyawan perlu memahami praktik kerja unggul secara konkret. Pilihan B paling tepat karena menugaskan karyawan mengamati dan mencatat praktik baik mendorong sikap kritis dan pembelajaran aktif sehingga mendapat skor 5. Pilihan D juga sangat baik karena diskusi dan simulasi setelah kunjungan membantu internalisasi nilai profesional sehingga mendapat skor 4. Pilihan A cukup baik karena menjaga penampilan mencerminkan etika kerja namun hanya menyentuh aspek simbolik sehingga mendapat skor 3. Pilihan E kurang tepat karena laporan tertulis tanpa pendalaman praktik kurang mendorong perubahan perilaku sehingga mendapat skor 2. Pilihan C paling tidak tepat karena refleksi tanpa arahan kurang terstruktur sehingga mendapat skor 1.
 
 </details>
@@ -223,7 +223,7 @@ Anda adalah kepala tim di sebuah perusahaan kreatif dan ingin anggota tim siap m
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/909FFFF61FE945469B10B1695E06C28F.png)
+![](../../Website/assets/images/soal/909FFFF61FE945469B10B1695E06C28F.png)
 alam dunia kerja yang dinamis profesionalisme menuntut kesiapan menghadapi perubahan melalui penguatan kompetensi praktis dan jejaring eksternal. Nilai BerAKHLAK yang relevan adalah Kompeten dan Adaptif karena tim harus mampu belajar dari praktik terbaik industri. Pilihan C paling tepat karena mengundang praktisi industri memberikan wawasan nyata serta memperluas perspektif kerja sehingga mendapat skor 5. Pilihan D juga baik karena magang atau kolaborasi eksternal memberi pengalaman langsung menghadapi tantangan riil sehingga mendapat skor 4. Pilihan E cukup baik karena pelatihan bidang masing masing meningkatkan kompetensi namun kurang memperkaya sudut pandang lintas praktik sehingga mendapat skor 3. Pilihan A kurang tepat karena keseimbangan teori dan praktik masih bersifat internal dan belum membuka jejaring eksternal sehingga mendapat skor 2. Pilihan B paling tidak tepat karena mentoring internal tanpa variasi sumber belajar kurang adaptif terhadap perubahan industri sehingga mendapat skor 1.
 
 </details>
@@ -246,7 +246,7 @@ Anda adalah ASN yang ditugaskan memimpin pembangunan puskesmas di daerah terpenc
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/982899B2722049FCB5DB4D9445D2DA32.png)
+![](../../Website/assets/images/soal/982899B2722049FCB5DB4D9445D2DA32.png)
 Sebagai ASN yang memimpin pembangunan puskesmas di daerah terpencil, profesionalisme tidak hanya diukur dari keberhasilan fisik proyek tetapi juga dari kemampuan mengelola keterbatasan secara efektif dan akuntabel. Nilai BerAKHLAK yang dominan adalah Akuntabel, Kompeten, dan Adaptif karena pengelolaan anggaran publik harus transparan, tepat prioritas, dan berorientasi pada kebutuhan masyarakat. Pilihan A paling tepat karena menyusun daftar sumber daya lalu memprioritaskannya menunjukkan perencanaan yang sistematis dan bertanggung jawab sehingga setiap keputusan berbasis kebutuhan riil di lapangan dan mendapat skor 5. Pilihan D juga sangat baik karena koordinasi daring menjaga efektivitas komunikasi tim di tengah keterbatasan akses sehingga mencerminkan sikap adaptif dan efisien serta mendapat skor 4. Pilihan B cukup baik karena pemantauan jarak jauh membantu pengawasan namun tidak sepenuhnya menjawab persoalan manajemen sumber daya inti sehingga mendapat skor 3. Pilihan C kurang tepat karena simulasi desain memang mengurangi risiko teknis tetapi tidak menjadi solusi utama atas keterbatasan anggaran dan tenaga sehingga mendapat skor 2. Pilihan E paling tidak tepat karena mencari teknologi baru berisiko menambah kompleksitas dan belum tentu sesuai kebutuhan lokal sehingga mendapat skor 1.
 
 </details>
@@ -269,7 +269,7 @@ Anda adalah Kepala Dinas Pertanian dan menerima banyak keluhan dari petani karen
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E6A5EDE67ACB4B14A50DDDA8692EE43D.png)
+![](../../Website/assets/images/soal/E6A5EDE67ACB4B14A50DDDA8692EE43D.png)
 Sebagai Kepala Dinas Pertanian, profesionalisme menuntut keberpihakan pada kepentingan publik dengan pendekatan yang strategis dan berkelanjutan. Nilai BerAKHLAK yang relevan adalah Berorientasi Pelayanan, Kolaboratif, dan Akuntabel karena kebijakan harus berdampak langsung pada kesejahteraan petani. Pilihan E paling tepat karena mengajak petani, distributor, dan pemerintah duduk bersama menunjukkan kepemimpinan kolaboratif dan solusi partisipatif yang berpotensi adil serta berkelanjutan sehingga mendapat skor 5. Pilihan D juga sangat baik karena mengusulkan subsidi tambahan menunjukkan keberpihakan konkret terhadap kesejahteraan petani sehingga mendapat skor 4. Pilihan A cukup baik karena pengumpulan data distribusi mencerminkan akuntabilitas namun masih pada tahap administratif sehingga mendapat skor 3. Pilihan B kurang tepat karena imbauan efisiensi tidak menyentuh akar persoalan harga sehingga mendapat skor 2. Pilihan C paling tidak tepat karena sosialisasi kebijakan tanpa tindakan konkret tidak cukup memberikan dampak nyata sehingga mendapat skor 1.
 
 </details>
@@ -292,7 +292,7 @@ Anda seorang karyawan di sebuah kantor yang mulai terpecah karena perbedaan pand
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/880C34E386124AB5B6A2840FA116E417.png)
+![](../../Website/assets/images/soal/880C34E386124AB5B6A2840FA116E417.png)
 Dalam lingkungan kerja yang mulai terpecah karena perbedaan pandangan politik, pencegahan radikalisme harus dilakukan dengan pendekatan sistemik dan profesional. Nilai BerAKHLAK yang dominan adalah Harmonis dan Loyal karena ASN wajib menjaga persatuan dan netralitas. Pilihan B paling tepat karena mengusulkan aturan etika berdiskusi menciptakan batas yang jelas agar perbedaan tidak merusak profesionalitas sehingga mendapat skor 5. Pilihan A juga baik karena mengingatkan pemisahan urusan pribadi dan pekerjaan menunjukkan kesadaran menjaga netralitas sehingga mendapat skor 4. Pilihan D cukup baik karena diskusi terbuka memberi ruang komunikasi namun berpotensi memperpanjang perdebatan jika tidak terstruktur sehingga mendapat skor 3. Pilihan C kurang tepat karena hanya menghindari pembahasan tanpa solusi sistemik sehingga mendapat skor 2. Pilihan E paling tidak tepat karena melaporkan perbedaan pandangan tanpa indikasi pelanggaran dapat memicu konflik baru sehingga mendapat skor 1.
 
 </details>
@@ -315,7 +315,7 @@ Anda adalah kepala sekolah yang melihat tanda-tanda perubahan sikap ekstrem pada
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F770CF8F0AC54BBFB2C0F232C6E1D7F3.png)
+![](../../Website/assets/images/soal/F770CF8F0AC54BBFB2C0F232C6E1D7F3.png)
 Sebagai kepala sekolah, langkah pencegahan harus dilakukan secara edukatif dan tidak menimbulkan stigma. Nilai BerAKHLAK yang relevan adalah Harmonis, Adaptif, dan Berorientasi Pelayanan karena pendidikan harus melindungi sekaligus membina. Pilihan B paling tepat karena melibatkan guru BK untuk pendekatan personal menunjukkan penanganan profesional dan terarah tanpa mempermalukan siswa sehingga mendapat skor 5. Pilihan A juga sangat baik karena edukasi umum mencegah penyebaran pemahaman ekstrem secara luas sehingga mendapat skor 4. Pilihan C cukup baik karena kegiatan positif memperkuat integrasi sosial namun belum menyentuh pendekatan khusus terhadap siswa tersebut sehingga mendapat skor 3. Pilihan D kurang tepat karena diskusi terbuka berpotensi memunculkan perdebatan sensitif jika tidak terkontrol sehingga mendapat skor 2. Pilihan E paling tidak tepat karena merumahkan siswa berisiko menciptakan stigma dan memperburuk kondisi psikologis sehingga mendapat skor 1.
 
 </details>
@@ -339,7 +339,7 @@ Anda adalah lurah di wilayah yang mulai terpapar paham intoleran. Anda menyadari
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A10DE3E359D3499EB37E4B4B666B7175.png)
+![](../../Website/assets/images/soal/A10DE3E359D3499EB37E4B4B666B7175.png)
 Situasi ini menguji kemampuan membangun sinergi dan kolaborasi dalam mencegah berkembangnya paham intoleran di masyarakat. Permasalahan yang berkaitan dengan intoleransi dan radikalisme umumnya tidak dapat ditangani oleh satu pihak saja, melainkan memerlukan keterlibatan berbagai unsur seperti pemerintah, aparat keamanan, tokoh masyarakat, tokoh agama, lembaga pendidikan, dan unsur masyarakat lainnya. Hal ini mencerminkan nilai BerAKHLAK terutama Kolaboratif, Loyal, dan Harmonis. Kolaboratif berarti membangun kerja sama lintas pihak untuk mencapai tujuan bersama. Loyal berarti menjaga persatuan dan keutuhan bangsa. Harmonis berarti menciptakan lingkungan sosial yang saling menghormati di tengah keberagaman masyarakat. Pilihan B memperoleh skor 5 karena menunjukkan upaya paling komprehensif melalui pembentukan tim lintas instansi yang memungkinkan koordinasi, pertukaran informasi, dan penyusunan strategi pencegahan secara terpadu. Pendekatan ini memiliki jangkauan dan efektivitas yang lebih besar dibandingkan langkah yang dilakukan secara parsial. Pilihan D memperoleh skor 4 karena melibatkan tokoh masyarakat yang memiliki pengaruh besar dalam membangun ketahanan sosial dan mendeteksi potensi masalah di lingkungan warga. Namun, cakupannya masih lebih terbatas dibanding kolaborasi lintas instansi. Pilihan C memperoleh skor 3 karena pemanfaatan teknologi dapat membantu memantau perkembangan informasi dan potensi penyebaran paham intoleran. Namun, teknologi hanya merupakan alat pendukung dan tidak dapat menggantikan koordinasi serta kerja sama antarpihak. Pilihan E memperoleh skor 2 karena tetap menunjukkan upaya pencegahan melalui sosialisasi, tetapi kurang didukung koordinasi yang kuat sehingga efektivitasnya lebih terbatas. Pilihan A memperoleh skor 1 karena menangani masalah secara internal tanpa melibatkan pihak lain berisiko membuat upaya pencegahan menjadi kurang efektif dan tidak menyentuh berbagai aspek yang diperlukan dalam penanganan isu intoleransi.
 
 </details>
@@ -362,7 +362,7 @@ Anda adalah ketua organisasi kepemudaan di kota Anda yang anggotanya berasal dar
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EF6FBC47C4C641049D9D89106D6810F2.png)
+![](../../Website/assets/images/soal/EF6FBC47C4C641049D9D89106D6810F2.png)
 Organisasi kepemudaan yang beragam membutuhkan penguatan nilai kebersamaan melalui dialog dan interaksi bermakna. Nilai BerAKHLAK yang dominan adalah Harmonis dan Kolaboratif. Pilihan B paling tepat karena forum dialog terbuka membangun pemahaman mendalam antaranggota sehingga mendapat skor 5. Pilihan A juga baik karena pelatihan menghargai perbedaan memberi landasan teoritis sehingga mendapat skor 4. Pilihan D cukup baik karena perayaan bersama mempererat hubungan namun belum menyentuh diskusi nilai secara eksplisit sehingga mendapat skor 3. Pilihan C kurang tepat karena kegiatan lintas budaya tanpa ruang refleksi belum tentu memperkuat kesadaran kritis sehingga mendapat skor 2. Pilihan E paling tidak tepat karena hanya menyediakan bahan bacaan kurang efektif membangun interaksi aktif sehingga mendapat skor 1.
 
 </details>
@@ -385,7 +385,7 @@ Anda adalah seorang ASN yang melihat rekan kerja menunjukkan sikap dan pernyataa
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1E012C59C34D42589833DEA1F66DC6D9.png)
+![](../../Website/assets/images/soal/1E012C59C34D42589833DEA1F66DC6D9.png)
 Menangani indikasi pemikiran radikal di lingkungan kerja harus dilakukan secara hati hati dan profesional. Nilai BerAKHLAK yang relevan adalah Harmonis dan Akuntabel karena keseimbangan antara pembinaan dan penegakan aturan penting dijaga. Pilihan B paling tepat karena pendekatan personal memberi ruang klarifikasi sekaligus membuka jalur pelaporan resmi bila diperlukan sehingga mendapat skor 5. Pilihan C juga baik karena pelatihan kebangsaan memperkuat ketahanan kolektif sehingga mendapat skor 4. Pilihan E cukup baik karena diskusi bersama pimpinan menjaga objektivitas namun belum menyentuh pendekatan personal sehingga mendapat skor 3. Pilihan D kurang tepat karena langsung ke bagian kepegawaian tanpa komunikasi awal dapat menimbulkan ketegangan sehingga mendapat skor 2. Pilihan A paling tidak tepat karena pelaporan langsung ke aparat tanpa proses internal berpotensi memperbesar konflik sehingga mendapat skor 1.
 
 </details>
@@ -408,7 +408,7 @@ Anda adalah Ketua RT di lingkungan perumahan yang mulai muncul kelompok warga de
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0E3B24BF073D442F9D16FAA6A841E5B6.png)
+![](../../Website/assets/images/soal/0E3B24BF073D442F9D16FAA6A841E5B6.png)
 Sebagai Ketua RT, menjaga ketenteraman lingkungan memerlukan pendekatan persuasif dan terukur. Nilai BerAKHLAK yang dominan adalah Harmonis dan Kolaboratif. Pilihan C paling tepat karena pendekatan persuasif diikuti pelibatan pihak berwenang jika ada pelanggaran menunjukkan keseimbangan antara pembinaan dan penegakan hukum sehingga mendapat skor 5. Pilihan A juga baik karena forum terbuka memperkuat nilai kebersamaan sehingga mendapat skor 4. Pilihan B cukup baik karena kegiatan bersama mempererat persatuan namun belum langsung menyentuh kelompok yang bermasalah sehingga mendapat skor 3. Pilihan D kurang tepat karena imbauan tertulis saja kurang efektif tanpa dialog sehingga mendapat skor 2. Pilihan E paling tidak tepat karena pembatasan dan pengusiran berisiko memicu konflik sosial sehingga mendapat skor 1.
 
 </details>
@@ -431,7 +431,7 @@ Anda adalah pimpinan di sebuah lembaga keamanan pertahanan negara dan menerima l
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/783EB43A265D470E8AF668C1E8DB46D9.png)
+![](../../Website/assets/images/soal/783EB43A265D470E8AF668C1E8DB46D9.png)
 Di lembaga pertahanan, potensi radikalisme harus ditangani secara profesional dan terukur. Nilai BerAKHLAK yang relevan adalah Loyal dan Akuntabel karena menjaga keutuhan negara merupakan tanggung jawab utama. Pilihan B paling tepat karena membentuk tim khusus untuk pemantauan menunjukkan pendekatan sistemik dan profesional sehingga mendapat skor 5. Pilihan A juga baik karena pembinaan rutin memperkuat loyalitas personel sehingga mendapat skor 4. Pilihan D cukup baik karena pendekatan pribadi memberi informasi awal namun perlu sistem pendukung sehingga mendapat skor 3. Pilihan E kurang tepat karena sistem pelaporan tanpa analisis aktif kurang komprehensif sehingga mendapat skor 2. Pilihan C paling tidak tepat karena hanya peringatan umum tidak cukup menghadapi ancaman tersembunyi sehingga mendapat skor 1.
 
 </details>
@@ -454,7 +454,7 @@ Anda adalah koordinator di sebuah organisasi non-pemerintah yang bergerak dalam 
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C55C48A37CE642A3A6E47A9961CD7B9E.png)
+![](../../Website/assets/images/soal/C55C48A37CE642A3A6E47A9961CD7B9E.png)
 Program pencegahan radikalisme harus membangun ketahanan nyata bukan hanya pemahaman teoritis. Nilai BerAKHLAK yang dominan adalah Kolaboratif dan Adaptif karena strategi harus komprehensif dan aplikatif. Pilihan D paling tepat karena membentuk tim lintas latar belakang menghasilkan strategi menyeluruh dan kontekstual sehingga mendapat skor 5. Pilihan E juga sangat baik karena simulasi situasi nyata melatih kesiapan anggota secara praktis sehingga mendapat skor 4. Pilihan A cukup baik karena pelatihan oleh ahli memperkaya wawasan namun belum menjamin internalisasi berkelanjutan sehingga mendapat skor 3. Pilihan B kurang tepat karena pelatihan teori saja kurang membangun daya tahan praktis sehingga mendapat skor 2. Pilihan C paling tidak tepat karena mengalihkan anggaran melemahkan fokus utama organisasi sehingga mendapat skor 1.
 
 </details>
@@ -477,7 +477,7 @@ Anda adalah Kepala Keamanan di sebuah kantor pemerintahan saat terjadi aksi demo
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A7CEB9205DC64D8289E4D500D8E7444B.png)
+![](../../Website/assets/images/soal/A7CEB9205DC64D8289E4D500D8E7444B.png)
 Sebagai Kepala Keamanan di kantor pemerintahan, Anda berada pada posisi strategis yang menuntut keseimbangan antara menjaga ketertiban dan menghormati hak konstitusional warga untuk menyampaikan pendapat. Penanganan situasi demonstrasi yang mulai terprovokasi harus dilakukan secara terukur, proporsional, dan berbasis koordinasi agar tidak memperkeruh keadaan. Nilai BerAKHLAK yang relevan adalah Harmonis, Loyal, dan Akuntabel karena keamanan publik harus dijaga tanpa melanggar prinsip demokrasi. Pilihan B paling tepat karena berkoordinasi dengan aparat dan perwakilan demonstran menunjukkan pendekatan persuasif dan dialogis sehingga potensi anarkis dapat dicegah tanpa represif serta mendapat skor 5. Pilihan D juga sangat baik karena imbauan melalui pengeras suara merupakan langkah preventif yang menjaga suasana tetap kondusif sehingga mendapat skor 4. Pilihan C cukup baik karena memperketat pengamanan melindungi aset negara namun belum menyentuh akar provokasi di lapangan sehingga mendapat skor 3. Pilihan A kurang tepat karena pembubaran langsung berisiko melanggar hak menyampaikan pendapat sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menyerahkan sepenuhnya kepada aparat tanpa keterlibatan internal menunjukkan kurangnya tanggung jawab sehingga mendapat skor 1.
 
 </details>
@@ -500,7 +500,7 @@ Anda adalah seorang ASN dan sedang ramai isu kebijakan pemerintah yang dianggap 
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6053937316BF4104826E491F690A4498.png)
+![](../../Website/assets/images/soal/6053937316BF4104826E491F690A4498.png)
 Sebagai ASN, menjaga netralitas dalam isu kebijakan kontroversial merupakan bagian dari profesionalisme dan loyalitas terhadap negara. ASN dituntut tidak terlibat dalam polemik politik praktis yang dapat merusak kepercayaan publik. Nilai BerAKHLAK yang menonjol adalah Loyal, Harmonis, dan Akuntabel. Pilihan E paling tepat karena menjaga sikap netral dan fokus pada tugas menunjukkan komitmen pada etika ASN sehingga mendapat skor 5. Pilihan A juga baik karena memberikan penjelasan berdasarkan informasi resmi tanpa opini pribadi tetap menjaga profesionalitas sehingga mendapat skor 4. Pilihan B cukup baik karena menghindari perdebatan menjaga diri dari konflik namun kurang proaktif dalam edukasi sehingga mendapat skor 3. Pilihan D kurang tepat karena menyampaikan pendapat pribadi di ruang publik berisiko menimbulkan persepsi keberpihakan sehingga mendapat skor 2. Pilihan C paling tidak tepat karena diskusi politik santai berpotensi memperlebar perbedaan di lingkungan kerja sehingga mendapat skor 1.
 
 </details>
@@ -523,7 +523,7 @@ Anda adalah Kepala Dinas yang baru dilantik dan melihat antarbidang jarang berdi
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E16D74453B3D4269A91329F93437228F.png)
+![](../../Website/assets/images/soal/E16D74453B3D4269A91329F93437228F.png)
 Sebagai Kepala Dinas yang baru dilantik, membangun jejaring kerja internal memerlukan komunikasi terbuka dan forum kolaboratif agar koordinasi meningkat. Nilai BerAKHLAK yang relevan adalah Kolaboratif dan Akuntabel karena kerja lintas bidang harus saling terhubung dan transparan. Pilihan A paling tepat karena forum rutin lintas bidang menciptakan ruang koordinasi sistematis dan berbagi solusi sehingga mendapat skor 5. Pilihan B juga sangat baik karena menunjuk koordinator memastikan diskusi terarah sehingga mendapat skor 4. Pilihan D cukup baik karena laporan kinerja memberi transparansi namun belum membangun dialog interaktif sehingga mendapat skor 3. Pilihan E kurang tepat karena fokus teknis masing-masing bidang berisiko memperkuat sekat struktural sehingga mendapat skor 2. Pilihan C paling tidak tepat karena grup daring di luar jam kerja tanpa struktur jelas kurang efektif membangun jejaring profesional sehingga mendapat skor 1.
 
 </details>
@@ -546,7 +546,7 @@ Anda adalah guru Matematika di SMA dan ingin memanfaatkan teknologi digital untu
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/22E963080DB44F2B987B498ADEA76641.png)
+![](../../Website/assets/images/soal/22E963080DB44F2B987B498ADEA76641.png)
 Sebagai guru, membangun jejaring profesional melalui teknologi digital dapat meningkatkan kualitas pembelajaran sekaligus kolaborasi lintas sekolah. Nilai BerAKHLAK yang menonjol adalah Kompeten dan Kolaboratif. Pilihan A paling tepat karena kelas virtual kolaboratif membuka kerja sama antar sekolah dan memperluas pengalaman siswa sehingga mendapat skor 5. Pilihan E juga sangat baik karena komunitas guru daring memperkuat pertukaran metode ajar sehingga mendapat skor 4. Pilihan B cukup baik karena penggunaan aplikasi interaktif meningkatkan minat siswa namun belum memperluas jejaring eksternal sehingga mendapat skor 3. Pilihan C kurang tepat karena mengunggah materi hanya bersifat satu arah sehingga mendapat skor 2. Pilihan D paling tidak tepat karena seminar online tanpa implementasi kolaboratif belum membangun jejaring nyata sehingga mendapat skor 1.
 
 </details>
@@ -569,7 +569,7 @@ Anda adalah kepala puskesmas yang memimpin tenaga kesehatan dengan pengalaman be
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/50802A8A832A406E819C1093B7D5B127.png)
+![](../../Website/assets/images/soal/50802A8A832A406E819C1093B7D5B127.png)
 Dalam lingkungan puskesmas, sistem mentoring harus terstruktur agar transfer pengetahuan berjalan efektif dan meningkatkan kepercayaan diri staf baru. Nilai BerAKHLAK yang relevan adalah Kompeten dan Kolaboratif. Pilihan C paling tepat karena menetapkan mentor senior dengan jadwal terstruktur memastikan pendampingan berkelanjutan sehingga mendapat skor 5. Pilihan D juga sangat baik karena sesi berbagi pengalaman memperkaya wawasan kolektif sehingga mendapat skor 4. Pilihan B cukup baik karena tim campuran memberi ruang belajar bersama namun belum sistematis sehingga mendapat skor 3. Pilihan E kurang tepat karena panduan tertulis tanpa pendampingan langsung kurang efektif sehingga mendapat skor 2. Pilihan A paling tidak tepat karena membiarkan belajar mandiri berisiko menimbulkan kesalahan kerja sehingga mendapat skor 1.
 
 </details>
@@ -592,7 +592,7 @@ Anda adalah staf rumah sakit yang sedang berselisih dengan perawat dari unit lai
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/58D427FF4EC3426AA7CD85CDDA469638.png)
+![](../../Website/assets/images/soal/58D427FF4EC3426AA7CD85CDDA469638.png)
 Konflik lintas unit harus diselesaikan melalui komunikasi terbuka dan pendekatan kolaboratif agar tidak mengganggu pelayanan pasien. Nilai BerAKHLAK yang dominan adalah Harmonis dan Kolaboratif. Pilihan B paling tepat karena dialog langsung membuka ruang klarifikasi dan solusi bersama sehingga mendapat skor 5. Pilihan A juga baik karena mediator menjaga objektivitas penyelesaian sehingga mendapat skor 4. Pilihan D cukup baik karena pertemuan lintas unit membahas hambatan kerja namun belum menyentuh akar konflik personal sehingga mendapat skor 3. Pilihan E kurang tepat karena hanya memahami tanpa tindakan lanjutan kurang menyelesaikan masalah sehingga mendapat skor 2. Pilihan C paling tidak tepat karena pelatihan komunikasi tidak langsung menjawab konflik yang sedang terjadi sehingga mendapat skor 1.
 
 </details>
@@ -615,7 +615,7 @@ Anda adalah kepala koperasi desa yang bekerja sama dengan beberapa pemasok baran
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EDC56EBA3E1244B4B2C3D25230F4850F.png)
+![](../../Website/assets/images/soal/EDC56EBA3E1244B4B2C3D25230F4850F.png)
 Hubungan koperasi dengan pemasok memerlukan komunikasi dua arah dan evaluasi berkala agar kerja sama berkelanjutan. Nilai BerAKHLAK yang relevan adalah Kolaboratif dan Akuntabel. Pilihan D paling tepat karena pertemuan berkala membahas kebutuhan dan kendala menciptakan hubungan transparan dan saling menguntungkan sehingga mendapat skor 5. Pilihan A juga baik karena umpan balik rutin meningkatkan kualitas layanan sehingga mendapat skor 4. Pilihan B cukup baik karena kegiatan bersama mempererat hubungan namun belum menyentuh aspek operasional sehingga mendapat skor 3. Pilihan E kurang tepat karena berbagi informasi tanpa forum diskusi terstruktur kurang komprehensif sehingga mendapat skor 2. Pilihan C paling tidak tepat karena mencari proyek baru tanpa penguatan kerja sama lama berisiko menurunkan stabilitas hubungan sehingga mendapat skor 1.
 
 </details>
@@ -638,7 +638,7 @@ Anda adalah anggota tim relawan bencana yang bekerja dengan banyak pihak. Anda i
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/63EBA48131F34DCD8D45BC9E22028675.png)
+![](../../Website/assets/images/soal/63EBA48131F34DCD8D45BC9E22028675.png)
 Dalam tim relawan bencana, kepercayaan dan keterbukaan menjadi fondasi utama keberhasilan kerja sama. Nilai BerAKHLAK yang menonjol adalah Kolaboratif dan Harmonis. Pilihan D paling tepat karena menghargai pendapat setiap anggota dan aktif mendukung kerja sama menciptakan solidaritas tim sehingga mendapat skor 5. Pilihan E juga sangat baik karena diskusi rutin menjaga komunikasi terbuka sehingga mendapat skor 4. Pilihan C cukup baik karena aturan kerja memberi kejelasan tanggung jawab namun belum menyentuh hubungan interpersonal sehingga mendapat skor 3. Pilihan B kurang tepat karena pelaporan isu tanpa dialog langsung kurang membangun kedekatan tim sehingga mendapat skor 2. Pilihan A paling tidak tepat karena menjaga informasi secara tertutup berlebihan dapat mengurangi rasa percaya sehingga mendapat skor 1.
 
 </details>
@@ -661,7 +661,7 @@ Anda adalah seorang perawat yang baru menyelesaikan pendidikan dan ingin memperl
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6A2F443DFFB3411DA1E9CFB7FFF71D06.png)
+![](../../Website/assets/images/soal/6A2F443DFFB3411DA1E9CFB7FFF71D06.png)
 Membangun jejaring profesional sejak awal karier membantu memperluas peluang dan akses informasi kerja. Nilai BerAKHLAK yang relevan adalah Kompeten dan Kolaboratif. Pilihan C paling tepat karena menghubungi senior atau alumni membuka peluang bimbingan dan rekomendasi nyata sehingga mendapat skor 5. Pilihan A juga baik karena komunitas profesi memperluas relasi sehingga mendapat skor 4. Pilihan B cukup baik karena seminar mempertemukan tenaga medis lain namun belum tentu membangun relasi berkelanjutan sehingga mendapat skor 3. Pilihan D kurang tepat karena platform daring tanpa interaksi aktif kurang optimal sehingga mendapat skor 2. Pilihan E paling tidak tepat karena magang lebih fokus pada pengalaman teknis daripada membangun jejaring luas sehingga mendapat skor 1.
 
 </details>
@@ -684,7 +684,7 @@ Anda adalah Ketua RT dan mengetahui dua warga sedang bertengkar hingga suasana l
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/32FA65B137B34B839CC82C22B35F5296.png)
+![](../../Website/assets/images/soal/32FA65B137B34B839CC82C22B35F5296.png)
 Sebagai Ketua RT, menjaga keharmonisan lingkungan memerlukan mediasi yang adil dan terbuka agar konflik tidak meluas. Nilai BerAKHLAK yang dominan adalah Harmonis dan Kolaboratif. Pilihan A paling tepat karena mediasi bersama tokoh masyarakat menciptakan solusi yang adil dan diterima kedua pihak sehingga mendapat skor 5. Pilihan B juga sangat baik karena memahami akar masalah secara terpisah membantu mempersiapkan mediasi yang objektif sehingga mendapat skor 4. Pilihan C cukup baik karena mengingatkan warga tentang kerukunan namun tidak langsung menyelesaikan konflik inti sehingga mendapat skor 3. Pilihan D kurang tepat karena imbauan tertulis tanpa dialog langsung kurang efektif sehingga mendapat skor 2. Pilihan E paling tidak tepat karena membiarkan konflik berpotensi memperburuk hubungan sosial sehingga mendapat skor 1.
 
 </details>
@@ -707,7 +707,7 @@ Anda adalah kepala cabang sebuah bank yang memimpin tim dengan latar belakang su
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C83AC2A2C22B4B8DA0FCE787FD89CEEB.png)
+![](../../Website/assets/images/soal/C83AC2A2C22B4B8DA0FCE787FD89CEEB.png)
 Sebagai kepala cabang bank yang memimpin tim dengan latar belakang suku dan budaya berbeda, membangun lingkungan kerja inklusif tidak cukup hanya dengan kegiatan simbolik, tetapi membutuhkan kepemimpinan yang empatik dan berkelanjutan. Nilai BerAKHLAK yang dominan adalah Harmonis, Kolaboratif, dan Berorientasi Pelayanan karena suasana kerja yang saling menghargai akan meningkatkan kinerja kolektif dan kepercayaan internal. Pilihan B paling tepat karena mendengarkan setiap pegawai dengan empati menunjukkan kepemimpinan yang menghargai martabat individu dan membuka ruang aman untuk berbagi pengalaman, sehingga membangun inklusivitas dari tingkat personal dan mendapat skor 5. Pilihan C juga sangat baik karena forum rutin memungkinkan isu keberagaman dibahas secara sistematis dan mencegah potensi konflik laten sehingga mendapat skor 4. Pilihan A cukup baik karena pelatihan keberagaman memberi pemahaman teoritis, namun tanpa pendekatan personal dampaknya bisa kurang mendalam sehingga mendapat skor 3. Pilihan D kurang kuat karena kegiatan kebersamaan bersifat seremonial dan belum tentu menyentuh kesadaran kritis sehingga mendapat skor 2. Pilihan E paling tidak tepat karena berbagi cerita santai tanpa struktur dan komitmen lanjutan kurang menjamin perubahan budaya kerja sehingga mendapat skor 1.
 
 </details>
@@ -730,7 +730,7 @@ Anda adalah kru maskapai penerbangan yang baru bergabung dalam tim internasional
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/92FF1834B35346C0AC75C6CA9387344F.png)
+![](../../Website/assets/images/soal/92FF1834B35346C0AC75C6CA9387344F.png)
 Dalam tim internasional, membangun hubungan lintas budaya memerlukan inisiatif aktif yang mendorong pemahaman dua arah. Nilai BerAKHLAK yang menonjol adalah Harmonis dan Kolaboratif karena kerja sama global membutuhkan sensitivitas budaya. Pilihan A paling tepat karena mengusulkan sesi berbagi budaya menciptakan ruang resmi untuk saling memahami dan mengurangi stereotip sehingga mendapat skor 5. Pilihan D juga sangat baik karena aktif mengikuti kegiatan lintas budaya menunjukkan komitmen integrasi sehingga mendapat skor 4. Pilihan E cukup baik karena membaca referensi menambah pemahaman pribadi namun belum tentu membangun relasi langsung sehingga mendapat skor 3. Pilihan B kurang kuat karena perbincangan santai tanpa struktur belum tentu mendalam sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menjaga sopan santun tanpa membahas perbedaan tidak cukup membangun kedekatan lintas budaya sehingga mendapat skor 1.
 
 </details>
@@ -753,7 +753,7 @@ Anda adalah guru di sebuah sekolah yang memiliki siswa dengan latar belakang ber
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/06A9849BD5444FC9AA068F322E67E815.png)
+![](../../Website/assets/images/soal/06A9849BD5444FC9AA068F322E67E815.png)
 Sebagai guru, menciptakan lingkungan kelas yang adil menuntut intervensi yang mendorong interaksi positif dan mengikis prasangka. Nilai BerAKHLAK yang relevan adalah Harmonis dan Berorientasi Pelayanan karena pendidikan harus menjamin rasa aman bagi setiap siswa. Pilihan D paling tepat karena kegiatan kelompok mendorong kerja sama nyata dan interaksi langsung sehingga stereotip dapat terkikis melalui pengalaman bersama dan mendapat skor 5. Pilihan E juga sangat baik karena pendampingan personal memberi dukungan psikologis sekaligus edukasi kepada teman-temannya sehingga mendapat skor 4. Pilihan A cukup baik karena diskusi keberagaman meningkatkan kesadaran namun belum tentu mengubah perilaku nyata sehingga mendapat skor 3. Pilihan B kurang kuat karena materi pembelajaran bersifat konseptual tanpa praktik langsung sehingga mendapat skor 2. Pilihan C paling tidak tepat karena hanya memberi panggung tanpa mengubah dinamika sosial kelas sehingga mendapat skor 1.
 
 </details>
@@ -776,7 +776,7 @@ Anda adalah manajer personalia yang sedang merekrut pegawai untuk posisi penting
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/581A99CA3F574739985A30DCF3CE4B55.png)
+![](../../Website/assets/images/soal/581A99CA3F574739985A30DCF3CE4B55.png)
 Rekrutmen inklusif menuntut sistem yang adil dan bebas bias, bukan sekadar niat baik. Nilai BerAKHLAK yang dominan adalah Akuntabel, Kolaboratif, dan Harmonis. Pilihan E paling tepat karena tim rekrutmen yang beragam dapat meminimalkan bias dan memastikan proses seleksi lebih objektif sehingga mendapat skor 5. Pilihan B juga sangat baik karena strategi menarik pelamar beragam memperluas akses kesempatan kerja sehingga mendapat skor 4. Pilihan C cukup baik karena penilaian detail mencegah diskriminasi, namun berisiko subjektif jika tidak sistematis sehingga mendapat skor 3. Pilihan D kurang tepat karena memberi peluang lebih besar pada kelompok tertentu berpotensi menimbulkan ketidakadilan baru sehingga mendapat skor 2. Pilihan A paling tidak tepat karena mengabaikan konteks keberagaman dapat menutup peluang koreksi terhadap bias sistemik sehingga mendapat skor 1.
 
 </details>
@@ -799,7 +799,7 @@ Di sebuah perusahaan besar, sebagian besar jabatan manajerial diisi oleh pria, p
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/06FD5F42FDB94839BDBA270F33CF87A2.png)
+![](../../Website/assets/images/soal/06FD5F42FDB94839BDBA270F33CF87A2.png)
 Isu kesetaraan gender di tempat kerja harus ditangani melalui dialog dan mediasi yang profesional. Nilai BerAKHLAK yang relevan adalah Harmonis dan Akuntabel karena peluang karier harus transparan dan adil. Pilihan B paling tepat karena membahas peluang promosi secara terbuka dengan pimpinan menunjukkan keberanian profesional sekaligus pendekatan sistemik sehingga mendapat skor 5. Pilihan A juga sangat baik karena meningkatkan kapasitas diri menunjukkan kesiapan kompetitif sehingga mendapat skor 4. Pilihan C cukup baik karena terlibat proyek strategis memperlihatkan kompetensi namun belum menyentuh kebijakan struktural sehingga mendapat skor 3. Pilihan E kurang kuat karena kelompok diskusi tanpa pengaruh kebijakan kurang berdampak luas sehingga mendapat skor 2. Pilihan D paling tidak tepat karena seminar tanpa perubahan sistem nyata kurang efektif sehingga mendapat skor 1.
 
 </details>
@@ -822,7 +822,7 @@ Anda adalah kepala perpustakaan daerah yang ingin mengenalkan keberagaman budaya
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E0D9517655444566BF2E5D2ADE7F8B3D.png)
+![](../../Website/assets/images/soal/E0D9517655444566BF2E5D2ADE7F8B3D.png)
 Perpustakaan sebagai ruang publik memiliki peran strategis membangun literasi keberagaman sejak dini. Nilai BerAKHLAK yang dominan adalah Berorientasi Pelayanan dan Harmonis. Pilihan A paling tepat karena menyediakan sudut baca inklusif memberi akses berkelanjutan bagi pengunjung untuk mengenal budaya lain sehingga mendapat skor 5. Pilihan C juga sangat baik karena kegiatan kreatif memperkuat pengalaman langsung sehingga mendapat skor 4. Pilihan D cukup baik karena narasumber memberi perspektif nyata namun bersifat temporer sehingga mendapat skor 3. Pilihan E kurang kuat karena kerja sama tanpa program konkret belum tentu berdampak langsung sehingga mendapat skor 2. Pilihan B paling tidak tepat karena pertemuan orang tua tanpa program edukatif terstruktur kurang menyasar anak dan remaja secara langsung sehingga mendapat skor 1.
 
 </details>
@@ -845,7 +845,7 @@ Anda adalah anggota organisasi kampus yang ingin membangun hubungan baik dengan 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9D67D2E76FA84C8B92C771841999FA65.png)
+![](../../Website/assets/images/soal/9D67D2E76FA84C8B92C771841999FA65.png)
 Mencegah prasangka di lingkungan kampus membutuhkan komunikasi langsung dan interaksi setara. Nilai BerAKHLAK yang menonjol adalah Harmonis dan Kolaboratif. Pilihan C paling tepat karena dialog langsung membangun pemahaman mendalam dan mengurangi stereotip melalui pengalaman personal sehingga mendapat skor 5. Pilihan A juga sangat baik karena partisipasi budaya memperluas perspektif sehingga mendapat skor 4. Pilihan B cukup baik karena membaca referensi menambah wawasan namun kurang membangun relasi aktif sehingga mendapat skor 3. Pilihan D kurang kuat karena kegiatan bersama tanpa dialog reflektif belum tentu mengikis prasangka sehingga mendapat skor 2. Pilihan E paling tidak tepat karena sopan santun tanpa keterbukaan tidak cukup membangun kedekatan lintas budaya sehingga mendapat skor 1.
 
 </details>
@@ -868,7 +868,7 @@ Anda memiliki tetangga yang anaknya sakit parah dan membutuhkan biaya besar untu
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DD43DC9B2DE74D0080370F2142BF5E3B.png)
+![](../../Website/assets/images/soal/DD43DC9B2DE74D0080370F2142BF5E3B.png)
 Dalam kehidupan bertetangga, solidaritas sosial harus melampaui perbedaan agama. Nilai BerAKHLAK yang dominan adalah Harmonis dan Kolaboratif. Pilihan D paling tepat karena mengajak warga bersama membantu menciptakan dampak kolektif dan memperkuat solidaritas lingkungan sehingga mendapat skor 5. Pilihan A juga sangat baik karena bantuan langsung menunjukkan empati personal sehingga mendapat skor 4. Pilihan B cukup baik karena dukungan moral memberi penguatan psikologis namun kurang konkret sehingga mendapat skor 3. Pilihan E kurang kuat karena bantuan diam-diam tidak membangun solidaritas kolektif sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menunggu pihak lain mengurangi inisiatif kemanusiaan sehingga mendapat skor 1.
 
 </details>
@@ -891,7 +891,7 @@ Anda memiliki rekan kerja yang sering memakai atribut khas daerahnya saat bekerj
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/22596925FB624F4CB969CF82780DD8E4.png)
+![](../../Website/assets/images/soal/22596925FB624F4CB969CF82780DD8E4.png)
 Keberagaman ekspresi budaya di tempat kerja harus dihargai selama tidak melanggar aturan. Nilai BerAKHLAK yang relevan adalah Harmonis dan Loyal terhadap prinsip kebhinekaan. Pilihan E paling tepat karena mengingatkan rekan lain untuk menghargai keberagaman menunjukkan keberanian menjaga suasana inklusif sehingga mendapat skor 5. Pilihan B juga sangat baik karena diskusi tim membangun kesadaran kolektif sehingga mendapat skor 4. Pilihan A cukup baik karena dialog personal menjaga kenyamanan namun belum menyentuh sumber prasangka sehingga mendapat skor 3. Pilihan C kurang kuat karena membiarkan situasi berpotensi memperpanjang gosip negatif sehingga mendapat skor 2. Pilihan D paling tidak tepat karena menyarankan mengurangi atribut berarti membatasi ekspresi budaya yang sah sehingga mendapat skor 1.
 
 </details>
@@ -914,7 +914,7 @@ Anda adalah petugas layanan di kantor kecamatan yang ingin memastikan pelayanan 
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A0B613CFE25243718A9F19C4CE56C4DD.png)
+![](../../Website/assets/images/soal/A0B613CFE25243718A9F19C4CE56C4DD.png)
 Sebagai petugas layanan kecamatan, profesionalisme ditentukan oleh kemampuan memahami regulasi terbaru agar pelayanan tidak salah prosedur. Nilai BerAKHLAK yang dominan adalah Kompeten, Akuntabel, dan Berorientasi Pelayanan karena pelayanan publik harus tepat aturan dan responsif. Pilihan E paling tepat karena mengikuti pelatihan resmi setiap ada pembaruan aturan memastikan pemahaman komprehensif dan akurat sehingga mendapat skor 5. Pilihan D juga sangat baik karena komunitas profesional membantu memperluas perspektif kebijakan sehingga mendapat skor 4. Pilihan A cukup baik karena memantau perubahan menunjukkan kesadaran tanggung jawab namun belum tentu mendalam sehingga mendapat skor 3. Pilihan C kurang kuat karena forum diskusi informal belum tentu valid secara regulatif sehingga mendapat skor 2. Pilihan B paling tidak tepat karena menunggu arahan tanpa inisiatif menunjukkan kurangnya kompetensi proaktif sehingga mendapat skor 1.
 
 </details>
@@ -937,7 +937,7 @@ Anda adalah petugas pelayanan di kantor kelurahan. Beberapa warga merasa kurang 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F50CD6D27B554D50BB97CA28CAB44DD4.png)
+![](../../Website/assets/images/soal/F50CD6D27B554D50BB97CA28CAB44DD4.png)
 Sebagai petugas pelayanan di kelurahan, kualitas layanan tidak hanya diukur dari ketepatan prosedur, tetapi juga dari cara berinteraksi dengan masyarakat. Pelayanan publik yang baik harus menghadirkan rasa dihargai dan diperlakukan secara manusiawi. Nilai BerAKHLAK yang dominan adalah Berorientasi Pelayanan, Harmonis, dan Kompeten karena pelayanan harus responsif terhadap keluhan masyarakat dan terus diperbaiki. Pilihan C paling tepat karena mengadakan pertemuan dengan perwakilan warga menunjukkan keterbukaan terhadap evaluasi eksternal dan komitmen perbaikan berbasis masukan langsung sehingga berdampak sistemik dan mendapat skor 5. Pilihan D juga sangat baik karena menjelaskan prosedur dengan bahasa yang jelas dapat mengurangi kesalahpahaman dan meningkatkan kepuasan warga sehingga mendapat skor 4. Pilihan E cukup baik karena pelatihan komunikasi meningkatkan kapasitas individu petugas namun belum tentu menyentuh akar masalah sistem pelayanan sehingga mendapat skor 3. Pilihan A kurang kuat karena menjalankan prosedur saja tanpa perbaikan pendekatan komunikasi belum menjawab keluhan utama warga sehingga mendapat skor 2. Pilihan B paling tidak tepat karena membatasi interaksi justru memperlebar jarak emosional antara petugas dan warga sehingga mendapat skor 1.
 
 </details>
@@ -960,7 +960,7 @@ Anda adalah Ketua Pelayanan di kantor Dukcapil. Banyak warga mengeluh karena inf
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8388C4593064443D9B95679D90DD9279.png)
+![](../../Website/assets/images/soal/8388C4593064443D9B95679D90DD9279.png)
 Dalam pelayanan administrasi kependudukan, kejelasan dan ketepatan waktu informasi adalah fondasi kepercayaan publik. Ketika informasi sulit dipahami atau terlambat, maka kualitas pelayanan menurun meskipun prosedur sudah benar. Nilai BerAKHLAK yang relevan adalah Akuntabel, Berorientasi Pelayanan, dan Kompeten. Pilihan A paling tepat karena menyusun jadwal penyampaian informasi yang teratur sekaligus menyederhanakan bahasa memastikan sistem informasi berjalan konsisten dan mudah dipahami sehingga dampaknya luas dan berkelanjutan serta mendapat skor 5. Pilihan C juga sangat baik karena pelatihan komunikasi meningkatkan kualitas penyampaian langsung kepada warga sehingga mendapat skor 4. Pilihan D cukup baik karena penyederhanaan bahasa pada brosur membantu pemahaman namun belum menjamin ketepatan waktu informasi sehingga mendapat skor 3. Pilihan E kurang kuat karena penggunaan berbagai media tanpa sistem konten yang jelas belum tentu efektif sehingga mendapat skor 2. Pilihan B paling tidak tepat karena melibatkan warga dalam penyusunan materi tanpa kerangka teknis berisiko memperlambat proses perbaikan sehingga mendapat skor 1.
 
 </details>
@@ -983,7 +983,7 @@ Anda adalah Kepala Puskesmas yang bertanggung jawab atas pelayanan kesehatan di 
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/318DD7F0460D412790B255CDE8C2443F.png)
+![](../../Website/assets/images/soal/318DD7F0460D412790B255CDE8C2443F.png)
 Sebagai Kepala Puskesmas, lamanya waktu tunggu menunjukkan adanya persoalan sistem dalam alur pelayanan. Perbaikan tidak cukup hanya bersifat tambahan tenaga atau imbauan, tetapi perlu penataan ulang proses kerja. Nilai BerAKHLAK yang dominan adalah Kompeten, Akuntabel, dan Berorientasi Pelayanan. Pilihan D paling tepat karena mengatur ulang alur pendaftaran dan pelayanan menyasar akar persoalan sistemik sehingga dampaknya menyeluruh dan berkelanjutan serta mendapat skor 5. Pilihan A juga sangat baik karena penambahan petugas pada jam sibuk dapat mengurai antrean dalam jangka pendek sehingga mendapat skor 4. Pilihan B cukup baik karena evaluasi rutin membantu identifikasi masalah namun belum menjadi solusi konkret sehingga mendapat skor 3. Pilihan C kurang kuat karena papan informasi hanya mengelola ekspektasi tanpa memperbaiki proses sehingga mendapat skor 2. Pilihan E paling tidak tepat karena mengimbau pasien datang lebih awal tidak menyelesaikan persoalan inti sistem antrean sehingga mendapat skor 1.
 
 </details>
@@ -1006,7 +1006,7 @@ Anda ditunjuk sebagai pendamping perubahan di sebuah perusahaan yang selama ini 
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/666EEA6AC5264000940DC71FD9E52984.png)
+![](../../Website/assets/images/soal/666EEA6AC5264000940DC71FD9E52984.png)
 Perubahan budaya pelayanan adalah proses transformasi nilai, bukan sekadar perubahan prosedur teknis. Tantangan terbesar bukan pada aturan baru, tetapi pada cara berpikir dan kebiasaan pegawai. Nilai BerAKHLAK yang relevan adalah Adaptif, Kolaboratif, dan Berorientasi Pelayanan. Pilihan D paling tepat karena mengidentifikasi nilai yang sudah dipercaya pegawai lalu mengintegrasikannya ke budaya baru menunjukkan pendekatan strategis yang menghargai identitas organisasi sekaligus mendorong perubahan dari dalam sehingga mendapat skor 5. Pilihan E juga sangat baik karena menunjuk role model dapat mempercepat internalisasi perubahan melalui teladan nyata sehingga mendapat skor 4. Pilihan B cukup baik karena komunikasi internal penting untuk menyamakan persepsi namun belum tentu mengubah perilaku tanpa integrasi nilai sehingga mendapat skor 3. Pilihan C kurang kuat karena pelatihan intensif tanpa perubahan mindset mendalam berisiko hanya bersifat sementara sehingga mendapat skor 2. Pilihan A paling tidak tepat karena hanya mengusulkan aturan teknis tidak cukup mengubah budaya kerja sehingga mendapat skor 1.
 
 </details>
@@ -1029,7 +1029,7 @@ Anda adalah petugas layanan di sebuah bank. Saat antrean sedang padat, seorang t
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E5A7EE805A5F478692842F16A34332AE.png)
+![](../../Website/assets/images/soal/E5A7EE805A5F478692842F16A34332AE.png)
 Dalam pelayanan publik maupun perbankan, integritas dan keadilan menjadi prinsip utama. Situasi ketika teman meminta diprioritaskan menguji konsistensi profesionalisme dan komitmen terhadap aturan. Nilai BerAKHLAK yang dominan adalah Akuntabel, Loyal, dan Berorientasi Pelayanan. Pilihan B paling tepat karena tetap melayani sesuai nomor antrean dan menjelaskan bahwa semua nasabah diperlakukan sama menunjukkan komitmen terhadap keadilan dan transparansi sehingga mendapat skor 5. Pilihan E juga sangat baik karena menawarkan bantuan di luar jam layanan menjaga hubungan personal tanpa melanggar prosedur sehingga mendapat skor 4. Pilihan C cukup baik karena meminta izin atasan menunjukkan kehati-hatian namun tetap membuka peluang perlakuan khusus sehingga mendapat skor 3. Pilihan D kurang tepat karena melayani secara singkat tanpa penjelasan tetap melanggar prinsip keadilan antrean sehingga mendapat skor 2. Pilihan A paling tidak tepat karena mendahulukan teman jelas bertentangan dengan integritas dan asas pelayanan yang adil sehingga mendapat skor 1.
 
 </details>

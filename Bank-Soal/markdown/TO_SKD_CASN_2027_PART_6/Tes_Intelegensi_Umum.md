@@ -601,7 +601,7 @@ Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!
 **Pernyataan (2)**: Waktu penyelesaian diketahui, tetapi jumlah pekerja saat ini belum diketahui. Jadi, pernyataan (2) SAJA tidak cukup.
 **Pernyataan (1) dan (2) bersama-sama:**
 Semakin banyak pekerja, semakin sedikit waktu yang dibutuhkan, sehingga digunakan perbandingan tak senilai:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C774B3D9A5EC4A9A9515B50A7A7DAAF3.png)
+![](../../Website/assets/images/soal/C774B3D9A5EC4A9A9515B50A7A7DAAF3.png)
 $x=\frac{24\times15}{6}$
 = 4 x 15
 = 60
@@ -637,7 +637,7 @@ Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!
 **Pembahasan:**
 **Pernyataan (1)**: 2 ekor sapi menghabiskan 1 karung rumput dalam waktu 3 hari.
 Diketahui:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B101516C2DF44DB483AC55F38380C5E3.png)
+![](../../Website/assets/images/soal/B101516C2DF44DB483AC55F38380C5E3.png)
 Banyak rumput yang dihabiskan (H) sebanding dengan banyak sapi (T) dan lama waktu (W), sehingga:
 $H=T\times W$
 $\frac{1}{10}=\frac{2}{6}\times\frac{3}{x}$
@@ -657,7 +657,7 @@ Dengan demikian, pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi per
 
 ### Soal 50 (Tes Intelegensi Umum #20)
 Perhatikan tabel berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/FB32315FF3794984902B974BA0E3B723.png)
+![](../../Website/assets/images/soal/FB32315FF3794984902B974BA0E3B723.png)
 Seorang penerima bantuan sosial harus memenuhi syarat memiliki pendapatan bulanan maksimal Rp3.000.000 dan memiliki minimal 3 anggota keluarga. Tiga orang yang memenuhi syarat sebagai penerima bantuan sosial adalah ....
 
 **Pilihan Jawaban:**
@@ -673,7 +673,7 @@ Seorang penerima bantuan sosial harus memenuhi syarat memiliki pendapatan bulana
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/59366B3985194DE7A352843ED2E72A8F.png)
+![](../../Website/assets/images/soal/59366B3985194DE7A352843ED2E72A8F.png)
 Dari tabel tersebut dapat kita pilih yang memenuhi syarat:
 • Pendapatan yang memenuhi persyaratan: Ali, Citra, Eka, Fina, Gani
 • Anggota keluarga yang memiliki minimal 3 anggota : Ali, Budi, Citra, Dedi, Fina, Gani, Hilda.
@@ -704,7 +704,7 @@ Jika Desa A dihitung sebagai desa pertama, desa manakah yang mungkin menjadi des
 
 **Pembahasan:**
 Berdasarkan yang diketahui di soal, diperoleh alur sebagai berikut.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CCFE4CF957CA4E018FDE4414F419F4BB.png)
+![](../../Website/assets/images/soal/CCFE4CF957CA4E018FDE4414F419F4BB.png)
 Alur yang dapat dilalui yaitu:
 A - N - L - R - K
 A - N - L -K
@@ -738,7 +738,7 @@ Dalam sebuah acara makan malam, Lita dan 7 orang kawannya duduk mengelilingi mej
 
 **Pembahasan:**
 Posisi duduk melingkar Lita dan ketujuh kawannya dapat dijelaskan pada gambar berikut:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6F76088417D34FF0BDD6D195CD88C551.png)
+![](../../Website/assets/images/soal/6F76088417D34FF0BDD6D195CD88C551.png)
 Tips dan Trik:
 Dari kalimat kedua, tetapkan posisi Lita dan Viki saling berhadapan. Kemudian pada kalimat ketiga tempatkan Rika yang diapit oleh Desi dan Lita sekaligus berhadapan Nono. Selanjutnya ikuti petunjuk. Jadi, Sita akan menerima makanan dari Desi atau Viki.
 **Jawaban: B**
@@ -766,7 +766,7 @@ Andi sedang menyusun buku pelajaran di dalam tasnya berdasarkan urutan yang suda
 
 **Pembahasan:**
 Urutan penyusunan buku pelajaran Andi
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F214909B64074278AF50C6CB9B505A88.png)
+![](../../Website/assets/images/soal/F214909B64074278AF50C6CB9B505A88.png)
 Maka, buku Matematika diletakkan di belakang buku Kimia.
 **Jawaban: C**
 
@@ -808,7 +808,7 @@ Pak Wawan berbatik seperti Pak Duta. Divisi pemasaran sudah terisi tiga orang (P
 
 ### Soal 55 (Tes Intelegensi Umum #25)
 Perhatikan tabel berikut.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0626D85F133A4C1183EED86C3CBACA62.png)
+![](../../Website/assets/images/soal/0626D85F133A4C1183EED86C3CBACA62.png)
 Jumlah nilai suku ke-4 dan ke-7 adalah ...
 
 **Pilihan Jawaban:**
@@ -841,7 +841,7 @@ $U_4$ + $U_7$ = 25 + 43
 
 ### Soal 56 (Tes Intelegensi Umum #26)
 Perhatikan tabel berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F21F59DBE6F4467295880A4266CA7CD1.png)
+![](../../Website/assets/images/soal/F21F59DBE6F4467295880A4266CA7CD1.png)
 Berdasarkan pola yang berlaku pada setiap kolom, nilai $x$ adalah ....
 
 **Pilihan Jawaban:**
@@ -873,7 +873,7 @@ $x$ = 4 x 6
 
 ### Soal 57 (Tes Intelegensi Umum #27)
 Perhatikan tabel berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/34A817B668D04796872880C0459FC8C7.png)
+![](../../Website/assets/images/soal/34A817B668D04796872880C0459FC8C7.png)
 Jika bilangan pada tabel tersebut berlanjut dengan aturan yang sama, nilai pada urutan ke-35 adalah ....
 
 **Pilihan Jawaban:**
@@ -889,7 +889,7 @@ Jika bilangan pada tabel tersebut berlanjut dengan aturan yang sama, nilai pada 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/08ECEED0083E43DD9711A56C0780658B.png)
+![](../../Website/assets/images/soal/08ECEED0083E43DD9711A56C0780658B.png)
 Amati nilai-nilai pada tabel. Setiap kenaikan satu urutan, nilainya berkurang 9, yaitu:
 64 &minus; 73 = &minus;9, 55 &minus; 64 = &minus;9, 46 &minus; 55 = &minus;9
 Karena selisih antarsuku tetap, barisan tersebut merupakan barisan aritmetika dengan beda $b$ = &minus;9.
@@ -914,14 +914,14 @@ $U_{35}=a+34b$
 
 ### Soal 58 (Tes Intelegensi Umum #28)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9BCEEB5161854003A1D5217C91D7F200.png)
+![](../../Website/assets/images/soal/9BCEEB5161854003A1D5217C91D7F200.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/FA9338AA9F5D441D9BD9E09980E279D7.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/9AC5B39AEDAF469D9A9F996C4F314347.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/761D5E7A740944A9AE18BE37DB500EEB.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/D61ABF20C31A439F9AB3C349D46D3B17.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/6491B9030D014652A2B27C35135A6329.png)
+- **A.** ![](../../Website/assets/images/soal/FA9338AA9F5D441D9BD9E09980E279D7.png)
+- **B.** ![](../../Website/assets/images/soal/9AC5B39AEDAF469D9A9F996C4F314347.png)
+- **C.** ![](../../Website/assets/images/soal/761D5E7A740944A9AE18BE37DB500EEB.png)
+- **D.** ![](../../Website/assets/images/soal/D61ABF20C31A439F9AB3C349D46D3B17.png)
+- **E.** ![](../../Website/assets/images/soal/6491B9030D014652A2B27C35135A6329.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -929,12 +929,12 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4E44A9785AFE4917BBF3F6509B65B15A.png)
+![](../../Website/assets/images/soal/4E44A9785AFE4917BBF3F6509B65B15A.png)
 • Pola pada baris ke-1 dan ke-2 : Objek &frac14; lingkaran berotasi 90&deg; searah jarum jam dan berganti warna setiap kolomnya.
 • Objek persegi berotasi 90&deg; searah jarum jam dan berganti warna setiap kolomnya.
 • Objek persegi dalam 1 baris terdapat pola 1 bagian, 2 bagian dan 3 bagian.
 Sehingga, pola pada baris ke-3 kolom ke-3 adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/24DC951F2F14486DB071217178165056.png)
+![](../../Website/assets/images/soal/24DC951F2F14486DB071217178165056.png)
 **Jawaban: B**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/821c8c9e5001834828173670307/adp.1941025.m3u8)
@@ -945,14 +945,14 @@ Sehingga, pola pada baris ke-3 kolom ke-3 adalah
 
 ### Soal 59 (Tes Intelegensi Umum #29)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/378A01B19B9D4E05A2AD05738DBCEC20.png)
+![](../../Website/assets/images/soal/378A01B19B9D4E05A2AD05738DBCEC20.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/3E2205E90DDC44D990C16AA64CD01AFA.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/BCB869BF9DAA4AC583ACF34C5C285387.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/6071E276A70F4D109B9906AA39A57921.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/64A8D64717EA4607A9041AFD2D1275BA.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/0081CFAB0BF64FD4A5D4491893234E53.png)
+- **A.** ![](../../Website/assets/images/soal/3E2205E90DDC44D990C16AA64CD01AFA.png)
+- **B.** ![](../../Website/assets/images/soal/BCB869BF9DAA4AC583ACF34C5C285387.png)
+- **C.** ![](../../Website/assets/images/soal/6071E276A70F4D109B9906AA39A57921.png)
+- **D.** ![](../../Website/assets/images/soal/64A8D64717EA4607A9041AFD2D1275BA.png)
+- **E.** ![](../../Website/assets/images/soal/0081CFAB0BF64FD4A5D4491893234E53.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -971,14 +971,14 @@ Setiap gambar memiliki 2 objek yang memiliki pola menyatu, bertumpuk (saling ber
 
 ### Soal 60 (Tes Intelegensi Umum #30)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/88AE51A140F347D9A77E8385AE6EB443.png)
+![](../../Website/assets/images/soal/88AE51A140F347D9A77E8385AE6EB443.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/A56C470A35804E298CE63534CE186CEF.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/58827204313B404AB4C8A6E3DF240311.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/AAD2FAFB5EBB4C56BE9FB6736EDEFD10.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/23F07A5069744A8EA9D9C444086D043B.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/21F088484DB24D0696CFE1C3BDBDD98B.png)
+- **A.** ![](../../Website/assets/images/soal/A56C470A35804E298CE63534CE186CEF.png)
+- **B.** ![](../../Website/assets/images/soal/58827204313B404AB4C8A6E3DF240311.png)
+- **C.** ![](../../Website/assets/images/soal/AAD2FAFB5EBB4C56BE9FB6736EDEFD10.png)
+- **D.** ![](../../Website/assets/images/soal/23F07A5069744A8EA9D9C444086D043B.png)
+- **E.** ![](../../Website/assets/images/soal/21F088484DB24D0696CFE1C3BDBDD98B.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -986,10 +986,10 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/58F518C27D67417EB8C52C9AC76C3A91.png)
+![](../../Website/assets/images/soal/58F518C27D67417EB8C52C9AC76C3A91.png)
 Pada baris pertama dan kedua, objek kolom kedua merupakan gabungan dari kolom 1 dan kolom 3, dengan ketentuan objek di kolom 1 dan kolom 3 yang memiliki bentuk sama, objeknya akan hilang.
 Sehingga gambar yang tepat pada baris ke-3 kolom ke-3 adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F2829F86B29F41ECB8FC4B95116687FE.png)
+![](../../Website/assets/images/soal/F2829F86B29F41ECB8FC4B95116687FE.png)
 **Jawaban: B**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5478c8175001834828145502226/adp.1941025.m3u8)
@@ -1000,14 +1000,14 @@ Sehingga gambar yang tepat pada baris ke-3 kolom ke-3 adalah
 
 ### Soal 61 (Tes Intelegensi Umum #31)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4FD41DFD288A44EDA57F78B213B8B134.png)
+![](../../Website/assets/images/soal/4FD41DFD288A44EDA57F78B213B8B134.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/B6C53A3DF3C84FA2ACA8B231F45F2BCA.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/95008A83D43C4941AD0ABA7FA7BCEECD.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/077D62E8AD26464EB7CD5B7E84E56953.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/5E251FC539DC485C9FA0E011301C5655.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/CABDA597BE3B49E19EF9F7EC3878C375.png)
+- **A.** ![](../../Website/assets/images/soal/B6C53A3DF3C84FA2ACA8B231F45F2BCA.png)
+- **B.** ![](../../Website/assets/images/soal/95008A83D43C4941AD0ABA7FA7BCEECD.png)
+- **C.** ![](../../Website/assets/images/soal/077D62E8AD26464EB7CD5B7E84E56953.png)
+- **D.** ![](../../Website/assets/images/soal/5E251FC539DC485C9FA0E011301C5655.png)
+- **E.** ![](../../Website/assets/images/soal/CABDA597BE3B49E19EF9F7EC3878C375.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1017,13 +1017,13 @@ Perhatikan gambar berikut!
 **Pembahasan:**
 Untuk menyelesaikan soal ini, kita perlu mencari pola yang ada pada gambar-gambar tersebut.
 **Pola baris pertama dan kedua**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DD59334F0D1D4263A14E0DF9E364AC95.png)
+![](../../Website/assets/images/soal/DD59334F0D1D4263A14E0DF9E364AC95.png)
 • Berdasarkan gambar tersebut teramati bahwa objek pada kolom 1 ke kolom 2 mengalami perubahan yaitu pada objek pojok kiri atas (warna oranye).
 • Kemudian perubahan dari kolom 2 ke kolom 3 mengalami perubahan objek pojok kanan bawah (warna merah).
 • Objek pojok kiri atas (warna oranye) memiliki pola perubahan setiap kolomnya : berubah - tetap
 • Objek pojok kanan bawah (warna merah) memiliki pola perubahan setiap kolomnya : tetap - berubah
 Sehingga, berdasarkan pola tersebut gambar yang sesuai adalah:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/67CCE21E2B334855B745C4B7B1E7B57C.png)
+![](../../Website/assets/images/soal/67CCE21E2B334855B745C4B7B1E7B57C.png)
 **Jawaban: E**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5477c47b5001834828145500718/adp.1941025.m3u8)
@@ -1034,14 +1034,14 @@ Sehingga, berdasarkan pola tersebut gambar yang sesuai adalah:
 
 ### Soal 62 (Tes Intelegensi Umum #32)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A8DE908062D544D5BE1955A40EC1E6C2.png)
+![](../../Website/assets/images/soal/A8DE908062D544D5BE1955A40EC1E6C2.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/FD2942B51AC846D7BD1BD4AB48D24792.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/35B276BF1CBF435292A4B4AC102E4238.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/49E645E56F9444638163533B749BD908.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/DBC249F94C8143B0B3833CAE3994FD90.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/A2243053C29B4CBE88543E8EAEB93AB5.png)
+- **A.** ![](../../Website/assets/images/soal/FD2942B51AC846D7BD1BD4AB48D24792.png)
+- **B.** ![](../../Website/assets/images/soal/35B276BF1CBF435292A4B4AC102E4238.png)
+- **C.** ![](../../Website/assets/images/soal/49E645E56F9444638163533B749BD908.png)
+- **D.** ![](../../Website/assets/images/soal/DBC249F94C8143B0B3833CAE3994FD90.png)
+- **E.** ![](../../Website/assets/images/soal/A2243053C29B4CBE88543E8EAEB93AB5.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1063,14 +1063,14 @@ Sehingga untuk mengisi kolom kedua pada baris kedua, objek segi enam harus berge
 ---
 
 ### Soal 63 (Tes Intelegensi Umum #33)
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/43F2449D3A3A494D8A776E1B1C7AED46.png)
+![](../../Website/assets/images/soal/43F2449D3A3A494D8A776E1B1C7AED46.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/6BA749341129452A96906FD80490AF0E.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/2D9B690DEEC144E6AC8DFB7A1E7F371F.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/FAB752BF89E34A5094851F522AD9E216.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/B45C52F5E4494477B96BC028870D1659.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/06DC03D6EF2E419FB1DC2D6672CE8A16.png)
+- **A.** ![](../../Website/assets/images/soal/6BA749341129452A96906FD80490AF0E.png)
+- **B.** ![](../../Website/assets/images/soal/2D9B690DEEC144E6AC8DFB7A1E7F371F.png)
+- **C.** ![](../../Website/assets/images/soal/FAB752BF89E34A5094851F522AD9E216.png)
+- **D.** ![](../../Website/assets/images/soal/B45C52F5E4494477B96BC028870D1659.png)
+- **E.** ![](../../Website/assets/images/soal/06DC03D6EF2E419FB1DC2D6672CE8A16.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1078,21 +1078,21 @@ Sehingga untuk mengisi kolom kedua pada baris kedua, objek segi enam harus berge
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4D6043796B9C46D8A627184B988A42E1.png)
+![](../../Website/assets/images/soal/4D6043796B9C46D8A627184B988A42E1.png)
 Putar Gambar 1 sejauh 90&deg; searah jarum jam, sehingga diperoleh:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/7D16665922C0439EA1916D5318CC2E4B.png)
+![](../../Website/assets/images/soal/7D16665922C0439EA1916D5318CC2E4B.png)
 Selanjutnya cerminkan Gambar 1, sehingga diperoleh
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/48595471E01049198427724724897277.png)
+![](../../Website/assets/images/soal/48595471E01049198427724724897277.png)
 Ubah objek bagian atas menjadi kecil dan objek bagian bawah menjadi besar, sehingga diperoleh Gambar 2
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C5E90F95FAF2403DAE069E2816074A65.png)
+![](../../Website/assets/images/soal/C5E90F95FAF2403DAE069E2816074A65.png)
 Lakukan langkah yang sama untuk mendapatkan gambar 4
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6576073E1C4046EB8DBDE5AADA884E09.png)
+![](../../Website/assets/images/soal/6576073E1C4046EB8DBDE5AADA884E09.png)
 Putar Gambar 3 sejauh 90&deg; searah jarum jam, sehingga diperoleh:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E3BB6A06F33F436FACB7271FCDE71594.png)
+![](../../Website/assets/images/soal/E3BB6A06F33F436FACB7271FCDE71594.png)
 Selanjutnya cerminkan Gambar 3, sehingga diperoleh
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BDC3B7749A67470FAC8738570AA60B69.png)
+![](../../Website/assets/images/soal/BDC3B7749A67470FAC8738570AA60B69.png)
 Ubah objek bagian atas menjadi kecil dan objek bagian bawah menjadi besar, sehingga diperoleh seperti opsi A.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6CC574CB40F0425086A3C1A29F9B2B03.png)
+![](../../Website/assets/images/soal/6CC574CB40F0425086A3C1A29F9B2B03.png)
 **Jawaban: A**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/821c889d5001834828173670225/adp.1941025.m3u8)
@@ -1105,11 +1105,11 @@ Ubah objek bagian atas menjadi kecil dan objek bagian bawah menjadi besar, sehin
 Perhatikan gambar berikut!
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/E8A6F01CB74643818C6B875C5E12A249.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/F44C1D6F14AA43EBBBBB750A14A54A91.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/4F7C469F2C704D0D8BEF3C161C792AE0.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/DB1130832BB2480EBF61A12D28AA7C03.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/A6E30B65F4284057A14F19AF3585FDF0.png)
+- **A.** ![](../../Website/assets/images/soal/E8A6F01CB74643818C6B875C5E12A249.png)
+- **B.** ![](../../Website/assets/images/soal/F44C1D6F14AA43EBBBBB750A14A54A91.png)
+- **C.** ![](../../Website/assets/images/soal/4F7C469F2C704D0D8BEF3C161C792AE0.png)
+- **D.** ![](../../Website/assets/images/soal/DB1130832BB2480EBF61A12D28AA7C03.png)
+- **E.** ![](../../Website/assets/images/soal/A6E30B65F4284057A14F19AF3585FDF0.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1120,7 +1120,7 @@ Perhatikan gambar berikut!
 Lihat dari satu sudut pandang yang sama, misalkan dengan memberi bantuan satu objek baru untuk lebih memudahkan.
 Letakkan objek selalu di tempat yang sama.
 Misal objek segitiga diletakkan pada sisi di mana dari arah tersebut objek lingkaran terletak di pojok kanan atas.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/27AB494EE38C43CC8057BE2CC76DBA26.png)
+![](../../Website/assets/images/soal/27AB494EE38C43CC8057BE2CC76DBA26.png)
 Dari letak objek tersebut, terlihat bahwa letak objek pada opsi E berbeda.
 **Jawaban: E**
 
@@ -1132,14 +1132,14 @@ Dari letak objek tersebut, terlihat bahwa letak objek pada opsi E berbeda.
 
 ### Soal 65 (Tes Intelegensi Umum #35)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/66C809D60A234B66B09C1B97A98E4538.png)
+![](../../Website/assets/images/soal/66C809D60A234B66B09C1B97A98E4538.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/99F431EEA67149A9B565F65B9D23A3A6.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/9E2C9EEB03324E228BFB6B80553868A2.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/3587A0C2B2E64174B1CCD684BBB98AB4.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/49268C3D6F39493C9730B8B93A5EB164.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/B64535BC92104240A228F059250EBDDA.png)
+- **A.** ![](../../Website/assets/images/soal/99F431EEA67149A9B565F65B9D23A3A6.png)
+- **B.** ![](../../Website/assets/images/soal/9E2C9EEB03324E228BFB6B80553868A2.png)
+- **C.** ![](../../Website/assets/images/soal/3587A0C2B2E64174B1CCD684BBB98AB4.png)
+- **D.** ![](../../Website/assets/images/soal/49268C3D6F39493C9730B8B93A5EB164.png)
+- **E.** ![](../../Website/assets/images/soal/B64535BC92104240A228F059250EBDDA.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1147,14 +1147,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/76E93C1AE157435089024969E8181E88.png)
+![](../../Website/assets/images/soal/76E93C1AE157435089024969E8181E88.png)
 Garis panah berputar berlawanan arah jarum jam.
 Dari Gambar 1 ke Gambar 2 berputar sejauh 90&deg;, dari Gambar 2 ke Gambar 3 sejauh 45&deg;, dari Gambar 3 ke Gambar 4 berputar sejauh 90&deg;, dari Gambar 4 ke Gambar 5 sejauh 45&deg;. Sehingga, dari Gambar 5 ke Gambar 6 berputar sejauh 90&deg;. Ada dua pilihan yang memenuhi yaitu
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9403E07B7ECD4C15BCBE6E3F76150B58.png)
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1350423C34ED4C5C9D6D7BE172D1F5E0.png)
+![](../../Website/assets/images/soal/9403E07B7ECD4C15BCBE6E3F76150B58.png)
+![](../../Website/assets/images/soal/1350423C34ED4C5C9D6D7BE172D1F5E0.png)
 Garis yang dilingkari merah berputar searah jarum jam.
 Dari Gambar 1 ke Gambar 2 berputar sejauh 45&deg;, dari Gambar 2 ke Gambar 3 sejauh 90&deg;, dari Gambar 3 ke Gambar 4 berputar sejauh 45&deg;, dari Gambar 4 ke Gambar 5 sejauh 90&deg;. Sehingga, dari Gambar 5 ke Gambar 6 berputar sejauh 45&deg;. Pilihan yang memenuhi yaitu
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/486838C39590470B8398C316926B8CE5.png)
+![](../../Website/assets/images/soal/486838C39590470B8398C316926B8CE5.png)
 **Jawaban: C**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/821ca2055001834828173670818/adp.1941025.m3u8)

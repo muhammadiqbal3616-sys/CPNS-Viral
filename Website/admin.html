@@ -117,6 +117,11 @@
         <i class="fa-solid fa-users-gear"></i>
         <span>Kelola Akun & Reset Data</span>
       </button>
+      <button type="button" class="admin-tab-btn" id="tabBtnGroups" onclick="switchAdminTab('groups')">
+        <i class="fa-solid fa-people-roof"></i>
+        <span>Daftar Grup Belajar</span>
+        <span class="tab-badge-pill">Opsional</span>
+      </button>
       <button type="button" class="admin-tab-btn" id="tabBtnQuestions" onclick="switchAdminTab('questions')">
         <i class="fa-solid fa-book-bookmark"></i>
         <span>Bank Soal (Verified & Unverified)</span>
@@ -164,6 +169,7 @@
               <th>Anggota Squad</th>
               <th>Username</th>
               <th>Peran / Role</th>
+              <th>Grup Belajar (Opsional)</th>
               <th>Level & EXP</th>
               <th>Total Soal</th>
               <th>Akurasi</th>
@@ -445,6 +451,10 @@
           <h3>3. Database Cloud Supabase (Cross-Device)</h3>
           <p>Sinkronkan seluruh data profil, progres, dan riwayat Try Out semua anggota ke database Supabase agar data langsung muncul di laptop mana pun.</p>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.75rem;">
+            <button type="button" class="btn-admin-primary" id="btnTestCloudConn" onclick="testSupabaseConnectionStatus()" style="background: #2563EB;">
+              <i class="fa-solid fa-satellite-dish"></i>
+              <span>Uji Koneksi & Izin Cloud Supabase</span>
+            </button>
             <button type="button" class="btn-admin-primary" id="btnSyncAllCloud" onclick="syncAllSquadToCloud()" style="background: #0D9488;">
               <i class="fa-solid fa-cloud-arrow-up"></i>
               <span>Unggah Semua Data Lokal ke Cloud</span>
@@ -481,6 +491,53 @@
             <span>Reset Total LocalStorage</span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: DAFTAR GRUP BELAJAR (STUDY GROUPS)
+         ===================================================================== -->
+    <section class="admin-tab-pane" id="paneGroups">
+      <div class="pane-header-row">
+        <div>
+          <h2>🏫 Daftar Grup Belajar (Study Groups)</h2>
+          <p>Setiap akun pejuang CPNS dapat tergabung ke dalam grup belajar (opsional). Pantau daftar kelompok belajar aktif, kode akses, dan siapa pemiliknya (owner).</p>
+        </div>
+        <div class="pane-actions-group">
+          <div class="badge-feature-pill">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Fitur Grup Belajar (Struktur Siap)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Banner Grup Belajar -->
+      <div class="admin-info-banner">
+        <div class="info-banner-icon"><i class="fa-solid fa-circle-info"></i></div>
+        <div class="info-banner-text">
+          <strong>Pedoman Grup Belajar:</strong>
+          <p>Keanggotaan grup belajar bersifat <strong>opsional</strong> bagi pengguna. Pengguna dapat memilih untuk belajar mandiri tanpa grup, atau membentuk kelompok belajar bersama rekan seperjuangan. Setiap grup tercatat dengan satu <strong>Owner (Pemilik Grup)</strong> yang memiliki wewenang mengelola grup tersebut.</p>
+        </div>
+      </div>
+
+      <!-- Groups Table -->
+      <div class="admin-table-container">
+        <table class="admin-table" id="groupsTable">
+          <thead>
+            <tr>
+              <th>Nama Grup Belajar</th>
+              <th>Kode Akses</th>
+              <th>Kepala Sekolah (Owner)</th>
+              <th>Jumlah Anggota</th>
+              <th>Keterangan / Fokus Belajar</th>
+              <th>Status</th>
+              <th>Dibuat Pada</th>
+            </tr>
+          </thead>
+          <tbody id="groupsTableBody">
+            <!-- Diisi oleh renderGroupsTable() di admin.js -->
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -602,6 +659,77 @@
           <button type="submit" class="btn-admin-primary">
             <i class="fa-solid fa-floppy-disk"></i>
             <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: GANTI KATA SANDI PENGGUNA (ADMIN OVERRIDE)
+       ===================================================================== -->
+  <div class="admin-modal-overlay" id="adminPasswordModal" style="display: none;">
+    <div class="admin-modal-card">
+      <div class="modal-header">
+        <h3 id="adminPasswordModalTitle"><i class="fa-solid fa-key" style="color: #4F46E5; margin-right: 0.35rem;"></i> Ganti Password Pengguna</h3>
+        <button type="button" class="btn-modal-close" onclick="closeAdminPasswordModal()">&times;</button>
+      </div>
+
+      <form id="formAdminPassword" onsubmit="handleAdminSavePassword(event)">
+        <input type="hidden" id="adminTargetUsername">
+
+        <!-- Card Info Target User -->
+        <div class="user-target-info-card">
+          <div class="user-avatar-tiny" id="adminTargetAvatar" style="background: #9B8BE8;">I</div>
+          <div style="flex: 1;">
+            <h4 id="adminTargetDisplayName" style="margin: 0; font-size: 0.95rem; font-weight: 700; color: #1E293B;">Iqbal</h4>
+            <span id="adminTargetUsernameTag" style="font-size: 0.8rem; color: #64748B;">@iqbal</span>
+          </div>
+          <div>
+            <span class="badge-status" id="adminTargetPwdStatus" style="font-size: 0.72rem; padding: 3px 8px;">Default (lulus)</span>
+          </div>
+        </div>
+
+        <!-- Input Password Baru -->
+        <div class="form-group" style="margin-top: 1.15rem;">
+          <label for="adminNewPasswordInput"><i class="fa-solid fa-lock"></i> Kata Sandi Baru:</label>
+          <div class="input-password-group">
+            <input type="password" id="adminNewPasswordInput" class="admin-input" placeholder="Masukkan password baru (minimal 4 karakter)" required minlength="4">
+            <button type="button" class="btn-toggle-input-eye" onclick="toggleAdminPasswordEye('adminNewPasswordInput', this)" title="Lihat/Sembunyikan Kata Sandi">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <span style="font-size: 0.76rem; color: #64748B; margin-top: 0.25rem; display: block;">
+            Pengguna dapat langsung login di perangkat manapun dengan password baru ini.
+          </span>
+        </div>
+
+        <!-- Input Konfirmasi Password Baru -->
+        <div class="form-group">
+          <label for="adminConfirmPasswordInput"><i class="fa-solid fa-shield-halved"></i> Konfirmasi Kata Sandi Baru:</label>
+          <div class="input-password-group">
+            <input type="password" id="adminConfirmPasswordInput" class="admin-input" placeholder="Ketik ulang password baru..." required minlength="4">
+            <button type="button" class="btn-toggle-input-eye" onclick="toggleAdminPasswordEye('adminConfirmPasswordInput', this)" title="Lihat/Sembunyikan Kata Sandi">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Cepat: Kembalikan ke Standar "lulus" -->
+        <div class="quick-reset-pwd-box">
+          <div style="font-size: 0.78rem; color: #475569;">
+            <i class="fa-solid fa-circle-question" style="color: #6366F1;"></i> Ingin kembalikan ke password standar?
+          </div>
+          <button type="button" class="btn-action-sm btn-sm-reset" onclick="quickSetDefaultPassword()" style="font-size: 0.75rem;">
+            <i class="fa-solid fa-rotate-left"></i> Set ke "lulus"
+          </button>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-admin-secondary" onclick="closeAdminPasswordModal()">Batal</button>
+          <button type="submit" class="btn-admin-primary" style="background: #4F46E5; border-color: #4338CA;">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Password Baru</span>
           </button>
         </div>
       </form>

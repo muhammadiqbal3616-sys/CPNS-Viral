@@ -1004,9 +1004,9 @@ Terdapat empat peserta dalam suatu lomba puisi, yaitu Samala, Nugraha, Kusuma, d
 Siapkan empat tempat untuk mengisi urutan penampilan peserta lomba puisi.
 Susun pernyataan yang diketahui dari petunjuk yang paling jelas:
 1) Nugraha maju paling akhir, sehingga didapat:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3DA3D51DB51D4481AD7B9A66E73C90F0.png)
+![](../../Website/assets/images/soal/3DA3D51DB51D4481AD7B9A66E73C90F0.png)
 2) Samala maju tepat setelah Adi dan sebelum Kusuma, sehingga didapat:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B7F973DA387D4889B5A3E11D2165608A.png)
+![](../../Website/assets/images/soal/B7F973DA387D4889B5A3E11D2165608A.png)
 Sehingga, pernyataan yang paling sesuai adalah Adi maju pertama kali.
 **Jawaban: C**
 
@@ -1041,9 +1041,9 @@ Diberikan bahwa:
 • Dari Kota Z, ada penerbangan ke Kota W dan Kota V.
 Jadi, jalur-jalur yang bisa diambil dari Kota Y ke Kota X adalah sebagai berikut:
 **Penerbangan langsung**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/16577734002A49319BAFC36F22908949.png)
+![](../../Website/assets/images/soal/16577734002A49319BAFC36F22908949.png)
 **Penerbangan melalui beberapa kota**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F36C15A0CD2C47EE8BAEE93E9AAFE295.png)
+![](../../Website/assets/images/soal/F36C15A0CD2C47EE8BAEE93E9AAFE295.png)
 1) Jalur langsung dari Kota Y ke Kota X.
 2) Jalur dari Kota Y ke Kota U, lalu dari Kota U ke Kota X. Sehingga, jumlah jalur yang bisa diambil adalah 2.
 **Jawaban: C**
@@ -1072,9 +1072,9 @@ Rafiq ingin mengunjungi rumah sahabatnya di jalan E. Dia berangkat dari rumahnya
 
 **Pembahasan:**
 **Rute langsung**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BB9A20E3A23940FC87D6030C4B37E340.png)
+![](../../Website/assets/images/soal/BB9A20E3A23940FC87D6030C4B37E340.png)
 **Rute melalui beberapa jalan**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D1FE9073E0404F1EA072F850D51DAB18.png)
+![](../../Website/assets/images/soal/D1FE9073E0404F1EA072F850D51DAB18.png)
 1. **Rute langsung dengan risiko lubang besar:** Rafiq langsung dari jalan A ke jalan E.
 2. **Rute melalui jalan B:** Rafiq dari jalan A ke jalan B, lalu dari jalan B ke jalan D, dan terakhir dari jalan D ke jalan E.
 3. **Rute melalui jalan C:** Rafiq dari jalan A ke jalan C, langsung ke jalan E. Maka, terdapat 3 jalur yang dapat ditempuh oleh Rafiq dari rumahnya di jalan A menuju rumah sahabatnya di jalan E.
@@ -1113,7 +1113,7 @@ S = Pak Seno
 R = Pak Rama
 J = Pak Jaka
 Gambar lingkaran dan beri delapan tempat untuk mengisi nama-nama. Selanjutnya susun pernyataan yang diketahui. Sehingga didapat:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2519292FE0B24456957A1A0CA4F897F1.png)
+![](../../Website/assets/images/soal/2519292FE0B24456957A1A0CA4F897F1.png)
 Jadi berdasarkan gambar yang duduk berseberangan dengan Pak Malik adalah Pak Jaka.
 **Jawaban: A**
 
@@ -1189,7 +1189,7 @@ Nilai pada pilihan jawaban yang paling mendekati adalah 1.400.
 ### Soal 44 (Tes Intelegensi Umum #14)
 **KEMAMPUAN NUMERIK - DERET ANGKA**
 Perhatikan tabel berikut.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/57363BEA3FF443AAB3227D88DEEC7680.png)
+![](../../Website/assets/images/soal/57363BEA3FF443AAB3227D88DEEC7680.png)
 Nilai suku ke-45 adalah ....
 
 **Pilihan Jawaban:**
@@ -1230,7 +1230,7 @@ $U_{45}$ = 4(45) + 5
 ### Soal 45 (Tes Intelegensi Umum #15)
 **KEMAMPUAN NUMERIK - DERET ANGKA**
 Perhatikan pola bilangan pada tabel di bawah ini!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/23DA9767F5824E6F9B3F2541B7595B8C.png)
+![](../../Website/assets/images/soal/23DA9767F5824E6F9B3F2541B7595B8C.png)
 Nilai yang tepat untuk mengisi tanda tanya (?) adalah ....
 
 **Pilihan Jawaban:**
@@ -1248,7 +1248,7 @@ Nilai yang tepat untuk mengisi tanda tanya (?) adalah ....
 **Pembahasan:**
 Bilangan pada kolom B diperoleh dari bilangan pada kolom A yang dikuadratkan, lalu dijumlahkan dengan tiga kali bilangan pada kolom A. Polanya adalah:
 $B\ =\ A^{2}\ +\ 3A$
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EFA2CD29C4BD47D1AAA3561390C99A2B.png)
+![](../../Website/assets/images/soal/EFA2CD29C4BD47D1AAA3561390C99A2B.png)
 Maka, nilai yang tepat untuk mengisi tanda tanya (?) adalah 180.
 **Jawaban: D**
 
@@ -1261,7 +1261,7 @@ Maka, nilai yang tepat untuk mengisi tanda tanya (?) adalah 180.
 ### Soal 46 (Tes Intelegensi Umum #16)
 **KEMAMPUAN NUMERIK - DERET ANGKA**
 Perhatikan pola bilangan pada tabel berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/063753C595194FE5AC089B0C54688C90.png)
+![](../../Website/assets/images/soal/063753C595194FE5AC089B0C54688C90.png)
 Nilai $x$ yang tepat adalah ....
 
 **Pilihan Jawaban:**
@@ -1477,7 +1477,7 @@ Dengan demikian, pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi per
 ### Soal 52 (Tes Intelegensi Umum #22)
 **KEMAMPUAN NUMERIK - SOAL CERITA**
 Sebuah perusahaan sedang menyusun anggaran untuk kegiatan pelatihan karyawan. Dua komponen yang dicatat adalah biaya konsumsi dan biaya perlengkapan.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CEFA41BEBCAF4B24885E9E05567A954C.png)
+![](../../Website/assets/images/soal/CEFA41BEBCAF4B24885E9E05567A954C.png)
 **Pertanyaan:**
 Berapakah jumlah anggaran Konsumsi dan Perlengkapan?
 Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!
@@ -1524,7 +1524,7 @@ Jadi, kedua pernyataan bersama-sama cukup untuk menentukan total anggaran.
 ### Soal 53 (Tes Intelegensi Umum #23)
 **KEMAMPUAN NUMERIK - PERBANDINGAN KUANTITATIF**
 Dua kapal berlayar dengan kecepatan tetap dan waktu tempuh tertentu. Perhatikan data pada tabel berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5D5D09BC0A1B4F6BB7CFC92939B993B6.png)
+![](../../Website/assets/images/soal/5D5D09BC0A1B4F6BB7CFC92939B993B6.png)
 **Pertanyaan:**
 Berapa lama waktu tempuh Kapal A?
 Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!
@@ -1620,7 +1620,7 @@ Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!
 **Pembahasan:**
 **Pernyataan (1):**
 Saat ini terdapat 16 mesin yang menyelesaikan pekerjaan dalam 18 jam. Jika ditambah 8 mesin, maka:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CD0F49D392C84CE8B21BE5A8F299DB3C.png)
+![](../../Website/assets/images/soal/CD0F49D392C84CE8B21BE5A8F299DB3C.png)
 Semakin banyak mesin, waktu yang dibutuhkan semakin sedikit, sehingga digunakan perbandingan berbalik nilai:
 $x\ =\frac{16\times 18}{24}$
 $=\frac{288}{24}$
@@ -1642,7 +1642,7 @@ Sehingga, pernyataan (1) SAJA cukup, sedangkan pernyataan (2) SAJA tidak cukup.
 ### Soal 56 (Tes Intelegensi Umum #26)
 **KEMAMPUAN NUMERIK - BERHITUNG**
 Tabel berikut menunjukkan data jam tidur pelajar di sekolah Al Faiz.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/157DF89C776945069786A48D89E9318C.png)
+![](../../Website/assets/images/soal/157DF89C776945069786A48D89E9318C.png)
 Jika tidur sebelum pukul 21.00 dianggap tidur lebih awal dan tidur setelah 22.00 dianggap tidur terlambat, berdasarkan data dalam tabel di atas pernyataan yang benar adalah...
 
 **Pilihan Jawaban:**
@@ -1678,7 +1678,7 @@ Dari uraian di atas terlihat bahwa pelajar **kelas 10 cenderung tidur terlambat.
 ### Soal 57 (Tes Intelegensi Umum #27)
 **KEMAMPUAN NUMERIK - SOAL CERITA**
 Berikut ini daftar harga tiket perjalanan dari travel Al Faiz.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B4392234651149D898CB46F0BCDD54B9.png)
+![](../../Website/assets/images/soal/B4392234651149D898CB46F0BCDD54B9.png)
 Jika harga tiket yang murah telah terbukti meningkatkan minat pelanggan, jurusan manakah yang paling diminati di travel Al Faiz?
 
 **Pilihan Jawaban:**
@@ -1727,14 +1727,14 @@ Jadi, jurusan yang paling diminati di travel Al Faiz adalah Bandung - Jakarta.
 ### Soal 58 (Tes Intelegensi Umum #28)
 **KEMAMPUAN FIGURAL - SERIAL**
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F4940DB1EC3849E195E2BAADAF181328.png)
+![](../../Website/assets/images/soal/F4940DB1EC3849E195E2BAADAF181328.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/21FF0C3A39DF4F07BFD74964B13C0357.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/9490284BA54440FBBCB1C6A1D866DA16.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/BF8786CC6814496F8B95B0407DC5B9A3.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/56CF1BBEDB844E73A7F3F21C9507B3B7.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/58F7F0D6F43F48D7861CF8E57C04A716.png)
+- **A.** ![](../../Website/assets/images/soal/21FF0C3A39DF4F07BFD74964B13C0357.png)
+- **B.** ![](../../Website/assets/images/soal/9490284BA54440FBBCB1C6A1D866DA16.png)
+- **C.** ![](../../Website/assets/images/soal/BF8786CC6814496F8B95B0407DC5B9A3.png)
+- **D.** ![](../../Website/assets/images/soal/56CF1BBEDB844E73A7F3F21C9507B3B7.png)
+- **E.** ![](../../Website/assets/images/soal/58F7F0D6F43F48D7861CF8E57C04A716.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1742,14 +1742,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8ECDAEA2F12F44AC85E27C5C42360C46.png)
+![](../../Website/assets/images/soal/8ECDAEA2F12F44AC85E27C5C42360C46.png)
 • Pada baris ke-1 : objek berotasi 90&deg; searah jarum jam dan bertambah setengah lingkaran hitam disalah satu sisi menjadi kolom ke 2. Kemudian objek setengah lingkaran warna putih berkurang menjadi kolom ketiga.
 • Pada baris ke-2 : objek berotasi 90&deg; searah jarum jam dan setengah lingkaran putih berkurang menjadi kolom ke 2. Kemudian objek setengah lingkaran warna hitam bertambah menjadi kolom ketiga.
 • Objek setengah lingkaran pada baris 1 berpola : bertambah setengah lingkaran hitam - berkurang setengah lingkaran putih.
 • Objek setengah lingkaran pada baris 2 berpola : berkurang setengah lingkaran - bertambah setengah lingkaran hitam.
 • Lingkaran kecil hitam muncul secara bergantian.
 • Sehingga pola objek setengah lingkaran pada baris 3 adalah bertambah setengah lingkaran hitam - berkurang setengah lingkaran putih
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/51BD350E9AE44642BF02FF6FC2155252.png)
+![](../../Website/assets/images/soal/51BD350E9AE44642BF02FF6FC2155252.png)
 **Jawaban : C**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/503cb31f5001834828145365317/adp.1941025.m3u8)
@@ -1761,14 +1761,14 @@ Perhatikan gambar berikut!
 ### Soal 59 (Tes Intelegensi Umum #29)
 **KEMAMPUAN FIGURAL - SERIAL**
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9FCA6823F0C84F93A9EA96E43258AEDC.png)
+![](../../Website/assets/images/soal/9FCA6823F0C84F93A9EA96E43258AEDC.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/8C7EA42151004B85A005CE9475B53D26.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/6C9A4DBA215841469D45C7E68A11628D.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/149C1ED95D8A436A820B43852CA63583.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/9EF8AC28ADE34AA3BBD5EAEE7340CC9B.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/BBADBAB11D694B4A940645AEF19320FD.png)
+- **A.** ![](../../Website/assets/images/soal/8C7EA42151004B85A005CE9475B53D26.png)
+- **B.** ![](../../Website/assets/images/soal/6C9A4DBA215841469D45C7E68A11628D.png)
+- **C.** ![](../../Website/assets/images/soal/149C1ED95D8A436A820B43852CA63583.png)
+- **D.** ![](../../Website/assets/images/soal/9EF8AC28ADE34AA3BBD5EAEE7340CC9B.png)
+- **E.** ![](../../Website/assets/images/soal/BBADBAB11D694B4A940645AEF19320FD.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1776,13 +1776,13 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/42842D20548A47AD9174E520A191517A.png)
+![](../../Website/assets/images/soal/42842D20548A47AD9174E520A191517A.png)
 •  Pada gambar tersebut objek setiap kolomnya mengalami perubahan dengan urutan
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1C34A62978604B11A614D1607BCE758E.png)
+![](../../Website/assets/images/soal/1C34A62978604B11A614D1607BCE758E.png)
 Garis gelombang &rarr; garis lurus &rarr; persegi panjang
 • Berdasarkan gambar masing-masing objek baik vertikal maupun horizontal mengalami perubahan objek secara berurutan dan jumlah objeknya sama.
 Sehingga, berdasarkan pola tersebut gambar yang sesuai adalah:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1FC0AE219EFC4B2496B7FBA49C9C82F2.png)
+![](../../Website/assets/images/soal/1FC0AE219EFC4B2496B7FBA49C9C82F2.png)
 **Jawaban A**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/503cbbc25001834828145365527/adp.1941025.m3u8)
@@ -1794,14 +1794,14 @@ Sehingga, berdasarkan pola tersebut gambar yang sesuai adalah:
 ### Soal 60 (Tes Intelegensi Umum #30)
 **KEMAMPUAN FIGURAL - SERIAL**
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1D1C08A81F0D4545BB221189413E2922.png)
+![](../../Website/assets/images/soal/1D1C08A81F0D4545BB221189413E2922.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/4B071022C29F48E29FB69039A5E22ED3.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/8A5AE38F6DF04A14B4C3350B1FF945D7.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/645E002CC8DB499988888CD94D7355B5.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/E26FFB1570624C5095784E9C459C9785.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/30A9A5EA8F4C488FA596FA971B697C3A.png)
+- **A.** ![](../../Website/assets/images/soal/4B071022C29F48E29FB69039A5E22ED3.png)
+- **B.** ![](../../Website/assets/images/soal/8A5AE38F6DF04A14B4C3350B1FF945D7.png)
+- **C.** ![](../../Website/assets/images/soal/645E002CC8DB499988888CD94D7355B5.png)
+- **D.** ![](../../Website/assets/images/soal/E26FFB1570624C5095784E9C459C9785.png)
+- **E.** ![](../../Website/assets/images/soal/30A9A5EA8F4C488FA596FA971B697C3A.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1809,10 +1809,10 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/99D48FC05EFB42AF88B1462C0F3E29BA.png)
+![](../../Website/assets/images/soal/99D48FC05EFB42AF88B1462C0F3E29BA.png)
 • Pada baris pertama dan kedua objek kolom ketiga merupakan gabungan dari kolom 1 dan kolom 2. Dengan ketentuan, jika ada objek yang sama maka objek tersebut akan hilang (seperti pada objek yang ditandai warna oranye).
 Sehingga gambar yang cocok untuk mengisi baris ketiga kolom ketiga adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8E261132371F4D9389836981EF9D70E8.png)
+![](../../Website/assets/images/soal/8E261132371F4D9389836981EF9D70E8.png)
 **Jawaban: E**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/7f4b7ab65001834828173505410/adp.1941025.m3u8)
@@ -1823,14 +1823,14 @@ Sehingga gambar yang cocok untuk mengisi baris ketiga kolom ketiga adalah
 
 ### Soal 61 (Tes Intelegensi Umum #31)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E2879EE40CB5498086EFDE42523CF2BC.png)
+![](../../Website/assets/images/soal/E2879EE40CB5498086EFDE42523CF2BC.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/C71D9F5C351D41CD84B9A93D88D77435.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/91140A5DE5054D9884F0B93321D9FF49.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/DC3794D7357C4B5194DB6787B2A47841.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/BACF9B13F82B4CFBB03A3EB46E078806.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/F7CBF72FAD63447DBA2C85B8AC8C92AE.png)
+- **A.** ![](../../Website/assets/images/soal/C71D9F5C351D41CD84B9A93D88D77435.png)
+- **B.** ![](../../Website/assets/images/soal/91140A5DE5054D9884F0B93321D9FF49.png)
+- **C.** ![](../../Website/assets/images/soal/DC3794D7357C4B5194DB6787B2A47841.png)
+- **D.** ![](../../Website/assets/images/soal/BACF9B13F82B4CFBB03A3EB46E078806.png)
+- **E.** ![](../../Website/assets/images/soal/F7CBF72FAD63447DBA2C85B8AC8C92AE.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1840,11 +1840,11 @@ Perhatikan gambar berikut!
 **Pembahasan:**
 Untuk menyelesaikan soal ini, kita harus mengidentifikasi pola yang terdapat pada gambar-gambar tersebut.
 **Pola baris pertama dan kedua**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2CB488459B7E48B084ACB8601E454334.png)
+![](../../Website/assets/images/soal/2CB488459B7E48B084ACB8601E454334.png)
 • Dari gambar tersebut dapat kita amati bahwa gambar pada baris pertama kolom 1-3 mengalami perubahan gambar dari lingkaran-wajik-persegi, sedangkan pada baris kedua kolom 1-3 mengalami perubahan gambar dengan pola yang serupa yaitu persegi-lingkaran-wajik.
 • Perlu diperhatikan juga bahwa setiap gambar memiliki jumlah 3 objek yang serupa.
 Berdasarkan pola ini, gambar yang cocok untuk mengisi kolom kosong adalah:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/46D5503983E2463E8F43779F95F13878.png)
+![](../../Website/assets/images/soal/46D5503983E2463E8F43779F95F13878.png)
 **Jawaban: C**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/870d297a5001834828197304060/adp.1941025.m3u8)
@@ -1855,14 +1855,14 @@ Berdasarkan pola ini, gambar yang cocok untuk mengisi kolom kosong adalah:
 
 ### Soal 62 (Tes Intelegensi Umum #32)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E64F5A54AC594324A36BA909B7028FFC.png)
+![](../../Website/assets/images/soal/E64F5A54AC594324A36BA909B7028FFC.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/A0D1F35DF1944A23BC71469479211496.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/96EE74178CD94AEBB8DF8548F50FC539.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/631F6B3C69B94211AF274DBAE6D6400B.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/CB34BEABE5A949A6AF365DF7D5772C71.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/A6FD7CD93E7649EBB1B58AC61AE0269C.png)
+- **A.** ![](../../Website/assets/images/soal/A0D1F35DF1944A23BC71469479211496.png)
+- **B.** ![](../../Website/assets/images/soal/96EE74178CD94AEBB8DF8548F50FC539.png)
+- **C.** ![](../../Website/assets/images/soal/631F6B3C69B94211AF274DBAE6D6400B.png)
+- **D.** ![](../../Website/assets/images/soal/CB34BEABE5A949A6AF365DF7D5772C71.png)
+- **E.** ![](../../Website/assets/images/soal/A6FD7CD93E7649EBB1B58AC61AE0269C.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1870,11 +1870,11 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E0BA24B3BF7B42D38E44CA0BD2E63744.png)
+![](../../Website/assets/images/soal/E0BA24B3BF7B42D38E44CA0BD2E63744.png)
 • Objek persegi pada kotak merah bergerak ke kanan sebanyak 1 langkah setiap kolomnya.
 • Objek lingkaran dan persegi yang ditandai pada kotak oranye bersifat tetap dan tidak bergerak.
 Sehingga gambar yang cocok untuk mengisi baris ketiga kolom ketiga adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C151647583384EBC82407A44E0E4F724.png)
+![](../../Website/assets/images/soal/C151647583384EBC82407A44E0E4F724.png)
 **Jawaban: E**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/52377ba85001834828145415987/adp.1941025.m3u8)
@@ -1884,14 +1884,14 @@ Sehingga gambar yang cocok untuk mengisi baris ketiga kolom ketiga adalah
 ---
 
 ### Soal 63 (Tes Intelegensi Umum #33)
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/11531EC6A2DC4F228414F12E3E56ADF9.png)
+![](../../Website/assets/images/soal/11531EC6A2DC4F228414F12E3E56ADF9.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/974A390267A646FDA4248BB3D7405043.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/8D1BADB804FD4BAEB983D6EA6580E5F1.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/279F4DD5CADC4C809A4BA5951501581A.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/87F1999216574356984DC09DE199BC6C.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/4FE5DA04F29148A7A9B1E4FF2D6C97EA.png)
+- **A.** ![](../../Website/assets/images/soal/974A390267A646FDA4248BB3D7405043.png)
+- **B.** ![](../../Website/assets/images/soal/8D1BADB804FD4BAEB983D6EA6580E5F1.png)
+- **C.** ![](../../Website/assets/images/soal/279F4DD5CADC4C809A4BA5951501581A.png)
+- **D.** ![](../../Website/assets/images/soal/87F1999216574356984DC09DE199BC6C.png)
+- **E.** ![](../../Website/assets/images/soal/4FE5DA04F29148A7A9B1E4FF2D6C97EA.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1899,17 +1899,17 @@ Sehingga gambar yang cocok untuk mengisi baris ketiga kolom ketiga adalah
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F828FA87896F447DA3716EDB54FB3976.png)
+![](../../Website/assets/images/soal/F828FA87896F447DA3716EDB54FB3976.png)
 Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di pojok kiri atas, lalu pada gambar 2 berpindah ke pojok kanan bawah. Begitupun pola yang terjadi pada gambar 3 dan 4, objek pada gambar 3 berada di pojok kiri atas, lalu pada gambar 4 berpindah ke pojok kanan bawah.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/60FBEC4569F7401DB4281168C3B7F403.png)
+![](../../Website/assets/images/soal/60FBEC4569F7401DB4281168C3B7F403.png)
 Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di tengah, lalu pada gambar 2 berpindah ke pojok kiri atas. Begitupun pola yang terjadi pada gambar 3 dan 4, objek pada gambar 3 berada di tengah, lalu pada gambar 4 berpindah ke pojok kiri atas.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/764F8E2A313744EDA92103491E206C10.png)
+![](../../Website/assets/images/soal/764F8E2A313744EDA92103491E206C10.png)
 Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di pojok kanan bawah, lalu pada gambar 2 berpindah ke pojok kiri bawah. Begitupun pola yang terjadi pada gambar 3 dan 4, objek pada gambar 3 berada di pojok kanan bawah, lalu pada gambar 4 berpindah ke pojok kiri bawah.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/106F747EC18549E89BB9F5FD1562DE7C.png)
+![](../../Website/assets/images/soal/106F747EC18549E89BB9F5FD1562DE7C.png)
 Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di pojok kanan atas, lalu pada gambar 2 berpindah ke tengah. Begitupun pola yang terjadi pada gambar 3 dan 4, objek pada gambar 3 berada di pojok kanan atas, lalu pada gambar 4 berpindah ke tengah.
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/7CE5836E5BB0456FA561DEB7FDCFA2F1.png)
+![](../../Website/assets/images/soal/7CE5836E5BB0456FA561DEB7FDCFA2F1.png)
 Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di pojok kiri bawah, lalu pada gambar 2 berpindah ke pojok kanan atas dan berubah bentuk. Begitupun pola yang terjadi pada gambar 3 dan 4, objek pada gambar 3 berada di pojok kiri bawah, lalu pada gambar 4 berpindah ke pojok kanan atas dan berubah bentuk. Sehingga jawabannya:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/587F407601314740B13EE4DF9498C81B.png)
+![](../../Website/assets/images/soal/587F407601314740B13EE4DF9498C81B.png)
 **Jawaban: C**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/7f4ae2615001834828173504179/adp.1941025.m3u8)
@@ -1920,14 +1920,14 @@ Perhatikan objek yang diberi lingkaran merah. Objek pada gambar 1 berada di pojo
 
 ### Soal 64 (Tes Intelegensi Umum #34)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/58DC4C88E3E849E5BEC3B5A305781AD8.png)
+![](../../Website/assets/images/soal/58DC4C88E3E849E5BEC3B5A305781AD8.png)
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/E39454DF4C2746C981E68F55F3938EBF.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/EC0BDD2DC4EC4805A94C8FBD40BCA944.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/546255EEF3484D8182C646897F864624.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/7C978ECD9CC74522A66DC62AB59A45FE.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/CCDC74FDB4CB43558FD56BBE728C7BCD.png)
+- **A.** ![](../../Website/assets/images/soal/E39454DF4C2746C981E68F55F3938EBF.png)
+- **B.** ![](../../Website/assets/images/soal/EC0BDD2DC4EC4805A94C8FBD40BCA944.png)
+- **C.** ![](../../Website/assets/images/soal/546255EEF3484D8182C646897F864624.png)
+- **D.** ![](../../Website/assets/images/soal/7C978ECD9CC74522A66DC62AB59A45FE.png)
+- **E.** ![](../../Website/assets/images/soal/CCDC74FDB4CB43558FD56BBE728C7BCD.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1935,7 +1935,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BA21AA089471459591960D7911798140.png)
+![](../../Website/assets/images/soal/BA21AA089471459591960D7911798140.png)
 **Jawaban: E**
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/7f4a6adb5001834828173503642/adp.1941025.m3u8)
@@ -1948,11 +1948,11 @@ Perhatikan gambar berikut!
 Perhatikan gambar berikut!
 
 **Pilihan Jawaban:**
-- **A.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/52620F119E5A4B6D9E068730FD35D1D6.png)
-- **B.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/B93977BB4FE64307BBD26B4AC1D518EC.png)
-- **C.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/99FBCC1DDC984DF9AAE149486CF9B628.png)
-- **D.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/53D3BDE0DC82471984E42B02E1606D4A.png)
-- **E.** ![](https://soal121.tryoutsiswa.com/Images/SoalFile/E007B05192894812B96D8B385A1C0E84.png)
+- **A.** ![](../../Website/assets/images/soal/52620F119E5A4B6D9E068730FD35D1D6.png)
+- **B.** ![](../../Website/assets/images/soal/B93977BB4FE64307BBD26B4AC1D518EC.png)
+- **C.** ![](../../Website/assets/images/soal/99FBCC1DDC984DF9AAE149486CF9B628.png)
+- **D.** ![](../../Website/assets/images/soal/53D3BDE0DC82471984E42B02E1606D4A.png)
+- **E.** ![](../../Website/assets/images/soal/E007B05192894812B96D8B385A1C0E84.png)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
@@ -1960,7 +1960,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8D5052EB33A84E24B1177E3314B1DB34.png)
+![](../../Website/assets/images/soal/8D5052EB33A84E24B1177E3314B1DB34.png)
 Pada opsi A, B, D, dan E sisi yang berhadapan memiliki warna yang berbeda. Sedangkan, pada opsi C sisi yang berhadapan memiliki warna yang sama.
 **Jawaban: C**
 
@@ -1988,7 +1988,7 @@ Anda adalah koordinator penerapan penyimpanan dokumen digital di lembaga kursus.
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6A4EB5E8284F4AEDA1C7BC75AD68E583.png)
+![](../../Website/assets/images/soal/6A4EB5E8284F4AEDA1C7BC75AD68E583.png)
 Opsi B (skor 5) menangani risiko utama sebelum berkas pribadi digunakan dalam sistem. Opsi C (skor 4) mengurangi paparan awal, tetapi pembagian akses sesuai kebutuhan belum dipetakan. Opsi E (skor 3) membangun kesadaran, tetapi belum mengatur siapa yang dapat membuka berkas. Opsi A (skor 2) mengatur waktu, tetapi belum menyelesaikan persoalan akses data. Opsi D (skor 1) mengabaikan kebutuhan pembatasan akses terhadap data pribadi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/37fda67a5001834828202800783/adp.1941025.m3u8)
@@ -2013,7 +2013,7 @@ Anda adalah kepala tim penerapan aplikasi peminjaman alat di balai pelatihan. Ba
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5FE89C1491904A85B869D1B24D5EB752.png)
+![](../../Website/assets/images/soal/5FE89C1491904A85B869D1B24D5EB752.png)
 Opsi A (skor 5) menyatukan kebutuhan dan alur sebelum menentukan bentuk penerapan aplikasi. Opsi C (skor 4) mengidentifikasi masalah, tetapi belum menghasilkan kesepakatan alur bersama. Opsi B (skor 3) mengatur pelaksanaan, tetapi kebutuhan pengguna belum disepakati. Opsi D (skor 2) mempertimbangkan sumber daya sebelum kebutuhan sistem jelas. Opsi E (skor 1) menentukan solusi tanpa memastikan kecocokan dengan proses pengguna.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/e686faa55001834828195066608/adp.1941025.m3u8)
@@ -2038,7 +2038,7 @@ Anda adalah staf pengelola informasi taman baca yang diminta menyiapkan situs un
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C5672B81B8124185A1F8AEB0FF8FF206.png)
+![](../../Website/assets/images/soal/C5672B81B8124185A1F8AEB0FF8FF206.png)
 Opsi D (skor 5) menentukan isi berdasarkan pengguna dan tetap mengikuti kewenangan staf. Opsi C (skor 4) menghimpun masukan internal, tetapi belum memeriksa kebutuhan warga secara langsung. Opsi A (skor 3) memberikan inspirasi, tetapi kebutuhan pengunjung setempat belum teridentifikasi. Opsi E (skor 2) memulai dari bentuk yang tersedia sebelum kebutuhan isi diketahui. Opsi B (skor 1) mendahulukan tampilan tanpa dasar kebutuhan informasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5d89880a5001834828176197519/adp.1941025.m3u8)
@@ -2063,7 +2063,7 @@ Anda adalah staf teknis situs pendaftaran lomba. Beberapa peserta melaporkan tom
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/38E65104D489425884B081C2C233066D.png)
+![](../../Website/assets/images/soal/38E65104D489425884B081C2C233066D.png)
 Opsi C (skor 5) memeriksa alur terkait sebelum menetapkan perbaikan sehingga tidak sekadar menebak penyebab. Opsi A (skor 4) menangani keluhan secara langsung, tetapi perbaikan masih didasarkan pada dugaan tanpa pengujian alur. Opsi D (skor 3) menawarkan langkah awal, tetapi belum memeriksa kemungkinan gangguan pada situs. Opsi B (skor 2) membuka pembahasan, tetapi belum mengumpulkan bukti teknis dari kejadian. Opsi E (skor 1) menunda penanganan kendala yang sudah dilaporkan saat layanan berlangsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78f6de675001834828220915996/adp.1941025.m3u8)
@@ -2088,7 +2088,7 @@ Anda adalah petugas teknologi di kantor penerbitan. Catatan keamanan menunjukkan
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/21483FB70E434BBEA596C417FB9B3C38.png)
+![](../../Website/assets/images/soal/21483FB70E434BBEA596C417FB9B3C38.png)
 Opsi E (skor 5) menentukan tindakan berikutnya berdasarkan pemeriksaan risiko yang terkait dengan kejadian. Opsi C (skor 4) menutup kerentanan yang mungkin ada, tetapi belum memetakan sumber masalah. Opsi B (skor 3) mengurangi salah satu risiko, tetapi belum mengidentifikasi sumber percobaan akses. Opsi D (skor 2) menawarkan penambahan alat sebelum kebutuhan perlindungan diketahui. Opsi A (skor 1) mengambil tindakan besar tanpa dasar pemeriksaan kerentanan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/afdc08995001834828231812381/adp.1941025.m3u8)
@@ -2113,7 +2113,7 @@ Anda adalah manajer layanan penyewaan perlengkapan acara. Petugas kewalahan menj
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F625F0945E6E41F49255B8041E802657.png)
+![](../../Website/assets/images/soal/F625F0945E6E41F49255B8041E802657.png)
 Opsi A (skor 5) langsung memenuhi kebutuhan informasi berulang dengan memanfaatkan data yang sudah tersedia. Opsi D (skor 4) mengurangi kebutuhan bertanya, tetapi pelanggan belum dapat memeriksa status sewaktu-waktu. Opsi B (skor 3) memperluas kanal, tetapi pertanyaan berulang tetap harus ditangani petugas. Opsi C (skor 2) menambah masukan, tetapi kebutuhan informasi pengiriman sudah diketahui. Opsi E (skor 1) memindahkan beban pertanyaan kepada petugas lain tanpa menyediakan status secara langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b0383c805001834828231865803/adp.1941025.m3u8)
@@ -2138,7 +2138,7 @@ Anda adalah staf administrasi yang menerima surel berisi lampiran daftar honor. 
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/59E996F12FB54094827C076D736D272C.png)
+![](../../Website/assets/images/soal/59E996F12FB54094827C076D736D272C.png)
 Opsi D (skor 5) memeriksa keaslian permintaan langsung melalui saluran tepercaya sebelum bertindak. Opsi B (skor 4) meminta pemeriksaan pihak yang tepat dengan tetap menjaga keamanan. Opsi E (skor 3) melakukan pemeriksaan awal, tetapi tampilan pesan saja belum memastikan keaslian. Opsi A (skor 2) menghindari membuka lampiran, tetapi tidak membantu pemeriksaan potensi penyamaran. Opsi C (skor 1) memindahkan risiko kepada rekan dan memperluas penyebaran lampiran.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/79514b405001834828220965624/adp.1941025.m3u8)
@@ -2163,7 +2163,7 @@ Anda adalah staf lapangan yang ingin memasang aplikasi pemindai dokumen pada pon
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9D9E7D3998094105BC5665B52C092532.png)
+![](../../Website/assets/images/soal/9D9E7D3998094105BC5665B52C092532.png)
 Opsi B (skor 5) menilai sumber dan kewajaran akses sebelum pemasangan. Opsi E (skor 4) mengendalikan izin, tetapi belum memastikan sumber distribusi aplikasi tepercaya. Opsi A (skor 3) memberi informasi tambahan, tetapi ulasan tidak cukup menjamin keamanan izin. Opsi C (skor 2) mempertimbangkan kapasitas tanpa menilai risiko akses data. Opsi D (skor 1) memberikan akses yang belum terbukti diperlukan untuk tugas.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a0bfbf5001834828258023483/adp.1941025.m3u8)
@@ -2188,7 +2188,7 @@ Anda menjadi ketua kelompok warga di kawasan perkebunan. Sejumlah orang tua engg
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/642E7167BE2A4F108B6432EC89053FB7.png)
+![](../../Website/assets/images/soal/642E7167BE2A4F108B6432EC89053FB7.png)
 Opsi A (skor 5) menjembatani kepercayaan keluarga dan penjelasan kesehatan melalui dialog yang menghargai warga. Opsi C (skor 4) memberikan penjelasan ahli, tetapi belum secara khusus menggali keberatan keluarga. Opsi D (skor 3) menyediakan rujukan tepercaya, tetapi belum memastikan kekhawatiran warga terjawab. Opsi B (skor 2) memberi informasi waktu tanpa menjawab alasan keengganan warga. Opsi E (skor 1) membiarkan hambatan pemahaman tanpa pendampingan dari pengurus.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/76e969195001834828220854170/adp.1941025.m3u8)
@@ -2213,7 +2213,7 @@ Anda menjadi pengurus rumah susun yang dihuni keluarga dari berbagai daerah dan 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CEADDF38CBC64CA28033F266CDBBD231.png)
+![](../../Website/assets/images/soal/CEADDF38CBC64CA28033F266CDBBD231.png)
 Opsi B (skor 5) membuka interaksi lintas kelompok sekaligus pengenalan budaya secara setara. Opsi D (skor 4) mendorong kerja sama lintas kelompok, meski pengenalan budaya belum menjadi bagian kegiatan. Opsi A (skor 3) mengenalkan budaya, tetapi interaksi langsung terutama terjadi pada perwakilan. Opsi C (skor 2) memberi ruang budaya, tetapi pengelompokan berdasarkan asal mempertahankan sekat interaksi. Opsi E (skor 1) belum memberikan kesempatan warga berinteraksi secara langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/364eac245001834828202796905/adp.1941025.m3u8)
@@ -2238,7 +2238,7 @@ Anda adalah anggota paguyuban pedagang yang sedang menyiapkan pesanan pelanggan.
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/484D7976E5EF402689FE1E6C85C9E3E5.png)
+![](../../Website/assets/images/soal/484D7976E5EF402689FE1E6C85C9E3E5.png)
 Opsi A (skor 5) memberikan bantuan nyata dengan waktu yang jelas tanpa mengabaikan tanggung jawab. Opsi D (skor 4) menunjukkan bantuan langsung, tetapi kepastian pelaksanaannya masih kurang. Opsi B (skor 3) membantu menemukan alternatif, tetapi belum memberi bantuan langsung yang diminta. Opsi E (skor 2) menunjukkan kepedulian, tetapi bantuan masih bersyarat dan belum pasti. Opsi C (skor 1) mengembalikan beban kepada orang yang sedang menghadapi kesulitan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2a19171e5001834828236560138/adp.1941025.m3u8)
@@ -2263,7 +2263,7 @@ Anda adalah anggota komunitas sepeda yang sedang mengumpulkan perlengkapan belaj
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8B1B5ABEAAD240D38226E1393FECB9DD.png)
+![](../../Website/assets/images/soal/8B1B5ABEAAD240D38226E1393FECB9DD.png)
 Opsi D (skor 5) menyesuaikan bantuan dengan kebutuhan nyata dan kemampuan tanpa menuntut pengorbanan seluruh dana. Opsi B (skor 4) memberikan bantuan nyata berdasarkan informasi kebutuhan yang tersedia, tetapi belum memastikan kebutuhan yang masih belum terpenuhi. Opsi C (skor 3) memperluas dukungan, tetapi kontribusinya terhadap kebutuhan saat ini masih tidak langsung. Opsi A (skor 2) menunda kontribusi meskipun memiliki kelonggaran untuk membantu. Opsi E (skor 1) menggantungkan kepedulian pada permintaan khusus meskipun kebutuhan sudah diketahui.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b01594025001834828231848192/adp.1941025.m3u8)
@@ -2288,7 +2288,7 @@ Anda adalah staf konten komunitas pemuda. Sejumlah anggota menganggap ajakan men
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8A130266BD1A4A0F96C70C0B97DA190D.png)
+![](../../Website/assets/images/soal/8A130266BD1A4A0F96C70C0B97DA190D.png)
 Opsi D (skor 5) menghubungkan akibat kekerasan dengan penilaian kritis terhadap alternatif damai. Opsi C (skor 4) menunjukkan dampak nyata, tetapi belum mengajak peserta menilai cara merespons perbedaan. Opsi A (skor 3) memberi gambaran dampak, tetapi belum membahas pembenaran kekerasan oleh anggota. Opsi E (skor 2) bermanfaat sebagai pengenalan, tetapi kaitannya dengan pembenaran serangan kurang langsung. Opsi B (skor 1) kurang menjawab anggapan spesifik bahwa menyerang merupakan keberanian.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b03838a15001834828231865732/adp.1941025.m3u8)
@@ -2313,7 +2313,7 @@ Anda menjadi pembina klub fotografi remaja. Beberapa anggota membagikan potongan
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BBC8518B2DC44BC5B4D878E086B0CE07.png)
+![](../../Website/assets/images/soal/BBC8518B2DC44BC5B4D878E086B0CE07.png)
 Opsi A (skor 5) membangun kemampuan verifikasi yang langsung menjawab risiko propaganda dari informasi belum teruji. Opsi C (skor 4) memberikan klarifikasi tepercaya, meski anggota belum dilatih memeriksa sendiri. Opsi B (skor 3) membangun sikap toleran, tetapi belum melatih pemeriksaan kebenaran video. Opsi E (skor 2) menyediakan bahan umum tanpa pendampingan pada persoalan yang terjadi. Opsi D (skor 1) mengatur kanal komunikasi tanpa mengatasi kerentanan anggota terhadap propaganda.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a15c7f5001834828258024833/adp.1941025.m3u8)
@@ -2338,7 +2338,7 @@ Anda adalah koordinator pendampingan di pusat reintegrasi sosial. Pimpinan menye
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5C0AE1B3978A4A599B312D6D9D3EA3E6.png)
+![](../../Website/assets/images/soal/5C0AE1B3978A4A599B312D6D9D3EA3E6.png)
 Opsi C (skor 5) mengisi kesenjangan metode melalui keahlian yang relevan dan penyesuaian peserta. Opsi A (skor 4) memberi dasar kebutuhan, tetapi belum mengatasi kekurangan metode pada tim. Opsi E (skor 3) menambah rujukan, tetapi belum memperoleh pendampingan ahli bagi tim yang belum berpengalaman. Opsi B (skor 2) menyediakan kegiatan, tetapi tidak menyesuaikan kebutuhan pendampingan khusus. Opsi D (skor 1) mengandalkan pernyataan dan janji fasilitas tanpa dasar kewenangan atau pembinaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a13e965001834828258024122/adp.1941025.m3u8)
@@ -2363,7 +2363,7 @@ Anda adalah ketua komunitas pekerja muda yang mendapat undangan lokakarya tolera
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/424C507D5F5F4735B2FA838DC30984CE.png)
+![](../../Website/assets/images/soal/424C507D5F5F4735B2FA838DC30984CE.png)
 Opsi B (skor 5) menyesuaikan manfaat, tempat, dan waktu dengan hambatan partisipasi yang dinyatakan. Opsi C (skor 4) menjawab rendahnya minat, tetapi belum mengatasi keterbatasan perjalanan dan jadwal. Opsi A (skor 3) membantu menunjukkan manfaat, tetapi kendala biaya dan waktu belum terjawab. Opsi E (skor 2) memberi akses informasi, tetapi membiarkan kendala partisipasi ditangani sendiri. Opsi D (skor 1) meninggalkan tujuan pembinaan tanpa mencoba menyesuaikan bentuk pelaksanaannya.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78f744165001834828220916060/adp.1941025.m3u8)
@@ -2388,7 +2388,7 @@ Anda menjadi fasilitator orientasi relawan museum. Dalam latihan kelompok, beber
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EB43189F99B5488A9C758D163922B142.png)
+![](../../Website/assets/images/soal/EB43189F99B5488A9C758D163922B142.png)
 Opsi E (skor 5) memberikan pengalaman bekerja bersama dan refleksi yang langsung menyasar sikap penolakan. Opsi B (skor 4) menangani sikap diskriminatif secara langsung melalui pemahaman bersama. Opsi D (skor 3) menegaskan norma, tetapi belum menggali dan melatih perubahan sikap peserta. Opsi A (skor 2) memberikan pengetahuan, tetapi menunda pembahasan penolakan yang sedang terjadi. Opsi C (skor 1) membiarkan penolakan berdasarkan keyakinan menentukan pembagian kelompok.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5f380a805001834828176200839/adp.1941025.m3u8)
@@ -2413,7 +2413,7 @@ Anda adalah relawan pendamping remaja di hunian sementara pascakonflik. Seorang 
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A0F70DF1D7694822AC8F940CD36167FF.png)
+![](../../Website/assets/images/soal/A0F70DF1D7694822AC8F940CD36167FF.png)
 Opsi A (skor 5) menjawab kerentanan utama melalui bantuan profesional tanpa melampaui kompetensi relawan. Opsi C (skor 4) membuka dukungan dialogis, tetapi belum menghubungkan kebutuhan trauma dengan bantuan ahli. Opsi B (skor 3) memberi ruang positif, tetapi belum menangani trauma dan dorongan pembalasan. Opsi D (skor 2) memberikan teladan, tetapi kurang menanggapi kondisi pribadi peserta. Opsi E (skor 1) menekan ungkapan masalah tanpa memberi dukungan terhadap sumber kerentanannya.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/19498b7e5001834828253455226/adp.1941025.m3u8)
@@ -2438,7 +2438,7 @@ Anda adalah pengelola komunitas permainan daring. Akun yang sama berulang kali m
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/647441AD80B24B7FB31B7DD36BB66C41.png)
+![](../../Website/assets/images/soal/647441AD80B24B7FB31B7DD36BB66C41.png)
 Opsi D (skor 5) menahan penyebaran yang terbukti sekaligus meneruskannya ke mekanisme penanganan platform. Opsi A (skor 4) menghentikan paparan setempat dan memberi penjelasan, tetapi pelanggaran berulang belum diteruskan. Opsi C (skor 3) menegur langsung, tetapi penanganan masih bergantung pada kemauan pelaku berulang. Opsi B (skor 2) menawarkan pesan tandingan tanpa menghentikan penyebaran yang sudah nyata. Opsi E (skor 1) berisiko memicu persekusi dan tidak menggunakan jalur penanganan yang tepat.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/e686fae05001834828195066621/adp.1941025.m3u8)
@@ -2463,7 +2463,7 @@ Anda adalah petugas administrasi beasiswa. Di ruang tunggu, seorang rekan mulai 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4BD90F9675E04A9AB5A76063965DDD8D.png)
+![](../../Website/assets/images/soal/4BD90F9675E04A9AB5A76063965DDD8D.png)
 Opsi C (skor 5) langsung membatasi penyebaran data sambil memberikan koreksi yang jelas. Opsi A (skor 4) menegaskan kewajiban saat kejadian, tetapi tidak langsung meminta pelaku menghentikan pembicaraan. Opsi E (skor 3) menggunakan jalur kewenangan, tetapi tindakan langsung untuk menghentikan pembicaraan masih tertunda. Opsi B (skor 2) bermanfaat untuk pencegahan, tetapi tidak menghentikan pengungkapan saat ini. Opsi D (skor 1) membiarkan pengungkapan berlanjut dan menggantungkan tindakan pada reaksi pemohon.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4f83175001834828160532028/adp.1941025.m3u8)
@@ -2488,7 +2488,7 @@ Anda adalah kepala pengelola gedung serbaguna kelurahan. Kelompok lansia dan kel
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/AF6AB18358214680B2EC98632BD53C6E.png)
+![](../../Website/assets/images/soal/AF6AB18358214680B2EC98632BD53C6E.png)
 Opsi B (skor 5) membuka perundingan yang memberi kedua pihak kesempatan menjelaskan dan mencari titik temu. Opsi D (skor 4) memberikan dasar kompromi, tetapi belum mempertemukan pihak untuk kesepakatan langsung. Opsi C (skor 3) menghimpun kebutuhan, tetapi mengurangi ruang penyelesaian bersama. Opsi A (skor 2) memberi pembagian, tetapi menggunakan ukuran yang belum tentu mencerminkan kebutuhan kegiatan. Opsi E (skor 1) memutuskan berdasarkan urutan permintaan tanpa membahas kebutuhan atau alternatif bersama.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/909054205001834828258016626/adp.1941025.m3u8)
@@ -2513,7 +2513,7 @@ Anda adalah kepala layanan perpustakaan daerah. Evaluasi menunjukkan pengunjung 
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DED7F1B8CED345188A678EFB897EE63B.png)
+![](../../Website/assets/images/soal/DED7F1B8CED345188A678EFB897EE63B.png)
 Opsi A (skor 5) mengatasi sumber ketidaksetaraan dengan aturan operasional dan pengawasan pelaksanaan. Opsi D (skor 4) meningkatkan keterbukaan urutan, tetapi belum mencakup penyesuaian kebutuhan dan pemantauan. Opsi B (skor 3) menambah pemahaman, tetapi belum memastikan perubahan alur pelayanan. Opsi E (skor 2) memberi ruang koreksi, tetapi bertumpu pada keluhan setelah ketidaksetaraan terjadi. Opsi C (skor 1) mengukuhkan pembeda berdasarkan kedekatan atau kebiasaan berkunjung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a451475001834828202897591/adp.1941025.m3u8)
@@ -2538,7 +2538,7 @@ Anda adalah petugas pendaftaran pelatihan. Seorang warga meminta dicatat sebagai
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F8E02D4997C940FABE2B229E650543F3.png)
+![](../../Website/assets/images/soal/F8E02D4997C940FABE2B229E650543F3.png)
 Opsi E (skor 5) menggunakan alternatif sah yang sesuai keterbatasan warga tanpa melonggarkan syarat. Opsi C (skor 4) menghubungkan warga dengan bantuan, tetapi belum langsung menjelaskan jalur penyelesaian. Opsi A (skor 3) memberi kejelasan prosedur, tetapi belum menawarkan alternatif yang tersedia. Opsi D (skor 2) menghargai keadaan warga, tetapi membebani kunjungan ulang meski ada jalur daring. Opsi B (skor 1) mengabaikan persyaratan dan batas waktu yang berlaku.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4f1cdd5001834828160531917/adp.1941025.m3u8)
@@ -2563,7 +2563,7 @@ Anda adalah kepala unit pengelola pasar daerah. Pedagang mempertanyakan pengguna
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B0272C44322F48C1B2570ABA88D7D965.png)
+![](../../Website/assets/images/soal/B0272C44322F48C1B2570ABA88D7D965.png)
 Opsi C (skor 5) memberikan akses luas yang sesuai kondisi pengguna dan jalan untuk meminta penjelasan. Opsi A (skor 4) membuka dialog, tetapi akses dokumen di luar waktu pertemuan masih terbatas. Opsi D (skor 3) meningkatkan keterbukaan, tetapi tidak menjangkau pedagang yang tidak menggunakan internet. Opsi B (skor 2) menampung keluhan tanpa membuka informasi penggunaan biaya. Opsi E (skor 1) mempertahankan ketergantungan pada perantara dan membatasi akses langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b014031d5001834828231845613/adp.1941025.m3u8)
@@ -2588,7 +2588,7 @@ Anda adalah koordinator layanan pengangkutan sampah terpilah. Pengurangan anggar
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9B3862234D974135A06B1419198962E8.png)
+![](../../Website/assets/images/soal/9B3862234D974135A06B1419198962E8.png)
 Opsi D (skor 5) menyesuaikan operasi dengan anggaran melalui peluang efisiensi yang telah teridentifikasi. Opsi B (skor 4) mencari keberlanjutan, tetapi bergantung pada persetujuan yang belum pasti. Opsi C (skor 3) mencari sumber daya sah, tetapi tidak segera memanfaatkan potensi penghematan rute. Opsi A (skor 2) menghemat biaya, tetapi mengurangi layanan sebelum memanfaatkan efisiensi yang tersedia. Opsi E (skor 1) menggunakan dana di luar kewenangan sebelum memperoleh persetujuan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5926596f5001834828257998434/adp.1941025.m3u8)
@@ -2613,7 +2613,7 @@ Anda adalah kepala desa yang menemukan pendapatan perajin berbeda jauh. Perajin 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C63C979D9C024416A2503AA652F51822.png)
+![](../../Website/assets/images/soal/C63C979D9C024416A2503AA652F51822.png)
 Opsi C (skor 5) menjawab hambatan kapasitas bersama dan akses pembeli yang membatasi pendapatan. Opsi A (skor 4) membuka pasar, tetapi kemampuan memenuhi pesanan besar secara bersama belum dibangun. Opsi B (skor 3) membantu sumber daya, tetapi kendala utama koordinasi dan pemasaran belum teratasi langsung. Opsi E (skor 2) menambah kesempatan promosi, tetapi pembebanan biaya seragam dapat membatasi perajin kecil. Opsi D (skor 1) berpotensi memperlebar ketimpangan karena kesempatan perajin kecil tidak diperluas.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3a52be1c5001834828202900388/adp.1941025.m3u8)
@@ -2638,7 +2638,7 @@ Anda adalah pengurus komunitas warga pulau kecil. Warga sering menunda pemeriksa
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/FEAC241F7D65464D807687019838A700.png)
+![](../../Website/assets/images/soal/FEAC241F7D65464D807687019838A700.png)
 Opsi B (skor 5) menghubungkan kebutuhan nyata dengan pihak berwenang melalui usulan akses yang teratur. Opsi E (skor 4) membuka akses segera, tetapi belum membangun jadwal berkelanjutan sesuai kebutuhan warga. Opsi C (skor 3) membantu sebagian kebutuhan, tetapi akses berkala masih bergantung pada bantuan perjalanan. Opsi A (skor 2) memberi edukasi, tetapi tidak mengatasi keterbatasan layanan pemeriksaan. Opsi D (skor 1) melampaui kompetensi relawan dan tidak menjamin mutu pemeriksaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bf8d65001834828258002207/adp.1941025.m3u8)
@@ -2663,7 +2663,7 @@ Anda adalah ketua panitia pameran karya siswa. Tim koleksi, penataan ruang, dan 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A8BBAE5E2A824603ADEC8F92E2206C6C.png)
+![](../../Website/assets/images/soal/A8BBAE5E2A824603ADEC8F92E2206C6C.png)
 Opsi B (skor 5) menyatukan pekerjaan yang saling bergantung melalui kesepakatan komunikasi bersama. Opsi D (skor 4) memperkuat komunikasi, tetapi belum menetapkan jadwal terpadu dan alur perubahan. Opsi A (skor 3) membuka informasi, tetapi belum menyepakati ketergantungan pekerjaan dan tindak lanjut perubahan. Opsi E (skor 2) mengumpulkan informasi, tetapi penyampaian yang terlambat menghambat penyesuaian pekerjaan. Opsi C (skor 1) mempertahankan kerja terpisah yang menjadi penyebab masalah.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bf9df5001834828258002288/adp.1941025.m3u8)
@@ -2688,7 +2688,7 @@ Anda adalah koordinator dapur pelatihan yang bekerja sama dengan pemasok bahan p
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DE520356D88E4C92A815A8A0140A240D.png)
+![](../../Website/assets/images/soal/DE520356D88E4C92A815A8A0140A240D.png)
 Opsi A (skor 5) menyatukan kebutuhan kedua pihak agar pasokan dan perubahan dapat dikelola bersama. Opsi C (skor 4) membantu perencanaan pemasok, tetapi belum menyepakati batas perubahan bersama. Opsi E (skor 3) menjaga kualitas hubungan, tetapi belum mengatur perubahan kebutuhan yang menjadi masalah. Opsi B (skor 2) memberikan manfaat tambahan tanpa menyelesaikan kebutuhan kepastian pemesanan. Opsi D (skor 1) mengabaikan kebutuhan aktual dan berpotensi menimbulkan pemborosan bahan.Opsi A (skor 5) menyatukan kebutuhan kedua pihak agar pasokan dan perubahan dapat dikelola bersama. Opsi C (skor 4) membantu perencanaan pemasok, tetapi belum menyepakati batas perubahan bersama. Opsi E (skor 3) menjaga kualitas hubungan, tetapi belum mengatur perubahan kebutuhan yang menjadi masalah. Opsi B (skor 2) memberikan manfaat tambahan tanpa menyelesaikan kebutuhan kepastian pemesanan. Opsi D (skor 1) mengabaikan kebutuhan aktual dan berpotensi menimbulkan pemborosan bahan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/c72b30d85001834828211137346/adp.1941025.m3u8)
@@ -2713,7 +2713,7 @@ Anda adalah pemilik usaha kerajinan yang ingin membangun jejaring dengan pelaku 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1E76B37766CA4E318BE83B7711CE3689.png)
+![](../../Website/assets/images/soal/1E76B37766CA4E318BE83B7711CE3689.png)
 Opsi C (skor 5) mengubah kepentingan bersama menjadi kolaborasi konkret sambil menjaga batas informasi. Opsi D (skor 4) membuka pertukaran bermanfaat, tetapi belum menghasilkan kerja bersama yang dapat diuji. Opsi A (skor 3) membangun kedekatan, tetapi belum menindaklanjuti kebutuhan bersama yang sudah muncul. Opsi E (skor 2) mendukung hubungan baik, tetapi belum membahas kebutuhan perbaikan bersama. Opsi B (skor 1) pasif terhadap peluang kerja sama yang relevan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5f37e8d75001834828176200065/adp.1941025.m3u8)
@@ -2738,7 +2738,7 @@ Anda adalah koordinator program literasi kelurahan. Sebuah yayasan bersedia beke
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8C40C0AC6F6D4516B95B1ADFB593608F.png)
+![](../../Website/assets/images/soal/8C40C0AC6F6D4516B95B1ADFB593608F.png)
 Opsi E (skor 5) menindaklanjuti tujuan yang disepakati menjadi tanggung jawab dan waktu pelaksanaan. Opsi B (skor 4) memperluas pemahaman, tetapi pembagian tanggung jawab belum disepakati. Opsi C (skor 3) memberi dasar pembagian peran, tetapi masih berupa penggalian satu pihak. Opsi A (skor 2) menyediakan saluran komunikasi tanpa menetapkan peran pelaksana. Opsi D (skor 1) membangun kedekatan secara pasif tanpa menuntaskan kebutuhan pelaksanaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/36502b5d5001834828202799031/adp.1941025.m3u8)
@@ -2763,7 +2763,7 @@ Anda adalah manajer usaha rintisan pengolahan hasil panen. Penyandang modal meng
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/901E96145C18447CA98107818A13C468.png)
+![](../../Website/assets/images/soal/901E96145C18447CA98107818A13C468.png)
 Opsi A (skor 5) membangun keterbukaan teratur sekaligus kesempatan komunikasi dua arah. Opsi D (skor 4) meningkatkan transparansi, tetapi belum memberi forum pembahasan yang disepakati. Opsi B (skor 3) memudahkan hubungan, tetapi pembaruan masih bergantung pada pertanyaan mereka. Opsi E (skor 2) menambah informasi, tetapi jarak penyampaiannya masih terlalu lama untuk keluhan tersebut. Opsi C (skor 1) menampilkan kegiatan tanpa menjawab kebutuhan informasi perkembangan secara memadai.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2a1a3d485001834828236562488/adp.1941025.m3u8)
@@ -2788,7 +2788,7 @@ Anda adalah kepala administrasi yayasan yang akan membuka pusat pelatihan baru. 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C7D627DCBF68488DA1495D4986EC43DE.png)
+![](../../Website/assets/images/soal/C7D627DCBF68488DA1495D4986EC43DE.png)
 Opsi B (skor 5) membangun komunikasi melalui jalur tepat untuk memperjelas proses yang belum dipahami. Opsi D (skor 4) memberikan dasar yang tepercaya, tetapi pembagian yang belum jelas masih memerlukan klarifikasi. Opsi A (skor 3) menyediakan gambaran rencana, tetapi belum memastikan prosedur dan pihak berwenang. Opsi C (skor 2) menambah wawasan, tetapi tidak langsung menjawab kebutuhan prosedur lokasi. Opsi E (skor 1) mengutamakan hubungan personal dibanding kejelasan prosedur melalui jalur resmi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/aeb10e975001834828194989919/adp.1941025.m3u8)
@@ -2813,7 +2813,7 @@ Anda adalah supervisor penyelenggara pertunjukan keliling. Tim panggung dan peng
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/21C3DC10D9CD4D9DA6C17F96F54F6F43.png)
+![](../../Website/assets/images/soal/21C3DC10D9CD4D9DA6C17F96F54F6F43.png)
 Opsi C (skor 5) mengatasi sumber miskomunikasi melalui aturan yang dipahami kedua pihak. Opsi A (skor 4) menyamakan informasi saat ini, tetapi belum menyepakati proses perubahan berikutnya. Opsi E (skor 3) menambah informasi, tetapi belum menetapkan jadwal mana yang menjadi acuan bersama. Opsi B (skor 2) menambah pemantauan tanpa memperbaiki perbedaan jadwal antarpenanggung jawab. Opsi D (skor 1) membebankan penyesuaian sepihak tanpa mencari kesepakatan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2c5f02e55001834828236655833/adp.1941025.m3u8)
@@ -2838,7 +2838,7 @@ Anda menjadi koordinator relawan rumah belajar yang bermitra dengan yayasan pend
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EE33E3366C024BFEAF815934530FEC54.png)
+![](../../Website/assets/images/soal/EE33E3366C024BFEAF815934530FEC54.png)
 Opsi D (skor 5) menyatukan pendekatan melalui pembahasan dan latihan yang melibatkan kedua pihak. Opsi B (skor 4) membangun pemahaman, tetapi belum melatih penerapan cara yang disepakati. Opsi E (skor 3) membuka umpan balik, tetapi prosesnya masih lebih banyak berlangsung satu arah. Opsi A (skor 2) menambah sumber daya tanpa menyelesaikan perbedaan pendekatan. Opsi C (skor 1) mengabaikan kontribusi salah satu pihak dalam kemitraan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a3c48b5001834828202896569/adp.1941025.m3u8)
@@ -2863,7 +2863,7 @@ Anda adalah staf baru di unit pengelolaan arsip. Anda sudah memahami pekerjaan h
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D1813650251A4EEE8BC6ADA660D5055D.png)
+![](../../Website/assets/images/soal/D1813650251A4EEE8BC6ADA660D5055D.png)
 Opsi C (skor 5) menghubungkan tanggung jawab pribadi dengan tujuan organisasi secara langsung. Opsi D (skor 4) memperjelas hubungan kerja, tetapi belum menyelaraskan pelaksanaan tugas dengan sasaran unit. Opsi A (skor 3) mendukung orientasi, tetapi masih menunggu program yang diusulkan. Opsi E (skor 2) menekankan kehadiran tanpa memastikan keterlibatan yang relevan dengan tugas. Opsi B (skor 1) membangun kedekatan tanpa memahami kontribusi terhadap tujuan organisasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a57a4b5001834828202899935/adp.1941025.m3u8)
@@ -2888,7 +2888,7 @@ Anda adalah staf pemeriksa biaya perjalanan kegiatan. Total dalam rekap sebuah t
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/735EA3A0576A448AB875AA6BE6C2A186.png)
+![](../../Website/assets/images/soal/735EA3A0576A448AB875AA6BE6C2A186.png)
 Opsi B (skor 5) memastikan penyebab berdasarkan dokumen tanpa menuduh atau mengubah angka sepihak. Opsi A (skor 4) terbuka dan menggunakan bukti, tetapi pemeriksaan awal masih dapat dilakukan sesuai tugas. Opsi D (skor 3) membuka pembahasan, tetapi belum mencocokkan bukti dan meminta penjelasan pembuat rekap. Opsi C (skor 2) mengutamakan penyelesaian dengan angka yang belum didukung bukti. Opsi E (skor 1) mengabaikan ketidaksesuaian nyata hanya berdasarkan kepercayaan pribadi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5d1bd8e05001834828176135481/adp.1941025.m3u8)
@@ -2913,7 +2913,7 @@ Anda adalah analis kualitas air yang akan menangani metode pemeriksaan baru bula
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/01987922DFE946C5845F9A4BE570FCD6.png)
+![](../../Website/assets/images/soal/01987922DFE946C5845F9A4BE570FCD6.png)
 Opsi D (skor 5) menggunakan kesempatan pengembangan kompetensi yang relevan sebelum tugas dimulai. Opsi B (skor 4) memberi pengalaman terarah, meski belum mengikuti pembelajaran khusus yang disediakan. Opsi E (skor 3) menambah pemahaman, tetapi belum melatih keterampilan menjalankan metode. Opsi A (skor 2) menambah wawasan luas, tetapi tidak cukup terarah pada metode pemeriksaan baru. Opsi C (skor 1) menunda persiapan sampai tanggung jawab baru harus dijalankan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bfdb75001834828258002352/adp.1941025.m3u8)
@@ -2938,7 +2938,7 @@ Anda adalah kepala tim pengolahan data. Target sering terlambat karena pegawai m
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3BC6201E678D4360AB8F0E6CB3CAD194.png)
+![](../../Website/assets/images/soal/3BC6201E678D4360AB8F0E6CB3CAD194.png)
 Opsi A (skor 5) menangani sumber pemborosan waktu tanpa mengorbankan standar hasil. Opsi D (skor 4) mengarah pada perbaikan, tetapi belum menguji penyelesaian atas masalah yang sudah diketahui. Opsi B (skor 3) memperjelas capaian, tetapi tidak menghilangkan pengulangan pekerjaan. Opsi C (skor 2) menambah dorongan, tetapi penyebab keterlambatan pada alur tetap ada. Opsi E (skor 1) memperpanjang beban kerja tanpa memperbaiki langkah yang berulang.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907ca2f95001834828258003902/adp.1941025.m3u8)
@@ -2963,7 +2963,7 @@ Anda adalah supervisor pusat pelatihan. Anda mendengar seorang instruktur merend
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/35EC88B70AFE4A399958D109213BC234.png)
+![](../../Website/assets/images/soal/35EC88B70AFE4A399958D109213BC234.png)
 Opsi E (skor 5) menangani dampak langsung sekaligus memberi pembinaan yang spesifik dan proporsional. Opsi C (skor 4) menghentikan perilaku, tetapi belum membahas perbaikan secara pribadi. Opsi A (skor 3) menguatkan norma bersama, tetapi belum memberi koreksi khusus kepada pelaku. Opsi D (skor 2) berorientasi pencegahan, tetapi penanganan kejadian saat ini terlalu tertunda. Opsi B (skor 1) menunda respons meskipun tindakan tidak pantas sudah terlihat.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/76d7e0bf5001834828220845239/adp.1941025.m3u8)
@@ -2988,7 +2988,7 @@ Anda baru diangkat menjadi kepala bagian pengembangan pegawai. Seorang rekan dek
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C0E75BFC46E140D78FE3C8DCECCC4971.png)
+![](../../Website/assets/images/soal/C0E75BFC46E140D78FE3C8DCECCC4971.png)
 Opsi C (skor 5) menjaga objektivitas keputusan meskipun ada kedekatan pribadi. Opsi A (skor 4) menyediakan dasar objektif, tetapi belum memastikan kriteria diterapkan dalam keputusan. Opsi E (skor 3) menahan janji, tetapi belum menegaskan dasar penilaian objektif dalam tindakan. Opsi B (skor 2) memberi pesan umum tanpa menghadapi konflik kepentingan yang nyata. Opsi D (skor 1) memasukkan hubungan pribadi sebagai dasar yang tidak termasuk kriteria.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3a533d915001834828202901070/adp.1941025.m3u8)
@@ -3013,7 +3013,7 @@ Anda adalah reporter radio kampus yang meliput forum pencegahan kekerasan. Dua n
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1F4921C6613548F39A63221ACA51DAEC.png)
+![](../../Website/assets/images/soal/1F4921C6613548F39A63221ACA51DAEC.png)
 Opsi C (skor 5) mengutamakan akurasi melalui klarifikasi dan pemeriksaan dasar pernyataan. Opsi E (skor 4) melakukan verifikasi dokumen, tetapi belum mengklarifikasi langsung perbedaan penjelasan. Opsi A (skor 3) menjaga atribusi, tetapi belum memeriksa pertentangan keterangan. Opsi D (skor 2) mengutamakan daya tarik sebelum ketepatan keterangan dipastikan. Opsi B (skor 1) mengutamakan kecocokan pandangan daripada ketepatan informasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907c0ac05001834828258002676/adp.1941025.m3u8)
@@ -3038,7 +3038,7 @@ Anda adalah staf baru di pusat pelatihan kerja. Peserta kini lebih banyak memint
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/785FEF0DF4E74376AD82AE106A707CFD.png)
+![](../../Website/assets/images/soal/785FEF0DF4E74376AD82AE106A707CFD.png)
 Opsi E (skor 5) mengembangkan kompetensi secara terstruktur melalui pelatihan relevan yang dapat diikuti. Opsi B (skor 4) menunjukkan usaha belajar terarah, meski belum mendapat bimbingan terstruktur. Opsi C (skor 3) menambah wawasan praktis, tetapi cakupan belajar bergantung pada pengalaman rekan. Opsi A (skor 2) merencanakan kemajuan pribadi tanpa segera menutup kesenjangan kemampuan. Opsi D (skor 1) mengambil tugas baru tanpa mempersiapkan kompetensi yang dibutuhkan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78e3a83e5001834828220903846/adp.1941025.m3u8)
@@ -3063,7 +3063,7 @@ Anda adalah koordinator penyusunan modul pelatihan. Seorang anggota dua kali mel
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DFE7435215DF4B14BF3FE498E40EB2CE.png)
+![](../../Website/assets/images/soal/DFE7435215DF4B14BF3FE498E40EB2CE.png)
 Opsi B (skor 5) menggabungkan klarifikasi dengan tuntutan tanggung jawab yang dapat ditindaklanjuti. Opsi D (skor 4) mendukung pemecahan masalah, tetapi belum menetapkan target perbaikan yang jelas. Opsi C (skor 3) membantu hasil tim, tetapi akuntabilitas anggota yang terlambat belum ditangani. Opsi A (skor 2) menegaskan tanggung jawab, tetapi belum memberi dasar perbaikan sesuai penyebab. Opsi E (skor 1) mengambil alih tanggung jawab dan membiarkan pola keterlambatan tanpa koreksi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4e83f45001834828160530630/adp.1941025.m3u8)
@@ -3088,7 +3088,7 @@ Anda adalah teknisi pemeliharaan gedung yang sedang memperbaiki lampu ruang rapa
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/222E6FA2EEE74CB7914FB0B485DA3E16.png)
+![](../../Website/assets/images/soal/222E6FA2EEE74CB7914FB0B485DA3E16.png)
 Opsi D (skor 5) menetapkan prioritas berdasarkan bahaya nyata dalam lingkup kewenangan. Opsi C (skor 4) mengurangi paparan bahaya, tetapi masih menunda penanganan tugas yang lebih mendesak. Opsi A (skor 3) mencari bantuan, tetapi pengamanan segera bergantung pada respons teknisi lain. Opsi E (skor 2) menunda pengamanan meskipun urgensi jelas dan kewenangan tersedia. Opsi B (skor 1) mengabaikan perbedaan urgensi dan risiko keselamatan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2c5f03885001834828236655881/adp.1941025.m3u8)

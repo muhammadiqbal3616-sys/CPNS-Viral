@@ -16,7 +16,7 @@ Anda adalah koordinator penerapan penyimpanan dokumen digital di lembaga kursus.
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6A4EB5E8284F4AEDA1C7BC75AD68E583.png)
+![](../../Website/assets/images/soal/6A4EB5E8284F4AEDA1C7BC75AD68E583.png)
 Opsi B (skor 5) menangani risiko utama sebelum berkas pribadi digunakan dalam sistem. Opsi C (skor 4) mengurangi paparan awal, tetapi pembagian akses sesuai kebutuhan belum dipetakan. Opsi E (skor 3) membangun kesadaran, tetapi belum mengatur siapa yang dapat membuka berkas. Opsi A (skor 2) mengatur waktu, tetapi belum menyelesaikan persoalan akses data. Opsi D (skor 1) mengabaikan kebutuhan pembatasan akses terhadap data pribadi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/37fda67a5001834828202800783/adp.1941025.m3u8)
@@ -41,7 +41,7 @@ Anda adalah kepala tim penerapan aplikasi peminjaman alat di balai pelatihan. Ba
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5FE89C1491904A85B869D1B24D5EB752.png)
+![](../../Website/assets/images/soal/5FE89C1491904A85B869D1B24D5EB752.png)
 Opsi A (skor 5) menyatukan kebutuhan dan alur sebelum menentukan bentuk penerapan aplikasi. Opsi C (skor 4) mengidentifikasi masalah, tetapi belum menghasilkan kesepakatan alur bersama. Opsi B (skor 3) mengatur pelaksanaan, tetapi kebutuhan pengguna belum disepakati. Opsi D (skor 2) mempertimbangkan sumber daya sebelum kebutuhan sistem jelas. Opsi E (skor 1) menentukan solusi tanpa memastikan kecocokan dengan proses pengguna.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/e686faa55001834828195066608/adp.1941025.m3u8)
@@ -66,7 +66,7 @@ Anda adalah staf pengelola informasi taman baca yang diminta menyiapkan situs un
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C5672B81B8124185A1F8AEB0FF8FF206.png)
+![](../../Website/assets/images/soal/C5672B81B8124185A1F8AEB0FF8FF206.png)
 Opsi D (skor 5) menentukan isi berdasarkan pengguna dan tetap mengikuti kewenangan staf. Opsi C (skor 4) menghimpun masukan internal, tetapi belum memeriksa kebutuhan warga secara langsung. Opsi A (skor 3) memberikan inspirasi, tetapi kebutuhan pengunjung setempat belum teridentifikasi. Opsi E (skor 2) memulai dari bentuk yang tersedia sebelum kebutuhan isi diketahui. Opsi B (skor 1) mendahulukan tampilan tanpa dasar kebutuhan informasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5d89880a5001834828176197519/adp.1941025.m3u8)
@@ -91,7 +91,7 @@ Anda adalah staf teknis situs pendaftaran lomba. Beberapa peserta melaporkan tom
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/38E65104D489425884B081C2C233066D.png)
+![](../../Website/assets/images/soal/38E65104D489425884B081C2C233066D.png)
 Opsi C (skor 5) memeriksa alur terkait sebelum menetapkan perbaikan sehingga tidak sekadar menebak penyebab. Opsi A (skor 4) menangani keluhan secara langsung, tetapi perbaikan masih didasarkan pada dugaan tanpa pengujian alur. Opsi D (skor 3) menawarkan langkah awal, tetapi belum memeriksa kemungkinan gangguan pada situs. Opsi B (skor 2) membuka pembahasan, tetapi belum mengumpulkan bukti teknis dari kejadian. Opsi E (skor 1) menunda penanganan kendala yang sudah dilaporkan saat layanan berlangsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78f6de675001834828220915996/adp.1941025.m3u8)
@@ -116,7 +116,7 @@ Anda adalah petugas teknologi di kantor penerbitan. Catatan keamanan menunjukkan
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/21483FB70E434BBEA596C417FB9B3C38.png)
+![](../../Website/assets/images/soal/21483FB70E434BBEA596C417FB9B3C38.png)
 Opsi E (skor 5) menentukan tindakan berikutnya berdasarkan pemeriksaan risiko yang terkait dengan kejadian. Opsi C (skor 4) menutup kerentanan yang mungkin ada, tetapi belum memetakan sumber masalah. Opsi B (skor 3) mengurangi salah satu risiko, tetapi belum mengidentifikasi sumber percobaan akses. Opsi D (skor 2) menawarkan penambahan alat sebelum kebutuhan perlindungan diketahui. Opsi A (skor 1) mengambil tindakan besar tanpa dasar pemeriksaan kerentanan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/afdc08995001834828231812381/adp.1941025.m3u8)
@@ -141,7 +141,7 @@ Anda adalah manajer layanan penyewaan perlengkapan acara. Petugas kewalahan menj
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F625F0945E6E41F49255B8041E802657.png)
+![](../../Website/assets/images/soal/F625F0945E6E41F49255B8041E802657.png)
 Opsi A (skor 5) langsung memenuhi kebutuhan informasi berulang dengan memanfaatkan data yang sudah tersedia. Opsi D (skor 4) mengurangi kebutuhan bertanya, tetapi pelanggan belum dapat memeriksa status sewaktu-waktu. Opsi B (skor 3) memperluas kanal, tetapi pertanyaan berulang tetap harus ditangani petugas. Opsi C (skor 2) menambah masukan, tetapi kebutuhan informasi pengiriman sudah diketahui. Opsi E (skor 1) memindahkan beban pertanyaan kepada petugas lain tanpa menyediakan status secara langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b0383c805001834828231865803/adp.1941025.m3u8)
@@ -166,7 +166,7 @@ Anda adalah staf administrasi yang menerima surel berisi lampiran daftar honor. 
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/59E996F12FB54094827C076D736D272C.png)
+![](../../Website/assets/images/soal/59E996F12FB54094827C076D736D272C.png)
 Opsi D (skor 5) memeriksa keaslian permintaan langsung melalui saluran tepercaya sebelum bertindak. Opsi B (skor 4) meminta pemeriksaan pihak yang tepat dengan tetap menjaga keamanan. Opsi E (skor 3) melakukan pemeriksaan awal, tetapi tampilan pesan saja belum memastikan keaslian. Opsi A (skor 2) menghindari membuka lampiran, tetapi tidak membantu pemeriksaan potensi penyamaran. Opsi C (skor 1) memindahkan risiko kepada rekan dan memperluas penyebaran lampiran.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/79514b405001834828220965624/adp.1941025.m3u8)
@@ -191,7 +191,7 @@ Anda adalah staf lapangan yang ingin memasang aplikasi pemindai dokumen pada pon
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9D9E7D3998094105BC5665B52C092532.png)
+![](../../Website/assets/images/soal/9D9E7D3998094105BC5665B52C092532.png)
 Opsi B (skor 5) menilai sumber dan kewajaran akses sebelum pemasangan. Opsi E (skor 4) mengendalikan izin, tetapi belum memastikan sumber distribusi aplikasi tepercaya. Opsi A (skor 3) memberi informasi tambahan, tetapi ulasan tidak cukup menjamin keamanan izin. Opsi C (skor 2) mempertimbangkan kapasitas tanpa menilai risiko akses data. Opsi D (skor 1) memberikan akses yang belum terbukti diperlukan untuk tugas.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a0bfbf5001834828258023483/adp.1941025.m3u8)
@@ -216,7 +216,7 @@ Anda menjadi ketua kelompok warga di kawasan perkebunan. Sejumlah orang tua engg
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/642E7167BE2A4F108B6432EC89053FB7.png)
+![](../../Website/assets/images/soal/642E7167BE2A4F108B6432EC89053FB7.png)
 Opsi A (skor 5) menjembatani kepercayaan keluarga dan penjelasan kesehatan melalui dialog yang menghargai warga. Opsi C (skor 4) memberikan penjelasan ahli, tetapi belum secara khusus menggali keberatan keluarga. Opsi D (skor 3) menyediakan rujukan tepercaya, tetapi belum memastikan kekhawatiran warga terjawab. Opsi B (skor 2) memberi informasi waktu tanpa menjawab alasan keengganan warga. Opsi E (skor 1) membiarkan hambatan pemahaman tanpa pendampingan dari pengurus.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/76e969195001834828220854170/adp.1941025.m3u8)
@@ -241,7 +241,7 @@ Anda menjadi pengurus rumah susun yang dihuni keluarga dari berbagai daerah dan 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CEADDF38CBC64CA28033F266CDBBD231.png)
+![](../../Website/assets/images/soal/CEADDF38CBC64CA28033F266CDBBD231.png)
 Opsi B (skor 5) membuka interaksi lintas kelompok sekaligus pengenalan budaya secara setara. Opsi D (skor 4) mendorong kerja sama lintas kelompok, meski pengenalan budaya belum menjadi bagian kegiatan. Opsi A (skor 3) mengenalkan budaya, tetapi interaksi langsung terutama terjadi pada perwakilan. Opsi C (skor 2) memberi ruang budaya, tetapi pengelompokan berdasarkan asal mempertahankan sekat interaksi. Opsi E (skor 1) belum memberikan kesempatan warga berinteraksi secara langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/364eac245001834828202796905/adp.1941025.m3u8)
@@ -266,7 +266,7 @@ Anda adalah anggota paguyuban pedagang yang sedang menyiapkan pesanan pelanggan.
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/484D7976E5EF402689FE1E6C85C9E3E5.png)
+![](../../Website/assets/images/soal/484D7976E5EF402689FE1E6C85C9E3E5.png)
 Opsi A (skor 5) memberikan bantuan nyata dengan waktu yang jelas tanpa mengabaikan tanggung jawab. Opsi D (skor 4) menunjukkan bantuan langsung, tetapi kepastian pelaksanaannya masih kurang. Opsi B (skor 3) membantu menemukan alternatif, tetapi belum memberi bantuan langsung yang diminta. Opsi E (skor 2) menunjukkan kepedulian, tetapi bantuan masih bersyarat dan belum pasti. Opsi C (skor 1) mengembalikan beban kepada orang yang sedang menghadapi kesulitan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2a19171e5001834828236560138/adp.1941025.m3u8)
@@ -291,7 +291,7 @@ Anda adalah anggota komunitas sepeda yang sedang mengumpulkan perlengkapan belaj
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8B1B5ABEAAD240D38226E1393FECB9DD.png)
+![](../../Website/assets/images/soal/8B1B5ABEAAD240D38226E1393FECB9DD.png)
 Opsi D (skor 5) menyesuaikan bantuan dengan kebutuhan nyata dan kemampuan tanpa menuntut pengorbanan seluruh dana. Opsi B (skor 4) memberikan bantuan nyata berdasarkan informasi kebutuhan yang tersedia, tetapi belum memastikan kebutuhan yang masih belum terpenuhi. Opsi C (skor 3) memperluas dukungan, tetapi kontribusinya terhadap kebutuhan saat ini masih tidak langsung. Opsi A (skor 2) menunda kontribusi meskipun memiliki kelonggaran untuk membantu. Opsi E (skor 1) menggantungkan kepedulian pada permintaan khusus meskipun kebutuhan sudah diketahui.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b01594025001834828231848192/adp.1941025.m3u8)
@@ -316,7 +316,7 @@ Anda adalah staf konten komunitas pemuda. Sejumlah anggota menganggap ajakan men
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8A130266BD1A4A0F96C70C0B97DA190D.png)
+![](../../Website/assets/images/soal/8A130266BD1A4A0F96C70C0B97DA190D.png)
 Opsi D (skor 5) menghubungkan akibat kekerasan dengan penilaian kritis terhadap alternatif damai. Opsi C (skor 4) menunjukkan dampak nyata, tetapi belum mengajak peserta menilai cara merespons perbedaan. Opsi A (skor 3) memberi gambaran dampak, tetapi belum membahas pembenaran kekerasan oleh anggota. Opsi E (skor 2) bermanfaat sebagai pengenalan, tetapi kaitannya dengan pembenaran serangan kurang langsung. Opsi B (skor 1) kurang menjawab anggapan spesifik bahwa menyerang merupakan keberanian.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b03838a15001834828231865732/adp.1941025.m3u8)
@@ -341,7 +341,7 @@ Anda menjadi pembina klub fotografi remaja. Beberapa anggota membagikan potongan
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BBC8518B2DC44BC5B4D878E086B0CE07.png)
+![](../../Website/assets/images/soal/BBC8518B2DC44BC5B4D878E086B0CE07.png)
 Opsi A (skor 5) membangun kemampuan verifikasi yang langsung menjawab risiko propaganda dari informasi belum teruji. Opsi C (skor 4) memberikan klarifikasi tepercaya, meski anggota belum dilatih memeriksa sendiri. Opsi B (skor 3) membangun sikap toleran, tetapi belum melatih pemeriksaan kebenaran video. Opsi E (skor 2) menyediakan bahan umum tanpa pendampingan pada persoalan yang terjadi. Opsi D (skor 1) mengatur kanal komunikasi tanpa mengatasi kerentanan anggota terhadap propaganda.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a15c7f5001834828258024833/adp.1941025.m3u8)
@@ -366,7 +366,7 @@ Anda adalah koordinator pendampingan di pusat reintegrasi sosial. Pimpinan menye
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5C0AE1B3978A4A599B312D6D9D3EA3E6.png)
+![](../../Website/assets/images/soal/5C0AE1B3978A4A599B312D6D9D3EA3E6.png)
 Opsi C (skor 5) mengisi kesenjangan metode melalui keahlian yang relevan dan penyesuaian peserta. Opsi A (skor 4) memberi dasar kebutuhan, tetapi belum mengatasi kekurangan metode pada tim. Opsi E (skor 3) menambah rujukan, tetapi belum memperoleh pendampingan ahli bagi tim yang belum berpengalaman. Opsi B (skor 2) menyediakan kegiatan, tetapi tidak menyesuaikan kebutuhan pendampingan khusus. Opsi D (skor 1) mengandalkan pernyataan dan janji fasilitas tanpa dasar kewenangan atau pembinaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90a13e965001834828258024122/adp.1941025.m3u8)
@@ -391,7 +391,7 @@ Anda adalah ketua komunitas pekerja muda yang mendapat undangan lokakarya tolera
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/424C507D5F5F4735B2FA838DC30984CE.png)
+![](../../Website/assets/images/soal/424C507D5F5F4735B2FA838DC30984CE.png)
 Opsi B (skor 5) menyesuaikan manfaat, tempat, dan waktu dengan hambatan partisipasi yang dinyatakan. Opsi C (skor 4) menjawab rendahnya minat, tetapi belum mengatasi keterbatasan perjalanan dan jadwal. Opsi A (skor 3) membantu menunjukkan manfaat, tetapi kendala biaya dan waktu belum terjawab. Opsi E (skor 2) memberi akses informasi, tetapi membiarkan kendala partisipasi ditangani sendiri. Opsi D (skor 1) meninggalkan tujuan pembinaan tanpa mencoba menyesuaikan bentuk pelaksanaannya.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78f744165001834828220916060/adp.1941025.m3u8)
@@ -416,7 +416,7 @@ Anda menjadi fasilitator orientasi relawan museum. Dalam latihan kelompok, beber
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EB43189F99B5488A9C758D163922B142.png)
+![](../../Website/assets/images/soal/EB43189F99B5488A9C758D163922B142.png)
 Opsi E (skor 5) memberikan pengalaman bekerja bersama dan refleksi yang langsung menyasar sikap penolakan. Opsi B (skor 4) menangani sikap diskriminatif secara langsung melalui pemahaman bersama. Opsi D (skor 3) menegaskan norma, tetapi belum menggali dan melatih perubahan sikap peserta. Opsi A (skor 2) memberikan pengetahuan, tetapi menunda pembahasan penolakan yang sedang terjadi. Opsi C (skor 1) membiarkan penolakan berdasarkan keyakinan menentukan pembagian kelompok.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5f380a805001834828176200839/adp.1941025.m3u8)
@@ -441,7 +441,7 @@ Anda adalah relawan pendamping remaja di hunian sementara pascakonflik. Seorang 
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A0F70DF1D7694822AC8F940CD36167FF.png)
+![](../../Website/assets/images/soal/A0F70DF1D7694822AC8F940CD36167FF.png)
 Opsi A (skor 5) menjawab kerentanan utama melalui bantuan profesional tanpa melampaui kompetensi relawan. Opsi C (skor 4) membuka dukungan dialogis, tetapi belum menghubungkan kebutuhan trauma dengan bantuan ahli. Opsi B (skor 3) memberi ruang positif, tetapi belum menangani trauma dan dorongan pembalasan. Opsi D (skor 2) memberikan teladan, tetapi kurang menanggapi kondisi pribadi peserta. Opsi E (skor 1) menekan ungkapan masalah tanpa memberi dukungan terhadap sumber kerentanannya.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/19498b7e5001834828253455226/adp.1941025.m3u8)
@@ -466,7 +466,7 @@ Anda adalah pengelola komunitas permainan daring. Akun yang sama berulang kali m
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/647441AD80B24B7FB31B7DD36BB66C41.png)
+![](../../Website/assets/images/soal/647441AD80B24B7FB31B7DD36BB66C41.png)
 Opsi D (skor 5) menahan penyebaran yang terbukti sekaligus meneruskannya ke mekanisme penanganan platform. Opsi A (skor 4) menghentikan paparan setempat dan memberi penjelasan, tetapi pelanggaran berulang belum diteruskan. Opsi C (skor 3) menegur langsung, tetapi penanganan masih bergantung pada kemauan pelaku berulang. Opsi B (skor 2) menawarkan pesan tandingan tanpa menghentikan penyebaran yang sudah nyata. Opsi E (skor 1) berisiko memicu persekusi dan tidak menggunakan jalur penanganan yang tepat.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/e686fae05001834828195066621/adp.1941025.m3u8)
@@ -491,7 +491,7 @@ Anda adalah petugas administrasi beasiswa. Di ruang tunggu, seorang rekan mulai 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4BD90F9675E04A9AB5A76063965DDD8D.png)
+![](../../Website/assets/images/soal/4BD90F9675E04A9AB5A76063965DDD8D.png)
 Opsi C (skor 5) langsung membatasi penyebaran data sambil memberikan koreksi yang jelas. Opsi A (skor 4) menegaskan kewajiban saat kejadian, tetapi tidak langsung meminta pelaku menghentikan pembicaraan. Opsi E (skor 3) menggunakan jalur kewenangan, tetapi tindakan langsung untuk menghentikan pembicaraan masih tertunda. Opsi B (skor 2) bermanfaat untuk pencegahan, tetapi tidak menghentikan pengungkapan saat ini. Opsi D (skor 1) membiarkan pengungkapan berlanjut dan menggantungkan tindakan pada reaksi pemohon.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4f83175001834828160532028/adp.1941025.m3u8)
@@ -516,7 +516,7 @@ Anda adalah kepala pengelola gedung serbaguna kelurahan. Kelompok lansia dan kel
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/AF6AB18358214680B2EC98632BD53C6E.png)
+![](../../Website/assets/images/soal/AF6AB18358214680B2EC98632BD53C6E.png)
 Opsi B (skor 5) membuka perundingan yang memberi kedua pihak kesempatan menjelaskan dan mencari titik temu. Opsi D (skor 4) memberikan dasar kompromi, tetapi belum mempertemukan pihak untuk kesepakatan langsung. Opsi C (skor 3) menghimpun kebutuhan, tetapi mengurangi ruang penyelesaian bersama. Opsi A (skor 2) memberi pembagian, tetapi menggunakan ukuran yang belum tentu mencerminkan kebutuhan kegiatan. Opsi E (skor 1) memutuskan berdasarkan urutan permintaan tanpa membahas kebutuhan atau alternatif bersama.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/909054205001834828258016626/adp.1941025.m3u8)
@@ -541,7 +541,7 @@ Anda adalah kepala layanan perpustakaan daerah. Evaluasi menunjukkan pengunjung 
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DED7F1B8CED345188A678EFB897EE63B.png)
+![](../../Website/assets/images/soal/DED7F1B8CED345188A678EFB897EE63B.png)
 Opsi A (skor 5) mengatasi sumber ketidaksetaraan dengan aturan operasional dan pengawasan pelaksanaan. Opsi D (skor 4) meningkatkan keterbukaan urutan, tetapi belum mencakup penyesuaian kebutuhan dan pemantauan. Opsi B (skor 3) menambah pemahaman, tetapi belum memastikan perubahan alur pelayanan. Opsi E (skor 2) memberi ruang koreksi, tetapi bertumpu pada keluhan setelah ketidaksetaraan terjadi. Opsi C (skor 1) mengukuhkan pembeda berdasarkan kedekatan atau kebiasaan berkunjung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a451475001834828202897591/adp.1941025.m3u8)
@@ -566,7 +566,7 @@ Anda adalah petugas pendaftaran pelatihan. Seorang warga meminta dicatat sebagai
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F8E02D4997C940FABE2B229E650543F3.png)
+![](../../Website/assets/images/soal/F8E02D4997C940FABE2B229E650543F3.png)
 Opsi E (skor 5) menggunakan alternatif sah yang sesuai keterbatasan warga tanpa melonggarkan syarat. Opsi C (skor 4) menghubungkan warga dengan bantuan, tetapi belum langsung menjelaskan jalur penyelesaian. Opsi A (skor 3) memberi kejelasan prosedur, tetapi belum menawarkan alternatif yang tersedia. Opsi D (skor 2) menghargai keadaan warga, tetapi membebani kunjungan ulang meski ada jalur daring. Opsi B (skor 1) mengabaikan persyaratan dan batas waktu yang berlaku.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4f1cdd5001834828160531917/adp.1941025.m3u8)
@@ -591,7 +591,7 @@ Anda adalah kepala unit pengelola pasar daerah. Pedagang mempertanyakan pengguna
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B0272C44322F48C1B2570ABA88D7D965.png)
+![](../../Website/assets/images/soal/B0272C44322F48C1B2570ABA88D7D965.png)
 Opsi C (skor 5) memberikan akses luas yang sesuai kondisi pengguna dan jalan untuk meminta penjelasan. Opsi A (skor 4) membuka dialog, tetapi akses dokumen di luar waktu pertemuan masih terbatas. Opsi D (skor 3) meningkatkan keterbukaan, tetapi tidak menjangkau pedagang yang tidak menggunakan internet. Opsi B (skor 2) menampung keluhan tanpa membuka informasi penggunaan biaya. Opsi E (skor 1) mempertahankan ketergantungan pada perantara dan membatasi akses langsung.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/b014031d5001834828231845613/adp.1941025.m3u8)
@@ -616,7 +616,7 @@ Anda adalah koordinator layanan pengangkutan sampah terpilah. Pengurangan anggar
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9B3862234D974135A06B1419198962E8.png)
+![](../../Website/assets/images/soal/9B3862234D974135A06B1419198962E8.png)
 Opsi D (skor 5) menyesuaikan operasi dengan anggaran melalui peluang efisiensi yang telah teridentifikasi. Opsi B (skor 4) mencari keberlanjutan, tetapi bergantung pada persetujuan yang belum pasti. Opsi C (skor 3) mencari sumber daya sah, tetapi tidak segera memanfaatkan potensi penghematan rute. Opsi A (skor 2) menghemat biaya, tetapi mengurangi layanan sebelum memanfaatkan efisiensi yang tersedia. Opsi E (skor 1) menggunakan dana di luar kewenangan sebelum memperoleh persetujuan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5926596f5001834828257998434/adp.1941025.m3u8)
@@ -641,7 +641,7 @@ Anda adalah kepala desa yang menemukan pendapatan perajin berbeda jauh. Perajin 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C63C979D9C024416A2503AA652F51822.png)
+![](../../Website/assets/images/soal/C63C979D9C024416A2503AA652F51822.png)
 Opsi C (skor 5) menjawab hambatan kapasitas bersama dan akses pembeli yang membatasi pendapatan. Opsi A (skor 4) membuka pasar, tetapi kemampuan memenuhi pesanan besar secara bersama belum dibangun. Opsi B (skor 3) membantu sumber daya, tetapi kendala utama koordinasi dan pemasaran belum teratasi langsung. Opsi E (skor 2) menambah kesempatan promosi, tetapi pembebanan biaya seragam dapat membatasi perajin kecil. Opsi D (skor 1) berpotensi memperlebar ketimpangan karena kesempatan perajin kecil tidak diperluas.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3a52be1c5001834828202900388/adp.1941025.m3u8)
@@ -666,7 +666,7 @@ Anda adalah pengurus komunitas warga pulau kecil. Warga sering menunda pemeriksa
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/FEAC241F7D65464D807687019838A700.png)
+![](../../Website/assets/images/soal/FEAC241F7D65464D807687019838A700.png)
 Opsi B (skor 5) menghubungkan kebutuhan nyata dengan pihak berwenang melalui usulan akses yang teratur. Opsi E (skor 4) membuka akses segera, tetapi belum membangun jadwal berkelanjutan sesuai kebutuhan warga. Opsi C (skor 3) membantu sebagian kebutuhan, tetapi akses berkala masih bergantung pada bantuan perjalanan. Opsi A (skor 2) memberi edukasi, tetapi tidak mengatasi keterbatasan layanan pemeriksaan. Opsi D (skor 1) melampaui kompetensi relawan dan tidak menjamin mutu pemeriksaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bf8d65001834828258002207/adp.1941025.m3u8)
@@ -691,7 +691,7 @@ Anda adalah ketua panitia pameran karya siswa. Tim koleksi, penataan ruang, dan 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A8BBAE5E2A824603ADEC8F92E2206C6C.png)
+![](../../Website/assets/images/soal/A8BBAE5E2A824603ADEC8F92E2206C6C.png)
 Opsi B (skor 5) menyatukan pekerjaan yang saling bergantung melalui kesepakatan komunikasi bersama. Opsi D (skor 4) memperkuat komunikasi, tetapi belum menetapkan jadwal terpadu dan alur perubahan. Opsi A (skor 3) membuka informasi, tetapi belum menyepakati ketergantungan pekerjaan dan tindak lanjut perubahan. Opsi E (skor 2) mengumpulkan informasi, tetapi penyampaian yang terlambat menghambat penyesuaian pekerjaan. Opsi C (skor 1) mempertahankan kerja terpisah yang menjadi penyebab masalah.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bf9df5001834828258002288/adp.1941025.m3u8)
@@ -716,7 +716,7 @@ Anda adalah koordinator dapur pelatihan yang bekerja sama dengan pemasok bahan p
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DE520356D88E4C92A815A8A0140A240D.png)
+![](../../Website/assets/images/soal/DE520356D88E4C92A815A8A0140A240D.png)
 Opsi A (skor 5) menyatukan kebutuhan kedua pihak agar pasokan dan perubahan dapat dikelola bersama. Opsi C (skor 4) membantu perencanaan pemasok, tetapi belum menyepakati batas perubahan bersama. Opsi E (skor 3) menjaga kualitas hubungan, tetapi belum mengatur perubahan kebutuhan yang menjadi masalah. Opsi B (skor 2) memberikan manfaat tambahan tanpa menyelesaikan kebutuhan kepastian pemesanan. Opsi D (skor 1) mengabaikan kebutuhan aktual dan berpotensi menimbulkan pemborosan bahan.Opsi A (skor 5) menyatukan kebutuhan kedua pihak agar pasokan dan perubahan dapat dikelola bersama. Opsi C (skor 4) membantu perencanaan pemasok, tetapi belum menyepakati batas perubahan bersama. Opsi E (skor 3) menjaga kualitas hubungan, tetapi belum mengatur perubahan kebutuhan yang menjadi masalah. Opsi B (skor 2) memberikan manfaat tambahan tanpa menyelesaikan kebutuhan kepastian pemesanan. Opsi D (skor 1) mengabaikan kebutuhan aktual dan berpotensi menimbulkan pemborosan bahan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/c72b30d85001834828211137346/adp.1941025.m3u8)
@@ -741,7 +741,7 @@ Anda adalah pemilik usaha kerajinan yang ingin membangun jejaring dengan pelaku 
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1E76B37766CA4E318BE83B7711CE3689.png)
+![](../../Website/assets/images/soal/1E76B37766CA4E318BE83B7711CE3689.png)
 Opsi C (skor 5) mengubah kepentingan bersama menjadi kolaborasi konkret sambil menjaga batas informasi. Opsi D (skor 4) membuka pertukaran bermanfaat, tetapi belum menghasilkan kerja bersama yang dapat diuji. Opsi A (skor 3) membangun kedekatan, tetapi belum menindaklanjuti kebutuhan bersama yang sudah muncul. Opsi E (skor 2) mendukung hubungan baik, tetapi belum membahas kebutuhan perbaikan bersama. Opsi B (skor 1) pasif terhadap peluang kerja sama yang relevan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5f37e8d75001834828176200065/adp.1941025.m3u8)
@@ -766,7 +766,7 @@ Anda adalah koordinator program literasi kelurahan. Sebuah yayasan bersedia beke
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8C40C0AC6F6D4516B95B1ADFB593608F.png)
+![](../../Website/assets/images/soal/8C40C0AC6F6D4516B95B1ADFB593608F.png)
 Opsi E (skor 5) menindaklanjuti tujuan yang disepakati menjadi tanggung jawab dan waktu pelaksanaan. Opsi B (skor 4) memperluas pemahaman, tetapi pembagian tanggung jawab belum disepakati. Opsi C (skor 3) memberi dasar pembagian peran, tetapi masih berupa penggalian satu pihak. Opsi A (skor 2) menyediakan saluran komunikasi tanpa menetapkan peran pelaksana. Opsi D (skor 1) membangun kedekatan secara pasif tanpa menuntaskan kebutuhan pelaksanaan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/36502b5d5001834828202799031/adp.1941025.m3u8)
@@ -791,7 +791,7 @@ Anda adalah manajer usaha rintisan pengolahan hasil panen. Penyandang modal meng
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/901E96145C18447CA98107818A13C468.png)
+![](../../Website/assets/images/soal/901E96145C18447CA98107818A13C468.png)
 Opsi A (skor 5) membangun keterbukaan teratur sekaligus kesempatan komunikasi dua arah. Opsi D (skor 4) meningkatkan transparansi, tetapi belum memberi forum pembahasan yang disepakati. Opsi B (skor 3) memudahkan hubungan, tetapi pembaruan masih bergantung pada pertanyaan mereka. Opsi E (skor 2) menambah informasi, tetapi jarak penyampaiannya masih terlalu lama untuk keluhan tersebut. Opsi C (skor 1) menampilkan kegiatan tanpa menjawab kebutuhan informasi perkembangan secara memadai.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2a1a3d485001834828236562488/adp.1941025.m3u8)
@@ -816,7 +816,7 @@ Anda adalah kepala administrasi yayasan yang akan membuka pusat pelatihan baru. 
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C7D627DCBF68488DA1495D4986EC43DE.png)
+![](../../Website/assets/images/soal/C7D627DCBF68488DA1495D4986EC43DE.png)
 Opsi B (skor 5) membangun komunikasi melalui jalur tepat untuk memperjelas proses yang belum dipahami. Opsi D (skor 4) memberikan dasar yang tepercaya, tetapi pembagian yang belum jelas masih memerlukan klarifikasi. Opsi A (skor 3) menyediakan gambaran rencana, tetapi belum memastikan prosedur dan pihak berwenang. Opsi C (skor 2) menambah wawasan, tetapi tidak langsung menjawab kebutuhan prosedur lokasi. Opsi E (skor 1) mengutamakan hubungan personal dibanding kejelasan prosedur melalui jalur resmi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/aeb10e975001834828194989919/adp.1941025.m3u8)
@@ -841,7 +841,7 @@ Anda adalah supervisor penyelenggara pertunjukan keliling. Tim panggung dan peng
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/21C3DC10D9CD4D9DA6C17F96F54F6F43.png)
+![](../../Website/assets/images/soal/21C3DC10D9CD4D9DA6C17F96F54F6F43.png)
 Opsi C (skor 5) mengatasi sumber miskomunikasi melalui aturan yang dipahami kedua pihak. Opsi A (skor 4) menyamakan informasi saat ini, tetapi belum menyepakati proses perubahan berikutnya. Opsi E (skor 3) menambah informasi, tetapi belum menetapkan jadwal mana yang menjadi acuan bersama. Opsi B (skor 2) menambah pemantauan tanpa memperbaiki perbedaan jadwal antarpenanggung jawab. Opsi D (skor 1) membebankan penyesuaian sepihak tanpa mencari kesepakatan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2c5f02e55001834828236655833/adp.1941025.m3u8)
@@ -866,7 +866,7 @@ Anda menjadi koordinator relawan rumah belajar yang bermitra dengan yayasan pend
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EE33E3366C024BFEAF815934530FEC54.png)
+![](../../Website/assets/images/soal/EE33E3366C024BFEAF815934530FEC54.png)
 Opsi D (skor 5) menyatukan pendekatan melalui pembahasan dan latihan yang melibatkan kedua pihak. Opsi B (skor 4) membangun pemahaman, tetapi belum melatih penerapan cara yang disepakati. Opsi E (skor 3) membuka umpan balik, tetapi prosesnya masih lebih banyak berlangsung satu arah. Opsi A (skor 2) menambah sumber daya tanpa menyelesaikan perbedaan pendekatan. Opsi C (skor 1) mengabaikan kontribusi salah satu pihak dalam kemitraan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a3c48b5001834828202896569/adp.1941025.m3u8)
@@ -891,7 +891,7 @@ Anda adalah staf baru di unit pengelolaan arsip. Anda sudah memahami pekerjaan h
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D1813650251A4EEE8BC6ADA660D5055D.png)
+![](../../Website/assets/images/soal/D1813650251A4EEE8BC6ADA660D5055D.png)
 Opsi C (skor 5) menghubungkan tanggung jawab pribadi dengan tujuan organisasi secara langsung. Opsi D (skor 4) memperjelas hubungan kerja, tetapi belum menyelaraskan pelaksanaan tugas dengan sasaran unit. Opsi A (skor 3) mendukung orientasi, tetapi masih menunggu program yang diusulkan. Opsi E (skor 2) menekankan kehadiran tanpa memastikan keterlibatan yang relevan dengan tugas. Opsi B (skor 1) membangun kedekatan tanpa memahami kontribusi terhadap tujuan organisasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/38a57a4b5001834828202899935/adp.1941025.m3u8)
@@ -916,7 +916,7 @@ Anda adalah staf pemeriksa biaya perjalanan kegiatan. Total dalam rekap sebuah t
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/735EA3A0576A448AB875AA6BE6C2A186.png)
+![](../../Website/assets/images/soal/735EA3A0576A448AB875AA6BE6C2A186.png)
 Opsi B (skor 5) memastikan penyebab berdasarkan dokumen tanpa menuduh atau mengubah angka sepihak. Opsi A (skor 4) terbuka dan menggunakan bukti, tetapi pemeriksaan awal masih dapat dilakukan sesuai tugas. Opsi D (skor 3) membuka pembahasan, tetapi belum mencocokkan bukti dan meminta penjelasan pembuat rekap. Opsi C (skor 2) mengutamakan penyelesaian dengan angka yang belum didukung bukti. Opsi E (skor 1) mengabaikan ketidaksesuaian nyata hanya berdasarkan kepercayaan pribadi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/5d1bd8e05001834828176135481/adp.1941025.m3u8)
@@ -941,7 +941,7 @@ Anda adalah analis kualitas air yang akan menangani metode pemeriksaan baru bula
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/01987922DFE946C5845F9A4BE570FCD6.png)
+![](../../Website/assets/images/soal/01987922DFE946C5845F9A4BE570FCD6.png)
 Opsi D (skor 5) menggunakan kesempatan pengembangan kompetensi yang relevan sebelum tugas dimulai. Opsi B (skor 4) memberi pengalaman terarah, meski belum mengikuti pembelajaran khusus yang disediakan. Opsi E (skor 3) menambah pemahaman, tetapi belum melatih keterampilan menjalankan metode. Opsi A (skor 2) menambah wawasan luas, tetapi tidak cukup terarah pada metode pemeriksaan baru. Opsi C (skor 1) menunda persiapan sampai tanggung jawab baru harus dijalankan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907bfdb75001834828258002352/adp.1941025.m3u8)
@@ -966,7 +966,7 @@ Anda adalah kepala tim pengolahan data. Target sering terlambat karena pegawai m
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3BC6201E678D4360AB8F0E6CB3CAD194.png)
+![](../../Website/assets/images/soal/3BC6201E678D4360AB8F0E6CB3CAD194.png)
 Opsi A (skor 5) menangani sumber pemborosan waktu tanpa mengorbankan standar hasil. Opsi D (skor 4) mengarah pada perbaikan, tetapi belum menguji penyelesaian atas masalah yang sudah diketahui. Opsi B (skor 3) memperjelas capaian, tetapi tidak menghilangkan pengulangan pekerjaan. Opsi C (skor 2) menambah dorongan, tetapi penyebab keterlambatan pada alur tetap ada. Opsi E (skor 1) memperpanjang beban kerja tanpa memperbaiki langkah yang berulang.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907ca2f95001834828258003902/adp.1941025.m3u8)
@@ -991,7 +991,7 @@ Anda adalah supervisor pusat pelatihan. Anda mendengar seorang instruktur merend
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/35EC88B70AFE4A399958D109213BC234.png)
+![](../../Website/assets/images/soal/35EC88B70AFE4A399958D109213BC234.png)
 Opsi E (skor 5) menangani dampak langsung sekaligus memberi pembinaan yang spesifik dan proporsional. Opsi C (skor 4) menghentikan perilaku, tetapi belum membahas perbaikan secara pribadi. Opsi A (skor 3) menguatkan norma bersama, tetapi belum memberi koreksi khusus kepada pelaku. Opsi D (skor 2) berorientasi pencegahan, tetapi penanganan kejadian saat ini terlalu tertunda. Opsi B (skor 1) menunda respons meskipun tindakan tidak pantas sudah terlihat.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/76d7e0bf5001834828220845239/adp.1941025.m3u8)
@@ -1016,7 +1016,7 @@ Anda baru diangkat menjadi kepala bagian pengembangan pegawai. Seorang rekan dek
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C0E75BFC46E140D78FE3C8DCECCC4971.png)
+![](../../Website/assets/images/soal/C0E75BFC46E140D78FE3C8DCECCC4971.png)
 Opsi C (skor 5) menjaga objektivitas keputusan meskipun ada kedekatan pribadi. Opsi A (skor 4) menyediakan dasar objektif, tetapi belum memastikan kriteria diterapkan dalam keputusan. Opsi E (skor 3) menahan janji, tetapi belum menegaskan dasar penilaian objektif dalam tindakan. Opsi B (skor 2) memberi pesan umum tanpa menghadapi konflik kepentingan yang nyata. Opsi D (skor 1) memasukkan hubungan pribadi sebagai dasar yang tidak termasuk kriteria.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3a533d915001834828202901070/adp.1941025.m3u8)
@@ -1041,7 +1041,7 @@ Anda adalah reporter radio kampus yang meliput forum pencegahan kekerasan. Dua n
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1F4921C6613548F39A63221ACA51DAEC.png)
+![](../../Website/assets/images/soal/1F4921C6613548F39A63221ACA51DAEC.png)
 Opsi C (skor 5) mengutamakan akurasi melalui klarifikasi dan pemeriksaan dasar pernyataan. Opsi E (skor 4) melakukan verifikasi dokumen, tetapi belum mengklarifikasi langsung perbedaan penjelasan. Opsi A (skor 3) menjaga atribusi, tetapi belum memeriksa pertentangan keterangan. Opsi D (skor 2) mengutamakan daya tarik sebelum ketepatan keterangan dipastikan. Opsi B (skor 1) mengutamakan kecocokan pandangan daripada ketepatan informasi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/907c0ac05001834828258002676/adp.1941025.m3u8)
@@ -1066,7 +1066,7 @@ Anda adalah staf baru di pusat pelatihan kerja. Peserta kini lebih banyak memint
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/785FEF0DF4E74376AD82AE106A707CFD.png)
+![](../../Website/assets/images/soal/785FEF0DF4E74376AD82AE106A707CFD.png)
 Opsi E (skor 5) mengembangkan kompetensi secara terstruktur melalui pelatihan relevan yang dapat diikuti. Opsi B (skor 4) menunjukkan usaha belajar terarah, meski belum mendapat bimbingan terstruktur. Opsi C (skor 3) menambah wawasan praktis, tetapi cakupan belajar bergantung pada pengalaman rekan. Opsi A (skor 2) merencanakan kemajuan pribadi tanpa segera menutup kesenjangan kemampuan. Opsi D (skor 1) mengambil tugas baru tanpa mempersiapkan kompetensi yang dibutuhkan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/78e3a83e5001834828220903846/adp.1941025.m3u8)
@@ -1091,7 +1091,7 @@ Anda adalah koordinator penyusunan modul pelatihan. Seorang anggota dua kali mel
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DFE7435215DF4B14BF3FE498E40EB2CE.png)
+![](../../Website/assets/images/soal/DFE7435215DF4B14BF3FE498E40EB2CE.png)
 Opsi B (skor 5) menggabungkan klarifikasi dengan tuntutan tanggung jawab yang dapat ditindaklanjuti. Opsi D (skor 4) mendukung pemecahan masalah, tetapi belum menetapkan target perbaikan yang jelas. Opsi C (skor 3) membantu hasil tim, tetapi akuntabilitas anggota yang terlambat belum ditangani. Opsi A (skor 2) menegaskan tanggung jawab, tetapi belum memberi dasar perbaikan sesuai penyebab. Opsi E (skor 1) mengambil alih tanggung jawab dan membiarkan pola keterlambatan tanpa koreksi.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/ac4e83f45001834828160530630/adp.1941025.m3u8)
@@ -1116,7 +1116,7 @@ Anda adalah teknisi pemeliharaan gedung yang sedang memperbaiki lampu ruang rapa
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/222E6FA2EEE74CB7914FB0B485DA3E16.png)
+![](../../Website/assets/images/soal/222E6FA2EEE74CB7914FB0B485DA3E16.png)
 Opsi D (skor 5) menetapkan prioritas berdasarkan bahaya nyata dalam lingkup kewenangan. Opsi C (skor 4) mengurangi paparan bahaya, tetapi masih menunda penanganan tugas yang lebih mendesak. Opsi A (skor 3) mencari bantuan, tetapi pengamanan segera bergantung pada respons teknisi lain. Opsi E (skor 2) menunda pengamanan meskipun urgensi jelas dan kewenangan tersedia. Opsi B (skor 1) mengabaikan perbedaan urgensi dan risiko keselamatan.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2c5f03885001834828236655881/adp.1941025.m3u8)

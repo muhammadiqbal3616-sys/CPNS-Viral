@@ -734,6 +734,11 @@ function handleOptionClick(selectedChoice, optionElement) {
       sessionCorrectCount++;
       sessionEarnedExp += 10;
 
+      // Beri Damage ke Raid Boss Mingguan Grup
+      if (typeof attackGroupBoss === 'function' && currentUser) {
+        attackGroupBoss(null, currentUser.username, currentUser.displayName, 25, `Latihan Soal ${q.kategori || 'SKD'}`);
+      }
+
       if (currentMode === 'SURVIVAL') {
         survivalStreak++;
       }
@@ -967,6 +972,28 @@ function finishDrillSession() {
       if (typeof syncProfileToSupabase === 'function') {
         syncProfileToSupabase(pData);
       }
+
+      // Simpan riwayat sesi latihan untuk analitik profil multi-source
+      try {
+        const histKey = `cpns_latihan_history_${activeUser.username}`;
+        let lHist = JSON.parse(localStorage.getItem(histKey) || '[]');
+        const modeTitle = currentMode === 'TIME_ATTACK' ? 'Time Attack' : (currentMode === 'SURVIVAL' ? 'Survival Mode' : 'Latihan Soal Adaptif');
+        lHist.unshift({
+          id: 'lat_' + Date.now(),
+          sourceType: 'LATIHAN_DRILL',
+          mode: currentMode,
+          title: `Drill: ${modeTitle}`,
+          date: new Date().toISOString(),
+          totalQuestions: total,
+          correctCount: sessionCorrectCount,
+          wrongCount: Math.max(0, total - sessionCorrectCount),
+          accuracyPercent: accuracy,
+          earnedExp: sessionEarnedExp,
+          durationSeconds: currentMode === 'TIME_ATTACK' ? Math.max(1, timeAttackDuration - Math.max(0, timeAttackTimer)) : (total * 45)
+        });
+        if (lHist.length > 50) lHist = lHist.slice(0, 50);
+        localStorage.setItem(histKey, JSON.stringify(lHist));
+      } catch (e) {}
     }
   }
 
@@ -1203,4 +1230,49 @@ function fallbackMathParser(container) {
     }
   });
 }
+
+// 18. Bagikan Pembahasan Soal ke Papan Postingan Grup Belajar
+window.shareCurrentQuestionToGroup = async function() {
+  const q = sessionQuestions[sessionCurrentIndex];
+  if (!q) return;
+
+  if (typeof fetchUserStudyGroup !== 'function') {
+    alert('Modul Grup Belajar belum siap.');
+    return;
+  }
+
+  const group = await fetchUserStudyGroup(currentUser.username);
+  if (!group) {
+    alert('Kamu belum memiliki atau bergabung dengan grup belajar. Silakan buka menu Grup Belajar untuk bergabung.');
+    return;
+  }
+
+  const optionsArr = [];
+  if (Array.isArray(q.pilihan)) {
+    optionsArr.push(...q.pilihan);
+  } else if (q.opsi && typeof q.opsi === 'object') {
+    ['A', 'B', 'C', 'D', 'E'].forEach(l => { if (q.opsi[l]) optionsArr.push(q.opsi[l]); });
+  }
+
+  const postPayload = {
+    authorUsername: currentUser.username,
+    authorName: currentUser.displayName || currentUser.username,
+    authorRole: (group.owner_username === currentUser.username) ? 'owner' : 'member',
+    postType: 'question',
+    content: `Hai squad! Menurut kalian bagaimana cara tercepat atau trik nalar untuk menyelesaikan soal ini?\n\n"${q.pertanyaan || q.soal}"`,
+    attachmentData: {
+      pilar: `${q.kategori || 'SKD'} • ${q.sub_kategori || 'Umum'}`,
+      options: optionsArr,
+      explanation: q.pembahasan || ('Kunci Jawaban: Opsi ' + (q.kunci !== undefined ? String.fromCharCode(65 + Number(q.kunci)) : '-'))
+    }
+  };
+
+  if (typeof createGroupFeedPost === 'function') {
+    await createGroupFeedPost(group.id, postPayload);
+    alert(`🎉 Soal ini berhasil dibagikan ke Feed Grup "${group.name}"! Rekan sekelasmu bisa berdiskusi dan melihat pembahasannya.`);
+  } else {
+    alert('Gagal membagikan ke grup.');
+  }
+};
+
 

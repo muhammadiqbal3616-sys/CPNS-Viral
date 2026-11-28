@@ -60,13 +60,13 @@
       <i class="fa-solid fa-gamepad"></i>
       <span class="dock-label">Quiz Arena</span>
     </a>
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
     <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
       <i class="fa-solid fa-chart-pie"></i>
       <span class="dock-label">Profil & Stats</span>
-    </a>
-    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
-      <i class="fa-solid fa-pen-nib"></i>
-      <span class="dock-label">Canvas HVS</span>
     </a>
   </nav>
 
@@ -417,7 +417,7 @@
 
       <!-- Header Right: Cakaran & Selesai -->
       <div class="drill-header-right">
-        <a href="canvas.html" target="_blank" class="btn-drill-scratch" title="Buka Cakaran HVS di Tab Baru">
+        <a href="canvas.html" target="_blank" class="btn-drill-scratch" title="Buka Cakaran HVS di Tab Baru" style="display: none;">
           <i class="fa-solid fa-pen-nib"></i>
           <span class="hide-mobile">Cakaran HVS</span>
         </a>
@@ -459,7 +459,10 @@
 
         <div class="discussion-content" id="discussionContent"></div>
 
-        <div class="feedback-action-row">
+        <div class="feedback-action-row" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn-share-question-group" id="btnShareQuestionToGroup" onclick="shareCurrentQuestionToGroup()" style="background: #FFF4EE; border: 1.5px solid #FF7A45; color: #FF7A45; padding: 0.75rem 1.25rem; border-radius: 9999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;">
+            <i class="fa-solid fa-users-rectangle"></i> <span>Bahas di Grup</span>
+          </button>
           <button type="button" class="btn-next-drill" id="btnNextDrill" onclick="nextDrillQuestion()">
             <span>Lanjut ke Soal Berikutnya</span>
             <i class="fa-solid fa-arrow-right"></i>

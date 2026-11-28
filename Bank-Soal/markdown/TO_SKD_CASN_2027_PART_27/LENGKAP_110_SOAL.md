@@ -1002,7 +1002,7 @@ $=5+\left(\frac{18}{8}-\frac{3}{8}\right)\times16$
 
 ### Soal 41 (Tes Intelegensi Umum #11)
 Diketahui nilai x = &minus;1 dan y = 3
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E96F665A13AD4C159AE1ED6661325E74.png)
+![](../../Website/assets/images/soal/E96F665A13AD4C159AE1ED6661325E74.png)
 Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informasi yang diberikan ...
 
 **Pilihan Jawaban:**
@@ -1021,7 +1021,7 @@ Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informa
 A = y &minus; 2x &minus; 3 = 3 &minus; 2(&minus;1) &minus; 3 = 2
 B = 2y &minus; 4x = 2(3) &minus; 4(&minus;1) = 6 + 4 = 10
 Mari kita substitusi pada masing-masing opsi
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/019208A6C3F844E19FA6E5F7FF2862B8.png)
+![](../../Website/assets/images/soal/019208A6C3F844E19FA6E5F7FF2862B8.png)
 **Jawaban: A**
 
 </details>
@@ -1030,7 +1030,7 @@ Mari kita substitusi pada masing-masing opsi
 
 ### Soal 42 (Tes Intelegensi Umum #12)
 Diketahui nilai P = &minus;4,
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/96B1C4FF4E064459964623418993AB7E.png)
+![](../../Website/assets/images/soal/96B1C4FF4E064459964623418993AB7E.png)
 Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informasi yang diberikan...
 
 **Pilihan Jawaban:**
@@ -1048,9 +1048,9 @@ Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informa
 **Pembahasan:**
 Diketahui nilai P = &minus;4,
 Lalu disubstitusikan ke persamaan berikut
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B466EB5FDF0B41B8BC7CDD4732F1BDF8.png)
+![](../../Website/assets/images/soal/B466EB5FDF0B41B8BC7CDD4732F1BDF8.png)
 Mari kita substitusi pada masing-masing opsi
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CFA565706AD94CFBB55C7FD1320237C7.png)
+![](../../Website/assets/images/soal/CFA565706AD94CFBB55C7FD1320237C7.png)
 **Jawaban: E**
 
 </details>
@@ -1059,7 +1059,7 @@ Mari kita substitusi pada masing-masing opsi
 
 ### Soal 43 (Tes Intelegensi Umum #13)
 Diketahui
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/70894983581E43C98905758C343B7101.png)
+![](../../Website/assets/images/soal/70894983581E43C98905758C343B7101.png)
 Manakah hubungan yang benar antara kuantitas x dan y berikut berdasarkan informasi yang diberikan....
 
 **Pilihan Jawaban:**
@@ -1079,7 +1079,7 @@ Manakah hubungan yang benar antara kuantitas x dan y berikut berdasarkan informa
 ***y ***&rarr; 45 &#215; 25 + 18 : 3 = 20 + 6 = 26
 Sehingga perbandingan
 X : Y = 10 : 26 = 5 : 13
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/097FFFF2BAAD4793A0F03D0D707C5F74.png)
+![](../../Website/assets/images/soal/097FFFF2BAAD4793A0F03D0D707C5F74.png)
 **Jawaban: A**
 
 </details>
@@ -1136,7 +1136,7 @@ Tentukanlah hubungan antara A dan B yang benar...
 **Pembahasan:**
 Diketahui 4 ekor gajah mampu menghabiskan satu gudang stok pakan dalam 30 hari
 A &rarr; Waktu yang diperlukan jika jumlah gajah bertambah menjadi 6 ekor untuk menghabiskan stok pakan yang sama (hari)
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/37984ECA45C8497C8A99C96D550C7928.png)
+![](../../Website/assets/images/soal/37984ECA45C8497C8A99C96D550C7928.png)
 Menggunakan perbandingan tak senilai:
 **Trik **: Alfaiz aab = atas&#160;&#215;&#160;atasbawah
 x = 4&#160;&#215;&#160;306
@@ -1145,7 +1145,7 @@ x = 4&#160;&#215;&#160;306
 B &rarr; 22
 Perbandingan A : B = 20 : 22
 = 10 : 11
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3A66F5D4D2574F569FDEF81EA01E6AE2.png)
+![](../../Website/assets/images/soal/3A66F5D4D2574F569FDEF81EA01E6AE2.png)
 **Jawaban: C**
 
 </details>
@@ -1171,7 +1171,7 @@ Sebuah mesin dapat menyelesaikan 24 unit produk dalam waktu 3 jam secara efektif
 **Diketahui**
 - Sebuah mesin dapat menyelesaikan 24 unit produk dalam waktu 3 jam secara efektif.
 - Mesin tersebut kemudian bekerja selama 7,5 jam, namun 30 menit pertama digunakan untuk pemanasan sehingga belum menghasilkan produk &rarr; sehingga waktu kerja efektif adalah 7 jam
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/04F3634EFEC54AA3934C666E60C143D3.png)
+![](../../Website/assets/images/soal/04F3634EFEC54AA3934C666E60C143D3.png)
 Perbandingan senilai
 24x = 37
 8x = 17
@@ -1231,7 +1231,7 @@ Andi merencanakan perjalanan sejauh 350 km yang harus selesai dalam waktu 5 jam.
 Diketahui :
 Kecepatan Andi = 3505 = 70 km/jam
 Istirahat 90 menit
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8D10D5E209064A1BA07FC1C2463F89D3.png)
+![](../../Website/assets/images/soal/8D10D5E209064A1BA07FC1C2463F89D3.png)
 Menggunakan perbandingan tak senilai:
 **Trik **: Alfaiz aab = atas&#160;&#215;&#160;atasbawah
 x = 70&#160;&#215;&#160;300210 = 1&#160;&#215;&#160;3003 = 100 km/jam
@@ -1258,7 +1258,7 @@ Sebanyak 6 pekerja dapat membangun 3 rumah dalam waktu 15 hari. Berapa banyak ru
 
 **Pembahasan:**
 **Diketahui**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D7F7354944C2463DBAA5DAB6821B2C44.png)
+![](../../Website/assets/images/soal/D7F7354944C2463DBAA5DAB6821B2C44.png)
 T &#215; W = H
 69 &#215; 1520 = 3x
 23 &#215; 520 = 1x
@@ -1288,7 +1288,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0F3190512B8249E690ABDFFF0548BF78.png)
+![](../../Website/assets/images/soal/0F3190512B8249E690ABDFFF0548BF78.png)
 **Jawaban: C**
 
 </details>
@@ -1311,7 +1311,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EA0379E587954728B6951CE95A32B56B.png)
+![](../../Website/assets/images/soal/EA0379E587954728B6951CE95A32B56B.png)
 **Jawaban: C**
 
 </details>
@@ -1334,7 +1334,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/699FC852AD504AD9BAB671100A4E653D.png)
+![](../../Website/assets/images/soal/699FC852AD504AD9BAB671100A4E653D.png)
 **Jawaban: B**
 
 </details>
@@ -1343,7 +1343,7 @@ x = 3 &#215; 2
 
 ### Soal 53 (Tes Intelegensi Umum #23)
 Perhatikan tabel hasil ujian berikut:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/045968285556415DAD00144FD887E154.png)
+![](../../Website/assets/images/soal/045968285556415DAD00144FD887E154.png)
 Tentukan urutan peserta berdasarkan nilai tertinggi ke terendah. Jika terdapat nilai yang sama, maka urutkan berdasarkan waktu mengerjakan yang lebih cepat lebih dahulu.
 
 **Pilihan Jawaban:**
@@ -1396,7 +1396,7 @@ Informasi yang diberikan
 (2) Fella duduk berhadapan dengan Affan.
 (3) Raza duduk di antara Haikal dan Syifa.
 (4) Lova duduk dua kursi dari Miko (ada satu orang di antara mereka).
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/34FCEA89E4A2436FA0D929B53CC12696.png)
+![](../../Website/assets/images/soal/34FCEA89E4A2436FA0D929B53CC12696.png)
 Sehingga yang berhadapan dengan Raza adalah Salma.
 **Jawaban: B**
 
@@ -1449,7 +1449,7 @@ Jika Raka harus singgah terlebih dahulu di Kota V sebelum menuju Kota Z dan memi
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1CCF21C9EAC94A90BFDB3FD84ADC4FAE.png)
+![](../../Website/assets/images/soal/1CCF21C9EAC94A90BFDB3FD84ADC4FAE.png)
 Diperoleh rute :
 (1) P-R-Y-Z
 (2) P-R-X-V-Z
@@ -1464,7 +1464,7 @@ Rute yang dipilih Raka adalah melewati Kota V dan rute dengan jumlah kota paling
 
 ### Soal 57 (Tes Intelegensi Umum #27)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/54C9DB245851445CBE237FB96E62EB09.png)
+![](../../Website/assets/images/soal/54C9DB245851445CBE237FB96E62EB09.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1479,12 +1479,12 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DDA9D3DB88A4463B8F02DB57ECD9C1FD.png)
+![](../../Website/assets/images/soal/DDA9D3DB88A4463B8F02DB57ECD9C1FD.png)
 Berdasarkan gambar yang diketahui terdapat beberapa pola
 - Dari garmbar (1) sampai gambar (4) objek yang berada pada kotak merah bersifat tetap dan tidak berubah
 - Dari gambar (1) sampai gambar (4) objek yang berada dibagian bawah dan kanan saling bergeser berlawanan arah jarum jam.
 Sehingga mengikuti pola tersebut gambar yang tepat mengisi gambar (5) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/46190EB61CC044E3A177F354648CE2D1.png)
+![](../../Website/assets/images/soal/46190EB61CC044E3A177F354648CE2D1.png)
 **Jawaban: A**
 
 </details>
@@ -1493,7 +1493,7 @@ Sehingga mengikuti pola tersebut gambar yang tepat mengisi gambar (5) adalah
 
 ### Soal 58 (Tes Intelegensi Umum #28)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/116DD1E0B8C74A608F884CE3C9AED786.png)
+![](../../Website/assets/images/soal/116DD1E0B8C74A608F884CE3C9AED786.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1508,14 +1508,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5CF4E9DE091D4732A5A8D480834541CF.png)
+![](../../Website/assets/images/soal/5CF4E9DE091D4732A5A8D480834541CF.png)
 Berdasarkan gambar yang diketahui terdapat pola gambar (1), (3) dan (5) kemudian gambar (2), (4). Yang setiap jenis objek 1,2,3,4 memiliki pola gerakan masing-masing
 - objek 1, dari gambar (1) (3) (5) memiliki pola berputar berlawanan arah jarum jam 90&deg;. Kemudian memiliki pola berubahan warna yaitu ubah - tetap
 - objek 2, dari gambar (1) , (3), (5) memiliki pola perubahan warna
 - objek 3, dari gambar (1), (3), (5) memiliki pola ubah warna yaitu ubah - tetap - ubah
 - objek 4, dari gambar (1), (3), (5) memiliki pola berputar searah jarum jam 90&deg; dan memiliki pola perubahan warna setiap langkahnya.
 Dengan menggunakan pola yang sama pola gambar (2) (4) (6) , maka gambar (6) yang tepat adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F8DA6A2FFD104773977B285C8CC02745.png)
+![](../../Website/assets/images/soal/F8DA6A2FFD104773977B285C8CC02745.png)
 **Jawaban: E**
 
 </details>
@@ -1524,7 +1524,7 @@ Dengan menggunakan pola yang sama pola gambar (2) (4) (6) , maka gambar (6) yang
 
 ### Soal 59 (Tes Intelegensi Umum #29)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/36193E2A571D4697A3D1FD7C4472EB9A.png)
+![](../../Website/assets/images/soal/36193E2A571D4697A3D1FD7C4472EB9A.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1539,7 +1539,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0F6E39B07E534CA8B46E199AD38F2260.png)
+![](../../Website/assets/images/soal/0F6E39B07E534CA8B46E199AD38F2260.png)
 Pola objek gambar (3) ke (4) = gambar (1) ke (2).
 Untuk pola gambar (3) ke (4) yaitu
 - Objek 1 dicerminkan secara horizontal
@@ -1547,7 +1547,7 @@ Untuk pola gambar (3) ke (4) yaitu
 - Objek 3 berputar 90&deg; searah jarum jam
 - Objek 4 tetap
 Sehingga menggunakan pola yang sama untuk gambar (1) ke (2). Gambar yang tepat mengisi gambar (2) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/22F9528632CB422C9A92A2BEB1A0C4EA.png)
+![](../../Website/assets/images/soal/22F9528632CB422C9A92A2BEB1A0C4EA.png)
 **Jawaban: C**
 
 </details>
@@ -1556,7 +1556,7 @@ Sehingga menggunakan pola yang sama untuk gambar (1) ke (2). Gambar yang tepat m
 
 ### Soal 60 (Tes Intelegensi Umum #30)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4D423C3297034995B5707543F60EF72B.png)
+![](../../Website/assets/images/soal/4D423C3297034995B5707543F60EF72B.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1571,14 +1571,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B030D74B4AFF4C92AA0D71C47627C3F8.png)
+![](../../Website/assets/images/soal/B030D74B4AFF4C92AA0D71C47627C3F8.png)
 Pola objek gambar (2) ke (1) = gambar (4) ke (3).
 Untuk pola gambar (2) ke (1) yaitu
 - Objek 1 dicerminkan secara horizontal
 - Objek 2 bagian luar objek berpindah ke sisi kiri bawah dan bagian dalam objek ukurannya membesar
 - Objek 3 berubah warna
 Sehingga menggunakan pola yang sama untuk gambar (4) ke (3). Gambar yang tepat mengisi gambar (3) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6768F5B1EBC149BBB9EEAE88F7E591CB.png)
+![](../../Website/assets/images/soal/6768F5B1EBC149BBB9EEAE88F7E591CB.png)
 **Jawaban: B**
 
 </details>
@@ -1588,7 +1588,7 @@ Sehingga menggunakan pola yang sama untuk gambar (4) ke (3). Gambar yang tepat m
 ### Soal 61 (Tes Intelegensi Umum #31)
 Perhatikan gambar berikut!
 **KETAKSAMAAN**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/12DCD25069234A4889ACF412A2A6A055.png)
+![](../../Website/assets/images/soal/12DCD25069234A4889ACF412A2A6A055.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1603,7 +1603,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0FB01FD9557544908B7CAADF3E1B3C2F.png)
+![](../../Website/assets/images/soal/0FB01FD9557544908B7CAADF3E1B3C2F.png)
 Jika diperhatikan terdapat bentuk objek yang berbeda dari yang lain pada opsi D, maka opsi yang tepat adalah D.
 **Jawaban: D**
 
@@ -1614,7 +1614,7 @@ Jika diperhatikan terdapat bentuk objek yang berbeda dari yang lain pada opsi D,
 ### Soal 62 (Tes Intelegensi Umum #32)
 Perhatikan gambar berikut
 **KETAKSAMAAN**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/74EDB25FF90A45CA87B7EF437C953EE2.png)
+![](../../Website/assets/images/soal/74EDB25FF90A45CA87B7EF437C953EE2.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1638,7 +1638,7 @@ Objek pada opsi A jika dirotasi akan menghasilkan bentuk dan arah yang sama sepe
 
 ### Soal 63 (Tes Intelegensi Umum #33)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EE406B0336154F759B5E197ED086C441.png)
+![](../../Website/assets/images/soal/EE406B0336154F759B5E197ED086C441.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1653,9 +1653,9 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/55BA47496E6C4358BA499805A1558936.png)
+![](../../Website/assets/images/soal/55BA47496E6C4358BA499805A1558936.png)
 Jika diperhatikan pola objek pada figural 9 kotak ini adalah pengelompokan objek. Gambar yang ditandai dengan warna yang sama memiliki bentuk objek yang sama, hanya saja kelompok objek tersebut dirotasi. Kelompok yang ditandai warna merah semua objeknya dirotasi secara bersama 90&deg; searah jarum jam, kemudian kelompok yang ditandai warna hijau dan biru semua objeknya dirotasi secara bersama 90&deg; berlawanan arah jarum jam. Sehingga gambar yang tepat untuk mengisi gambar di baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0591B34BC98F4581B63CBB004532F37D.png)
+![](../../Website/assets/images/soal/0591B34BC98F4581B63CBB004532F37D.png)
 **Jawaban: C**
 
 </details>
@@ -1664,7 +1664,7 @@ Jika diperhatikan pola objek pada figural 9 kotak ini adalah pengelompokan objek
 
 ### Soal 64 (Tes Intelegensi Umum #34)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3058857F52934EC0AD5D181561BF25D9.png)
+![](../../Website/assets/images/soal/3058857F52934EC0AD5D181561BF25D9.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1679,16 +1679,16 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BE2C35B484EC448FB3B1C7D334A2718A.png)
+![](../../Website/assets/images/soal/BE2C35B484EC448FB3B1C7D334A2718A.png)
 Dari gambar tersebut memiliki pola setiap barisnya.
 Baris pertama
 - Setiap objek dikolom 1 bergeser selangkah ke bawah
 - Dua objek kolom 2 bergeser selangkah ke bawah (bertukar tempat) setiap langkahnya
 - Setiap objek di kolom 3 bergeser selangkah ke atas
 Mengikuti pola yang sama pada baris ketiga
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/521E2E2085C34B6799077AC3685F6F52.png)
+![](../../Website/assets/images/soal/521E2E2085C34B6799077AC3685F6F52.png)
 Maka gambar yang tepat untuk mengisi gambar pada baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/13F5B96FF9B94ABBAB941118F31F6A8F.png)
+![](../../Website/assets/images/soal/13F5B96FF9B94ABBAB941118F31F6A8F.png)
 **Jawaban: B**
 
 </details>
@@ -1697,7 +1697,7 @@ Maka gambar yang tepat untuk mengisi gambar pada baris ketiga kolom kedua adalah
 
 ### Soal 65 (Tes Intelegensi Umum #35)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F5F8F216DC9D424D8CEA86B42165E167.png)
+![](../../Website/assets/images/soal/F5F8F216DC9D424D8CEA86B42165E167.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -1712,13 +1712,13 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5BC1AFD94953430D9D36B6B03FEF96F9.png)
+![](../../Website/assets/images/soal/5BC1AFD94953430D9D36B6B03FEF96F9.png)
 Dari gambar tersebut memiliki pola setiap barisnya.
 Baris pertama
 - Objek yang ditandai garis lingkaran putus-putus berputar 90&deg; searah jarum jam
 - Objek yang ditandai dengan ceklis merah berputar 90&deg; berlawanan arah jarum jam.
 Sehingga gambar yang tepat untuk mengisi di baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/62B18A169A33431A8580C81D8F0A070A.png)
+![](../../Website/assets/images/soal/62B18A169A33431A8580C81D8F0A070A.png)
 **Jawaban : D**
 
 </details>
@@ -1744,7 +1744,7 @@ Anda bertugas sebagai petugas layanan pengaduan di Dinas Perhubungan. Sejumlah w
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F4DA637BE2B94E29AC3F5138423FBE94.jpg)
+![](../../Website/assets/images/soal/F4DA637BE2B94E29AC3F5138423FBE94.jpg)
 Situasi ini menguji kemampuan Anda dalam menangani pengaduan masyarakat secara responsif, solutif, dan akuntabel. Sebagai petugas layanan pengaduan, Anda tidak cukup hanya menerima keluhan, tetapi juga perlu memastikan laporan ditindaklanjuti karena masalah lampu lalu lintas yang mati menyangkut kelancaran lalu lintas dan keselamatan pengguna jalan. Dalam pelayanan publik, kecepatan koordinasi dan kejelasan informasi sangat penting untuk menjaga kepercayaan masyarakat. Pilihan B paling tepat karena Anda segera mengoordinasikan laporan kepada tim teknis, memantau progres perbaikan, dan memberikan pembaruan informasi kepada warga. Langkah ini menunjukkan sikap proaktif, tanggung jawab, serta orientasi pada penyelesaian masalah, sehingga layak mendapat skor 5. Pilihan E mendapat skor 4 karena sudah menunjukkan empati melalui permohonan maaf dan memberikan penjelasan kepada warga. Namun, langkah ini belum menunjukkan tindakan nyata untuk memastikan masalah segera ditangani.Pilihan A bernilai 3 karena berusaha menenangkan warga dan meneruskan laporan, tetapi masih bersifat pasif karena hanya meminta warga menunggu tanpa memastikan tindak lanjut.Pilihan D mendapat skor 2 karena justru mengalihkan tanggung jawab kepada warga untuk melapor ke pihak lain, padahal laporan sudah diterima oleh unit Anda. Sementara itu, pilihan C menjadi yang terendah karena hanya mencatat laporan dan menunggu instruksi, sehingga kurang responsif terhadap masalah yang berulang dan berdampak pada keselamatan publik.
 
 </details>
@@ -1769,7 +1769,7 @@ Anda bertugas sebagai petugas layanan akademik di sebuah perguruan tinggi negeri
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/7020FCCE042F46E18727DC66B970CCE2.jpg)
+![](../../Website/assets/images/soal/7020FCCE042F46E18727DC66B970CCE2.jpg)
 Pilihan terbaik adalah C karena petugas secara aktif mengecek kelengkapan data, memberikan penjelasan yang jelas mengenai posisi proses nilai, serta membantu mengoordinasikan tindak lanjut dengan dosen atau unit terkait. Tindakan ini menunjukkan sikap berorientasi pelayanan, komunikatif, dan bertanggung jawab dalam membantu mahasiswa mendapatkan kepastian layanan sehingga mendapat skor 5. Pilihan E juga cukup baik karena tetap memberikan saluran resmi bagi mahasiswa untuk menyampaikan keluhan sehingga masalah dapat tercatat secara formal. Namun, langkah ini kurang responsif karena tidak memberikan bantuan langsung terhadap kebutuhan mendesak mahasiswa sehingga mendapat skor 4. Pilihan B cukup tepat karena mendorong mahasiswa untuk berinisiatif menghubungi dosen pengampu. Akan tetapi, langkah ini cenderung melepaskan peran petugas layanan akademik sebagai fasilitator sehingga bantuan yang diberikan belum optimal dan mendapat skor 3. Pilihan A kurang tepat karena hanya menjelaskan batas kewenangan tanpa memberikan solusi atau upaya pendampingan, sehingga mahasiswa tetap berada dalam ketidakpastian dan mendapat skor 2. Pilihan D paling tidak tepat karena menyarankan penundaan pendaftaran beasiswa tanpa menawarkan alternatif solusi, yang berpotensi merugikan mahasiswa dan tidak mencerminkan orientasi pelayanan publik sehingga mendapat skor 1.
 
 </details>
@@ -1793,7 +1793,7 @@ Anda bertugas sebagai petugas pengelola data di instansi pemerintah daerah. Suat
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DEC82040103B4EAE978C8C2D3091BD38.jpg)
+![](../../Website/assets/images/soal/DEC82040103B4EAE978C8C2D3091BD38.jpg)
 Pilihan terbaik adalah C karena menjaga keamanan data pribadi warga sekaligus tetap mendukung kelancaran pekerjaan dengan mematuhi prosedur resmi. Sikap ini mencerminkan nilai Akuntabel dan Profesional, sehingga mendapat skor 5. Pilihan E cukup baik karena berhati-hati dan tidak langsung memberikan data, namun kurang proaktif dalam memberikan solusi prosedural sehingga mendapat skor 4. Pilihan D kurang tepat karena tetap berisiko melanggar prinsip perlindungan data meskipun hanya sebagian sehingga mendapat skor 3. Pilihan B kurang baik karena menolak tanpa komunikasi yang baik sehingga berpotensi menimbulkan konflik kerja dan mendapat skor 2. Pilihan A paling tidak tepat karena mengabaikan etika dan keamanan data sehingga mendapat skor 1.
 
 </details>
@@ -1817,7 +1817,7 @@ Anda bertugas sebagai admin layanan aplikasi internal. Seorang pegawai mengeluh 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/185002CFB986418B9F9162A309F303A5.jpg)
+![](../../Website/assets/images/soal/185002CFB986418B9F9162A309F303A5.jpg)
 Pilihan terbaik adalah B karena tetap memberikan bantuan meskipun kesalahan berasal dari pengguna, sekaligus melakukan edukasi agar tidak terulang. Hal ini mencerminkan nilai Berorientasi Pelayanan dan Kompeten, sehingga mendapat skor 5. Pilihan C cukup baik karena sesuai prosedur, tetapi kurang responsif terhadap kondisi mendesak sehingga mendapat skor 4. Pilihan E kurang tepat karena menunda penyelesaian dan berpotensi menghambat kinerja pegawai sehingga mendapat skor 3. Pilihan D tidak tepat karena bersifat menghukum dan tidak solutif sehingga mendapat skor 2. Pilihan A paling tidak tepat karena tidak menunjukkan sikap pelayanan sama sekali sehingga mendapat skor 1.
 
 </details>
@@ -1841,7 +1841,7 @@ Anda adalah ASN yang mengelola akun media sosial unit kerja. Anda menemukan kome
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/FDDEE533B0254EF486CD897A4B906192.jpg)
+![](../../Website/assets/images/soal/FDDEE533B0254EF486CD897A4B906192.jpg)
 Pilihan C paling tepat karena menunjukkan inisiatif aktif dengan memverifikasi dokumen sekaligus berkoordinasi ke pihak berwenang agar masalah tidak berlarut. Ini mencerminkan pelayanan yang bertanggung jawab dan berorientasi solusi. D mendapat skor 4 karena realistis, tetapi tetap membuat warga menunggu tanpa kepastian tindakan. A berada di skor 3 karena memberi penjelasan, namun cenderung pasif. B hanya skor 2 karena prosedural dan tidak membantu secara langsung. E paling rendah karena melepaskan tanggung jawab dan berpotensi merusak kepercayaan publik.
 
 </details>
@@ -1865,7 +1865,7 @@ Anda bertugas sebagai resepsionis di kantor pusat perusahaan. Seorang tamu datan
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/ABF0F4263D734F44A14F2EB7C621E86B.jpg)
+![](../../Website/assets/images/soal/ABF0F4263D734F44A14F2EB7C621E86B.jpg)
 Pilihan terbaik adalah C karena resepsionis bersikap sopan, menjelaskan kondisi jadwal pimpinan secara transparan, serta secara aktif menggali keperluan tamu dan menindaklanjutinya melalui unit atau pihak yang berwenang. Tindakan ini menunjukkan kemampuan komunikasi yang baik, orientasi pelayanan, serta kepatuhan terhadap prosedur tanpa mengabaikan kebutuhan tamu, sehingga mendapat skor 5. Pilihan D juga merupakan tindakan yang cukup tepat karena resepsionis menyampaikan kondisi jadwal pimpinan dengan baik dan menawarkan alternatif berupa penyampaian pesan atau pengaturan jadwal ulang. Namun, langkah ini belum menunjukkan upaya untuk memahami tingkat urgensi kebutuhan tamu dan belum memastikan adanya tindak lanjut langsung, sehingga mendapat skor 4. Pilihan E cukup baik karena menunjukkan inisiatif untuk membantu tamu. Namun, tindakan ini berpotensi mengganggu pimpinan yang memiliki jadwal penuh dan kurang memperhatikan prosedur kerja yang berlaku, sehingga mendapat skor 3. Pilihan A kurang tepat karena resepsionis bersikap terlalu kaku dengan langsung menolak permintaan tamu tanpa menawarkan solusi lain. Hal ini dapat menimbulkan kesan kurang ramah dan tidak berorientasi pada pelayanan, sehingga mendapat skor 2. Pilihan B paling tidak tepat karena hanya membiarkan tamu menunggu tanpa kepastian dan tanpa melakukan langkah lanjutan. Tindakan ini tidak mencerminkan profesionalisme dan berpotensi menimbulkan ketidakpuasan tamu, sehingga mendapat skor 1.
 
 </details>
@@ -1889,7 +1889,7 @@ Anda bertugas sebagai resepsionis hotel. Seorang tamu komplain karena kamar yang
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/501957526B2E4B72BD390AEC2B4ADDF1.jpg)
+![](../../Website/assets/images/soal/501957526B2E4B72BD390AEC2B4ADDF1.jpg)
 Pilihan terbaik adalah E karena resepsionis menunjukkan sikap paling komprehensif dalam pelayanan. Petugas tidak hanya meminta maaf dan memverifikasi pemesanan, tetapi juga aktif berkoordinasi dengan bagian terkait serta mengajak tamu menyepakati solusi terbaik tanpa mengganggu kenyamanan tamu lain. Pendekatan ini mencerminkan orientasi pelayanan, profesionalisme, dan kemampuan mengelola situasi sensitif secara seimbang, sehingga mendapat skor 5. Pilihan D sangat baik karena resepsionis bersikap terbuka terhadap kesalahan, meminta persetujuan tamu, serta memberikan fasilitas tambahan sebagai bentuk tanggung jawab. Namun, solusi yang ditawarkan masih bersifat reaktif dan terbatas pada kompensasi, belum menekankan koordinasi lintas bagian atau kesepakatan menyeluruh, sehingga mendapat skor 4. Pilihan C cukup baik karena petugas memverifikasi data pemesanan dan menawarkan kompensasi yang setara. Langkah ini menunjukkan sikap profesional dan akuntabel, tetapi pendekatan yang diambil masih fokus pada aspek administratif dan belum sepenuhnya berorientasi pada pengalaman tamu secara holistik, sehingga mendapat skor 3. Pilihan B kurang tepat karena meskipun menunjukkan empati dan memberikan harapan solusi, langkah ini bergantung pada kondisi yang belum pasti (menunggu pembatalan) sehingga tidak memberikan kepastian bagi tamu, sehingga mendapat skor 2. Pilihan A paling tidak tepat karena hanya menyampaikan keterbatasan hotel tanpa menunjukkan tanggung jawab atau upaya solusi. Sikap ini berpotensi memperburuk ketidakpuasan tamu dan tidak mencerminkan nilai pelayanan prima, sehingga mendapat skor 1.
 
 </details>
@@ -1913,7 +1913,7 @@ Anda bertugas sebagai petugas front office di sebuah balai pelatihan kerja milik
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D8563198A61945FF844637D981C526F0.jpg)
+![](../../Website/assets/images/soal/D8563198A61945FF844637D981C526F0.jpg)
 Pilihan E merupakan jawaban paling tepat karena mampu menjaga keseimbangan antara keterbukaan pelayanan dan perlindungan data. Dengan menjelaskan secara sopan batasan informasi yang bersifat tertutup sekaligus menawarkan alternatif informasi yang boleh diakses, petugas tetap menunjukkan sikap profesional, komunikatif, dan berorientasi pada pelayanan tanpa melanggar aturan. Pendekatan ini juga membantu meredakan tekanan dari warga karena disertai penjelasan rasional dan solusi yang masih dapat diberikan. Pilihan D mendapat skor 4 karena menunjukkan upaya prosedural agar permintaan dapat diproses secara resmi dan akuntabel. Namun, tidak semua data dapat dibuka meskipun melalui surat permohonan, sehingga langkah ini berpotensi menimbulkan harapan keliru jika tidak disertai penjelasan batasan informasi. Pilihan C berada pada skor 3 karena mengalihkan warga ke petugas lain memang dapat meredam konflik, tetapi tidak menyelesaikan substansi persoalan dan berisiko dianggap menghindari tanggung jawab. Pilihan A memperoleh skor 2 karena meskipun bertujuan meredakan kekecewaan, tetap berisiko melanggar prinsip kerahasiaan dengan memberikan informasi yang seharusnya dibatasi, sehingga tidak mencerminkan kehati-hatian aparatur. Pilihan B menjadi yang paling rendah karena penolakan tanpa penjelasan berpotensi memicu konflik, menurunkan kepercayaan publik, dan tidak mencerminkan pelayanan yang komunikatif maupun berorientasi pada masyarakat.
 
 </details>
@@ -1937,7 +1937,7 @@ Anda bertugas di loket pelayanan fasilitas umum. Seorang warga datang untuk mena
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E252459DA84E4FB39210DAA61AA303B9.jpg)
+![](../../Website/assets/images/soal/E252459DA84E4FB39210DAA61AA303B9.jpg)
 Pilihan D merupakan jawaban paling tepat karena mencerminkan prinsip pelayanan publik yang responsif, transparan, dan proaktif, di mana petugas tidak hanya menjelaskan perubahan jadwal secara rinci serta menyampaikan dasar kebijakan yang melatarbelakanginya, tetapi juga secara aktif membantu mencarikan alternatif fasilitas atau solusi lain yang memungkinkan sehingga warga tetap memperoleh jalan keluar atas permasalahannya, sehingga layak mendapat skor 5. Pilihan C berada satu tingkat di bawahnya karena petugas telah menjelaskan alasan perubahan jadwal, menyampaikan permohonan maaf, dan membantu mengusulkan penjadwalan ulang sesuai prosedur, namun solusi yang diberikan masih terbatas dan belum menunjukkan inisiatif untuk mencari alternatif lain yang lebih fleksibel bagi warga, sehingga layak mendapat skor 4. Pilihan B menunjukkan adanya transparansi awal dengan menyampaikan perubahan jadwal, tetapi sikap meminta warga menunggu informasi lanjutan tanpa kepastian waktu maupun bentuk solusi mencerminkan pelayanan yang pasif dan kurang berorientasi pada kebutuhan warga, sehingga layak mendapat skor 3. Pilihan E mengarahkan warga pada mekanisme pengaduan resmi yang memang sah, namun langkah ini kurang tepat apabila permasalahan masih dapat ditangani langsung di loket pelayanan karena berpotensi memperpanjang proses dan menambah ketidakpuasan, sehingga layak mendapat skor 2. Sementara itu, pilihan A menjadi yang paling tidak tepat karena hanya menekankan prioritas kegiatan pemerintah tanpa disertai empati, penjelasan mendalam, maupun upaya solusi, sehingga berpotensi menurunkan kepercayaan masyarakat terhadap pelayanan publik, sehingga layak mendapat skor 1.
 
 </details>
@@ -1961,7 +1961,7 @@ Anda tergabung dalam tim kerja lintas instansi yang melibatkan pemerintah daerah
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/9579D560F4F9400DA69645032C4A54E4.jpg)
+![](../../Website/assets/images/soal/9579D560F4F9400DA69645032C4A54E4.jpg)
 Pilihan D merupakan jawaban paling tepat karena mencerminkan kemampuan membangun dan menjaga jejaring kerja secara kolaboratif dan berkelanjutan. Dengan memfasilitasi diskusi bersama seluruh jejaring untuk menyelaraskan tujuan, alur komunikasi, serta mekanisme pengambilan keputusan, petugas tidak hanya menyelesaikan masalah koordinasi yang muncul, tetapi juga memperkuat kerja sama lintas instansi ke depan tanpa mematikan kontribusi salah satu pihak, sehingga layak mendapat skor 5. Pilihan C berada pada tingkat berikutnya karena mengajak mitra dan tim terkait menyepakati ulang pola koordinasi serta batas kewenangan secara jelas sudah menunjukkan upaya menjaga keteraturan kerja sama, namun pendekatannya masih terbatas pada klarifikasi struktural dan belum sepenuhnya memperkuat dinamika jejaring secara menyeluruh, sehingga layak mendapat skor 4. Pilihan A menunjukkan niat menjaga koordinasi dengan mengingatkan mitra agar melapor sebelum mengambil keputusan, tetapi pembatasan ruang gerak berpotensi menurunkan fleksibilitas dan kepercayaan dalam jejaring kerja, sehingga layak mendapat skor 3. Pilihan E mengedepankan jalur struktural dengan melaporkan mitra kepada pimpinan, namun langkah ini cenderung represif dan berpotensi merusak hubungan kerja sama apabila masih dapat diselesaikan melalui komunikasi dan fasilitasi langsung, sehingga layak mendapat skor 2. Sementara itu, pilihan B menjadi yang paling tidak tepat karena membiarkan mitra bergerak tanpa koordinasi hanya demi capaian target jangka pendek dapat menimbulkan konflik dan ketidaksinergian di kemudian hari, sehingga layak mendapat skor 1.
 
 </details>
@@ -1985,7 +1985,7 @@ Anda ditunjuk sebagai koordinator kerja sama lintas lembaga dalam kegiatan penda
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/70C1D4C6E5584D01BD63008E02B8C3C3.jpg)
+![](../../Website/assets/images/soal/70C1D4C6E5584D01BD63008E02B8C3C3.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan membangun jejaring kerja secara kolaboratif dan solutif. Dengan mengajak mitra berdiskusi untuk mencari cara agar sebagian hasil verifikasi dapat dikirim lebih dulu, kebutuhan mendesak tim pusat tetap terpenuhi tanpa mengabaikan keterbatasan yang dihadapi mitra. Sikap ini mencerminkan fleksibilitas, komunikasi yang baik, serta fokus pada keberlanjutan kerja sama, sehingga layak mendapat skor 5. Pilihan E berada satu tingkat di bawahnya karena menyampaikan kondisi keterlambatan kepada pimpinan memang diperlukan sebagai bentuk transparansi, namun langkah tersebut masih bersifat pelaporan dan belum menjadi solusi utama atas hambatan teknis yang terjadi, sehingga layak mendapat skor 4. Pilihan B menunjukkan ketegasan dengan menjadikan keterlambatan sebagai catatan kinerja, tetapi tanpa disertai upaya mencari jalan keluar bersama, pendekatan ini berpotensi merusak hubungan kerja dan tidak membantu percepatan penyelesaian tugas, sehingga layak mendapat skor 3. Pilihan A memberikan kelonggaran penuh dengan menyesuaikan seluruh tahapan kegiatan, namun sikap ini mengabaikan urgensi kebutuhan data dan berisiko mengganggu jadwal pihak lain, sehingga layak mendapat skor 2. Sementara itu, pilihan D menjadi yang paling tidak tepat karena mengambil alih pekerjaan mitra dapat menimbulkan ketergantungan, melemahkan peran jejaring kerja, serta berpotensi menimbulkan konflik kewenangan di kemudian hari, sehingga layak mendapat skor 1.
 
 </details>
@@ -2009,7 +2009,7 @@ Anda menjadi anggota tim koordinasi lintas instansi dalam sebuah program bersama
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5447DDB309274620949562520C3F5ED1.jpg)
+![](../../Website/assets/images/soal/5447DDB309274620949562520C3F5ED1.jpg)
 Pilihan D merupakan jawaban paling tepat karena menunjukkan inisiatif dalam membangun jejaring kerja secara kolaboratif tanpa melampaui kewenangan sebagai anggota tim. Dengan mengusulkan secara terbuka dalam forum tim agar disepakati format dan alur kerja bersama, masalah perbedaan standar dapat dibahas dan diselesaikan secara kolektif sehingga meminimalkan kesalahpahaman serta saling menyalahkan antarinstansi, sehingga layak mendapat skor 5. Pilihan C berada satu tingkat di bawahnya karena menyampaikan masukan kepada pimpinan tim agar dibuat kesepakatan bersama tetap mencerminkan kepedulian terhadap kelancaran kerja sama, namun pendekatan ini lebih bersifat tidak langsung dan kurang menunjukkan peran aktif dalam membangun koordinasi di tingkat tim, sehingga layak mendapat skor 4. Pilihan B menunjukkan sikap kompromi dengan menyesuaikan hasil kerja sendiri agar selaras dengan pihak lain, tetapi tindakan ini bersifat individual dan tidak menyelesaikan akar permasalahan perbedaan standar kerja yang dialami bersama, sehingga layak mendapat skor 3. Pilihan A mencerminkan sikap pasif karena hanya menerima perbedaan cara kerja tanpa upaya perbaikan atau penyelarasan, sehingga berpotensi membuat masalah terus berulang, sehingga layak mendapat skor 2. Sementara itu, pilihan E merupakan sikap paling tidak tepat karena memilih untuk tidak terlibat dan tetap bekerja sesuai standar sendiri justru dapat memperbesar kesenjangan koordinasi dan melemahkan jejaring kerja lintas instansi, sehingga layak mendapat skor 1.
 
 </details>
@@ -2033,7 +2033,7 @@ Anda tergabung dalam tim lintas unit yang sedang menyusun laporan bersama. Salah
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/ACF8345CE84D4E36BF451ABE7BC461D5.jpg)
+![](../../Website/assets/images/soal/ACF8345CE84D4E36BF451ABE7BC461D5.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan menjaga jejaring kerja sekaligus mempertahankan integritas substansi pekerjaan. Dengan mengajak unit terkait membahas cara merumuskan rekomendasi yang tetap berlandaskan temuan lapangan namun disampaikan secara konstruktif, kebutuhan akan objektivitas tetap terpenuhi tanpa mengorbankan hubungan kerja sama. Sikap ini mencerminkan komunikasi yang dewasa, kolaboratif, dan berorientasi pada solusi bersama, sehingga layak mendapat skor 5. Pilihan D berada satu tingkat di bawahnya karena menyampaikan persoalan kepada pimpinan merupakan langkah yang sah dan aman secara struktural, namun pendekatan ini cenderung mengalihkan penyelesaian masalah ke pihak lain dan kurang menunjukkan upaya membangun kesepahaman langsung dalam jejaring kerja, sehingga layak mendapat skor 4. Pilihan B menunjukkan sikap menjunjung objektivitas dengan menolak usulan tersebut, tetapi penolakan tanpa upaya dialog berpotensi memicu ketegangan dan tidak membantu menjaga keberlanjutan kerja sama lintas unit, sehingga layak mendapat skor 3. Pilihan E berupaya meredam potensi konflik dengan mengurangi porsi rekomendasi, namun langkah ini tetap mengaburkan substansi evaluasi dan tidak menyelesaikan tekanan yang muncul secara prinsip, sehingga layak mendapat skor 2. Sementara itu, pilihan A menjadi yang paling tidak tepat karena mengorbankan integritas hasil kerja demi menjaga hubungan semu, yang dalam jangka panjang justru merusak kepercayaan dan profesionalitas dalam jejaring kerja, sehingga layak mendapat skor 1.
 
 </details>
@@ -2057,7 +2057,7 @@ Dalam kerja sama lintas instansi, mitra Anda melaksanakan kegiatan tanpa mengiku
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/51F3F26BED34412C8014FBBF8F7AB820.jpg)
+![](../../Website/assets/images/soal/51F3F26BED34412C8014FBBF8F7AB820.jpg)
 Sikap paling tepat adalah opsi C karena menunjukkan upaya menjaga jejaring kerja melalui evaluasi bersama dan penyusunan langkah perbaikan yang disepakati, sehingga masalah diselesaikan tanpa menyalahkan dan kolaborasi tetap berjalan sehat, sehingga layak mendapat skor 5. Opsi E menekankan akuntabilitas melalui pelaporan kepada pimpinan, namun tidak melibatkan mitra dalam penyelesaian masalah sehingga berpotensi memperlebar jarak koordinasi, sehingga layak mendapat skor 4. Opsi D bertujuan mencegah kesalahan berulang dengan mengurangi peran mitra, tetapi langkah ini dapat menurunkan kepercayaan dan tidak menyentuh akar masalah, sehingga layak mendapat skor 3. Opsi A hanya menjadikan kejadian sebagai catatan evaluasi tanpa tindak lanjut perbaikan yang konkret, sehingga risiko kesalahan terulang tetap ada, sehingga layak mendapat skor 2. Sementara itu, opsi B mengabaikan dampak kesalahan meskipun sudah diakui dan tidak mencerminkan tanggung jawab dalam menjaga kualitas koordinasi jejaring kerja, sehingga layak mendapat skor 1.
 
 </details>
@@ -2081,7 +2081,7 @@ Anda berperan sebagai penghubung dalam kerja sama antara dinas kesehatan dan seb
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8298F581A4C74C36A77B75353E002187.jpg)
+![](../../Website/assets/images/soal/8298F581A4C74C36A77B75353E002187.jpg)
 Sikap paling tepat adalah opsi A karena mengedepankan peran koordinatif dalam jejaring kerja dengan mempertemukan kedua pihak untuk mengevaluasi pola komunikasi dan menyepakati mekanisme penjadwalan yang jelas, sehingga akar masalah dapat diselesaikan tanpa memperbesar konflik dan program tetap berjalan efektif, sehingga layak mendapat skor 5. Opsi C menunjukkan upaya menjaga kelangsungan program dengan menunda pembahasan konflik, namun tidak segera menyentuh sumber permasalahan sehingga berisiko menimbulkan gangguan berulang, sehingga layak mendapat skor 4. Opsi B cenderung berpihak pada salah satu pihak dengan alasan kewenangan, yang dapat merusak keseimbangan kemitraan dan menurunkan kepercayaan dalam jejaring kerja, sehingga layak mendapat skor 3. Opsi E menempuh jalur struktural dengan melapor ke pimpinan, tetapi mengabaikan fungsi mediasi awal yang seharusnya dilakukan pada level koordinasi, sehingga layak mendapat skor 2. Sementara itu, opsi D menghentikan kegiatan tanpa upaya penyelesaian bersama sehingga berpotensi merugikan tujuan program dan melemahkan kerja sama antar pihak, sehingga layak mendapat skor 1.
 
 </details>
@@ -2105,7 +2105,7 @@ Anda menjadi penghubung antara pemerintah daerah dan sebuah organisasi relawan l
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/04057DA9FC8944BCA5DE3878C2026D71.jpg)
+![](../../Website/assets/images/soal/04057DA9FC8944BCA5DE3878C2026D71.jpg)
 Pilihan B paling tepat karena Anda menginisiasi forum evaluasi bersama untuk menyepakati ulang peran, batas kewenangan, dan mekanisme koordinasi. Langkah ini menunjukkan pendekatan kolaboratif, terbuka, dan berorientasi solusi jangka panjang. Dengan mempertemukan kedua pihak, potensi miskomunikasi dapat diselesaikan secara langsung dan hubungan kerja sama dapat diperkuat kembali, sehingga layak mendapat skor 5. Pilihan E mendapat skor 4 karena berupaya menyederhanakan koordinasi, namun dengan mengurangi keterlibatan relawan justru berisiko menurunkan partisipasi dan semangat kolaborasi. Pilihan D bernilai 3 karena menyampaikan keluhan kepada pimpinan dapat membantu, tetapi tidak menyelesaikan akar masalah karena kedua pihak tidak dipertemukan secara langsung. Pilihan A mendapat skor 2 karena cenderung sepihak dan tidak menghargai peran relawan, sehingga berpotensi memperbesar konflik. Sementara itu, pilihan C menjadi yang terendah karena membiarkan masing-masing pihak berjalan sendiri justru akan memperparah miskomunikasi dan melemahkan kerja sama dalam jangka panjang.
 
 </details>
@@ -2129,7 +2129,7 @@ Anda berperan sebagai penghubung dalam jejaring kerja program literasi digital b
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8430A22895FF4BF9B6FBB9B75713DE31.jpg)
+![](../../Website/assets/images/soal/8430A22895FF4BF9B6FBB9B75713DE31.jpg)
 Sikap paling tepat adalah opsi A karena menunjukkan kemampuan mengelola jejaring kerja secara adaptif dengan memanfaatkan sumber daya yang ada, yaitu membagi peran pendampingan kepada anggota tim lain yang memiliki kompetensi serupa sehingga kegiatan tetap berjalan tanpa mengorbankan kualitas pelaksanaan, sehingga layak mendapat skor 5. Opsi C merupakan alternatif yang cukup baik karena tetap melibatkan narasumber utama melalui penyediaan panduan tertulis, namun efektivitas pendampingan praktik tetap lebih rendah dibandingkan kehadiran fasilitator pengganti secara langsung, sehingga layak mendapat skor 4. Opsi D berupaya menjaga keberlangsungan kegiatan dengan mengubah bentuk sesi, tetapi mengurangi substansi pendampingan teknis yang menjadi tujuan utama program, sehingga layak mendapat skor 3. Opsi E menyerahkan pelaksanaan sepenuhnya kepada panitia lapangan tanpa dukungan pendamping yang memadai, sehingga berisiko menurunkan kualitas kegiatan dan melemahkan fungsi jejaring kerja, sehingga layak mendapat skor 2. Sementara itu, opsi B menunda seluruh kegiatan sampai narasumber utama kembali aktif tanpa mencari solusi alternatif, sehingga berpotensi mengecewakan peserta dan menghambat capaian program, sehingga layak mendapat skor 1.
 
 </details>
@@ -2153,7 +2153,7 @@ Anda menjadi koordinator kegiatan komunitas pemuda yang anggotanya berasal dari 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A349E50C401444D99EA1C2F6C42D65B4.jpg)
+![](../../Website/assets/images/soal/A349E50C401444D99EA1C2F6C42D65B4.jpg)
 Sikap paling tepat adalah opsi C karena menunjukkan kepekaan sosial budaya dengan mengajak seluruh anggota berdiskusi untuk membangun pola interaksi yang lebih inklusif dan saling menghargai tanpa meniadakan ekspresi sosial masing-masing, sehingga kebersamaan dapat dipulihkan dan potensi jarak sosial dapat dicegah sejak awal, sehingga layak mendapat skor 5. Opsi E bertujuan menciptakan keteraturan melalui aturan tegas, namun berpotensi membatasi ekspresi sosial secara kaku dan kurang mendorong kesadaran bersama, sehingga layak mendapat skor 4. Opsi D berusaha menghindari sumber masalah dengan mengurangi ruang interaksi, tetapi langkah ini tidak menyelesaikan akar persoalan dan justru mengurangi kualitas kebersamaan, sehingga layak mendapat skor 3. Opsi A membiarkan kondisi berlangsung tanpa intervensi sehingga risiko eksklusivitas dan jarak sosial semakin besar, sehingga layak mendapat skor 2. Sementara itu, opsi B membebankan penyesuaian sepenuhnya kepada pihak yang merasa tidak nyaman dan tidak mencerminkan sikap inklusif dalam lingkungan multikultural, sehingga layak mendapat skor 1.
 
 </details>
@@ -2177,7 +2177,7 @@ Anda bertugas sebagai fasilitator dalam kegiatan musyawarah warga yang diikuti o
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5192F2C7D3BA4571A6756A23CAA1BA55.jpg)
+![](../../Website/assets/images/soal/5192F2C7D3BA4571A6756A23CAA1BA55.jpg)
 Sikap paling tepat adalah opsi B karena menunjukkan kemampuan mengelola perbedaan sosial budaya dengan melibatkan seluruh peserta untuk menyepakati aturan penyampaian pendapat yang saling menghormati tanpa meniadakan ciri komunikasi masing-masing, sehingga partisipasi dapat kembali merata dan suasana musyawarah tetap inklusif, sehingga layak mendapat skor 5. Opsi E memberi ruang alternatif bagi peserta untuk menyalurkan pendapat secara lebih bebas, namun tidak langsung menyelesaikan hambatan partisipasi yang terjadi di forum utama, sehingga layak mendapat skor 4. Opsi D berupaya meredam perbedaan dengan membatasi diskusi, tetapi berisiko mengurangi kualitas musyawarah dan kesempatan menyampaikan pandangan secara utuh, sehingga layak mendapat skor 3. Opsi A cenderung memihak salah satu gaya komunikasi dan berpotensi menekan ekspresi sebagian peserta, sehingga kurang mencerminkan sikap saling menghargai, sehingga layak mendapat skor 2. Sementara itu, opsi C memisahkan peserta berdasarkan gaya komunikasi sehingga berpotensi memperlebar jarak sosial dan bertentangan dengan semangat kebersamaan dalam lingkungan multikultural, sehingga layak mendapat skor 1.
 
 </details>
@@ -2201,7 +2201,7 @@ Anda menjadi pendamping kegiatan PKK di sebuah kelurahan. Dalam pelaksanaan prog
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E5965ED6875D403F9EC7DAC9FEBA7899.jpg)
+![](../../Website/assets/images/soal/E5965ED6875D403F9EC7DAC9FEBA7899.jpg)
 Sikap paling tepat adalah opsi C karena menunjukkan kepekaan sosial budaya dengan membuka ruang dialog antara pengurus dan anggota PKK untuk menyepakati mekanisme penyaluran serta pembahasan usulan secara terbuka, sehingga setiap anggota merasa dihargai dan partisipasi dapat meningkat kembali, sehingga layak mendapat skor 5. Opsi E memberikan saluran penyampaian keluhan secara pribadi yang dapat meredam ketegangan sementara, namun tidak menyelesaikan persoalan secara kolektif dan berpotensi mengulang masalah yang sama, sehingga layak mendapat skor 4. Opsi D menawarkan perubahan struktural dengan mengganti pengurus lama, tetapi langkah ini berisiko menimbulkan konflik baru dan tidak menyentuh akar masalah komunikasi, sehingga layak mendapat skor 3. Opsi A mempertahankan pola lama tanpa evaluasi sehingga mengabaikan aspirasi anggota dan dapat memperkuat rasa ketidakadilan, sehingga layak mendapat skor 2. Sementara itu, opsi B hanya menekankan kepatuhan terhadap pengurus inti tanpa membuka ruang perbaikan, sehingga tidak mencerminkan upaya membangun kebersamaan dalam kegiatan PKK, sehingga layak mendapat skor 1.
 
 </details>
@@ -2225,7 +2225,7 @@ Anda bekerja di sebuah kantor pemerintah dengan pegawai dari latar belakang yang
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0B451303A9944F669F9EF1BA99DCD91D.png)
+![](../../Website/assets/images/soal/0B451303A9944F669F9EF1BA99DCD91D.png)
 Pilihan A paling tepat karena menginisiasi forum kerja lintas tim membantu membuka ruang komunikasi yang netral tanpa menyasar kelompok tertentu secara langsung, sehingga semua pegawai dapat menyampaikan pandangan dan bersama-sama membangun pola kolaborasi yang lebih inklusif tanpa memicu konflik personal, langkah ini juga menunjukkan inisiatif profesional dalam menjaga keharmonisan kerja tim dan memperbaiki sistem secara konstruktif sehingga layak mendapat skor 5, pilihan B tetap baik karena melibatkan pimpinan untuk evaluasi budaya kerja namun cenderung melewati upaya penyelesaian langsung di tingkat rekan kerja sehingga layak mendapat skor 4, pilihan D cukup membantu meningkatkan interaksi tetapi lebih berfokus pada teknis pembagian tugas daripada akar masalah komunikasi sehingga layak mendapat skor 3, pilihan C hanya berupa penyampaian pendapat yang berpotensi menimbulkan kesalahpahaman tanpa solusi sistematis sehingga layak mendapat skor 2, sedangkan pilihan E bersifat pasif dan tidak berkontribusi pada perbaikan situasi sehingga layak mendapat skor 1.
 
 </details>
@@ -2249,7 +2249,7 @@ Anda menjabat sebagai pimpinan unit kerja di instansi pemerintah yang pegawainya
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6EEA439AE14544B6907A9AE95A6A8973.jpg)
+![](../../Website/assets/images/soal/6EEA439AE14544B6907A9AE95A6A8973.jpg)
 Sikap paling tepat adalah opsi B karena mengedepankan pengelolaan perbedaan sosial budaya secara inklusif dengan melibatkan perwakilan pegawai untuk merumuskan bentuk kegiatan yang menonjolkan nilai kebangsaan sekaligus sensitif terhadap keberagaman keyakinan, sehingga semua pihak merasa dihargai dan kebersamaan tetap terjaga, sehingga layak mendapat skor 5. Opsi C berupaya mengakomodasi seluruh usulan dengan menetapkan dua kegiatan sekaligus, namun tanpa perumusan bersama langkah ini berpotensi menimbulkan fragmentasi partisipasi dan tidak menyelesaikan perbedaan pandangan, sehingga layak mendapat skor 4. Opsi A memilih jalan praktis dengan menetapkan satu kegiatan demi efisiensi, tetapi mengabaikan aspirasi sebagian pegawai dan dapat menimbulkan rasa tidak dilibatkan, sehingga layak mendapat skor 3. Opsi D menyerahkan keputusan sepenuhnya kepada pimpinan tertinggi tanpa dialog, sehingga partisipasi dan rasa memiliki pegawai terhadap kegiatan menjadi rendah, sehingga layak mendapat skor 2. Sementara itu, opsi E menunda kegiatan tanpa solusi yang jelas, sehingga berpotensi menghilangkan momentum kebersamaan dan tidak menyelesaikan perbedaan yang ada, sehingga layak mendapat skor 1.
 
 </details>
@@ -2273,7 +2273,7 @@ Anda adalah ASN di unit pelayanan publik. Di kantor, ada kebiasaan mendahulukan 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/977C8D36874B4ABFB88C14A8A4636A7B.jpg)
+![](../../Website/assets/images/soal/977C8D36874B4ABFB88C14A8A4636A7B.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan mengelola perbedaan secara sistematis dan berorientasi pada perbaikan bersama, dengan mengajak tim berdiskusi untuk menyusun standar layanan yang lebih adil dan inklusif tanpa menyalahkan pihak tertentu, sehingga layak mendapatkan skor 5. Pilihan D mencerminkan ketegasan pimpinan, namun cenderung top-down dan berpotensi menimbulkan resistensi karena perubahan dilakukan tanpa proses dialog, sehingga hanya layak mendapatkan skor 4. Pilihan A menunjukkan upaya menjaga keharmonisan, tetapi mengorbankan prinsip keadilan dan profesionalisme dalam pelayanan, sehingga kurang tepat dan layak mendapatkan skor 3. Pilihan B bersifat pasif dan individual karena hanya menyesuaikan diri tanpa berkontribusi menyelesaikan masalah di tingkat tim, sehingga layak mendapatkan skor 2. Sementara itu, pilihan E tidak mencerminkan etika kerja dan kepemimpinan ASN karena berisiko mempermalukan rekan kerja serta memperkeruh suasana kerja, sehingga menjadi pilihan paling tidak tepat dan hanya layak mendapatkan skor 1.
 
 </details>
@@ -2297,7 +2297,7 @@ Anda bekerja sebagai ASN baru di sebuah instansi. Ada kebiasaan tidak tertulis b
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/88CB325C7B334AF59DDB0BFEC328E29A.jpg)
+![](../../Website/assets/images/soal/88CB325C7B334AF59DDB0BFEC328E29A.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan menjaga nilai etika, norma organisasi, dan relasi kerja secara seimbang dengan menyampaikan keberatan secara personal dan profesional, sehingga masalah dapat disikapi tanpa konfrontasi terbuka maupun pelanggaran prinsip ASN, sehingga layak mendapatkan skor 5. Pilihan D mencerminkan keberanian dan upaya kolektif, namun berisiko memicu resistensi dan dinamika kelompok yang kurang sehat jika tidak melalui pendekatan struktural, sehingga layak mendapatkan skor 4. Pilihan E menunjukkan kewaspadaan dan kesiapan menghadapi tekanan lanjutan, tetapi cenderung reaktif dan belum mengedepankan penyelesaian sosial di tahap awal, sehingga layak mendapatkan skor 3. Pilihan A menekankan prinsip pribadi, namun mengabaikan konteks sosial dan potensi dampak relasi kerja sebagai ASN baru, sehingga layak mendapatkan skor 2. Sementara itu, pilihan B paling tidak tepat karena mencerminkan kompromi terhadap praktik yang menyimpang demi kenyamanan pribadi, yang berpotensi melanggengkan budaya tidak sehat, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2321,7 +2321,7 @@ Dalam tim Anda, pegawai yang aktif di kegiatan informal kantor cenderung diangga
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BCA6D92CC5394606A0EBA018C87B5F45.jpg)
+![](../../Website/assets/images/soal/BCA6D92CC5394606A0EBA018C87B5F45.jpg)
 Pilihan A merupakan jawaban paling tepat karena menunjukkan pola pikir strategis dan berorientasi pada perbaikan sistem dengan mendorong penyesuaian kriteria penilaian melalui jalur resmi, sehingga profesionalisme dan keadilan organisasi dapat terjaga dalam jangka panjang, sehingga layak mendapatkan skor 5. Pilihan E menunjukkan keberanian menyuarakan kritik, namun dilakukan secara terbuka dan konfrontatif sehingga berpotensi menimbulkan konflik serta resistensi pimpinan, sehingga layak mendapatkan skor 4. Pilihan B bersifat adaptif terhadap budaya yang ada, tetapi cenderung menyarankan penyesuaian individu tanpa menyentuh akar ketidakadilan sistem, sehingga layak mendapatkan skor 3. Pilihan D bersikap pasif karena hanya berfokus pada kinerja pribadi tanpa kontribusi pada perbaikan lingkungan kerja, sehingga layak mendapatkan skor 2. Adapun pilihan C paling tidak tepat karena menerima kondisi yang tidak adil tanpa upaya perbaikan, yang bertentangan dengan nilai profesionalisme dan meritokrasi ASN, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2345,7 +2345,7 @@ Di unit kerja Anda, ada kebiasaan berbagi akun aplikasi kerja agar tugas cepat s
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8698E64BED414A71AEE1574A05D7991E.png)
+![](../../Website/assets/images/soal/8698E64BED414A71AEE1574A05D7991E.png)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan pemahaman terhadap etika dan keamanan penggunaan sistem teknologi informasi dengan tetap menjaga kepatuhan pada prosedur resmi, sekaligus disampaikan secara halus agar tidak merusak hubungan kerja, sehingga layak mendapatkan skor 5. Pilihan D berada satu tingkat di bawah karena meskipun ada upaya bertanggung jawab dengan mencatat aktivitas, penggunaan akun milik orang lain tetap melanggar prinsip keamanan dan akuntabilitas sistem, sehingga hanya layak mendapatkan skor 4. Pilihan B menunjukkan kesadaran risiko yang lebih baik dibanding mengikuti kebiasaan sepenuhnya, namun tetap membenarkan penggunaan akun bersama meski hanya sementara, sehingga belum sepenuhnya tepat dan layak mendapatkan skor 3. Pilihan A mencerminkan sikap permisif terhadap praktik yang salah dengan alasan kebiasaan dan efisiensi, yang berpotensi menimbulkan masalah keamanan dan akuntabilitas di kemudian hari, sehingga layak mendapatkan skor 2. Sementara itu, pilihan E menjadi yang paling tidak tepat karena bersikap pasif, tidak profesional, dan berpotensi menghambat pekerjaan tim tanpa komunikasi yang jelas, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2369,7 +2369,7 @@ Di unit kerja Anda, grup percakapan internal sering digunakan untuk koordinasi. 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BA1103BD4B224F23941D2C1E4F53BBED.jpg)
+![](../../Website/assets/images/soal/BA1103BD4B224F23941D2C1E4F53BBED.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan menjaga profesionalisme komunikasi digital dengan cara yang konstruktif, yaitu mengusulkan kesepakatan bersama agar penggunaan grup tetap fokus pada kepentingan kerja tanpa menyalahkan pihak tertentu, sehingga layak mendapatkan skor 5. Pilihan D berada di bawahnya karena meskipun bertujuan menghentikan perilaku yang tidak tepat, menegur secara langsung di dalam grup berpotensi menimbulkan rasa tidak nyaman dan konflik terbuka, sehingga hanya layak mendapatkan skor 4. Pilihan E menunjukkan sikap berjaga-jaga, tetapi bersifat pasif dan tidak menyelesaikan akar masalah komunikasi yang mengganggu, sehingga layak mendapatkan skor 3. Pilihan B mencerminkan upaya menghindari masalah dengan menarik diri dari grup, namun langkah ini dapat menghambat koordinasi kerja dan tidak mencerminkan tanggung jawab sebagai bagian dari tim, sehingga layak mendapatkan skor 2. Sementara itu, pilihan A menjadi yang paling tidak tepat karena membiarkan komunikasi tidak profesional terus berlangsung dan berpotensi merusak etika serta efektivitas kerja, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2393,7 +2393,7 @@ Di kantor Anda mulai digunakan aplikasi berbasis kecerdasan buatan untuk membant
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A21A8DA6888E43F7B9757A533A98A045.jpg)
+![](../../Website/assets/images/soal/A21A8DA6888E43F7B9757A533A98A045.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan pemanfaatan teknologi secara bijak dengan tetap menempatkan tanggung jawab profesional pada ASN, yaitu menggunakan aplikasi kecerdasan buatan sebagai alat bantu awal sambil tetap meninjau, menyesuaikan, dan memastikan isi laporan sesuai konteks serta akurat, sehingga layak mendapatkan skor 5. Pilihan D berada sedikit di bawah karena sudah ada upaya membatasi penggunaan aplikasi hanya pada bagian umum, namun masih kurang optimal karena tidak menekankan kewajiban pengecekan dan penyesuaian secara menyeluruh, sehingga layak mendapatkan skor 4. Pilihan C mencerminkan kehati-hatian terhadap risiko teknologi, tetapi bersifat terlalu kaku dan menutup peluang peningkatan efisiensi kerja yang sebenarnya dapat dikelola dengan baik, sehingga layak mendapatkan skor 3. Pilihan A menunjukkan pemahaman yang kurang tepat karena menyerahkan sepenuhnya hasil kerja pada aplikasi tanpa kontrol manusia, yang berisiko menurunkan kualitas dan akuntabilitas pekerjaan, sehingga layak mendapatkan skor 2. Sementara itu, pilihan E menjadi yang paling tidak tepat karena lebih mengutamakan tekanan sosial daripada prinsip profesionalisme dan tanggung jawab kerja, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2417,7 +2417,7 @@ Di unit kerja Anda, terdapat kebiasaan menggunakan template presentasi lama yang
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3C83F50F9DF144978F7E12E54061549A.jpg)
+![](../../Website/assets/images/soal/3C83F50F9DF144978F7E12E54061549A.jpg)
 Jawaban B paling tepat karena menunjukkan pemanfaatan teknologi informasi yang peka terhadap kebutuhan pengguna dengan latar belakang yang beragam, di mana perbaikan desain presentasi seperti ukuran teks dan kontras warna membantu audiens memahami materi tanpa mengubah isi utama, sehingga layak mendapatkan skor 5. Pilihan D masih cukup baik karena ada kesadaran untuk melakukan perbaikan, namun menundanya membuat masalah aksesibilitas tetap terjadi pada rapat yang sedang berlangsung, sehingga layak mendapatkan skor 4. Pilihan C berada di tingkat berikutnya karena meskipun berusaha mengompensasi desain yang kurang ramah akses melalui penjelasan lisan, cara ini kurang efektif dan tidak menyelesaikan akar masalah, sehingga layak mendapatkan skor 3. Pilihan E menunjukkan sikap pasif karena menyerahkan sepenuhnya kepada rekan tanpa memastikan kualitas dan keterbacaan materi presentasi, sehingga layak mendapatkan skor 2. Sementara itu, pilihan A merupakan opsi paling tidak tepat karena mempertahankan kebiasaan lama tanpa mempertimbangkan efektivitas penyampaian informasi kepada audiens, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2441,7 +2441,7 @@ Di unit kerja Anda, pegawai terbiasa menyimpan file kerja di perangkat pribadi m
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1217E951B3364FC4BCE5590BC472E0AC.jpg)
+![](../../Website/assets/images/soal/1217E951B3364FC4BCE5590BC472E0AC.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan pemahaman TIK yang berorientasi pada efektivitas kerja tim dan keberlanjutan sistem, dengan menyusun kesepakatan penamaan file serta lokasi penyimpanan bersama sehingga informasi mudah diakses, risiko ketergantungan pada individu berkurang, dan kolaborasi tetap berjalan meski ada pegawai berhalangan, sehingga layak mendapatkan skor 5. Pilihan D mencerminkan kepatuhan terhadap struktur organisasi, namun terlalu pasif karena menunggu kebijakan formal tanpa inisiatif perbaikan di level unit kerja, sehingga hanya layak mendapatkan skor 4. Pilihan C menunjukkan kesadaran akan pentingnya pencadangan data, tetapi masih bersifat individual dan tidak menyelesaikan masalah keterpaduan akses file tim, sehingga layak mendapatkan skor 3. Pilihan A menekankan kerapian pribadi tanpa solusi sistemik, sehingga dampaknya terbatas dan hanya layak mendapatkan skor 2. Sementara itu, pilihan E sangat tidak tepat karena mencampuradukkan urusan pribadi dan pekerjaan serta berpotensi melanggar etika dan efisiensi kerja, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2465,7 +2465,7 @@ Sekolah Anda mulai menggunakan sistem ujian berbasis komputer. Saat simulasi, be
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F3DC406A3BA44FA7A6CB9C16006B65B1.jpg)
+![](../../Website/assets/images/soal/F3DC406A3BA44FA7A6CB9C16006B65B1.jpg)
 Pilihan C paling tepat karena fokus pada perbaikan sistem pengawasan dan pengaturan teknis ujian membantu mencegah penyalahgunaan teknologi secara menyeluruh, bukan hanya menangani kejadian saat itu saja, sehingga simulasi benar-benar berfungsi sebagai bahan evaluasi untuk meningkatkan keamanan pelaksanaan ujian berbasis komputer di masa depan, langkah ini bersifat preventif, objektif, dan profesional sehingga layak mendapat skor 5, pilihan E masih cukup baik karena menjaga integritas ujian dengan mengulang simulasi namun belum menyentuh akar masalah pada sistem pengawasan sehingga layak mendapat skor 4, pilihan A menunjukkan ketegasan tetapi terlalu reaktif dan kurang edukatif sehingga layak mendapat skor 3, pilihan D bersifat tidak adil karena memberi sanksi menyeluruh tanpa pembuktian individual sehingga layak mendapat skor 2, sedangkan pilihan B membiarkan potensi pelanggaran terus terjadi tanpa upaya perbaikan sehingga layak mendapat skor 1.
 
 </details>
@@ -2489,7 +2489,7 @@ Di instansi Anda diterapkan sistem arsip digital yang mencatat jejak aktivitas p
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D4A72662CFA34CDAB587178EE60F3760.jpg)
+![](../../Website/assets/images/soal/D4A72662CFA34CDAB587178EE60F3760.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan sikap profesional dalam pemanfaatan teknologi informasi dengan tetap mematuhi sistem arsip digital sebagai alat akuntabilitas, sekaligus bersikap kritis dan konstruktif dengan mendorong kejelasan batas penggunaan data aktivitas agar tidak melanggar privasi pegawai, sehingga layak mendapatkan skor 5. Pilihan E mencerminkan kepedulian terhadap isu transparansi, namun cara menyampaikan keberatan ke ranah publik tanpa melalui mekanisme internal berpotensi menimbulkan citra negatif institusi dan konflik kebijakan, sehingga hanya layak mendapatkan skor 4. Pilihan D menunjukkan penerimaan terhadap teknologi, tetapi bersifat pasif dan mengabaikan aspek etika serta kenyamanan kerja pegawai, sehingga kurang optimal dan layak mendapatkan skor 3. Pilihan A terlihat tegas dalam membela privasi, namun tidak realistis karena menolak sistem resmi tanpa menawarkan solusi alternatif yang seimbang antara pengawasan dan akuntabilitas, sehingga layak mendapatkan skor 2. Sementara itu, pilihan B mencerminkan sikap menghindari tanggung jawab dengan memanipulasi penggunaan sistem, yang bertentangan dengan prinsip integritas ASN dan tata kelola TIK yang baik, sehingga menjadi pilihan paling tidak tepat dan hanya layak mendapatkan skor 1.
 
 </details>
@@ -2513,7 +2513,7 @@ Anda ditugaskan membantu sebuah unit kerja yang baru beralih menggunakan sistem 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/08954627228B46259668B82543D4A163.jpg)
+![](../../Website/assets/images/soal/08954627228B46259668B82543D4A163.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan pemahaman TIK yang berorientasi pada perubahan perilaku pengguna dengan cara memperbaiki pengalaman penggunaan sistem sekaligus memberikan edukasi mengenai manfaat dokumentasi digital dan perlindungan data pelapor, sehingga mendorong adopsi sistem secara berkelanjutan dan layak mendapatkan skor 5. Pilihan E mencerminkan sikap reflektif terhadap efektivitas sistem, namun bersifat reaktif karena evaluasi baru dilakukan setelah masalah berlangsung cukup lama, sehingga hanya layak mendapatkan skor 4. Pilihan D menunjukkan upaya membantu secara praktis, tetapi tidak menyelesaikan akar masalah karena ketergantungan pegawai tetap tinggi dan pemanfaatan sistem tidak meningkat, sehingga layak mendapatkan skor 3. Pilihan A menekankan kepatuhan aturan, namun mengabaikan aspek psikologis pengguna dan berpotensi menimbulkan resistensi terhadap sistem digital, sehingga hanya layak mendapatkan skor 2. Sementara itu, pilihan C justru melemahkan tujuan transformasi digital karena membiarkan praktik informal terus berlangsung dan data tidak terdokumentasi dengan baik, sehingga menjadi pilihan paling tidak tepat dan hanya layak mendapatkan skor 1.
 
 </details>
@@ -2537,7 +2537,7 @@ Anda bertugas mengelola akun resmi instansi untuk kegiatan internal. Suatu pagi,
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B70E73EB3DD64859A719DC975958EDF2.png)
+![](../../Website/assets/images/soal/B70E73EB3DD64859A719DC975958EDF2.png)
 Pilihan B paling tepat karena langkah menyimpan bukti, mengamankan akun, dan segera melaporkan kejadian menunjukkan penanganan insiden yang sistematis dan profesional, sehingga masalah keamanan dapat ditelusuri sekaligus dicegah agar tidak berulang, tindakan ini juga menjaga akuntabilitas dan koordinasi dengan pihak terkait sehingga layak mendapat skor 5, pilihan E cukup baik karena ada upaya pengamanan akun tetapi terlalu menyederhanakan masalah dan mengabaikan proses pelaporan resmi sehingga layak mendapat skor 4, pilihan A membantu membatasi penyebaran informasi sensitif namun kurang lengkap karena tidak disertai pengamanan dan pelaporan sehingga layak mendapat skor 3, pilihan D berisiko menyesatkan publik dan tidak menyentuh aspek keamanan sehingga layak mendapat skor 2, sedangkan pilihan C membiarkan potensi risiko keamanan terus berlangsung tanpa tindakan cepat sehingga layak mendapat skor 1.
 
 </details>
@@ -2561,7 +2561,7 @@ Di unit kerja Anda, beberapa pegawai lebih sering berbagi informasi penting seca
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2E527E990B6846BA8C0F7CBB067DCE2C.jpg)
+![](../../Website/assets/images/soal/2E527E990B6846BA8C0F7CBB067DCE2C.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan sikap profesional yang berorientasi pada perbaikan sistem kerja dengan mendorong penggunaan kanal komunikasi resmi secara kolaboratif, sehingga seluruh anggota tim memperoleh informasi yang sama dan pekerjaan dapat berjalan lebih efektif, sehingga layak mendapatkan skor 5. Pilihan E mencerminkan kepedulian terhadap kinerja tim, namun bersifat eskalatif dan berpotensi menimbulkan ketegangan karena melibatkan pimpinan tanpa upaya perbaikan komunikasi terlebih dahulu di tingkat tim, sehingga layak mendapatkan skor 4. Pilihan D menunjukkan upaya menyampaikan keberatan, tetapi dilakukan secara personal dan terbatas sehingga dampaknya tidak menyentuh akar masalah komunikasi tim secara menyeluruh, sehingga layak mendapatkan skor 3. Pilihan A bersifat individualistis karena hanya berfokus pada penyelamatan tugas pribadi tanpa berkontribusi memperbaiki pola kerja bersama, sehingga layak mendapatkan skor 2. Sementara itu, pilihan C mencerminkan sikap tidak profesional karena menormalisasi praktik komunikasi yang tidak inklusif dan berpotensi merugikan kinerja tim dalam jangka panjang, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2585,7 +2585,7 @@ Anda bertugas melakukan final review laporan evaluasi kinerja program sebelum di
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/809236183C064DBC8C1E58FA799B3377.jpg)
+![](../../Website/assets/images/soal/809236183C064DBC8C1E58FA799B3377.jpg)
 Pilihan B merupakan jawaban paling tepat karena mencerminkan profesionalisme melalui upaya menjaga akurasi, kejujuran, dan tanggung jawab substansi laporan dengan memperbaiki redaksi yang berpotensi menyesatkan serta mengomunikasikan alasannya secara terbuka kepada tim sebelum laporan diserahkan, sehingga layak mendapatkan skor 5. Pilihan D menunjukkan kesadaran terhadap potensi masalah, namun bersifat pasif karena membiarkan laporan tetap dikirim tanpa perbaikan dan hanya mengandalkan klarifikasi lisan jika diminta, sehingga layak mendapatkan skor 4. Pilihan C berupaya mengurangi risiko melalui penyederhanaan bahasa, tetapi tidak secara langsung menyelesaikan persoalan utama terkait ambiguitas makna indikator, sehingga layak mendapatkan skor 3. Pilihan A kurang mencerminkan integritas profesional karena mengabaikan potensi bias penafsiran demi mengejar tenggat waktu, sehingga hanya layak mendapatkan skor 2. Sementara itu, pilihan E merupakan tindakan tidak tepat karena menghilangkan indikator penting tanpa dasar prosedural dan berpotensi merusak kelengkapan laporan, sehingga layak mendapatkan skor 1.
 
 </details>
@@ -2609,7 +2609,7 @@ Anda menjadi anggota tim kecil yang sedang menyusun jadwal kerja proyek lintas b
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CE587016B9D2498EBFE8C36A755C1D49.png)
+![](../../Website/assets/images/soal/CE587016B9D2498EBFE8C36A755C1D49.png)
 Pilihan C paling tepat karena mengajak seluruh tim berdiskusi menunjukkan sikap profesional yang menyeimbangkan empati terhadap kebutuhan individu dan tanggung jawab terhadap kepentingan bersama, sehingga keputusan yang diambil tetap adil dan transparan tanpa membebani pihak lain sehingga layak mendapat skor 5, pilihan D cukup baik karena melibatkan pimpinan dapat membantu meredakan konflik tetapi menunjukkan kurangnya inisiatif dalam menyelesaikan masalah di tingkat tim sehingga layak mendapat skor 4, pilihan B berfokus pada kepentingan target kerja namun cenderung kaku dan kurang mempertimbangkan aspek kemanusiaan sehingga layak mendapat skor 3, pilihan A lebih mengutamakan hubungan pribadi daripada keadilan bagi tim sehingga layak mendapat skor 2, sedangkan pilihan E menunjukkan sikap pasif yang berpotensi memperbesar masalah sehingga layak mendapat skor 1.
 
 </details>
@@ -2633,7 +2633,7 @@ Anda mendapat tugas menyusun laporan kinerja bulanan tim. Saat mengolah data, An
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DC3C20A3FAAF46038333C61F392D438B.jpg)
+![](../../Website/assets/images/soal/DC3C20A3FAAF46038333C61F392D438B.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan sikap profesional yang jujur, bertanggung jawab, dan berorientasi pada perbaikan, dengan menyajikan hasil kinerja apa adanya sekaligus menjelaskan penyebab kegagalan serta rencana tindak lanjut sehingga laporan tetap akuntabel dan dapat menjadi dasar evaluasi yang konstruktif, sehingga layak mendapatkan skor 5. Pilihan E mencerminkan kehati-hatian dan kepatuhan pada hierarki, namun kurang menunjukkan inisiatif profesional karena tanggung jawab penyusunan laporan seharusnya tetap dijalankan secara mandiri sesuai tugas yang diberikan, sehingga layak mendapatkan skor 4. Pilihan D menunjukkan upaya menjaga citra tim, tetapi tidak mencerminkan integritas karena menampilkan kondisi yang belum sesuai fakta, sehingga hanya layak mendapatkan skor 3. Pilihan A berusaha mengamankan penilaian tim dengan cara mengaburkan kondisi sebenarnya, namun mengorbankan transparansi dan fungsi laporan sebagai alat evaluasi, sehingga kurang tepat dan layak mendapatkan skor 2. Sementara itu, pilihan C merupakan sikap paling tidak profesional karena sengaja menghilangkan indikator penting dan menyesatkan pembaca laporan, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2657,7 +2657,7 @@ Anda ditugaskan sebagai anggota tim yang menilai hasil kerja sebuah proyek inter
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C0D6940D6CC04C718EEF403F176430E3.jpg)
+![](../../Website/assets/images/soal/C0D6940D6CC04C718EEF403F176430E3.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan sikap profesional dengan menyampaikan evaluasi secara jujur namun tetap berorientasi pada perbaikan kinerja tim, bukan pada menyalahkan individu, sehingga masukan yang diberikan tetap objektif, konstruktif, dan bermanfaat untuk peningkatan kualitas kerja ke depan, sehingga layak mendapatkan skor 5. Pilihan D mencerminkan keterbukaan, tetapi penyampaian kesalahan secara rinci berpotensi menimbulkan rasa tidak nyaman dan menurunkan semangat kerja jika tidak disertai pendekatan yang proporsional, sehingga hanya layak mendapatkan skor 4. Pilihan C menunjukkan sikap berhati-hati, namun cenderung pasif karena tidak mencerminkan tanggung jawab profesional dalam menyampaikan penilaian secara mandiri, sehingga layak mendapatkan skor 3. Pilihan A berupaya menjaga hubungan kerja, tetapi mengorbankan prinsip objektivitas dan kesempatan perbaikan kinerja, sehingga kurang tepat dan layak mendapatkan skor 2. Sementara itu, pilihan E tidak mencerminkan etika profesional karena menghindari forum resmi dan berpotensi menimbulkan kesalahpahaman atau gosip, sehingga menjadi pilihan paling tidak tepat dan hanya layak mendapatkan skor 1.
 
 </details>
@@ -2681,7 +2681,7 @@ Anda bekerja dalam satu tim pelayanan. Saat jam kerja masih berlangsung, ada rek
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A510B49A979A483386688713017AAFFB.jpg)
+![](../../Website/assets/images/soal/A510B49A979A483386688713017AAFFB.jpg)
 Pilihan B merupakan jawaban paling tepat karena menunjukkan sikap profesional dengan mengedepankan komunikasi langsung, terbuka, dan berorientasi pada solusi melalui kesepakatan pembagian tugas yang adil tanpa memperkeruh suasana kerja, sehingga layak mendapatkan skor 5. Pilihan E mencerminkan ketegasan, namun terlalu cepat membawa masalah ke atasan tanpa upaya penyelesaian di tingkat rekan kerja, sehingga berpotensi menimbulkan ketegangan dan hanya layak mendapatkan skor 4. Pilihan A menunjukkan sikap kooperatif, tetapi jika dilakukan terus-menerus justru memperkuat kebiasaan tidak adil dan mengorbankan profesionalisme, sehingga layak mendapatkan skor 3. Pilihan D bersifat pasif dan tidak menyentuh akar masalah karena hanya menghindari rekan kerja tanpa memperbaiki pola kerja tim, sehingga layak mendapatkan skor 2. Sementara itu, pilihan C tidak mencerminkan etika kerja karena menurunkan kualitas pelayanan dan berpotensi merugikan organisasi serta pengguna layanan, sehingga menjadi pilihan paling tidak tepat dan hanya layak mendapatkan skor 1.
 
 </details>
@@ -2705,7 +2705,7 @@ Anda menjadi ASN yang bertugas mengelola akun media sosial instansi. Suatu hari,
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6583B9F05D94452A96FEA435CA29A9C6.jpg)
+![](../../Website/assets/images/soal/6583B9F05D94452A96FEA435CA29A9C6.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan sikap waspada terhadap potensi penyebaran paham yang mengarah pada radikalisme dengan tetap mengedepankan prosedur dan etika kerja ASN, yaitu menyampaikan temuan kepada tim pengelola serta menyusun langkah penanganan yang sesuai kebijakan komunikasi publik sehingga respons yang diambil tidak bersifat reaktif, personal, atau gegabah, sehingga layak mendapatkan skor 5. Pilihan D menunjukkan kepedulian dan keberanian meluruskan narasi, namun dilakukan secara personal dan berisiko memicu perdebatan terbuka yang justru memperluas jangkauan pesan bermuatan kebencian, sehingga hanya layak mendapatkan skor 4. Pilihan B terlihat cepat dan praktis, tetapi bersifat reaktif karena hanya menghapus tanpa upaya pencegahan lanjutan atau pembelajaran bagi tim, sehingga layak mendapatkan skor 3. Pilihan E bertujuan menjaga kondusivitas, namun menutup kolom komentar justru mengorbankan ruang komunikasi publik yang sehat dan tidak menyentuh akar masalah, sehingga layak mendapatkan skor 2. Sementara itu, pilihan A paling tidak tepat karena sikap membiarkan menunjukkan kurangnya kepekaan terhadap potensi penyebaran paham radikal di ruang publik instansi, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2729,7 +2729,7 @@ Anda menjadi anggota tim pengelola kegiatan kepemudaan di instansi. Dalam salah 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/ED85A9DB0AB04631BA9C151247342D28.jpg)
+![](../../Website/assets/images/soal/ED85A9DB0AB04631BA9C151247342D28.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan kemampuan mencegah penyebaran paham radikal secara dini melalui pendekatan dialogis, edukatif, dan kontekstual dengan tetap menjaga suasana forum tetap kondusif serta menegaskan nilai kebangsaan dan hukum tanpa bersikap represif, sehingga layak mendapatkan skor 5. Pilihan E menunjukkan kewaspadaan terhadap potensi radikalisme, namun bersifat reaktif dan melewatkan kesempatan klarifikasi serta edukasi langsung di forum, sehingga layak mendapatkan skor 4. Pilihan D mencerminkan kehati-hatian, tetapi kurang efektif karena membiarkan pandangan bermasalah berkembang tanpa penyeimbang saat forum berlangsung, sehingga layak mendapatkan skor 3. Pilihan B memang menghentikan potensi risiko, tetapi dilakukan secara sepihak dan berisiko menimbulkan resistensi serta rasa tidak adil, sehingga hanya layak mendapatkan skor 2. Sementara itu, pilihan A paling tidak tepat karena sikap membiarkan dapat memperkuat normalisasi kekerasan dan paham radikal di ruang diskusi, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2753,7 +2753,7 @@ Anda bertugas mengelola konten internal organisasi. Dalam proses kurasi materi, 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2AB9D481A51C47C8837F8AC15CD63C19.jpg)
+![](../../Website/assets/images/soal/2AB9D481A51C47C8837F8AC15CD63C19.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan sikap proaktif dalam mencegah penyebaran narasi eksklusif yang berpotensi mengarah pada radikalisme dengan menggantinya menggunakan konten yang lebih inklusif dan sejalan dengan nilai kebangsaan, sehingga layak mendapatkan skor 5. Pilihan D menunjukkan kesadaran akan potensi masalah, namun tetap berisiko karena materi bermuatan bias tetap tersebar dan dapat disalahpahami oleh pembaca, sehingga layak mendapatkan skor 4. Pilihan B bersifat cepat dan aman secara praktis, tetapi kurang edukatif karena tidak disertai upaya membangun pemahaman yang lebih sehat, sehingga layak mendapatkan skor 3. Pilihan E menunjukkan kehati-hatian, namun terlalu pasif dan berpotensi membiarkan konten bermasalah lolos tanpa penyaringan awal, sehingga layak mendapatkan skor 2. Sementara itu, pilihan A paling tidak tepat karena mengabaikan dampak jangka panjang dari narasi eksklusif terhadap sikap dan pola pikir anggota, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2777,7 +2777,7 @@ Anda menjadi panitia kegiatan orientasi pegawai baru. Dalam salah satu sesi info
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/7ED86CEA22EE45AAA9599925D3A45CCA.jpg)
+![](../../Website/assets/images/soal/7ED86CEA22EE45AAA9599925D3A45CCA.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan upaya pencegahan radikalisme secara halus dan preventif melalui penguatan nilai kebangsaan, keterbukaan, dan kebersamaan tanpa menimbulkan stigma atau resistensi di kalangan peserta, sehingga layak mendapatkan skor 5. Pilihan E menunjukkan kewaspadaan, namun cenderung represif dan berpotensi menimbulkan ketakutan serta salah sasaran karena belum ada pelanggaran nyata, sehingga layak mendapatkan skor 4. Pilihan B mencerminkan kehati-hatian, tetapi kurang menyentuh akar masalah karena tidak memberikan penyeimbang nilai yang jelas terhadap ajakan eksklusif, sehingga layak mendapatkan skor 3. Pilihan D terlalu berlebihan dan tidak proporsional karena membatasi ruang sosial secara ekstrem yang justru bisa memicu penolakan, sehingga hanya layak mendapatkan skor 2. Sementara itu, pilihan A paling tidak tepat karena sikap membiarkan dapat membuat paham eksklusif berkembang tanpa kontrol, sehingga hanya layak mendapatkan skor 1.
 
 </details>
@@ -2801,7 +2801,7 @@ Dalam diskusi daring internal, Anda melihat unggahan rekan kerja yang membagikan
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C9AD055E32EA409B8CFA04EACAD5DD55.jpg)
+![](../../Website/assets/images/soal/C9AD055E32EA409B8CFA04EACAD5DD55.jpg)
 Pilihan C merupakan jawaban paling tepat karena menunjukkan sikap dewasa dan profesional dalam menangkal narasi radikal dengan cara dialogis, berbasis fakta, dan tetap menjaga etika komunikasi tanpa mempermalukan pihak lain, sehingga layak mendapatkan skor 5. Pilihan D menunjukkan kesadaran terhadap risiko penyebaran paham bermasalah, namun bersifat reaktif dan melewatkan kesempatan edukasi langsung yang konstruktif, sehingga layak mendapatkan skor 4. Pilihan E cukup aman secara teknis, tetapi kurang mendidik karena hanya menghilangkan konten tanpa memperbaiki pemahaman, sehingga layak mendapatkan skor 3. Pilihan B tidak tepat karena berpotensi memicu konflik terbuka dan memperkeruh suasana diskusi, sehingga hanya layak mendapatkan skor 2. Sementara itu, pilihan A paling tidak tepat karena sikap diam dapat memperkuat persepsi bahwa narasi provokatif tersebut dapat diterima, sehingga hanya layak mendapatkan skor 1.
 
 </details>

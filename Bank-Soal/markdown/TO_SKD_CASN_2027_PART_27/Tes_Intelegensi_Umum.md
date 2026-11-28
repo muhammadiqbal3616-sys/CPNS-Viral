@@ -277,7 +277,7 @@ $=5+\left(\frac{18}{8}-\frac{3}{8}\right)\times16$
 
 ### Soal 41 (Tes Intelegensi Umum #11)
 Diketahui nilai x = &minus;1 dan y = 3
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E96F665A13AD4C159AE1ED6661325E74.png)
+![](../../Website/assets/images/soal/E96F665A13AD4C159AE1ED6661325E74.png)
 Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informasi yang diberikan ...
 
 **Pilihan Jawaban:**
@@ -296,7 +296,7 @@ Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informa
 A = y &minus; 2x &minus; 3 = 3 &minus; 2(&minus;1) &minus; 3 = 2
 B = 2y &minus; 4x = 2(3) &minus; 4(&minus;1) = 6 + 4 = 10
 Mari kita substitusi pada masing-masing opsi
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/019208A6C3F844E19FA6E5F7FF2862B8.png)
+![](../../Website/assets/images/soal/019208A6C3F844E19FA6E5F7FF2862B8.png)
 **Jawaban: A**
 
 </details>
@@ -305,7 +305,7 @@ Mari kita substitusi pada masing-masing opsi
 
 ### Soal 42 (Tes Intelegensi Umum #12)
 Diketahui nilai P = &minus;4,
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/96B1C4FF4E064459964623418993AB7E.png)
+![](../../Website/assets/images/soal/96B1C4FF4E064459964623418993AB7E.png)
 Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informasi yang diberikan...
 
 **Pilihan Jawaban:**
@@ -323,9 +323,9 @@ Manakah hubungan yang benar antara kuantitas A dan B berikut berdasarkan informa
 **Pembahasan:**
 Diketahui nilai P = &minus;4,
 Lalu disubstitusikan ke persamaan berikut
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B466EB5FDF0B41B8BC7CDD4732F1BDF8.png)
+![](../../Website/assets/images/soal/B466EB5FDF0B41B8BC7CDD4732F1BDF8.png)
 Mari kita substitusi pada masing-masing opsi
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CFA565706AD94CFBB55C7FD1320237C7.png)
+![](../../Website/assets/images/soal/CFA565706AD94CFBB55C7FD1320237C7.png)
 **Jawaban: E**
 
 </details>
@@ -334,7 +334,7 @@ Mari kita substitusi pada masing-masing opsi
 
 ### Soal 43 (Tes Intelegensi Umum #13)
 Diketahui
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/70894983581E43C98905758C343B7101.png)
+![](../../Website/assets/images/soal/70894983581E43C98905758C343B7101.png)
 Manakah hubungan yang benar antara kuantitas x dan y berikut berdasarkan informasi yang diberikan....
 
 **Pilihan Jawaban:**
@@ -354,7 +354,7 @@ Manakah hubungan yang benar antara kuantitas x dan y berikut berdasarkan informa
 ***y ***&rarr; 45 &#215; 25 + 18 : 3 = 20 + 6 = 26
 Sehingga perbandingan
 X : Y = 10 : 26 = 5 : 13
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/097FFFF2BAAD4793A0F03D0D707C5F74.png)
+![](../../Website/assets/images/soal/097FFFF2BAAD4793A0F03D0D707C5F74.png)
 **Jawaban: A**
 
 </details>
@@ -411,7 +411,7 @@ Tentukanlah hubungan antara A dan B yang benar...
 **Pembahasan:**
 Diketahui 4 ekor gajah mampu menghabiskan satu gudang stok pakan dalam 30 hari
 A &rarr; Waktu yang diperlukan jika jumlah gajah bertambah menjadi 6 ekor untuk menghabiskan stok pakan yang sama (hari)
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/37984ECA45C8497C8A99C96D550C7928.png)
+![](../../Website/assets/images/soal/37984ECA45C8497C8A99C96D550C7928.png)
 Menggunakan perbandingan tak senilai:
 **Trik **: Alfaiz aab = atas&#160;&#215;&#160;atasbawah
 x = 4&#160;&#215;&#160;306
@@ -420,7 +420,7 @@ x = 4&#160;&#215;&#160;306
 B &rarr; 22
 Perbandingan A : B = 20 : 22
 = 10 : 11
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3A66F5D4D2574F569FDEF81EA01E6AE2.png)
+![](../../Website/assets/images/soal/3A66F5D4D2574F569FDEF81EA01E6AE2.png)
 **Jawaban: C**
 
 </details>
@@ -446,7 +446,7 @@ Sebuah mesin dapat menyelesaikan 24 unit produk dalam waktu 3 jam secara efektif
 **Diketahui**
 - Sebuah mesin dapat menyelesaikan 24 unit produk dalam waktu 3 jam secara efektif.
 - Mesin tersebut kemudian bekerja selama 7,5 jam, namun 30 menit pertama digunakan untuk pemanasan sehingga belum menghasilkan produk &rarr; sehingga waktu kerja efektif adalah 7 jam
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/04F3634EFEC54AA3934C666E60C143D3.png)
+![](../../Website/assets/images/soal/04F3634EFEC54AA3934C666E60C143D3.png)
 Perbandingan senilai
 24x = 37
 8x = 17
@@ -506,7 +506,7 @@ Andi merencanakan perjalanan sejauh 350 km yang harus selesai dalam waktu 5 jam.
 Diketahui :
 Kecepatan Andi = 3505 = 70 km/jam
 Istirahat 90 menit
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8D10D5E209064A1BA07FC1C2463F89D3.png)
+![](../../Website/assets/images/soal/8D10D5E209064A1BA07FC1C2463F89D3.png)
 Menggunakan perbandingan tak senilai:
 **Trik **: Alfaiz aab = atas&#160;&#215;&#160;atasbawah
 x = 70&#160;&#215;&#160;300210 = 1&#160;&#215;&#160;3003 = 100 km/jam
@@ -533,7 +533,7 @@ Sebanyak 6 pekerja dapat membangun 3 rumah dalam waktu 15 hari. Berapa banyak ru
 
 **Pembahasan:**
 **Diketahui**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/D7F7354944C2463DBAA5DAB6821B2C44.png)
+![](../../Website/assets/images/soal/D7F7354944C2463DBAA5DAB6821B2C44.png)
 T &#215; W = H
 69 &#215; 1520 = 3x
 23 &#215; 520 = 1x
@@ -563,7 +563,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0F3190512B8249E690ABDFFF0548BF78.png)
+![](../../Website/assets/images/soal/0F3190512B8249E690ABDFFF0548BF78.png)
 **Jawaban: C**
 
 </details>
@@ -586,7 +586,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EA0379E587954728B6951CE95A32B56B.png)
+![](../../Website/assets/images/soal/EA0379E587954728B6951CE95A32B56B.png)
 **Jawaban: C**
 
 </details>
@@ -609,7 +609,7 @@ x = 3 &#215; 2
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/699FC852AD504AD9BAB671100A4E653D.png)
+![](../../Website/assets/images/soal/699FC852AD504AD9BAB671100A4E653D.png)
 **Jawaban: B**
 
 </details>
@@ -618,7 +618,7 @@ x = 3 &#215; 2
 
 ### Soal 53 (Tes Intelegensi Umum #23)
 Perhatikan tabel hasil ujian berikut:
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/045968285556415DAD00144FD887E154.png)
+![](../../Website/assets/images/soal/045968285556415DAD00144FD887E154.png)
 Tentukan urutan peserta berdasarkan nilai tertinggi ke terendah. Jika terdapat nilai yang sama, maka urutkan berdasarkan waktu mengerjakan yang lebih cepat lebih dahulu.
 
 **Pilihan Jawaban:**
@@ -671,7 +671,7 @@ Informasi yang diberikan
 (2) Fella duduk berhadapan dengan Affan.
 (3) Raza duduk di antara Haikal dan Syifa.
 (4) Lova duduk dua kursi dari Miko (ada satu orang di antara mereka).
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/34FCEA89E4A2436FA0D929B53CC12696.png)
+![](../../Website/assets/images/soal/34FCEA89E4A2436FA0D929B53CC12696.png)
 Sehingga yang berhadapan dengan Raza adalah Salma.
 **Jawaban: B**
 
@@ -724,7 +724,7 @@ Jika Raka harus singgah terlebih dahulu di Kota V sebelum menuju Kota Z dan memi
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1CCF21C9EAC94A90BFDB3FD84ADC4FAE.png)
+![](../../Website/assets/images/soal/1CCF21C9EAC94A90BFDB3FD84ADC4FAE.png)
 Diperoleh rute :
 (1) P-R-Y-Z
 (2) P-R-X-V-Z
@@ -739,7 +739,7 @@ Rute yang dipilih Raka adalah melewati Kota V dan rute dengan jumlah kota paling
 
 ### Soal 57 (Tes Intelegensi Umum #27)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/54C9DB245851445CBE237FB96E62EB09.png)
+![](../../Website/assets/images/soal/54C9DB245851445CBE237FB96E62EB09.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -754,12 +754,12 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** A
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DDA9D3DB88A4463B8F02DB57ECD9C1FD.png)
+![](../../Website/assets/images/soal/DDA9D3DB88A4463B8F02DB57ECD9C1FD.png)
 Berdasarkan gambar yang diketahui terdapat beberapa pola
 - Dari garmbar (1) sampai gambar (4) objek yang berada pada kotak merah bersifat tetap dan tidak berubah
 - Dari gambar (1) sampai gambar (4) objek yang berada dibagian bawah dan kanan saling bergeser berlawanan arah jarum jam.
 Sehingga mengikuti pola tersebut gambar yang tepat mengisi gambar (5) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/46190EB61CC044E3A177F354648CE2D1.png)
+![](../../Website/assets/images/soal/46190EB61CC044E3A177F354648CE2D1.png)
 **Jawaban: A**
 
 </details>
@@ -768,7 +768,7 @@ Sehingga mengikuti pola tersebut gambar yang tepat mengisi gambar (5) adalah
 
 ### Soal 58 (Tes Intelegensi Umum #28)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/116DD1E0B8C74A608F884CE3C9AED786.png)
+![](../../Website/assets/images/soal/116DD1E0B8C74A608F884CE3C9AED786.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -783,14 +783,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** E
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5CF4E9DE091D4732A5A8D480834541CF.png)
+![](../../Website/assets/images/soal/5CF4E9DE091D4732A5A8D480834541CF.png)
 Berdasarkan gambar yang diketahui terdapat pola gambar (1), (3) dan (5) kemudian gambar (2), (4). Yang setiap jenis objek 1,2,3,4 memiliki pola gerakan masing-masing
 - objek 1, dari gambar (1) (3) (5) memiliki pola berputar berlawanan arah jarum jam 90&deg;. Kemudian memiliki pola berubahan warna yaitu ubah - tetap
 - objek 2, dari gambar (1) , (3), (5) memiliki pola perubahan warna
 - objek 3, dari gambar (1), (3), (5) memiliki pola ubah warna yaitu ubah - tetap - ubah
 - objek 4, dari gambar (1), (3), (5) memiliki pola berputar searah jarum jam 90&deg; dan memiliki pola perubahan warna setiap langkahnya.
 Dengan menggunakan pola yang sama pola gambar (2) (4) (6) , maka gambar (6) yang tepat adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F8DA6A2FFD104773977B285C8CC02745.png)
+![](../../Website/assets/images/soal/F8DA6A2FFD104773977B285C8CC02745.png)
 **Jawaban: E**
 
 </details>
@@ -799,7 +799,7 @@ Dengan menggunakan pola yang sama pola gambar (2) (4) (6) , maka gambar (6) yang
 
 ### Soal 59 (Tes Intelegensi Umum #29)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/36193E2A571D4697A3D1FD7C4472EB9A.png)
+![](../../Website/assets/images/soal/36193E2A571D4697A3D1FD7C4472EB9A.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -814,7 +814,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0F6E39B07E534CA8B46E199AD38F2260.png)
+![](../../Website/assets/images/soal/0F6E39B07E534CA8B46E199AD38F2260.png)
 Pola objek gambar (3) ke (4) = gambar (1) ke (2).
 Untuk pola gambar (3) ke (4) yaitu
 - Objek 1 dicerminkan secara horizontal
@@ -822,7 +822,7 @@ Untuk pola gambar (3) ke (4) yaitu
 - Objek 3 berputar 90&deg; searah jarum jam
 - Objek 4 tetap
 Sehingga menggunakan pola yang sama untuk gambar (1) ke (2). Gambar yang tepat mengisi gambar (2) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/22F9528632CB422C9A92A2BEB1A0C4EA.png)
+![](../../Website/assets/images/soal/22F9528632CB422C9A92A2BEB1A0C4EA.png)
 **Jawaban: C**
 
 </details>
@@ -831,7 +831,7 @@ Sehingga menggunakan pola yang sama untuk gambar (1) ke (2). Gambar yang tepat m
 
 ### Soal 60 (Tes Intelegensi Umum #30)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4D423C3297034995B5707543F60EF72B.png)
+![](../../Website/assets/images/soal/4D423C3297034995B5707543F60EF72B.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -846,14 +846,14 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/B030D74B4AFF4C92AA0D71C47627C3F8.png)
+![](../../Website/assets/images/soal/B030D74B4AFF4C92AA0D71C47627C3F8.png)
 Pola objek gambar (2) ke (1) = gambar (4) ke (3).
 Untuk pola gambar (2) ke (1) yaitu
 - Objek 1 dicerminkan secara horizontal
 - Objek 2 bagian luar objek berpindah ke sisi kiri bawah dan bagian dalam objek ukurannya membesar
 - Objek 3 berubah warna
 Sehingga menggunakan pola yang sama untuk gambar (4) ke (3). Gambar yang tepat mengisi gambar (3) adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6768F5B1EBC149BBB9EEAE88F7E591CB.png)
+![](../../Website/assets/images/soal/6768F5B1EBC149BBB9EEAE88F7E591CB.png)
 **Jawaban: B**
 
 </details>
@@ -863,7 +863,7 @@ Sehingga menggunakan pola yang sama untuk gambar (4) ke (3). Gambar yang tepat m
 ### Soal 61 (Tes Intelegensi Umum #31)
 Perhatikan gambar berikut!
 **KETAKSAMAAN**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/12DCD25069234A4889ACF412A2A6A055.png)
+![](../../Website/assets/images/soal/12DCD25069234A4889ACF412A2A6A055.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -878,7 +878,7 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0FB01FD9557544908B7CAADF3E1B3C2F.png)
+![](../../Website/assets/images/soal/0FB01FD9557544908B7CAADF3E1B3C2F.png)
 Jika diperhatikan terdapat bentuk objek yang berbeda dari yang lain pada opsi D, maka opsi yang tepat adalah D.
 **Jawaban: D**
 
@@ -889,7 +889,7 @@ Jika diperhatikan terdapat bentuk objek yang berbeda dari yang lain pada opsi D,
 ### Soal 62 (Tes Intelegensi Umum #32)
 Perhatikan gambar berikut
 **KETAKSAMAAN**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/74EDB25FF90A45CA87B7EF437C953EE2.png)
+![](../../Website/assets/images/soal/74EDB25FF90A45CA87B7EF437C953EE2.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -913,7 +913,7 @@ Objek pada opsi A jika dirotasi akan menghasilkan bentuk dan arah yang sama sepe
 
 ### Soal 63 (Tes Intelegensi Umum #33)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EE406B0336154F759B5E197ED086C441.png)
+![](../../Website/assets/images/soal/EE406B0336154F759B5E197ED086C441.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -928,9 +928,9 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** C
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/55BA47496E6C4358BA499805A1558936.png)
+![](../../Website/assets/images/soal/55BA47496E6C4358BA499805A1558936.png)
 Jika diperhatikan pola objek pada figural 9 kotak ini adalah pengelompokan objek. Gambar yang ditandai dengan warna yang sama memiliki bentuk objek yang sama, hanya saja kelompok objek tersebut dirotasi. Kelompok yang ditandai warna merah semua objeknya dirotasi secara bersama 90&deg; searah jarum jam, kemudian kelompok yang ditandai warna hijau dan biru semua objeknya dirotasi secara bersama 90&deg; berlawanan arah jarum jam. Sehingga gambar yang tepat untuk mengisi gambar di baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0591B34BC98F4581B63CBB004532F37D.png)
+![](../../Website/assets/images/soal/0591B34BC98F4581B63CBB004532F37D.png)
 **Jawaban: C**
 
 </details>
@@ -939,7 +939,7 @@ Jika diperhatikan pola objek pada figural 9 kotak ini adalah pengelompokan objek
 
 ### Soal 64 (Tes Intelegensi Umum #34)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3058857F52934EC0AD5D181561BF25D9.png)
+![](../../Website/assets/images/soal/3058857F52934EC0AD5D181561BF25D9.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -954,16 +954,16 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** B
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BE2C35B484EC448FB3B1C7D334A2718A.png)
+![](../../Website/assets/images/soal/BE2C35B484EC448FB3B1C7D334A2718A.png)
 Dari gambar tersebut memiliki pola setiap barisnya.
 Baris pertama
 - Setiap objek dikolom 1 bergeser selangkah ke bawah
 - Dua objek kolom 2 bergeser selangkah ke bawah (bertukar tempat) setiap langkahnya
 - Setiap objek di kolom 3 bergeser selangkah ke atas
 Mengikuti pola yang sama pada baris ketiga
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/521E2E2085C34B6799077AC3685F6F52.png)
+![](../../Website/assets/images/soal/521E2E2085C34B6799077AC3685F6F52.png)
 Maka gambar yang tepat untuk mengisi gambar pada baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/13F5B96FF9B94ABBAB941118F31F6A8F.png)
+![](../../Website/assets/images/soal/13F5B96FF9B94ABBAB941118F31F6A8F.png)
 **Jawaban: B**
 
 </details>
@@ -972,7 +972,7 @@ Maka gambar yang tepat untuk mengisi gambar pada baris ketiga kolom kedua adalah
 
 ### Soal 65 (Tes Intelegensi Umum #35)
 Perhatikan gambar berikut!
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F5F8F216DC9D424D8CEA86B42165E167.png)
+![](../../Website/assets/images/soal/F5F8F216DC9D424D8CEA86B42165E167.png)
 
 **Pilihan Jawaban:**
 - **A.** A
@@ -987,13 +987,13 @@ Perhatikan gambar berikut!
 **Kunci Jawaban:** D
 
 **Pembahasan:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5BC1AFD94953430D9D36B6B03FEF96F9.png)
+![](../../Website/assets/images/soal/5BC1AFD94953430D9D36B6B03FEF96F9.png)
 Dari gambar tersebut memiliki pola setiap barisnya.
 Baris pertama
 - Objek yang ditandai garis lingkaran putus-putus berputar 90&deg; searah jarum jam
 - Objek yang ditandai dengan ceklis merah berputar 90&deg; berlawanan arah jarum jam.
 Sehingga gambar yang tepat untuk mengisi di baris ketiga kolom kedua adalah
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/62B18A169A33431A8580C81D8F0A070A.png)
+![](../../Website/assets/images/soal/62B18A169A33431A8580C81D8F0A070A.png)
 **Jawaban : D**
 
 </details>

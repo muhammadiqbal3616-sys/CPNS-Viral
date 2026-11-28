@@ -431,6 +431,16 @@ body {
 }
 .btn-sm-reset:hover { background: var(--danger-600); color: white; }
 
+.btn-sm-pwd {
+  background: #EEF2FF;
+  color: #4F46E5;
+  border: 1px solid #C7D2FE;
+}
+.btn-sm-pwd:hover {
+  background: #4F46E5;
+  color: white;
+}
+
 .btn-sm-approve {
   background: var(--success-50);
   color: var(--success-500);
@@ -959,4 +969,153 @@ body {
   .pane-header-row {
     flex-direction: column;
   }
+}
+
+/* ==========================================================================
+   FEATURE EXTENSIONS: STUDY GROUPS & PASSWORD OVERRIDE
+   ========================================================================== */
+
+.tab-badge-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #E0E7FF;
+  color: #4338CA;
+  margin-left: 0.35rem;
+  letter-spacing: 0.03em;
+}
+
+.badge-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #F0FDF4;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge-group-none {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px dashed #CBD5E1;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid var(--primary-500);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-banner-icon {
+  font-size: 1.25rem;
+  color: var(--primary-500);
+  margin-top: 0.15rem;
+}
+
+.info-banner-text strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--admin-text-main);
+  margin-bottom: 0.25rem;
+}
+
+.info-banner-text p {
+  font-size: 0.82rem;
+  color: var(--admin-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.user-target-info-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.input-password-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-password-group input {
+  padding-right: 2.75rem;
+}
+
+.btn-toggle-input-eye {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94A3B8;
+  font-size: 0.95rem;
+  padding: 0.3rem;
+  transition: color 0.2s;
+}
+
+.btn-toggle-input-eye:hover {
+  color: #475569;
+}
+
+.quick-reset-pwd-box {
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-top: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }

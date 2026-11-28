@@ -57,16 +57,22 @@
       <span class="dock-label">Latihan Soal</span>
     </a>
 
-    <!-- 4. Profil & Statistik -->
+    <!-- 4. Quiz Interaktif (Multiplayer) -->
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+
+    <!-- 5. Grup Belajar & Komunitas -->
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+
+    <!-- 6. Profil & Statistik -->
     <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
       <i class="fa-solid fa-chart-pie"></i>
       <span class="dock-label">Profil & Stats</span>
-    </a>
-
-    <!-- 5. Canvas Cakaran -->
-    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
-      <i class="fa-solid fa-pen-nib"></i>
-      <span class="dock-label">Canvas HVS</span>
     </a>
   </nav>
 
@@ -161,6 +167,27 @@
           <span>Hari ini ada 4 misi belajar yuk! 🎯</span>
         </div>
       </div>
+    </section>
+
+    <!-- Quiz Arena Feature Banner -->
+    <section class="quiz-arena-callout" style="background: linear-gradient(135deg, #FFF0E8 0%, #F5EBFF 100%); border: 1.5px solid rgba(255, 122, 69, 0.35); border-radius: 24px; padding: 1.25rem 1.75rem; margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: 0 12px 30px -8px rgba(255, 122, 69, 0.15); flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 1.25rem;">
+        <div style="width: 52px; height: 52px; border-radius: 18px; background: linear-gradient(135deg, #FF7A45 0%, #9B8BE8 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 20px rgba(255, 122, 69, 0.35); flex-shrink: 0;">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <div>
+          <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #FF5A28; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 9999px; margin-bottom: 0.35rem;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF;"></span>
+            <span>FITUR BARU MULTIPLAYER</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: #2D2424; margin: 0 0 0.2rem;">Squad Battle Arena (Quiz Interaktif)</h3>
+          <p style="font-size: 0.85rem; color: #7A6F6E; margin: 0;">Buat room kuis, adu cepat live bareng squad, sistem nyawa eliminasi, dan tembakkan Power-Up selayar penuh!</p>
+        </div>
+      </div>
+      <a href="quiz.html" style="background: linear-gradient(135deg, #FF7A45 0%, #FF5A28 100%); color: #FFFFFF; text-decoration: none; padding: 0.75rem 1.35rem; border-radius: 14px; font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 18px rgba(255, 122, 69, 0.35); transition: transform 0.2s ease;">
+        <span>Masuk Arena Kuis</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </section>
 
     <!-- Task Harian Section -->
@@ -276,21 +303,21 @@
             <div class="quest-checkbox" onclick="toggleTask(4)" id="checkBtn4">
               <i class="fa-solid fa-check"></i>
             </div>
-            <div class="quest-icon icon-canvas">
-              <i class="fa-solid fa-pen-nib"></i>
+            <div class="quest-icon icon-drill">
+              <i class="fa-solid fa-stopwatch"></i>
             </div>
             <div class="quest-details">
               <div class="quest-title-row">
-                <span class="quest-category cat-canvas">CAKARAN HVS</span>
-                <span class="quest-title">Corat-Coret Rumus di Canvas</span>
+                <span class="quest-category cat-drill">FOKUS PILAR</span>
+                <span class="quest-title">Drill Cepat 1 Sesi Simulasi</span>
               </div>
-              <span class="quest-desc">Buat 1 halaman cakaran rumus hitungan atau silogisme di buku digital.</span>
+              <span class="quest-desc">Latih ketajaman satu pilar (TWK, TIU, atau TKP) dalam mode fokus.</span>
             </div>
           </div>
           <div class="quest-right">
-            <span class="quest-exp">+10 EXP</span>
-            <a href="canvas.html" class="btn-quest-action" style="color: #D97706; border-color: #FFB347;">
-              <span>Buka Canvas</span>
+            <span class="quest-exp">+20 EXP</span>
+            <a href="simulasi.html" class="btn-quest-action" style="color: #0D9488; border-color: rgba(13, 148, 136, 0.4);">
+              <span>Mulai Drill</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>

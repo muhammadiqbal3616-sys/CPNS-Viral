@@ -17,7 +17,7 @@ Seorang Kepala Desa ingin memperluas jejaring bisnis agar hasil bumi warganya da
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/62336EF4F88049B6949F9EAEB612C15F.png)
+![](../../Website/assets/images/soal/62336EF4F88049B6949F9EAEB612C15F.png)
 Pilihan terbaik adalah E karena menjalin kerja sama dengan koperasi dan distributor lokal memastikan hasil bumi dapat terdistribusi secara luas dengan sistem yang lebih terorganisir, meningkatkan peluang pemasaran dan kesejahteraan petani desa, mencerminkan nilai Kolaboratif dan Berorientasi Pelayanan mendapat skor 5. C juga baik karena membangun toko online desa memungkinkan penjualan langsung tanpa perantara memerlukan strategi pemasaran digital yang kuat agar efektif mendapat skor 4. B cukup baik karena mengikuti pameran bisnis membuka peluang pasar baru tidak menjamin pemasaran berkelanjutan tanpa strategi distribusi yang matang mendapat skor 3. D kurang tepat karena pemasaran dari mulut ke mulut memiliki jangkauan terbatas dan kurang efektif dalam ekspansi bisnis berskala besar mendapat skor 2. A paling tidak tepat karena hanya menunggu investor tanpa inisiatif dapat membuat bisnis stagnan dan kehilangan peluang besar mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cf68d425001834828224272469/adp.1941025.m3u8)
@@ -43,7 +43,7 @@ Sebagai Kepala Rumah Sakit, Anda melihat bahwa para perawat dari berbagai divisi
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CD7EBFD0052E49EAAAB482CDBA7B32A5.png)
+![](../../Website/assets/images/soal/CD7EBFD0052E49EAAAB482CDBA7B32A5.png)
 Pilihan terbaik adalah D karena mengadakan pelatihan lintas divisi membantu perawat memahami tugas dan peran divisi lain, meningkatkan koordinasi dalam perawatan pasien, dan memperkuat kerja sama tim, mencerminkan nilai Kolaboratif dan Kompeten mendapat skor 5. B juga baik karena membentuk tim koordinasi bisa meningkatkan sinergi antar divisi tanpa pemahaman mendalam melalui pelatihan, efektivitasnya bisa terbatas mendapat skor 4. A cukup baik karena sistem komunikasi digital mempercepat pertukaran informasi tanpa interaksi langsung dan pemahaman antar divisi, masih ada risiko miskomunikasi mendapat skor 3. C kurang tepat karena membiarkan divisi bekerja sendiri tanpa koordinasi dapat menghambat pelayanan yang menyeluruh kepada pasien mendapat skor 2. E paling tidak tepat karena menunggu tanpa adanya kebijakan khusus hanya akan memperburuk masalah koordinasi mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/21a6396f5001834828199397526/adp.1941025.m3u8)
@@ -69,7 +69,7 @@ Seorang mahasiswa baru ingin membangun jejaring di kampus agar bisa mendapatkan 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/688D0FB3011C43CE8AC22380DDC3829F.png)
+![](../../Website/assets/images/soal/688D0FB3011C43CE8AC22380DDC3829F.png)
 Pilihan terbaik adalah A karena bergabung dengan organisasi kampus memberikan akses langsung ke lingkungan sosial yang aktif, meningkatkan keterampilan interpersonal, serta membuka peluang akademik dan profesional, mencerminkan nilai Kolaboratif dan Adaptif sehingga mendapat skor 5. C juga baik karena menghadiri seminar dan acara akademik memperluas jejaring dengan mahasiswa serta dosen tetapi kurang memberikan interaksi rutin seperti dalam organisasi sehingga mendapat skor 4. E cukup baik karena forum daring bisa membantu mengenal lingkungan lebih awal tetapi tetap perlu interaksi langsung agar lebih efektif sehingga mendapat skor 3. D kurang tepat karena membatasi jejaring hanya dalam lingkup teman sekelas mengurangi peluang eksplorasi di kampus sehingga mendapat skor 2. B paling tidak tepat karena menunda membangun jejaring bisa membuatnya kehilangan banyak kesempatan untuk berkembang sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/82b5f79c5001834828180465161/adp.1941025.m3u8)
@@ -95,7 +95,7 @@ Di kantor Anda, dua rekan kerja yang sama-sama berprestasi terlibat dalam konfli
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F004570E883C4EF9B529A1EC73D6408C.png)
+![](../../Website/assets/images/soal/F004570E883C4EF9B529A1EC73D6408C.png)
 Pilihan terbaik adalah A karena mengadakan pertemuan untuk membahas perbedaan pendapat secara langsung memungkinkan diskusi terbuka, mencari titik temu, dan menyelesaikan konflik secara konstruktif, mencerminkan nilai Kolaboratif dan Akuntabel sehingga mendapat skor 5. C juga baik karena mediasi membantu memperjelas komunikasi dan menghindari kesalahpahaman tetapi efektivitasnya bergantung pada keterbukaan kedua belah pihak sehingga mendapat skor 4. D cukup baik karena sesi team building bisa memperbaiki hubungan kerja tetapi tidak langsung menyelesaikan konflik yang sedang berlangsung sehingga mendapat skor 3. B kurang tepat karena memisahkan tugas hanya menghindari masalah tanpa menyelesaikan akar permasalahan sehingga mendapat skor 2. E paling tidak tepat karena membiarkan mereka menyelesaikan konflik sendiri bisa memperburuk situasi jika tidak ada solusi yang jelas sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/4300621b5001834828209171533/adp.1941025.m3u8)
@@ -121,7 +121,7 @@ Anda adalah seorang ASN yang baru saja dipindahkan ke daerah yang belum Anda ken
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A623A89FE7B941B8A6AE2F5CF3D508B3.png)
+![](../../Website/assets/images/soal/A623A89FE7B941B8A6AE2F5CF3D508B3.png)
 Pilihan terbaik adalah A karena menghadiri acara resmi dan pertemuan dinas memberikan kesempatan langsung untuk bertemu, berinteraksi, serta membangun kepercayaan dengan kolega dan pemangku kepentingan, mencerminkan nilai Kolaboratif dan Adaptif mendapat skor 5. D juga baik karena kunjungan informal bisa membantu menjalin relasi lebih dekat efektivitasnya bergantung pada penerimaan pihak lain mendapat skor 4. C cukup baik karena bergabung dalam grup media sosial bisa memberikan wawasan awal tidak menggantikan interaksi langsung mendapat skor 3. B kurang tepat karena hanya berkomunikasi dengan atasan membatasi peluang membangun jejaring lebih luas mendapat skor 2. E paling tidak tepat karena menunda membangun jejaring bisa menghambat adaptasi di lingkungan baru mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/212718a15001834828260583715/adp.1941025.m3u8)
@@ -147,7 +147,7 @@ Anda baru dipindahkan ke kantor wilayah dengan budaya kerja yang berbeda. Rekan 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/49B0284753174B3BA44C4D3763C106B8.png)
+![](../../Website/assets/images/soal/49B0284753174B3BA44C4D3763C106B8.png)
 Pilihan terbaik adalah C karena membangun komunikasi dengan rekan kerja membantu memahami pola kerja mereka, mempercepat adaptasi, dan menciptakan lingkungan kerja yang harmonis, mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. A juga baik karena mengamati sebelum menyesuaikan diri menunjukkan sikap adaptif bisa memperlambat integrasi dalam tim mendapat skor 4. E cukup baik karena mengusulkan metode kerja baru bisa meningkatkan efektivitas tanpa memahami budaya kerja yang ada dapat menimbulkan resistensi mendapat skor 3. B kurang tepat karena meminta tugas individu bisa menunjukkan kurangnya keinginan beradaptasi dalam tim mendapat skor 2. D paling tidak tepat karena menghindari interaksi justru bisa menghambat integrasi dalam lingkungan kerja baru mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cf72e3a5001834828224273910/adp.1941025.m3u8)
@@ -173,7 +173,7 @@ Anda bekerja di instansi dengan pegawai dari berbagai daerah dengan budaya kerja
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/006C90A12FFE4BD3BC3200AFC2783539.png)
+![](../../Website/assets/images/soal/006C90A12FFE4BD3BC3200AFC2783539.png)
 Pilihan terbaik adalah A karena menjembatani komunikasi dengan menjelaskan perbedaan budaya membantu menyelesaikan kesalahpahaman secara langsung dan memperkuat keharmonisan tim, mencerminkan nilai Harmonis dan Berorientasi Pelayanan mendapat skor 5. C juga baik karena pelatihan komunikasi lintas budaya bisa menjadi solusi jangka panjang tidak langsung menyelesaikan masalah yang sedang terjadi mendapat skor 4. D cukup baik karena mengingatkan mereka untuk fokus bekerja dapat mengurangi ketegangan tidak menyelesaikan akar masalah mendapat skor 3. E kurang tepat karena melibatkan atasan bisa membuat masalah lebih formal dan menciptakan jarak antar pegawai mendapat skor 2. B paling tidak tepat karena membiarkan kesalahpahaman berlarut-larut dapat memperburuk situasi mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/d1ae34855001834828235095845/adp.1941025.m3u8)
@@ -199,7 +199,7 @@ Anda adalah manajer proyek yang menghadapi banyak tugas sekaligus, termasuk emai
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E9ED4AA6D8B246A589A1207BE5CC4542.png)
+![](../../Website/assets/images/soal/E9ED4AA6D8B246A589A1207BE5CC4542.png)
 Pilihan terbaik adalah E karena membuat daftar tugas berdasarkan urgensi dan kepentingan membantu mengelola waktu secara sistematis, memastikan semua tugas tertangani sesuai prioritas tanpa mengabaikan hal penting, mencerminkan nilai Kompeten dan Akuntabel mendapat skor 5. D juga baik karena mendelegasikan tugas membantu manajer fokus pada pekerjaan yang lebih strategis tetap memerlukan pengawasan agar tugas berjalan dengan baik mendapat skor 4. A cukup baik karena menanggapi email klien penting untuk menjaga hubungan eksternal tidak selalu menjadi prioritas utama dibandingkan tugas mendesak lainnya mendapat skor 3. B kurang tepat karena menjawab telepon tanpa menilai urgensinya bisa mengganggu alur kerja yang lebih prioritas mendapat skor 2. C paling tidak tepat karena menjadwalkan rapat di akhir hari tanpa mempertimbangkan urgensinya bisa menghambat penyelesaian masalah yang memerlukan keputusan cepat mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3cca10b15001834828162110055/adp.1941025.m3u8)
@@ -225,7 +225,7 @@ Anda adalah seorang analis keuangan di sebuah instansi pemerintah. Atasan memint
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/58E1F27BC4D744BE84E6426213253111.png)
+![](../../Website/assets/images/soal/58E1F27BC4D744BE84E6426213253111.png)
 Pilihan terbaik adalah C karena memastikan kelengkapan data sebelum menyusun laporan menjamin akurasi dan profesionalisme dalam pekerjaan, mencerminkan nilai Akuntabel dan Kompeten mendapat skor 5. B juga baik karena meminta tambahan waktu bisa meningkatkan akurasi berisiko menghambat pengambilan keputusan mendapat skor 4. A cukup baik karena menyusun laporan dengan data yang ada bisa menghindari keterlambatan berpotensi menghasilkan laporan yang tidak akurat mendapat skor 3. D kurang tepat karena membuat laporan seadanya bisa menurunkan kredibilitas hasil kerja mendapat skor 2. E paling tidak tepat karena menggunakan data lama tanpa verifikasi bisa menyebabkan kesalahan besar mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/22fd00fd5001834828260612529/adp.1941025.m3u8)
@@ -251,7 +251,7 @@ Anda adalah seorang pegawai di instansi pemerintah yang ditugaskan menangani pro
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/364887DC6A9340FB950C31EC58BA1320.png)
+![](../../Website/assets/images/soal/364887DC6A9340FB950C31EC58BA1320.png)
 Pilihan terbaik adalah A karena mencari solusi bersama tim dan mengomunikasikan kendala dengan usulan alternatif menunjukkan sikap proaktif dan profesional dalam menyelesaikan masalah, mencerminkan nilai Kompeten dan Kolaboratif mendapat skor 5. B juga baik karena tetap bekerja pada bagian yang bisa diselesaikan menjaga produktivitas tidak langsung menangani kendala utama mendapat skor 4. D cukup baik karena meminta penundaan bisa menjadi opsi jika benar-benar diperlukan tidak ideal jika masih ada solusi lain mendapat skor 3. C kurang tepat karena mengikuti alur tanpa inisiatif menunjukkan kurangnya kepedulian terhadap tanggung jawab mendapat skor 2. E paling tidak tepat karena menghindari tugas adalah sikap yang tidak profesional mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3ccc52945001834828162114405/adp.1941025.m3u8)
@@ -277,7 +277,7 @@ Anda adalah seorang karyawan yang menemukan rekan kerja Anda menggunakan data pe
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6F289A91E07B438F8526365BC61BE290.png)
+![](../../Website/assets/images/soal/6F289A91E07B438F8526365BC61BE290.png)
 Pilihan terbaik adalah B karena melaporkan penyalahgunaan data melalui jalur resmi menunjukkan integritas dan tanggung jawab dalam menjaga keamanan informasi perusahaan. Penyampaian fakta serta perlindungan kerahasiaan data juga memastikan pelanggaran dapat ditangani sesuai prosedur sehingga mendapat skor 5. Pilihan D juga baik karena mendorong rekan mengakui kesalahannya, tetapi tindak lanjut masih bergantung pada kesediaan rekan untuk melapor sehingga mendapat skor 4. Pilihan A cukup baik karena berupaya menghentikan penyalahgunaan data, tetapi belum memastikan adanya penanganan resmi sehingga mendapat skor 3. Pilihan C kurang tepat karena hanya mencatat temuan tanpa segera menindaklanjuti pelanggaran yang diketahui sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menyalin data perusahaan ke perangkat pribadi tanpa kewenangan dapat menimbulkan risiko keamanan dan pelanggaran baru sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cf68d805001834828224272485/adp.1941025.m3u8)
@@ -303,7 +303,7 @@ Anda adalah seorang manajer yang ingin meningkatkan kinerja tim Anda berdasarkan
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/DC24D88F85A14194A985E4FE83897424.png)
+![](../../Website/assets/images/soal/DC24D88F85A14194A985E4FE83897424.png)
 Pilihan terbaik adalah A karena mengadakan sesi refleksi membantu tim belajar dari keberhasilan dan kegagalan sebelumnya, meningkatkan strategi kerja, serta menciptakan budaya evaluasi yang positif, mencerminkan nilai Akuntabel dan Kompeten mendapat skor 5. E juga baik karena program mentorship memperkuat transfer pengetahuan antara anggota tim senior dan junior tidak langsung membahas evaluasi kinerja tim secara menyeluruh mendapat skor 4. D cukup baik karena menerapkan strategi yang sudah terbukti bisa mengurangi risiko tanpa adaptasi terhadap kondisi baru, bisa menjadi kurang efektif mendapat skor 3. C kurang tepat karena memberikan umpan balik individu tanpa melibatkan tim mengabaikan aspek kolaborasi dan pembelajaran bersama mendapat skor 2. B paling tidak tepat karena mengabaikan pengalaman masa lalu berarti kehilangan pelajaran berharga yang bisa digunakan untuk perbaikan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3ae3c1dc5001834828162074552/adp.1941025.m3u8)
@@ -329,7 +329,7 @@ Anda adalah manajer di sebuah perusahaan yang baru saja mengalami merger. Anda i
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/C5953DA703B5498DB80D0028F7ACA7F3.png)
+![](../../Website/assets/images/soal/C5953DA703B5498DB80D0028F7ACA7F3.png)
 Pilihan terbaik adalah A karena mengadakan sesi orientasi bersama membantu karyawan dari kedua perusahaan saling mengenal, memahami visi perusahaan yang baru, dan membangun budaya kerja yang harmonis. Ini mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. D juga baik karena kebijakan keterbukaan mendorong komunikasi dan keterlibatan karyawan dalam keputusan perusahaan tidak langsung memfasilitasi adaptasi budaya secara menyeluruh mendapat skor 4. E cukup baik karena pelatihan kepemimpinan dapat membantu pengembangan keterampilan kerja sama dampaknya lebih jangka panjang dibandingkan orientasi langsung mendapat skor 3. C kurang tepat karena program apresiasi memang penting tidak secara langsung menyatukan budaya kerja setelah merger mendapat skor 2. B adalah pilihan paling tidak tepat karena kompetisi antar tim bisa memperkuat perbedaan daripada menyatukan karyawan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/21a5b1f45001834828199396676/adp.1941025.m3u8)
@@ -355,7 +355,7 @@ Sebagai kepala Karang Taruna, Anda ingin meningkatkan kerja sama antara warga de
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/CAC2A7D618A94EE5913115531F2DC610.png)
+![](../../Website/assets/images/soal/CAC2A7D618A94EE5913115531F2DC610.png)
 Pilihan terbaik adalah A karena mengadakan pertemuan terbuka memungkinkan seluruh warga desa dan anggota Karang Taruna berdiskusi, berbagi ide, serta membagi tugas secara adil. Ini mencerminkan nilai Kolaboratif dan Harmonis meningkatkan kerja sama dan rasa memiliki terhadap acara mendapat skor 5. C juga baik karena melibatkan tokoh masyarakat dapat meningkatkan partisipasi warga belum menjamin adanya pembagian tugas yang adil mendapat skor 4. D cukup baik karena menyusun jadwal dengan anggota menunjukkan perencanaan yang matang kurang melibatkan warga dalam proses pengambilan keputusan mendapat skor 3. B kurang tepat karena menyerahkan seluruh tanggung jawab hanya kepada Karang Taruna bisa membuat warga merasa tidak dilibatkan mendapat skor 2. E adalah pilihan paling tidak tepat karena terlalu mengandalkan bantuan luar tanpa memanfaatkan potensi dan keterlibatan warga desa sendiri mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/fde0e3dd5001834828256351164/adp.1941025.m3u8)
@@ -381,7 +381,7 @@ Anda adalah seorang wali kota yang bertanggung jawab atas proyek pembersihan ban
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/0E0D421B7ED142188C1466092C590044.png)
+![](../../Website/assets/images/soal/0E0D421B7ED142188C1466092C590044.png)
 Pilihan terbaik adalah A karena menghadiri rapat koordinasi sebagai bentuk tanggung jawab kepada pemerintah provinsi sambil mendelegasikan pengawasan proyek kepada tim yang kompeten memastikan kedua tugas berjalan efektif. Ini mencerminkan nilai Profesional, Akuntabel, dan Efektif mendapat skor 5. C juga baik karena membagi waktu menunjukkan keseimbangan tanggung jawab berisiko tidak optimal dalam kedua tugas mendapat skor 4. B cukup baik karena tetap fokus pada proyek menunjukkan kepedulian terhadap kondisi daerah melewatkan rapat bisa menghambat koordinasi dengan pemerintah provinsi mendapat skor 3. D kurang tepat karena meminta penjadwalan ulang untuk kepentingan sendiri tidak selalu memungkinkan dan bisa mengganggu agenda yang lebih luas mendapat skor 2. E adalah pilihan paling tidak tepat karena tidak menghadiri keduanya menunjukkan kurangnya tanggung jawab dan keterlibatan dalam tugas kepemimpinan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/909a8a495001834828241336899/adp.1941025.m3u8)
@@ -407,7 +407,7 @@ Pemerintah terus berupaya menangkal radikalisme di lingkungan kerja ASN. Sebagai
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/1785C49D980D4997963C6B738E05B226.png)
+![](../../Website/assets/images/soal/1785C49D980D4997963C6B738E05B226.png)
 Pilihan terbaik adalah E karena memeriksa kebenaran informasi dan mengajak rekan berdialog menunjukkan sikap kritis serta aktif membangun pemahaman kebangsaan untuk mencegah penyebaran paham radikal sehingga mendapat skor 5. Pilihan A juga baik karena mengikuti kegiatan kebangsaan dan menerapkan toleransi mencerminkan komitmen terhadap nilai persatuan, tetapi belum secara langsung mengajak rekan membangun pemahaman bersama sehingga mendapat skor 4. Pilihan D cukup baik karena mendukung kebijakan instansi dan menjaga hubungan kerja yang inklusif, tetapi belum menunjukkan upaya aktif dalam menangkal penyebaran paham radikal sehingga mendapat skor 3. Pilihan B kurang tepat karena mengawasi pembahasan pandangan yang berbeda tanpa indikasi radikalisme yang jelas dapat membatasi kebebasan berpendapat sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menghindari diskusi isu kebangsaan dapat mengurangi kesempatan untuk meluruskan informasi dan memperkuat pemahaman bersama sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2126085c5001834828260581910/adp.1941025.m3u8)
@@ -433,7 +433,7 @@ Anda adalah desainer grafis di perusahaan media dan periklanan yang ditugaskan m
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/8CDAD998ED804532BCD940FDBCA03B5A.png)
+![](../../Website/assets/images/soal/8CDAD998ED804532BCD940FDBCA03B5A.png)
 Pilihan terbaik adalah A karena menggunakan warna-warna cerah dan kontras dapat menarik perhatian masyarakat secara positif serta menyampaikan pesan melawan radikalisme dengan cara yang optimis dan membangun. Ini mencerminkan nilai Kompeten dan Berorientasi Pelayanan mendapat skor 5. C juga baik karena gambar simbolis dan artistik dapat memberikan pesan yang lebih mendalam dan estetis bisa kurang langsung dalam menyampaikan pesan kepada semua kalangan mendapat skor 4. D cukup baik karena gambar realistis dan faktual bisa memberikan pemahaman yang jelas berisiko kurang menarik perhatian di ruang publik mendapat skor 3. B kurang tepat karena warna gelap dan suram bisa membuat pesan terasa negatif dan menimbulkan kecemasan berlebihan kurang efektif dalam kampanye publik mendapat skor 2. E adalah pilihan paling tidak tepat karena gambar provokatif dan kontroversial dapat menimbulkan perdebatan yang tidak produktif dan memicu reaksi negatif mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cf794755001834828224274022/adp.1941025.m3u8)
@@ -459,7 +459,7 @@ Anda khawatir anak-anak remaja Anda terpapar paham radikal dari media sosial dan
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/6B7459144B14406CAE572894BAB5B7B1.png)
+![](../../Website/assets/images/soal/6B7459144B14406CAE572894BAB5B7B1.png)
 Pilihan terbaik adalah A karena berdiskusi terbuka membantu anak memahami isu radikalisme dengan sudut pandang yang moderat dan berbasis nilai kemanusiaan, mencerminkan nilai Harmonis dan Akuntabel sehingga mendapat skor 5. C juga baik karena memberi teladan adalah cara efektif dalam membentuk karakter tetapi tanpa komunikasi terbuka bisa kurang efektif dalam menangkal paham radikal sehingga mendapat skor 4. E cukup baik karena keterlibatan dalam kegiatan sosial menanamkan empati tetapi tidak secara langsung membekali anak dengan pemahaman tentang radikalisme sehingga mendapat skor 3. D kurang tepat karena dukungan terhadap minat anak penting tetapi tidak berhubungan langsung dengan pencegahan radikalisme sehingga mendapat skor 2. B paling tidak tepat karena pengawasan ketat dan sanksi bisa menimbulkan jarak antara orang tua dan anak sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/84e8a07d5001834828180548412/adp.1941025.m3u8)
@@ -485,7 +485,7 @@ Anda adalah seorang anggota DPR RI dari fraksi yang mendukung pemerintah. Anda d
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/4D2808A081A94F4EB767696156479969.png)
+![](../../Website/assets/images/soal/4D2808A081A94F4EB767696156479969.png)
 Pilihan terbaik adalah C karena mengusulkan penambahan anggaran dengan data dan argumentasi yang kuat menunjukkan sikap proaktif dalam mendukung kebijakan pencegahan radikalisme yang lebih efektif, mencerminkan nilai Akuntabel dan Kompeten mendapat skor 5. E juga baik karena menunda keputusan untuk kajian lebih mendalam menunjukkan kehati-hatian dalam pengambilan kebijakan bisa memperlambat respons terhadap ancaman radikalisme mendapat skor 4. D cukup baik karena efisiensi anggaran penting pengurangan anggaran bisa berdampak pada efektivitas program mendapat skor 3. A kurang tepat karena menyetujui tanpa mengkritisi menunjukkan kurangnya pengawasan terhadap kebijakan publik mendapat skor 2. B paling tidak tepat karena menolak tanpa pertimbangan rasional dapat menghambat upaya pencegahan radikalisme mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9ac73e7b5001834828224195521/adp.1941025.m3u8)
@@ -511,7 +511,7 @@ Anda merancang program pemberdayaan bagi kelompok rentan untuk mencegah penyebar
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/833E99E9F18041CC9F8734E00B4A53AC.png)
+![](../../Website/assets/images/soal/833E99E9F18041CC9F8734E00B4A53AC.png)
 Pilihan terbaik adalah D karena pelatihan keterampilan yang disertai pendampingan dapat meningkatkan kemampuan dan kemandirian kelompok rentan secara berkelanjutan. Langkah ini membantu mengatasi faktor sosial ekonomi yang dapat meningkatkan kerentanan terhadap radikalisme sehingga mendapat skor 5. Pilihan E juga baik karena kemitraan dengan berbagai lembaga dapat membuka peluang pemberdayaan yang lebih luas, tetapi belum memastikan pengembangan kemampuan kelompok sasaran secara langsung sehingga mendapat skor 4. Pilihan C cukup baik karena bantuan pendidikan dan akses pekerjaan dapat memperbaiki kesejahteraan, tetapi belum menekankan pengembangan keterampilan dan kemandirian jangka panjang sehingga mendapat skor 3. Pilihan B kurang tepat karena edukasi meningkatkan kesadaran masyarakat, tetapi belum mengatasi keterbatasan akses pendidikan dan pekerjaan sehingga mendapat skor 2. Pilihan A paling rendah karena penggalangan dana hanya menyediakan sumber daya tanpa memastikan adanya kegiatan pemberdayaan yang berdampak langsung sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9ac7295a5001834828224195034/adp.1941025.m3u8)
@@ -537,7 +537,7 @@ Sebagai Kepala Dinas Pendidikan, Anda ingin menerapkan program untuk mencegah ra
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/AC3E6AD8703B4BB4B7C06AD54A8FFE07.png)
+![](../../Website/assets/images/soal/AC3E6AD8703B4BB4B7C06AD54A8FFE07.png)
 Pilihan terbaik adalah B karena menyelenggarakan pelatihan bagi guru memastikan bahwa pendidikan anti-radikalisme dapat diintegrasikan ke dalam kurikulum secara sistematis dan berkelanjutan, menciptakan pemahaman yang lebih dalam bagi siswa, mencerminkan nilai Kompeten dan Berorientasi Pelayanan mendapat skor 5. A juga baik karena seminar rutin dengan narasumber beragam dapat memperkaya wawasan siswa dan guru kurang memiliki dampak jangka panjang jika tidak diintegrasikan dalam pembelajaran sehari-hari mendapat skor 4. C cukup baik karena mewajibkan siswa membaca buku sejarah dan ideologi negara dapat meningkatkan pemahaman kebangsaan kurang interaktif dan tidak menjamin perubahan sikap mendapat skor 3. D kurang tepat karena memantau media sosial siswa berpotensi menimbulkan pelanggaran privasi dan tidak langsung membangun pemahaman tentang moderasi beragama mendapat skor 2. E paling tidak tepat karena melaporkan siswa tanpa pendekatan edukatif dapat menciptakan ketakutan dan memperburuk kondisi psikologis mereka mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/90ab705b5001834828241344283/adp.1941025.m3u8)
@@ -563,7 +563,7 @@ Anda adalah seorang mahasiswa baru yang sedang beradaptasi di lingkungan kampus.
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/FB09BB79B6074B098A36DE53B78887AC.png)
+![](../../Website/assets/images/soal/FB09BB79B6074B098A36DE53B78887AC.png)
 Pilihan terbaik adalah A karena menolak ajakan dengan sopan menunjukkan sikap tegas dalam menjaga nilai kebangsaan dan tidak terpengaruh propaganda radikal, mencerminkan nilai Akuntabel dan Berorientasi Pelayanan mendapat skor 5. C juga baik karena melaporkan bisa membantu pihak kampus mencegah penyebaran ide radikal perlu memastikan ada bukti yang cukup agar tidak terjadi kesalahpahaman mendapat skor 4. B cukup baik karena mencoba memahami sebelum memutuskan bisa menunjukkan kehati-hatian tetap berisiko terpengaruh mendapat skor 3. D kurang tepat karena mengikuti sementara hanya untuk menghindari konflik bisa membuat terjebak dalam lingkungan yang berbahaya mendapat skor 2. E paling tidak tepat karena menerima ajakan tanpa pertimbangan bisa membuat rentan terhadap pengaruh radikal mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/fde063fc5001834828256350443/adp.1941025.m3u8)
@@ -589,7 +589,7 @@ Anda adalah pegawai kementerian yang ditugaskan membuat iklan televisi untuk men
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E305222A72644948BEAEF95CFDFC156D.png)
+![](../../Website/assets/images/soal/E305222A72644948BEAEF95CFDFC156D.png)
 Pilihan terbaik adalah C karena menggabungkan informasi terverifikasi dengan narasi positif dapat meningkatkan pemahaman masyarakat tentang bahaya radikalisme tanpa menimbulkan ketakutan, sekaligus mendorong sikap toleran sehingga mendapat skor 5. Pilihan A juga baik karena melibatkan tokoh terpercaya dapat meningkatkan penerimaan pesan, tetapi efektivitasnya masih bergantung pada figur yang menyampaikan sehingga mendapat skor 4. Pilihan B cukup baik karena kisah nyata dan visual emosional dapat membangun kepedulian, tetapi berisiko menimbulkan ketakutan dibandingkan pemahaman yang mendalam sehingga mendapat skor 3. Pilihan D kurang tepat karena mengikuti tren digital dapat menarik perhatian generasi muda, tetapi belum menjamin pesan edukasi tersampaikan secara efektif sehingga mendapat skor 2. Pilihan E paling rendah karena hanya menekankan aturan dan sanksi hukum tanpa membangun kesadaran tentang pentingnya toleransi dan pencegahan radikalisme sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/d37166f95001834828235113257/adp.1941025.m3u8)
@@ -615,7 +615,7 @@ Anda adalah teknisi jaringan di kantor. Beberapa karyawan menerima email mencuri
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/F51622B0D0DF49F3AD25AEEFD280A2B2.png)
+![](../../Website/assets/images/soal/F51622B0D0DF49F3AD25AEEFD280A2B2.png)
 Pilihan terbaik adalah B karena memberi peringatan dan panduan kepada karyawan membantu mencegah serangan lebih lanjut serta meningkatkan kesadaran keamanan siber, mencerminkan nilai Adaptif dan Akuntabel sehingga mendapat skor 5. D juga baik karena melakukan investigasi lebih lanjut penting tetapi jika dilakukan tanpa peringatan awal dapat memperlama respons terhadap ancaman sehingga mendapat skor 4. C cukup baik karena meminta bantuan profesional bisa membantu tetapi tidak langsung menangani masalah secara internal sehingga mendapat skor 3. A kurang tepat karena hanya memblokir pengirim tanpa edukasi tidak mencegah serangan serupa di masa depan sehingga mendapat skor 2. E paling tidak tepat karena membiarkan karyawan menghadapi phishing tanpa panduan meningkatkan risiko kebocoran data sehingga mendapat skor 1
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cd49e405001834828224256825/adp.1941025.m3u8)
@@ -641,7 +641,7 @@ Di era digital, banyak masyarakat menjadi korban penipuan jual beli di media sos
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/243C203935BE46848A6B22DCA149EFFA.png)
+![](../../Website/assets/images/soal/243C203935BE46848A6B22DCA149EFFA.png)
 Pilihan terbaik adalah A karena memastikan identitas penjual yang jelas dan dapat diverifikasi merupakan langkah konkret dalam menghindari penipuan, misalnya dengan mengecek nomor telepon, alamat, atau akun media sosial mereka. Ini mencerminkan sikap Waspada dan Teliti mendapat skor 5. B juga baik karena memilih metode pembayaran yang lebih aman seperti rekening bersama atau COD mengurangi risiko kehilangan uang tidak selalu bisa digunakan untuk semua transaksi mendapat skor 4. C cukup baik karena meminta pendapat orang lain bisa membantu menghindari penipuan tetap perlu dicek secara mandiri mendapat skor 3. D kurang tepat karena mengandalkan insting saja tidak cukup tanpa verifikasi yang jelas mendapat skor 2. E adalah pilihan paling tidak tepat karena ulasan positif di media sosial bisa dimanipulasi oleh pelaku penipuan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/fde295235001834828256354419/adp.1941025.m3u8)
@@ -667,7 +667,7 @@ Di era digital, berita hoaks mudah menyebar di media sosial. Apa langkah pertama
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/03ED10423BE04201A90312445582DFED.png)
+![](../../Website/assets/images/soal/03ED10423BE04201A90312445582DFED.png)
 Pilihan terbaik adalah B karena memeriksa sumber berita dan mencari informasi dari situs terpercaya adalah langkah kritis untuk memastikan kebenaran sebelum menyebarkan atau bereaksi, mencerminkan nilai Akuntabel dan Kompeten sehingga mendapat skor 5. D juga baik karena melaporkan berita hoaks bisa membantu mengurangi penyebarannya tetapi tanpa verifikasi lebih lanjut bisa berisiko salah laporan sehingga mendapat skor 4. C cukup baik karena mengomentari bisa memberikan perspektif tetapi tanpa fakta yang jelas dapat memperburuk misinformasi sehingga mendapat skor 3. A kurang tepat karena membagikan berita sebelum verifikasi justru bisa ikut menyebarkan hoaks sehingga mendapat skor 2. E paling tidak tepat karena mengabaikan berita mencurigakan tanpa tindakan berarti membiarkan hoaks terus menyebar sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/fde0e7dc5001834828256351244/adp.1941025.m3u8)
@@ -693,7 +693,7 @@ Anda adalah seorang pekerja remote yang harus berkoordinasi dengan tim yang ters
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/09D970902E944E75BD1DF5620E21E431.png)
+![](../../Website/assets/images/soal/09D970902E944E75BD1DF5620E21E431.png)
 Pilihan terbaik adalah A karena menentukan waktu komunikasi yang disepakati bersama memastikan koordinasi tetap berjalan lancar, menghindari miskomunikasi, dan meningkatkan efisiensi kerja tim, mencerminkan nilai Kolaboratif dan Adaptif mendapat skor 5. B juga baik karena menggunakan aplikasi untuk memantau tugas dan revisi membantu efisiensi tetap membutuhkan komunikasi langsung untuk kejelasan lebih lanjut mendapat skor 4. C cukup baik karena email bisa menjadi dokumentasi resmi kurang efektif untuk komunikasi cepat mendapat skor 3. D kurang tepat karena bekerja hanya mengikuti zona waktu sendiri tanpa mempertimbangkan tim bisa menyulitkan koordinasi mendapat skor 2. E paling tidak tepat karena pasif menunggu komunikasi dari klien atau tim dapat menyebabkan keterlambatan dan kurangnya inisiatif mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/43004d3c5001834828209171066/adp.1941025.m3u8)
@@ -719,7 +719,7 @@ Anda adalah seorang mahasiswa yang akan menyampaikan presentasi tentang dampak p
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A1810C1D4E1F4D1AB50638C4E863269B.png)
+![](../../Website/assets/images/soal/A1810C1D4E1F4D1AB50638C4E863269B.png)
 Pilihan terbaik adalah A karena menggunakan grafik dan infografis membantu menyajikan data secara jelas, mendukung pemahaman audiens, dan membuat presentasi lebih kredibel serta menarik, mencerminkan nilai Kompeten dan Adaptif mendapat skor 5. C juga baik karena animasi membuat konsep perubahan iklim lebih mudah dipahami tidak selalu efektif jika terlalu kompleks mendapat skor 4. E cukup baik karena kuis interaktif dapat meningkatkan keterlibatan audiens kurang memberikan visualisasi yang mendukung pemahaman data mendapat skor 3. D kurang tepat karena kutipan inspiratif bisa memberikan motivasi tidak cukup untuk menjelaskan dampak perubahan iklim secara ilmiah mendapat skor 2. B paling tidak tepat karena musik latar tidak memberikan kontribusi langsung terhadap pemahaman materi mendapat skor 1. Jawaban: A.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cc0d8a05001834828224243667/adp.1941025.m3u8)
@@ -745,7 +745,7 @@ Anda adalah seorang guru yang ingin memperkaya pembelajaran dengan multimedia. B
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/959B629B15934CEC81700ECF34BF4020.png)
+![](../../Website/assets/images/soal/959B629B15934CEC81700ECF34BF4020.png)
 Pilihan terbaik adalah E karena menggunakan platform e-learning dengan video tutorial memungkinkan pembelajaran lebih fleksibel, interaktif, dan mudah diakses kapan saja, mencerminkan nilai Kompeten dan Adaptif mendapat skor 5. A juga baik karena video pembelajaran yang menggabungkan animasi dan narasi dapat membuat materi lebih menarik dan mudah dipahami cakupannya masih terbatas dibanding platform e-learning mendapat skor 4. B cukup baik karena gambar dan grafik membantu memvisualisasikan konsep abstrak tidak cukup interaktif dibanding multimedia lain mendapat skor 3. C kurang tepat karena diskusi kelompok dengan slide presentasi lebih bersifat konvensional dan kurang memanfaatkan fitur multimedia secara maksimal mendapat skor 2. D paling tidak tepat karena podcast kurang efektif untuk semua jenis pembelajaran, terutama jika membutuhkan elemen visual mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/1f0712f05001834828199254787/adp.1941025.m3u8)
@@ -771,7 +771,7 @@ Anda adalah seorang analis sistem yang bertanggung jawab untuk mengembangkan sis
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/470B3D36966B4A2591BE89F28A8D6332.png)
+![](../../Website/assets/images/soal/470B3D36966B4A2591BE89F28A8D6332.png)
 Pilihan terbaik adalah A karena mengadakan pertemuan dengan pengguna memastikan bahwa sistem informasi yang dikembangkan benar-benar sesuai dengan kebutuhan mereka, meningkatkan efektivitas dan efisiensi dalam penggunaannya, mencerminkan nilai Kolaboratif dan Kompeten mendapat skor 5. B juga baik karena membuat prototipe dan menguji fungsionalitasnya membantu mengidentifikasi dan memperbaiki potensi masalah sebelum implementasi penuh tidak secara langsung memastikan kebutuhan pengguna terpenuhi mendapat skor 4. C cukup baik karena melibatkan tim lintas departemen dapat memperkaya perspektif dalam pengembangan sistem masih memerlukan validasi langsung dari pengguna utama mendapat skor 3. D kurang tepat karena pelatihan bagi pengguna penting setelah sistem selesai tidak cukup untuk memastikan efektivitas sistem sejak awal mendapat skor 2. E paling tidak tepat karena pemeliharaan dan pembaruan hanya relevan setelah sistem berjalan, bukan dalam tahap awal pengembangannya mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/d36220fd5001834828235108707/adp.1941025.m3u8)
@@ -797,7 +797,7 @@ Anda adalah seorang analis data di sebuah perusahaan teknologi. Tim Anda bertang
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/65687E0C185F4A66823B5316AA19709A.png)
+![](../../Website/assets/images/soal/65687E0C185F4A66823B5316AA19709A.png)
 Pilihan terbaik adalah B karena menetapkan aturan standar untuk penginputan data memastikan konsistensi dan akurasi sejak awal, mencegah kesalahan dalam pengelolaan data. Ini mencerminkan nilai Kompeten dan Akuntabel mendapat skor 5. A juga baik karena pelatihan rutin meningkatkan keterampilan tim dalam mengelola data tanpa aturan standar, kesalahan masih bisa terjadi mendapat skor 4. C cukup baik karena alat otomatis membantu validasi tetap memerlukan standar input agar efektif mendapat skor 3. D kurang tepat karena backup data hanya berfungsi sebagai cadangan, bukan untuk menjaga keakuratan atau keteraturan data mendapat skor 2. E adalah pilihan paling tidak tepat karena mengabaikan masalah data bisa menyebabkan kesalahan besar dalam pengambilan keputusan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/2355d4c85001834828199402856/adp.1941025.m3u8)
@@ -823,7 +823,7 @@ Anda adalah seorang seniman yang ingin memperkenalkan seni lokal ke masyarakat. 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3B4FECE9FE934E869E0319BCBFF9AC36.png)
+![](../../Website/assets/images/soal/3B4FECE9FE934E869E0319BCBFF9AC36.png)
 Pilihan terbaik adalah E karena berkolaborasi dengan komunitas seni untuk mengadakan festival seni tradisional memungkinkan keterlibatan lebih luas, menarik perhatian berbagai lapisan masyarakat, dan menciptakan dampak jangka panjang, mencerminkan nilai Kolaboratif dan Adaptif sehingga mendapat skor 5. B juga baik karena mengajak anak-anak sekolah berpartisipasi dalam lokakarya seni tradisional membantu menanamkan apresiasi sejak dini tetapi cakupannya lebih terbatas dibanding festival sehingga mendapat skor 4. D cukup baik karena mengadakan pertunjukan di tempat umum dapat menarik perhatian masyarakat tetapi kurang memiliki aspek edukatif dan berkelanjutan sehingga mendapat skor 3. A kurang tepat karena mengadakan pameran di galeri terkenal hanya menjangkau kalangan tertentu dan tidak memastikan partisipasi aktif masyarakat sehingga mendapat skor 2. C paling tidak tepat karena membuat video dokumenter meskipun bisa menjadi media edukasi dampaknya lebih pasif dibandingkan kegiatan langsung sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/20ba815d5001834828260523618/adp.1941025.m3u8)
@@ -849,7 +849,7 @@ Anda adalah seorang pemimpin komunitas di lingkungan yang multikultural. Sebuah 
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/BFFF869C66D8432EB2726832A7E5642B.png)
+![](../../Website/assets/images/soal/BFFF869C66D8432EB2726832A7E5642B.png)
 Pilihan terbaik adalah A karena mengadakan dialog antar pemuka agama mendorong pemahaman bersama, meredakan ketegangan, dan membangun kepercayaan, mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. C juga baik karena program pendidikan tentang toleransi bisa memberikan pemahaman jangka panjang kurang bersifat langsung dalam menyelesaikan konflik yang sedang terjadi mendapat skor 4. B cukup baik karena acara budaya bersama dapat mempererat hubungan tidak secara langsung menangani akar masalah ketegangan mendapat skor 3. D kurang tepat karena menyediakan ruang diskusi bisa membantu tanpa fasilitasi yang baik bisa berisiko memperuncing perbedaan mendapat skor 2. E paling tidak tepat karena koordinasi dengan pihak berwenang lebih bersifat pengawasan daripada penyelesaian konflik secara konstruktif mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3cca15535001834828162110183/adp.1941025.m3u8)
@@ -875,7 +875,7 @@ Anda adalah kepala departemen di kementerian yang menerima banyak pegawai baru d
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/712482459CCA4D489575F4E2480D47F9.png)
+![](../../Website/assets/images/soal/712482459CCA4D489575F4E2480D47F9.png)
 Pilihan terbaik adalah D karena pelatihan keberagaman dapat meningkatkan pemahaman, toleransi, dan sikap saling menghargai antarpegawai dari berbagai latar belakang sehingga tercipta lingkungan kerja yang harmonis dan mendapat skor 5. Pilihan C juga baik karena penggunaan satu bahasa formal dapat memperlancar komunikasi dan mengurangi kesalahpahaman, tetapi belum secara langsung membangun pemahaman terhadap perbedaan budaya sehingga mendapat skor 4. Pilihan A cukup baik karena penyesuaian terhadap budaya kerja membantu pegawai baru beradaptasi, tetapi lebih menekankan penyesuaian individu daripada penerimaan keberagaman sehingga mendapat skor 3. Pilihan B kurang tepat karena pengelompokan berdasarkan daerah asal dapat memberikan kenyamanan awal, tetapi berpotensi membatasi interaksi lintas budaya sehingga mendapat skor 2. Pilihan E paling tidak tepat karena membiarkan pegawai beradaptasi sendiri tanpa pendampingan dapat memperlambat proses penyesuaian dan menghambat terciptanya keharmonisan kerja sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cc15bd75001834828224244414/adp.1941025.m3u8)
@@ -901,7 +901,7 @@ Anda adalah seorang guru di sekolah yang memiliki siswa dari berbagai latar bela
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/2174B22FFA1949B8987C3979B0F95EC9.png)
+![](../../Website/assets/images/soal/2174B22FFA1949B8987C3979B0F95EC9.png)
 Pilihan terbaik adalah B karena mengajarkan nilai-nilai toleransi dan menghargai perbedaan membangun pemahaman yang kuat di antara siswa, menciptakan budaya sekolah yang harmonis dan inklusif, mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. A juga baik karena kegiatan yang memperkuat persatuan bisa meningkatkan interaksi positif tanpa edukasi nilai toleransi, dampaknya bisa kurang berkelanjutan mendapat skor 4. C cukup baik karena membentuk kelompok kerja lintas etnis mendorong interaksi langsung tidak cukup efektif jika tidak didukung dengan pemahaman yang lebih mendalam mendapat skor 3. D kurang tepat karena pertemuan orang tua penting solusi utama tetap harus diterapkan langsung di lingkungan sekolah mendapat skor 2. E paling tidak tepat karena mengabaikan perbedaan bisa menyebabkan ketidakpahaman dan memperbesar potensi konflik mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/d3622a845001834828235108984/adp.1941025.m3u8)
@@ -927,7 +927,7 @@ Anda menjadi mentor bagi seorang mahasiswa asing yang baru bergabung dalam progr
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/5977F7AE77C344189F1A5AB42CB24A76.png)
+![](../../Website/assets/images/soal/5977F7AE77C344189F1A5AB42CB24A76.png)
 Pilihan terbaik adalah E karena mengajak mahasiswa asing berkeliling sambil mengenalkan etika dan kebiasaan sehari-hari membantunya memahami budaya lokal secara langsung dengan cara yang menyenangkan dan interaktif, mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. C juga baik karena mengenalkannya kepada teman-teman bisa membuatnya merasa lebih diterima dan memiliki komunitas tidak selalu menjamin pemahaman yang lebih dalam tentang budaya mendapat skor 4. B cukup baik karena buku panduan bisa memberikan informasi dasar kurang efektif tanpa interaksi langsung dan pengalaman nyata mendapat skor 3. D kurang tepat karena hanya menjawab pertanyaan tanpa proaktif membantu bisa membuatnya merasa kesulitan dalam memahami budaya mendapat skor 2. A paling tidak tepat karena membiarkannya beradaptasi sendiri tanpa bimbingan bisa membuatnya kesulitan dan merasa terasing mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/3cbc67565001834828162108305/adp.1941025.m3u8)
@@ -953,7 +953,7 @@ Anda bekerja di sebuah lembaga amal yang berfokus pada pendidikan anak-anak dari
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3C50019F78E644468604CFE0F602DC80.png)
+![](../../Website/assets/images/soal/3C50019F78E644468604CFE0F602DC80.png)
 Pilihan terbaik adalah B karena menggunakan buku cerita yang menggambarkan keberagaman budaya dapat membantu anak-anak memahami nilai toleransi dengan cara yang menarik, imajinatif, dan mudah dipahami. Cara ini mencerminkan nilai Harmonis dan Kolaboratif mendapat skor 5. C juga baik karena bermain permainan tradisional dari berbagai daerah mendorong interaksi positif dan pemahaman tentang keberagaman pendekatannya lebih bersifat pengalaman daripada edukatif mendalam mendapat skor 4. D cukup baik karena pertunjukan seni bisa memperlihatkan keberagaman dalam bentuk ekspresi budaya tidak selalu menjamin pemahaman yang mendalam mendapat skor 3. E kurang tepat karena mengajarkan lagu-lagu daerah dan bahasa asing memang mendukung apresiasi budaya kurang langsung dalam mengajarkan nilai menghargai keberagaman mendapat skor 2. A adalah pilihan paling tidak tepat karena ceramah cenderung kurang menarik bagi anak-anak dan kurang efektif dibandingkan metode interaktif mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/84f772d85001834828180552502/adp.1941025.m3u8)
@@ -979,7 +979,7 @@ Anda adalah seorang kepala dinas kesehatan di sebuah kota. Dalam menghadapi pand
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/377F4C8CBECA484AB718D6B742786540.png)
+![](../../Website/assets/images/soal/377F4C8CBECA484AB718D6B742786540.png)
 Pilihan terbaik adalah A karena mengadakan pertemuan rutin dengan para kepala rumah sakit dan puskesmas memastikan koordinasi efektif, pertukaran informasi yang cepat, dan sinergi dalam menangani pandemi, mencerminkan nilai Kolaboratif dan Akuntabel sehingga mendapat skor 5. B juga baik karena membentuk tim lintas sektor memperkuat koordinasi tenaga kesehatan secara langsung tetapi efektivitasnya bergantung pada komunikasi antara institusi sehingga mendapat skor 4. C cukup baik karena pelatihan bersama meningkatkan kapasitas tenaga kesehatan tetapi tidak secara langsung memperkuat kerja sama antar lembaga sehingga mendapat skor 3. D kurang tepat karena kampanye sosial penting untuk meningkatkan kesadaran masyarakat tetapi tidak berfokus pada koordinasi antarlembaga kesehatan sehingga mendapat skor 2. E paling tidak tepat karena forum daring lebih berorientasi pada partisipasi masyarakat daripada kerja sama antar lembaga kesehatan sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/c0f5b4e95001834828214960896/adp.1941025.m3u8)
@@ -1005,7 +1005,7 @@ Sebagai seorang pegawai di kantor pelayanan publik, Anda sering menghadapi banya
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/AE80E8EDFFD44321BD8BE58996EBD835.png)
+![](../../Website/assets/images/soal/AE80E8EDFFD44321BD8BE58996EBD835.png)
 Pilihan terbaik adalah A karena membuat daftar prioritas tugas harian dan menyelesaikan yang paling penting terlebih dahulu mencerminkan sikap Profesional dan Efektif dalam mengelola waktu, memastikan pelayanan tetap optimal dan efisien mendapat skor 5. E juga baik karena menghindari gangguan membantu menjaga fokus dan produktivitas tanpa perencanaan prioritas, efisiensi kerja bisa kurang maksimal mendapat skor 4. C cukup baik karena kolaborasi dapat meningkatkan efektivitas tidak selalu menjadi solusi utama dalam mengelola waktu secara individu mendapat skor 3. B kurang tepat karena hanya mengandalkan pengingat waktu tanpa perencanaan yang jelas bisa membuat pengelolaan tugas kurang terstruktur mendapat skor 2. D adalah pilihan paling tidak tepat karena menolak tugas tanpa mempertimbangkan fleksibilitas dalam pelayanan dapat menghambat kerja tim dan menurunkan kualitas layanan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9ce7b6e45001834828224268295/adp.1941025.m3u8)
@@ -1031,7 +1031,7 @@ Anda bertugas menerima pengaduan masyarakat di kantor pelayanan publik, suatu ke
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/A83E527FE8B046268648CF771E4F3D95.png)
+![](../../Website/assets/images/soal/A83E527FE8B046268648CF771E4F3D95.png)
 Pilihan terbaik adalah C karena mencatat laporan dan mengirimkannya ke unit pengawasan internal adalah tindakan profesional sesuai prosedur, memastikan laporan ditindaklanjuti tanpa bias, mencerminkan nilai Akuntabel dan Berorientasi Pelayanan mendapat skor 5. A juga baik karena meminta bukti bisa memperjelas laporan bisa membuat warga merasa terbebani atau enggan melapor mendapat skor 4. D cukup baik karena publikasi media bisa mendorong transparansi bisa menimbulkan spekulasi sebelum ada verifikasi resmi mendapat skor 3. E kurang tepat karena memberikan imbalan agar warga diam adalah bentuk ketidaktanggungjawaban yang dapat memperburuk masalah mendapat skor 2. B paling tidak tepat karena mengabaikan laporan berarti menghindari tanggung jawab sebagai pegawai pelayanan publik mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/fde0f03c5001834828256351433/adp.1941025.m3u8)
@@ -1057,7 +1057,7 @@ Anda bekerja di sebuah restoran cepat saji dibagian kasir dan pemesanan. Seorang
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/EA4E85AD8B8A4252AA7CD59FB97ED021.png)
+![](../../Website/assets/images/soal/EA4E85AD8B8A4252AA7CD59FB97ED021.png)
 Pilihan terbaik adalah B karena menyampaikan menu pilihan dengan singkat dan jelas membantu pelanggan memesan lebih cepat tanpa merasa terganggu, mencerminkan nilai Berorientasi Pelayanan dan Efektif mendapat skor 5. C juga baik karena menawarkan rekomendasi makanan populer bisa mempercepat keputusan pelanggan masih memerlukan pertimbangan lebih dari mereka mendapat skor 4. A cukup baik karena menyapa dengan ramah menunjukkan sikap profesional tidak langsung membantu pelanggan yang sedang terburu-buru mendapat skor 3. E kurang tepat karena memberikan informasi promo bisa memperlambat proses pemesanan mendapat skor 2. D paling tidak tepat karena mengajukan pertanyaan pribadi tidak relevan dengan kebutuhan pelanggan yang ingin cepat mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/21a5b6585001834828199396788/adp.1941025.m3u8)
@@ -1083,7 +1083,7 @@ Anda bertugas di puskesmas, suatu hari seorang ibu hamil mengeluhkan kesulitan p
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/E0204065928640E1BD179F14878FCB51.png)
+![](../../Website/assets/images/soal/E0204065928640E1BD179F14878FCB51.png)
 Pilihan terbaik adalah D karena menyediakan jadwal khusus bagi ibu hamil memastikan mereka mendapatkan pelayanan lebih cepat tanpa harus menghadapi antrean panjang, meningkatkan kenyamanan dan aksesibilitas layanan, mencerminkan nilai Berorientasi Pelayanan dan Adaptif mendapat skor 5. C juga baik karena program layanan kesehatan keliling dapat membantu ibu hamil di wilayah terpencil butuh perencanaan dan sumber daya yang lebih besar mendapat skor 4. B cukup baik karena datang lebih awal bisa menjadi solusi sederhana tidak mengatasi permasalahan antrean panjang secara sistematis mendapat skor 3. A kurang tepat karena mengarahkan ibu hamil ke fasilitas lain bisa menyulitkan mereka, terutama jika akses transportasi menjadi kendala utama mendapat skor 2. E paling tidak tepat karena memprioritaskan ibu hamil tanpa mempertimbangkan sistem antrean bisa menimbulkan ketidakadilan bagi pasien lain mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9ac633255001834828224193875/adp.1941025.m3u8)
@@ -1109,7 +1109,7 @@ Sebagai Kepala Perpustakaan Daerah, Anda ingin meningkatkan pelayanan bagi pengu
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/3E6224668F7A4E9A917695BA23A5736A.png)
+![](../../Website/assets/images/soal/3E6224668F7A4E9A917695BA23A5736A.png)
 Pilihan terbaik adalah C karena menyediakan buku braille dan layanan penerjemah bahasa isyarat memastikan akses langsung bagi pengunjung tunarungu dan tunanetra untuk mendapatkan informasi di perpustakaan, mencerminkan nilai Berorientasi Pelayanan dan Adaptif mendapat skor 5. B juga baik karena melatih staf dalam melayani pengunjung disabilitas meningkatkan kualitas layanan secara keseluruhan masih perlu sarana pendukung lain mendapat skor 4. A cukup baik karena rak yang mudah dijangkau dapat membantu tidak secara langsung menjawab kebutuhan tunarungu dan tunanetra mendapat skor 3. D kurang tepat karena papan petunjuk besar bisa bermanfaat tidak cukup untuk memberikan akses informasi kepada mereka yang memiliki keterbatasan penglihatan atau pendengaran mendapat skor 2. E paling tidak tepat karena mengarahkan mereka ke perpustakaan lain bukanlah solusi inklusif dan menunjukkan kurangnya upaya dalam meningkatkan layanan di tempat sendiri mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/f8bf041a5001834828215037570/adp.1941025.m3u8)
@@ -1135,7 +1135,7 @@ Sebagai pemilik bisnis, Anda ingin menggunakan teknologi untuk meningkatkan kete
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/34442C9B3605481F9DF9E351A747A81E.png)
+![](../../Website/assets/images/soal/34442C9B3605481F9DF9E351A747A81E.png)
 Pilihan terbaik adalah D karena mengimplementasikan sistem CRM memungkinkan pengelolaan interaksi pelanggan secara lebih efektif dan personal, meningkatkan keterlibatan serta kepuasan pelanggan secara berkelanjutan, mencerminkan nilai Berorientasi Pelayanan dan Adaptif, sehingga mendapat skor 5. B juga baik karena analitik data membantu memahami preferensi pelanggan dan menyesuaikan layanan dengan lebih tepat, tetapi masih memerlukan tindakan lanjutan untuk meningkatkan keterlibatan langsung, sehingga mendapat skor 4. A cukup baik karena chatbot dapat menjawab pertanyaan pelanggan secara real-time, tetapi kurang mendalam dalam membangun hubungan jangka panjang, sehingga mendapat skor 3. E kurang tepat karena aplikasi seluler dapat meningkatkan interaksi, tetapi belum tentu efektif jika tidak didukung strategi komunikasi yang baik, sehingga mendapat skor 2. C adalah pilihan paling tidak tepat karena acara virtual hanya bersifat sesaat dan tidak secara langsung meningkatkan keterlibatan pelanggan dalam jangka panjang, sehingga mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/9cd40a465001834828224255697/adp.1941025.m3u8)
@@ -1161,7 +1161,7 @@ Anda bekerja di pusat layanan kesehatan pemerintah. Seorang pasien mengeluhkan p
 
 **Pembahasan:**
 **SKOR JAWABAN:**
-![](https://soal121.tryoutsiswa.com/Images/SoalFile/86160B7F4C57415798A2F77D2ADA025C.png)
+![](../../Website/assets/images/soal/86160B7F4C57415798A2F77D2ADA025C.png)
 Pilihan terbaik adalah B karena menjelaskan prosedur dengan rinci berdasarkan aturan resmi memastikan pasien mendapatkan informasi yang jelas, akurat, dan tidak membingungkan. Ini mencerminkan nilai Berorientasi Pelayanan dan Akuntabel pelayanan menjadi lebih profesional dan transparan mendapat skor 5. D juga baik karena melaporkan ketidaksesuaian informasi dapat membantu memperbaiki sistem pelayanan tidak langsung menyelesaikan masalah pasien saat itu mendapat skor 4. A cukup baik karena konsistensi petugas bisa mengurangi kebingungan bukan solusi utama jika informasi yang diberikan tetap kurang jelas mendapat skor 3. C kurang tepat karena hanya mengarahkan pasien membaca brosur tanpa memberikan penjelasan langsung bisa membuat pasien tetap bingung mendapat skor 2. E adalah pilihan paling tidak tepat karena meminta pasien mencari informasi ke pihak lain menunjukkan kurangnya tanggung jawab dalam memberikan pelayanan mendapat skor 1.
 
 **Video Pembahasan:** [Tonton Video](https://video-cdn.privatalfaiz.id/517e94afvodtranssgp1434269558/f8bf04415001834828215037586/adp.1941025.m3u8)

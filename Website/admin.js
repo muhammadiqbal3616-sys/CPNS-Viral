@@ -17,6 +17,80 @@ const DEFAULT_SQUAD_MEMBERS = [
   { username: 'fudhol', displayName: 'Fudhol', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
 ];
 
+const DEFAULT_PASSWORD = 'lulus';
+
+// Helper ambil kata sandi akun
+function getUserPassword(username) {
+  try {
+    const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+    if (creds && creds[username.toLowerCase()]) {
+      return creds[username.toLowerCase()];
+    }
+  } catch (e) {}
+  return DEFAULT_PASSWORD;
+}
+
+// Helper simpan kata sandi akun
+function setUserPassword(username, newPassword) {
+  try {
+    let creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+    creds[username.toLowerCase()] = newPassword;
+    localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+    return true;
+  } catch (e) {
+    console.error('Save password to localStorage failed:', e);
+    return false;
+  }
+}
+
+// 1.1 Database Grup Belajar (Study Groups - Opsional)
+const DEFAULT_STUDY_GROUPS = [
+  {
+    id: 'group_viral_cpns',
+    name: 'VIRAL CPNS SQUAD',
+    code: 'SQUAD-2027',
+    ownerUsername: 'iqbal',
+    ownerName: 'Iqbal',
+    description: 'Kelompok belajar intensif pejuang NIP 2027 (Tryout & Drill Soal Mandiri)',
+    memberCount: 10,
+    status: 'Aktif',
+    createdAt: '2026-11-01'
+  }
+];
+
+function getAllStudyGroups() {
+  let list = [...DEFAULT_STUDY_GROUPS];
+  try {
+    const custom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
+    if (Array.isArray(custom)) {
+      custom.forEach(g => {
+        if (!list.some(item => item.id === g.id || item.code === g.code)) {
+          list.push(g);
+        }
+      });
+    }
+    const store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
+    if (Array.isArray(store)) {
+      store.forEach(g => {
+        if (!list.some(item => item.id === g.id || item.code === g.code)) {
+          list.push({
+            id: g.id,
+            name: g.name,
+            code: g.code,
+            ownerUsername: g.owner_username || g.ownerUsername,
+            ownerName: g.owner_name || g.ownerName || g.owner_username,
+            description: g.description,
+            memberCount: g.member_count || g.memberCount || 1,
+            status: g.status || 'Aktif',
+            createdAt: g.created_at || g.createdAt || 'Baru'
+          });
+        }
+      });
+    }
+  } catch (e) {}
+  return list;
+}
+
 // State Global Admin
 let currentAdminUser = null;
 let currentQuestionPage = 1;
@@ -82,6 +156,10 @@ function switchAdminTab(tabKey) {
     document.getElementById('tabBtnUsers').classList.add('active');
     document.getElementById('paneUsers').classList.add('active');
     renderUsersTable();
+  } else if (tabKey === 'groups') {
+    document.getElementById('tabBtnGroups').classList.add('active');
+    document.getElementById('paneGroups').classList.add('active');
+    renderGroupsTable();
   } else if (tabKey === 'questions') {
     document.getElementById('tabBtnQuestions').classList.add('active');
     document.getElementById('paneQuestions').classList.add('active');
@@ -160,6 +238,10 @@ function renderUsersTable() {
     const correct = pData ? (pData.totalCorrect || 0) : 0;
     const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
 
+    const groupName = pData?.studyGroup || pData?.study_group || mem.studyGroup || (mem.username === 'fudhol' || DEFAULT_SQUAD_MEMBERS.some(d => d.username === mem.username) ? 'VIRAL CPNS SQUAD' : null);
+    const userPwd = getUserPassword(mem.username);
+    const isCustomPwd = (userPwd !== 'lulus');
+
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>
@@ -176,6 +258,17 @@ function renderUsersTable() {
       <td><code>${mem.username}</code></td>
       <td>${mem.role || 'Kandidat NIP'}</td>
       <td>
+        ${groupName ? `
+          <span class="badge-group" title="Grup Belajar: ${groupName}">
+            <i class="fa-solid fa-people-group"></i> ${groupName}
+          </span>
+        ` : `
+          <span class="badge-group-none" title="Belum memilih grup belajar (opsional)">
+            <i class="fa-solid fa-minus"></i> Belum Ada
+          </span>
+        `}
+      </td>
+      <td>
         <strong>Lv. ${level}</strong>
         <div style="font-size: 0.72rem; color: #64748B;">${exp} EXP</div>
       </td>
@@ -186,13 +279,28 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        <span class="badge-status badge-squad-default"><i class="fa-solid fa-users"></i> Default Squad</span>
+        <span class="badge-status ${isCustom ? 'badge-squad-custom' : 'badge-squad-default'}">
+          <i class="fa-solid ${isCustom ? 'fa-user-tag' : 'fa-users'}"></i> ${isCustom ? 'Akun Kustom' : 'Default Squad'}
+        </span>
+        <div style="margin-top: 0.25rem;">
+          <span style="font-size: 0.7rem; color: ${isCustomPwd ? '#4F46E5' : '#64748B'}; font-weight: 600;">
+            <i class="fa-solid ${isCustomPwd ? 'fa-key' : 'fa-lock'}"></i> ${isCustomPwd ? 'Sandi Kustom' : 'Sandi Bawaan'}
+          </span>
+        </div>
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
-          <button type="button" class="btn-action-sm btn-sm-reset" onclick="resetSingleUserStats('${mem.username}', '${mem.displayName}')" title="Reset data akun ini ke 0">
-            <i class="fa-solid fa-rotate-left"></i> Reset ke 0
+          <button type="button" class="btn-action-sm btn-sm-pwd" onclick="openAdminPasswordModal('${mem.username}', '${mem.displayName}')" title="Ubah kata sandi akun ${mem.displayName}">
+            <i class="fa-solid fa-key"></i> Sandi
           </button>
+          <button type="button" class="btn-action-sm btn-sm-reset" onclick="resetSingleUserStats('${mem.username}', '${mem.displayName}')" title="Reset data akun ini ke 0">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+          ${isCustom ? `
+            <button type="button" class="btn-action-sm btn-sm-delete" onclick="deleteCustomUser('${mem.username}', '${mem.displayName}')" title="Hapus akun kustom ini">
+              <i class="fa-solid fa-trash-can"></i> Hapus
+            </button>
+          ` : ''}
         </div>
       </td>
     `;
@@ -201,7 +309,11 @@ function renderUsersTable() {
 }
 
 async function resetSingleUserStats(username, displayName) {
-  if (!confirm(`Reset semua data statistik akun "${displayName}" (@${username}) menjadi 0? (Level 1, 0 EXP, 0 Soal, 0 Streak)?`)) {
+  if (username === 'admin') {
+    alert('Akun Administrator adalah pengelola sistem dan tidak dapat direset dengan tombol ini.');
+    return;
+  }
+  if (!confirm(`Reset semua data statistik akun "${displayName}" (@${username}) menjadi 0? (Level 1, 0 EXP, 0 Soal, 0 Streak, dan riwayat Tryout dibersihkan)?`)) {
     return;
   }
 
@@ -210,15 +322,30 @@ async function resetSingleUserStats(username, displayName) {
   const ta3Key = `cpns_ta_record_180_${username}`;
   const ta5Key = `cpns_ta_record_300_${username}`;
   const ta10Key = `cpns_ta_record_600_${username}`;
+  const tryoutHistKey = `cpns_tryout_history_${username}`;
+  const tryoutRecKey = `cpns_tryout_records_${username}`;
+  const simStateKey = `cpns_simulasi_state_${username}`;
+  const simAnsKey = `cpns_simulasi_answers_${username}`;
 
   localStorage.removeItem(survKey);
   localStorage.removeItem(ta3Key);
   localStorage.removeItem(ta5Key);
   localStorage.removeItem(ta10Key);
+  localStorage.removeItem(tryoutHistKey);
+  localStorage.removeItem(tryoutRecKey);
+  localStorage.removeItem(simStateKey);
+  localStorage.removeItem(simAnsKey);
+
+  let existingProfile = {};
+  try {
+    existingProfile = JSON.parse(localStorage.getItem(profileKey) || '{}');
+  } catch (e) {}
 
   const cleanProfile = {
     username: username,
     displayName: displayName,
+    role: existingProfile.role || 'Member Squad',
+    studyGroup: existingProfile.studyGroup || null,
     level: 1,
     currentExp: 0,
     nextLevelExp: 150,
@@ -226,6 +353,7 @@ async function resetSingleUserStats(username, displayName) {
     survivalBestStreak: 0,
     totalQuestionsSolved: 0,
     totalCorrect: 0,
+    password: existingProfile.password || 'lulus',
     lastActiveDate: new Date().toISOString().split('T')[0]
   };
 
@@ -240,32 +368,50 @@ async function resetSingleUserStats(username, displayName) {
     }
   }
 
-  alert(`Statistik akun "${displayName}" berhasil di-reset menjadi 0 semula.`);
+  if (typeof deleteAllTryoutsForUserFromSupabase === 'function') {
+    try {
+      await deleteAllTryoutsForUserFromSupabase(username);
+    } catch (e) {
+      console.warn('Delete cloud tryouts skip:', e);
+    }
+  }
+
+  alert(`Statistik dan riwayat belajar akun "${displayName}" (@${username}) berhasil di-reset menjadi 0 semula.`);
   renderUsersTable();
   updateTopStatsOverview();
 }
 
 async function confirmResetAllUsers() {
-  if (!confirm('PERINGATAN: Apakah Anda yakin ingin me-reset SEMUA data dummy & statistik seluruh anggota squad menjadi 0 bersih serentak?')) {
+  if (!confirm('PERINGATAN: Apakah Anda yakin ingin me-reset SEMUA data dummy & riwayat tryout seluruh anggota squad menjadi 0 bersih serentak? (Akun ADMIN AKAN TETAP AMAN / TIDAK DIRESET)')) {
     return;
   }
 
   const members = getAllSquadMembers();
+  let resetCount = 0;
   for (const mem of members) {
-    const profileKey = `cpns_profile_${mem.username}`;
-    const survKey = `cpns_survival_record_${mem.username}`;
-    const ta3Key = `cpns_ta_record_180_${mem.username}`;
-    const ta5Key = `cpns_ta_record_300_${mem.username}`;
-    const ta10Key = `cpns_ta_record_600_${mem.username}`;
+    if (mem.username === 'admin') continue; // JANGAN RESET ADMIN!
 
-    localStorage.removeItem(survKey);
-    localStorage.removeItem(ta3Key);
-    localStorage.removeItem(ta5Key);
-    localStorage.removeItem(ta10Key);
+    const u = mem.username;
+    localStorage.removeItem(`cpns_survival_record_${u}`);
+    localStorage.removeItem(`cpns_ta_record_180_${u}`);
+    localStorage.removeItem(`cpns_ta_record_300_${u}`);
+    localStorage.removeItem(`cpns_ta_record_600_${u}`);
+    localStorage.removeItem(`cpns_tryout_history_${u}`);
+    localStorage.removeItem(`cpns_tryout_records_${u}`);
+    localStorage.removeItem(`cpns_simulasi_state_${u}`);
+    localStorage.removeItem(`cpns_simulasi_answers_${u}`);
+
+    const profileKey = `cpns_profile_${u}`;
+    let existingProfile = {};
+    try {
+      existingProfile = JSON.parse(localStorage.getItem(profileKey) || '{}');
+    } catch (e) {}
 
     const cleanProfile = {
-      username: mem.username,
+      username: u,
       displayName: mem.displayName,
+      role: mem.role || existingProfile.role || 'Member Squad',
+      studyGroup: mem.studyGroup || existingProfile.studyGroup || null,
       level: 1,
       currentExp: 0,
       nextLevelExp: 150,
@@ -273,6 +419,7 @@ async function confirmResetAllUsers() {
       survivalBestStreak: 0,
       totalQuestionsSolved: 0,
       totalCorrect: 0,
+      password: existingProfile.password || 'lulus',
       lastActiveDate: new Date().toISOString().split('T')[0]
     };
     localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
@@ -282,9 +429,17 @@ async function confirmResetAllUsers() {
         await syncProfileToSupabase(cleanProfile);
       } catch (e) {}
     }
+
+    if (typeof deleteAllTryoutsForUserFromSupabase === 'function') {
+      try {
+        await deleteAllTryoutsForUserFromSupabase(u);
+      } catch (e) {}
+    }
+
+    resetCount++;
   }
 
-  alert('Semua data statistik akun squad telah berhasil dibersihkan dan di-reset ke 0 semula di lokal & cloud!');
+  alert(`✅ Sukses! Data statistik & riwayat Try Out dari ${resetCount} anggota telah dibersihkan menjadi 0 bersih.\n\nAkun Administrator tetap terjaga utuh.`);
   renderUsersTable();
   updateTopStatsOverview();
 }
@@ -370,22 +525,42 @@ function closeUserModal() {
   document.getElementById('userModal').style.display = 'none';
 }
 
-function handleSaveUser(e) {
+async function handleSaveUser(e) {
   e.preventDefault();
 
   const rawUsername = document.getElementById('modalUsername').value.trim();
   const username = rawUsername.toLowerCase().replace(/[^a-z0-9_.-]/g, '');
 
-  if (!username) {
-    alert('Silakan masukkan username yang valid (huruf kecil dan angka tanpa spasi).');
+  if (!username || username.length < 3) {
+    alert('Username harus minimal 3 karakter (hanya boleh huruf kecil, angka, garis bawah, titik, dan strip).');
     return;
   }
 
-  // Cek apakah username sudah ada
+  // 1. Validasi Username Terlarang / Reserved System Names
+  const RESERVED_USERNAMES = ['admin', 'administrator', 'root', 'superuser', 'system', 'null', 'undefined', 'mod', 'moderator'];
+  if (RESERVED_USERNAMES.includes(username)) {
+    alert(`Username "${username}" merupakan kata kunci sistem dan tidak boleh digunakan sebagai ID akun.`);
+    return;
+  }
+
+  // 2. Validasi Keunikan Username di Penyimpanan Lokal
   const allMembers = getAllSquadMembers();
   if (allMembers.some(m => m.username.toLowerCase() === username)) {
-    alert(`Username "${username}" sudah digunakan. Silakan gunakan username lain.`);
+    alert(`⚠️ Username "${username}" sudah digunakan oleh akun lain!\n\nSetiap akun wajib memiliki username yang unik agar tidak terjadi bentrokan profil & riwayat belajar.`);
     return;
+  }
+
+  // 3. Validasi Keunikan Username di Database Cloud Supabase
+  if (typeof isUsernameTakenInCloud === 'function') {
+    try {
+      const isTaken = await isUsernameTakenInCloud(username);
+      if (isTaken) {
+        alert(`⚠️ Username "${username}" sudah terdaftar di database cloud Supabase!\n\nSilakan pilih username lain yang unik.`);
+        return;
+      }
+    } catch (err) {
+      console.warn('Check cloud username skip:', err);
+    }
   }
 
   // Display Name otomatis dari username: misal "budi" -> "Budi", "andi_muh" -> "Andi Muh"
@@ -419,6 +594,7 @@ function handleSaveUser(e) {
     username: username,
     displayName: displayName,
     role: role,
+    studyGroup: 'VIRAL CPNS SQUAD', // Opsional: default grup awal
     color: chosenPalette.color,
     bg: chosenPalette.bg,
     createdAt: new Date().toISOString()
@@ -437,6 +613,8 @@ function handleSaveUser(e) {
   const cleanProfile = {
     username: username,
     displayName: displayName,
+    role: role,
+    studyGroup: 'VIRAL CPNS SQUAD',
     level: 1,
     currentExp: 0,
     nextLevelExp: 150,
@@ -444,6 +622,7 @@ function handleSaveUser(e) {
     survivalBestStreak: 0,
     totalQuestionsSolved: 0,
     totalCorrect: 0,
+    password: DEFAULT_PASSWORD,
     lastActiveDate: new Date().toISOString().split('T')[0]
   };
   localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
@@ -451,14 +630,203 @@ function handleSaveUser(e) {
   // Simpan juga ke Supabase Cloud
   if (typeof syncProfileToSupabase === 'function') {
     try {
-      syncProfileToSupabase(cleanProfile);
+      await syncProfileToSupabase(cleanProfile);
     } catch (e) {}
   }
 
-  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Role: ${role} (Sama persis dengan semua pejuang squad)\n• Password Default: lulus\n• Statistik: Level 1 (0 EXP, 0 Soal)`);
+  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Username: @${username} (Telah terverifikasi UNIK)\n• Peran: ${role}\n• Grup Belajar: VIRAL CPNS SQUAD (Opsional)\n• Password Default: ${DEFAULT_PASSWORD}\n• Status: Siap Login`);
   closeUserModal();
   renderUsersTable();
   updateTopStatsOverview();
+}
+
+// ==========================================================================
+// 5.1 MODAL GANTI PASSWORD PENGGUNA (ADMIN OVERRIDE)
+// ==========================================================================
+
+function openAdminPasswordModal(username, displayName) {
+  const modal = document.getElementById('adminPasswordModal');
+  if (!modal) return;
+
+  const targetInput = document.getElementById('adminTargetUsername');
+  const targetName = document.getElementById('adminTargetDisplayName');
+  const targetTag = document.getElementById('adminTargetUsernameTag');
+  const targetAvatar = document.getElementById('adminTargetAvatar');
+  const targetStatus = document.getElementById('adminTargetPwdStatus');
+  const newPwdInput = document.getElementById('adminNewPasswordInput');
+  const confirmPwdInput = document.getElementById('adminConfirmPasswordInput');
+
+  if (targetInput) targetInput.value = username;
+  if (targetName) targetName.innerText = displayName;
+  if (targetTag) targetTag.innerText = `@${username}`;
+
+  // Cari member untuk warna avatar
+  const allMembers = getAllSquadMembers();
+  const mem = allMembers.find(m => m.username === username);
+  if (targetAvatar) {
+    targetAvatar.style.background = mem?.color || '#4F46E5';
+    targetAvatar.innerText = displayName.charAt(0).toUpperCase();
+  }
+
+  // Cek status password saat ini
+  const currentPwd = getUserPassword(username);
+  if (targetStatus) {
+    if (currentPwd === 'lulus') {
+      targetStatus.innerHTML = '<span style="color: #64748B;"><i class="fa-solid fa-lock"></i> Standar (lulus)</span>';
+      targetStatus.style.background = '#F1F5F9';
+    } else {
+      targetStatus.innerHTML = '<span style="color: #4F46E5;"><i class="fa-solid fa-key"></i> Kustom (Diubah)</span>';
+      targetStatus.style.background = '#EEF2FF';
+    }
+  }
+
+  if (newPwdInput) {
+    newPwdInput.value = '';
+    newPwdInput.type = 'password';
+  }
+  if (confirmPwdInput) {
+    confirmPwdInput.value = '';
+    confirmPwdInput.type = 'password';
+  }
+
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    if (newPwdInput) newPwdInput.focus();
+  }, 100);
+}
+
+function closeAdminPasswordModal() {
+  const modal = document.getElementById('adminPasswordModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function toggleAdminPasswordEye(inputId, btnEl) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const isPwd = input.type === 'password';
+  input.type = isPwd ? 'text' : 'password';
+  const icon = btnEl.querySelector('i');
+  if (icon) {
+    icon.className = isPwd ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+  }
+}
+
+function quickSetDefaultPassword() {
+  const newPwdInput = document.getElementById('adminNewPasswordInput');
+  const confirmPwdInput = document.getElementById('adminConfirmPasswordInput');
+  if (newPwdInput) newPwdInput.value = 'lulus';
+  if (confirmPwdInput) confirmPwdInput.value = 'lulus';
+}
+
+async function handleAdminSavePassword(e) {
+  e.preventDefault();
+
+  const username = document.getElementById('adminTargetUsername').value;
+  const newPassword = document.getElementById('adminNewPasswordInput').value.trim();
+  const confirmPassword = document.getElementById('adminConfirmPasswordInput').value.trim();
+
+  if (!username) {
+    alert('Terjadi kesalahan: Target akun tidak ditemukan.');
+    return;
+  }
+
+  if (!newPassword || newPassword.length < 4) {
+    alert('Kata sandi baru minimal harus 4 karakter!');
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    alert('Konfirmasi kata sandi tidak cocok dengan kata sandi baru. Silakan periksa kembali!');
+    return;
+  }
+
+  // 1. Simpan ke local credentials
+  setUserPassword(username, newPassword);
+
+  // 2. Simpan juga ke profile cache
+  const profileKey = `cpns_profile_${username}`;
+  try {
+    const raw = localStorage.getItem(profileKey);
+    if (raw) {
+      const p = JSON.parse(raw);
+      p.password = newPassword;
+      localStorage.setItem(profileKey, JSON.stringify(p));
+    }
+  } catch (err) {}
+
+  // 3. Sinkronisasikan ke Supabase Cloud Database jika terhubung
+  if (typeof updateUserPasswordInCloud === 'function') {
+    try {
+      await updateUserPasswordInCloud(username, newPassword);
+    } catch (err) {
+      console.warn('Update cloud password skip:', err);
+    }
+  }
+
+  alert(`✅ Berhasil! Kata sandi untuk akun @${username} telah berhasil diperbarui menjadi "${newPassword}".\n\nPengguna dapat langsung menggunakannya saat login.`);
+  closeAdminPasswordModal();
+  renderUsersTable();
+}
+
+// ==========================================================================
+// 5.2 MANAJEMEN DAFTAR GRUP BELAJAR (TAB BARU - OPSIONAL)
+// ==========================================================================
+
+function renderGroupsTable() {
+  const tbody = document.getElementById('groupsTableBody');
+  if (!tbody) return;
+
+  const groups = getAllStudyGroups();
+  tbody.innerHTML = '';
+
+  if (groups.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align: center; padding: 2rem; color: #64748B;">
+          Belum ada grup belajar terdaftar.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  groups.forEach(grp => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <div style="font-weight: 700; color: #1E293B; font-size: 0.92rem; display: flex; align-items: center; gap: 0.45rem;">
+          <i class="fa-solid fa-people-roof" style="color: #2563EB;"></i>
+          ${grp.name}
+        </div>
+      </td>
+      <td>
+        <code style="background: #F1F5F9; color: #0F172A; padding: 2px 8px; border-radius: 4px; font-weight: 700;">
+          ${grp.code}
+        </code>
+      </td>
+      <td>
+        <div style="display: flex; align-items: center; gap: 0.4rem;">
+          <span class="badge-owner"><i class="fa-solid fa-crown"></i> ${grp.ownerName}</span>
+          <span style="font-size: 0.78rem; color: #64748B;">(@${grp.ownerUsername})</span>
+        </div>
+      </td>
+      <td>
+        <strong>${grp.memberCount || 1}</strong> Anggota
+      </td>
+      <td>
+        <span style="font-size: 0.82rem; color: #475569;">${grp.description || 'Kelompok Belajar CPNS Mandiri'}</span>
+      </td>
+      <td>
+        <span class="badge-status badge-squad-default" style="color: #10B981; background: #D1FAE5;">
+          <i class="fa-solid fa-circle-check"></i> ${grp.status || 'Aktif'}
+        </span>
+      </td>
+      <td style="font-size: 0.8rem; color: #64748B;">
+        ${grp.createdAt || 'November 2026'}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function deleteCustomUser(username, displayName) {
@@ -1108,4 +1476,38 @@ ALTER TABLE IF EXISTS tryout_results DISABLE ROW LEVEL SECURITY;
     prompt('Salin query SQL berikut secara manual:', sql);
   });
 }
+
+async function testSupabaseConnectionStatus() {
+  const btn = document.getElementById('btnTestCloudConn');
+  const originalHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menguji Sambungan...`;
+  }
+
+  try {
+    if (typeof testSupabaseConnection !== 'function') {
+      alert('⚠️ Modul Supabase SDK belum termuat di halaman ini.');
+      return;
+    }
+    const result = await testSupabaseConnection();
+    if (result.ok) {
+      alert('🎉 STATUS: TERHUBUNG & LENGKAP!\n\n✅ Sambungan ke Supabase Cloud Berhasil.\n✅ Tabel "profiles" dapat dibaca & ditulis tanpa hambatan.\n✅ Kode error 42501 (Permission Denied) sudah BERSIH.\n\nSemua perubahan profil dan hasil simulasi Try Out anggota squad kini langsung tersimpan terpusat di cloud!');
+    } else {
+      if (result.code === '42501' || (result.error && result.error.includes('permission denied'))) {
+        alert(`⚠️ PERINGATAN IZIN AKSES CLOUD (Error 42501):\n\nKoneksi berhasil terhubung, tetapi Supabase menolak hak akses (permission denied for table profiles).\n\nSolusi Cepat:\n1. Klik tombol "Salin SQL Izin Akses Supabase"\n2. Buka Supabase Dashboard -> SQL Editor\n3. Tempel (Ctrl+V) script tadi lalu klik "RUN"\n4. Uji kembali tombol ini.`);
+      } else {
+        alert(`⚠️ Gagal mengakses database Supabase:\n\n${result.error}`);
+      }
+    }
+  } catch (err) {
+    alert('⚠️ Terjadi kesalahan saat memeriksa koneksi: ' + err.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalHtml || `<i class="fa-solid fa-satellite-dish"></i> <span>Uji Koneksi & Izin Cloud Supabase</span>`;
+    }
+  }
+}
+
 
