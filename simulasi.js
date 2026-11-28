@@ -751,7 +751,14 @@ function renderMathFormulas(container) {
     // Render menggunakan KaTeX jika tersedia
     if (typeof katex !== 'undefined') {
       try {
-        span.innerHTML = katex.renderToString(raw, {
+        // Ganti \frac dengan \dfrac agar pecahan tampil bertumpuk atas-bawah (display style)
+        // dan hilangkan titik dua (:) pembagian menjadi simbol pecahan / \div
+        let formattedLatex = raw
+          .replace(/\\frac/g, '\\dfrac')
+          .replace(/:\s*\\dfrac/g, ' \\div \\dfrac')
+          .replace(/:\s*\\frac/g, ' \\div \\dfrac');
+
+        span.innerHTML = katex.renderToString(formattedLatex, {
           throwOnError: false,
           displayMode: false
         });
@@ -799,7 +806,8 @@ function formatMathStringFallback(text) {
     .replace(/\\ge/g, '≥')
     .replace(/\\left\(/g, '(')
     .replace(/\\right\)/g, ')')
-    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\\(?:d)?frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\b(\d+)\s*\/\s*(\d+)\b/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
     .replace(/\\\(/g, '')
     .replace(/\\\)/g, '')
     .replace(/\\ /g, ' ');
@@ -814,7 +822,7 @@ function fallbackMathParser(container) {
 
   textNodes.forEach(node => {
     let text = node.nodeValue;
-    if (text && (text.includes('\\frac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\('))) {
+    if (text && (text.includes('\\frac') || text.includes('\\dfrac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\(') || /\b\d+\/\d+\b/.test(text))) {
       const span = document.createElement('span');
       span.innerHTML = formatMathStringFallback(text);
       if (node.parentNode) {
