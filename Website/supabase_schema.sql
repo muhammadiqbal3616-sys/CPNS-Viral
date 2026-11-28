@@ -64,7 +64,22 @@ ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS tkp_perfect_fives INTEGER DE
 ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_questions INTEGER DEFAULT 110;
 ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_answered INTEGER DEFAULT 0;
 
--- 3. HAK AKSES RESMI UNTUK ANON & AUTHENTICATED (KUNCI AGAR DATABASE BISA DIBACA & DITULIS CROSS-DEVICE)
+-- 3. TABEL BANK SOAL (VERIFIED & UNVERIFIED)
+CREATE TABLE IF NOT EXISTS bank_soal (
+  id TEXT PRIMARY KEY,
+  package_id TEXT DEFAULT 'CUSTOM',
+  kategori TEXT NOT NULL,
+  sub_kategori TEXT,
+  pertanyaan TEXT NOT NULL,
+  pilihan JSONB NOT NULL,
+  kunci INTEGER NOT NULL,
+  pembahasan TEXT,
+  is_verified BOOLEAN DEFAULT FALSE,
+  created_by TEXT DEFAULT 'admin',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 4. HAK AKSES RESMI UNTUK ANON & AUTHENTICATED (KUNCI AGAR DATABASE BISA DIBACA & DITULIS CROSS-DEVICE)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
@@ -73,11 +88,12 @@ GRANT ALL ON ALL ROUTINES IN SCHEMA public TO anon, authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;
 
--- Nonaktifkan RLS agar seluruh anggota squad dapat menyimpan & membaca riwayat secara bebas
-ALTER TABLE profiles DISABLE ROW LEVEL SECURITY;
-ALTER TABLE tryout_results DISABLE ROW LEVEL SECURITY;
+-- Nonaktifkan RLS agar seluruh anggota squad dapat menyimpan & membaca data secara bebas
+ALTER TABLE IF EXISTS profiles DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS tryout_results DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS bank_soal DISABLE ROW LEVEL SECURITY;
 
--- 4. SEED 10 AKUN ANGGOTA RESMI SQUAD (Termasuk Fudhol)
+-- 5. SEED 10 AKUN ANGGOTA RESMI SQUAD (Termasuk Fudhol)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)
 VALUES
   ('aul', 'Aul', 'Kandidat NIP', '#FF7A45', '#FFE8DF', 1, 0, 1),
