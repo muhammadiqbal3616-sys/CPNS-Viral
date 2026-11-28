@@ -84,6 +84,10 @@
       </div>
 
       <div class="nav-user-actions">
+        <button type="button" class="btn-pill-action" onclick="resetAllStatsToZero()" title="Reset Semua Data ke 0" style="color: #DC2626; border-color: rgba(239, 68, 68, 0.35);">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Reset ke 0</span>
+        </button>
         <button type="button" class="btn-pill-action" onclick="openSwitchProfileModal()" title="Ganti Profil Squad">
           <i class="fa-solid fa-user-group" style="color: var(--peach-500);"></i>
           <span>Ganti Profil</span>
@@ -125,6 +129,10 @@
         <button type="button" class="btn-switch-squad" onclick="openSwitchProfileModal()">
           <i class="fa-solid fa-users"></i>
           <span>Beralih Anggota</span>
+        </button>
+        <button type="button" class="btn-reset-squad" onclick="resetAllStatsToZero()">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Reset Data ke 0</span>
         </button>
       </div>
     </section>

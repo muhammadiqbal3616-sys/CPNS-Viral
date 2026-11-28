@@ -64,18 +64,18 @@ function loadUserProfile() {
     } catch (e) {}
   }
 
-  // Jika belum ada atau butuh inisialisasi default yang kaya
+  // Jika belum ada profil di storage, inisialisasi default bersih dari 0
   if (!userProfile) {
     userProfile = {
       username: activeUser.username,
       displayName: activeUser.displayName,
-      level: 3,
-      currentExp: 240,
-      nextLevelExp: 450,
-      streakDays: 4,
-      survivalBestStreak: 12,
-      totalQuestionsSolved: 86,
-      totalCorrect: 68,
+      level: 1,
+      currentExp: 0,
+      nextLevelExp: 150,
+      streakDays: 0,
+      survivalBestStreak: 0,
+      totalQuestionsSolved: 0,
+      totalCorrect: 0,
       lastActiveDate: new Date().toISOString().split('T')[0]
     };
     localStorage.setItem(key, JSON.stringify(userProfile));
@@ -85,7 +85,9 @@ function loadUserProfile() {
   if (!userProfile.level) userProfile.level = 1;
   if (userProfile.currentExp === undefined) userProfile.currentExp = 0;
   if (!userProfile.nextLevelExp) userProfile.nextLevelExp = userProfile.level * 150;
-  if (!userProfile.streakDays) userProfile.streakDays = 1;
+  if (userProfile.streakDays === undefined) userProfile.streakDays = 0;
+  if (userProfile.totalQuestionsSolved === undefined) userProfile.totalQuestionsSolved = 0;
+  if (userProfile.totalCorrect === undefined) userProfile.totalCorrect = 0;
   if (userProfile.survivalBestStreak === undefined) {
     const survKey = `cpns_survival_record_${activeUser.username}`;
     userProfile.survivalBestStreak = parseInt(localStorage.getItem(survKey)) || 0;
@@ -142,10 +144,10 @@ function renderQuickStats() {
 
   const solved = userProfile.totalQuestionsSolved || 0;
   const correct = userProfile.totalCorrect || 0;
-  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 78;
+  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
 
-  if (streakEl) streakEl.innerText = `${userProfile.streakDays || 1} Hari`;
-  if (questionsEl) questionsEl.innerText = `${solved > 0 ? solved : 124} Butir`;
+  if (streakEl) streakEl.innerText = `${userProfile.streakDays || 0} Hari`;
+  if (questionsEl) questionsEl.innerText = `${solved} Butir`;
   if (accuracyEl) accuracyEl.innerText = `${acc}%`;
   if (survivalEl) survivalEl.innerText = `${userProfile.survivalBestStreak || 0} Soal`;
 }
@@ -155,14 +157,18 @@ function renderRadarPolygonChart() {
   const svg = document.getElementById('radarSvg');
   if (!svg) return;
 
-  // Atribut 6 Dimensi
+  const solved = userProfile.totalQuestionsSolved || 0;
+  const correct = userProfile.totalCorrect || 0;
+  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+  // Atribut 6 Dimensi (Jika 0 soal, polygon berada di titik origin awal)
   const attributes = [
-    { label: 'Numerik (TIU)', val: 82 },
-    { label: 'Logika & Kuantor', val: 74 },
-    { label: 'Figural Spasial', val: 88 },
-    { label: 'Pilar Bangsa (TWK)', val: 78 },
-    { label: 'Karakter ASN (TKP)', val: 85 },
-    { label: 'Operasi Dasar', val: 92 }
+    { label: 'Numerik (TIU)', val: acc },
+    { label: 'Logika & Kuantor', val: acc },
+    { label: 'Figural Spasial', val: acc },
+    { label: 'Pilar Bangsa (TWK)', val: acc },
+    { label: 'Karakter ASN (TKP)', val: acc },
+    { label: 'Operasi Dasar', val: acc }
   ];
 
   const cx = 175;
@@ -227,7 +233,8 @@ function renderRadarPolygonChart() {
 
   attributes.forEach((attr, i) => {
     const angle = i * angleStep - Math.PI / 2;
-    const ratio = Math.max(0.1, attr.val / 100);
+    // Jika belum ada soal (0), tampilkan titik awal 5% sebagai titik awal level 1
+    const ratio = (solved === 0) ? 0.05 : Math.max(0.1, attr.val / 100);
     const r = maxRadius * ratio;
     const x = cx + r * Math.cos(angle);
     const y = cy + r * Math.sin(angle);
@@ -238,7 +245,7 @@ function renderRadarPolygonChart() {
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', x);
       circle.setAttribute('cy', y);
-      circle.setAttribute('r', 5);
+      circle.setAttribute('r', solved === 0 ? 3.5 : 5);
       circle.setAttribute('class', 'radar-point');
       circle.setAttribute('title', `${attr.label}: ${attr.val}%`);
       pointsGroup.appendChild(circle);
@@ -253,41 +260,45 @@ function renderRadarPolygonChart() {
 
 // 9. Render Mastery & Passing Grade Bars
 function renderMasteryBars() {
+  const solved = userProfile.totalQuestionsSolved || 0;
+  const correct = userProfile.totalCorrect || 0;
+  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
   const barsData = [
     {
       pilar: '📐 MATEMATIKA DASAR',
-      scoreText: 'Akurasi 92%',
-      percent: 92,
+      scoreText: solved > 0 ? `Akurasi ${acc}%` : 'Akurasi 0%',
+      percent: solved > 0 ? acc : 0,
       fillClass: 'fill-dasar',
-      status: 'Dominan 👑',
-      statusClass: 'status-dominant',
+      status: solved > 0 ? (acc >= 85 ? 'Dominan 👑' : 'Perlu Drill ⚡') : 'Belum Latihan ⏳',
+      statusClass: solved > 0 ? (acc >= 85 ? 'status-dominant' : 'status-alert') : 'status-alert',
       target: 85
     },
     {
       pilar: '🧠 TIU (Tes Inteligensia)',
-      scoreText: '115 / 175 Poin (PG: 80)',
-      percent: 66,
+      scoreText: solved > 0 ? `${Math.round(acc * 1.75)} / 175 Poin (PG: 80)` : '0 / 175 Poin (PG: 80)',
+      percent: solved > 0 ? Math.round((acc * 1.75 / 175) * 100) : 0,
       fillClass: 'fill-tiu',
-      status: 'Aman 🛡️',
-      statusClass: 'status-safe',
+      status: solved > 0 ? ((acc * 1.75) >= 80 ? 'Aman 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: solved > 0 ? ((acc * 1.75) >= 80 ? 'status-safe' : 'status-alert') : 'status-alert',
       target: 46 // 80 dari 175 adalah 46%
     },
     {
       pilar: '🛡️ TWK (Wawasan Kebangsaan)',
-      scoreText: '95 / 150 Poin (PG: 65)',
-      percent: 63,
+      scoreText: solved > 0 ? `${Math.round(acc * 1.5)} / 150 Poin (PG: 65)` : '0 / 150 Poin (PG: 65)',
+      percent: solved > 0 ? Math.round((acc * 1.5 / 150) * 100) : 0,
       fillClass: 'fill-twk',
-      status: 'Aman 🛡️',
-      statusClass: 'status-safe',
+      status: solved > 0 ? ((acc * 1.5) >= 65 ? 'Aman 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: solved > 0 ? ((acc * 1.5) >= 65 ? 'status-safe' : 'status-alert') : 'status-alert',
       target: 43 // 65 dari 150 adalah 43%
     },
     {
       pilar: '❤️ TKP (Karakteristik Pribadi)',
-      scoreText: '184 / 225 Poin (PG: 166)',
-      percent: 82,
+      scoreText: solved > 0 ? `${Math.round(acc * 2.25)} / 225 Poin (PG: 166)` : '0 / 225 Poin (PG: 166)',
+      percent: solved > 0 ? Math.round((acc * 2.25 / 225) * 100) : 0,
       fillClass: 'fill-tkp',
-      status: 'Dominan 👑',
-      statusClass: 'status-dominant',
+      status: solved > 0 ? ((acc * 2.25) >= 166 ? 'Dominan 👑' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: solved > 0 ? ((acc * 2.25) >= 166 ? 'status-dominant' : 'status-alert') : 'status-alert',
       target: 74 // 166 dari 225 adalah 74%
     }
   ];
@@ -426,7 +437,7 @@ async function renderSquadLeaderboard() {
         displayName: mem.displayName,
         level: (mem.username === activeUser.username) ? (userProfile.level || 1) : Math.max(1, 4 - idx),
         currentExp: (mem.username === activeUser.username) ? (userProfile.currentExp || 0) : Math.max(50, 420 - idx * 45),
-        streakDays: (mem.username === activeUser.username) ? (userProfile.streakDays || 1) : Math.max(1, 5 - (idx % 3)),
+        streakDays: (mem.username === activeUser.username) ? (userProfile.streakDays !== undefined ? userProfile.streakDays : 0) : Math.max(1, 5 - (idx % 3)),
         survivalBestStreak: (mem.username === activeUser.username) ? (userProfile.survivalBestStreak || 0) : Math.max(0, 15 - idx)
       };
     });
@@ -517,3 +528,46 @@ function selectSquadProfile(username) {
   closeSwitchProfileModal();
   window.location.reload();
 }
+
+// 15. Reset Semua Data Statistik Menjadi 0 Semula
+function resetAllStatsToZero() {
+  const name = activeUser ? activeUser.displayName : 'kamu';
+  if (!confirm(`Apakah ${name} yakin ingin me-reset SEMUA data statistik akun ini menjadi 0 (Level 1, 0 EXP, 0 Butir Soal, 0 Streak)?`)) {
+    return;
+  }
+
+  const username = activeUser ? activeUser.username : 'iqbal';
+  const profileKey = `cpns_profile_${username}`;
+  const survKey = `cpns_survival_record_${username}`;
+  const ta3Key = `cpns_ta_record_180_${username}`;
+  const ta5Key = `cpns_ta_record_300_${username}`;
+  const ta10Key = `cpns_ta_record_600_${username}`;
+
+  // Bersihkan record survival & time attack
+  localStorage.removeItem(survKey);
+  localStorage.removeItem(ta3Key);
+  localStorage.removeItem(ta5Key);
+  localStorage.removeItem(ta10Key);
+
+  // Set profil bersih awal 0
+  userProfile = {
+    username: username,
+    displayName: activeUser ? activeUser.displayName : 'Iqbal',
+    level: 1,
+    currentExp: 0,
+    nextLevelExp: 150,
+    streakDays: 0,
+    survivalBestStreak: 0,
+    totalQuestionsSolved: 0,
+    totalCorrect: 0,
+    lastActiveDate: new Date().toISOString().split('T')[0]
+  };
+
+  localStorage.setItem(profileKey, JSON.stringify(userProfile));
+
+  alert('Semua data statistik berhasil di-reset kembali ke 0 semula!');
+  window.location.reload();
+}
+
+window.resetAllStatsToZero = resetAllStatsToZero;
+window.resetAllCPNSData = resetAllStatsToZero;
