@@ -317,9 +317,25 @@ async function executeStartExam() {
     currentExamTotalSeconds = 100 * 60; // 100 Menit (6000 detik)
   }
 
-  // Update Judul Ujian dengan Label Mode
+  // Update Judul & Subtitle Ujian dengan Label Mode
   const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL • ${Math.round(currentExamTotalSeconds/60)}M)`;
   document.getElementById('activeExamTitle').innerText = `${pkg.title}${pillarTag}`;
+
+  const subTitleEl = document.getElementById('activeExamSubtitle');
+  if (subTitleEl) {
+    subTitleEl.innerText = selectedPillarMode === 'FULL'
+      ? 'Standar PermenPAN-RB • 110 Butir • 100 Menit'
+      : `Drill Fokus ${selectedPillarMode} • ${questions.length} Butir • ${Math.round(currentExamTotalSeconds / 60)} Menit`;
+  }
+
+  // Set tampilan timer awal secara instan (Bebas Flicker)
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) {
+    const initH = Math.floor(currentExamTotalSeconds / 3600);
+    const initM = Math.floor((currentExamTotalSeconds % 3600) / 60);
+    const initS = currentExamTotalSeconds % 60;
+    timerCountdown.innerText = `${String(initH).padStart(2, '0')}:${String(initM).padStart(2, '0')}:${String(initS).padStart(2, '0')}`;
+  }
 
   // Update Total Soal di Header Lembar Soal
   const totalDisplay = document.getElementById('currentQuestionTotal');
