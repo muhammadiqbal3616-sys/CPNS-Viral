@@ -1,9 +1,9 @@
 -- ==========================================================================
--- VIRAL CPNS SQUAD - Supabase Database Schema
+-- VIRAL CPNS SQUAD - Supabase Database Schema & Permissions
 -- Eksekusi query ini di: Supabase Dashboard -> SQL Editor -> New Query -> RUN
 -- ==========================================================================
 
--- 1. TABEL PROFIL PENGGUNA (9 Anggota Squad)
+-- 1. TABEL PROFIL PENGGUNA (Squad Pejuang)
 CREATE TABLE IF NOT EXISTS profiles (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   username TEXT UNIQUE NOT NULL,
@@ -13,19 +13,26 @@ CREATE TABLE IF NOT EXISTS profiles (
   avatar_bg TEXT DEFAULT '#FFE8DF',
   level INTEGER DEFAULT 1,
   current_exp INTEGER DEFAULT 0,
-  next_level_exp INTEGER DEFAULT 100,
+  next_level_exp INTEGER DEFAULT 150,
   streak_days INTEGER DEFAULT 1,
   last_active_date DATE DEFAULT CURRENT_DATE,
   total_questions_solved INTEGER DEFAULT 0,
   total_correct INTEGER DEFAULT 0,
   survival_best_streak INTEGER DEFAULT 0,
+  last_tryout JSONB DEFAULT NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- 2. TABEL HASIL TRYOUT SIMULASI CAT BKN
+-- Pastikan kolom baru ada jika tabel sudah pernah dibuat sebelumnya:
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS last_tryout JSONB DEFAULT NULL;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS total_questions_solved INTEGER DEFAULT 0;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS total_correct INTEGER DEFAULT 0;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS survival_best_streak INTEGER DEFAULT 0;
+
+-- 2. TABEL HASIL TRYOUT SIMULASI CAT BKN (Termasuk Waktu Per Soal)
 CREATE TABLE IF NOT EXISTS tryout_results (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  username TEXT NOT NULL REFERENCES profiles(username) ON UPDATE CASCADE ON DELETE CASCADE,
+  username TEXT NOT NULL,
   package_id TEXT NOT NULL,
   package_title TEXT NOT NULL,
   twk_score INTEGER NOT NULL,
@@ -34,30 +41,43 @@ CREATE TABLE IF NOT EXISTS tryout_results (
   total_score INTEGER NOT NULL,
   is_pass BOOLEAN NOT NULL,
   duration_seconds INTEGER DEFAULT 0,
+  question_times JSONB DEFAULT '{}'::jsonb,
+  time_analytics JSONB DEFAULT NULL,
+  user_answers JSONB DEFAULT '{}'::jsonb,
+  doubt_status JSONB DEFAULT '{}'::jsonb,
+  twk_correct INTEGER DEFAULT 0,
+  tiu_correct INTEGER DEFAULT 0,
+  tkp_perfect_fives INTEGER DEFAULT 0,
+  total_questions INTEGER DEFAULT 110,
+  total_answered INTEGER DEFAULT 0,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- 3. ENABLE ROW LEVEL SECURITY (RLS) & PUBLIC ACCESS POLICIES
--- Karena website ini internal squad dan menggunakan anon key, aktifkan akses baca & tulis:
-ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE tryout_results ENABLE ROW LEVEL SECURITY;
+-- Pastikan kolom waktu dan detail ada jika tabel sudah pernah dibuat:
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS question_times JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS time_analytics JSONB DEFAULT NULL;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS user_answers JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS doubt_status JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS twk_correct INTEGER DEFAULT 0;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS tiu_correct INTEGER DEFAULT 0;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS tkp_perfect_fives INTEGER DEFAULT 0;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_questions INTEGER DEFAULT 110;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_answered INTEGER DEFAULT 0;
 
-CREATE POLICY "Allow public read access to profiles" 
-ON profiles FOR SELECT USING (true);
+-- 3. HAK AKSES RESMI UNTUK ANON & AUTHENTICATED (KUNCI AGAR DATABASE BISA DIBACA & DITULIS CROSS-DEVICE)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO anon, authenticated;
 
-CREATE POLICY "Allow public update access to profiles" 
-ON profiles FOR UPDATE USING (true);
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;
 
-CREATE POLICY "Allow public insert access to profiles" 
-ON profiles FOR INSERT WITH CHECK (true);
+-- Nonaktifkan RLS agar seluruh anggota squad dapat menyimpan & membaca riwayat secara bebas
+ALTER TABLE profiles DISABLE ROW LEVEL SECURITY;
+ALTER TABLE tryout_results DISABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Allow public read access to tryout_results" 
-ON tryout_results FOR SELECT USING (true);
-
-CREATE POLICY "Allow public insert access to tryout_results" 
-ON tryout_results FOR INSERT WITH CHECK (true);
-
--- 4. SEED 9 AKUN ANGGOTA RESMI SQUAD
+-- 4. SEED 10 AKUN ANGGOTA RESMI SQUAD (Termasuk Fudhol)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)
 VALUES
   ('aul', 'Aul', 'Kandidat NIP', '#FF7A45', '#FFE8DF', 1, 0, 1),
@@ -68,5 +88,8 @@ VALUES
   ('nail', 'Nail', 'Kandidat NIP', '#6554C0', '#EAE6FF', 1, 0, 1),
   ('ariq', 'Ariq', 'Kandidat NIP', '#FF5630', '#FFEBE6', 1, 0, 1),
   ('sul', 'Sul', 'Kandidat NIP', '#0065FF', '#DEEBFF', 1, 0, 1),
-  ('rendy', 'Rendy', 'Kandidat NIP', '#57D9A3', '#E3FCEF', 1, 0, 1)
-ON CONFLICT (username) DO NOTHING;
+  ('rendy', 'Rendy', 'Kandidat NIP', '#57D9A3', '#E3FCEF', 1, 0, 1),
+  ('fudhol', 'Fudhol', 'Kandidat NIP', '#00B8D9', '#E6FCFF', 1, 0, 1)
+ON CONFLICT (username) DO UPDATE SET
+  display_name = EXCLUDED.display_name,
+  role = EXCLUDED.role;

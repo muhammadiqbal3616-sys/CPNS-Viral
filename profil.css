@@ -1399,3 +1399,107 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   STATISTIK ANALISIS WAKTU PENGERJAAN SOAL (PER SOAL & PILAR)
+   ========================================================================== */
+.riwayat-time-analytics-box {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.time-analytics-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #166534;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.time-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.time-metric-card {
+  background: #FFFFFF;
+  border: 1px solid #DCFCE7;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.time-metric-card.highlight {
+  background: #FEF3C7;
+  border-color: #FDE68A;
+}
+
+.time-metric-card.highlight .tm-val {
+  color: #B45309;
+}
+
+.tm-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.tm-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #15803D;
+  font-family: var(--font-mono);
+}
+
+.top-slowest-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(22, 101, 52, 0.2);
+}
+
+.slowest-header-label {
+  font-weight: 700;
+  color: #166534;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.slowest-tags-list {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.slowest-item-tag {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  color: #334155;
+}
+
+@media (max-width: 900px) {
+  .time-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .time-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

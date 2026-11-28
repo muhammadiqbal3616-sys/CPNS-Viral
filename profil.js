@@ -39,6 +39,16 @@ let userProfile = null;
 // 2. Inisialisasi Saat Dokumen Dimuat
 document.addEventListener('DOMContentLoaded', async () => {
   loadAuthUser();
+
+  // Sinkronisasi data cloud Supabase terlebih dahulu (Cross-Device Load)
+  if (typeof loadCloudDataForUser === 'function') {
+    try {
+      await loadCloudDataForUser(activeUser.username);
+    } catch (e) {
+      console.warn('Cloud sync error on profil load:', e);
+    }
+  }
+
   loadUserProfile();
   renderHeroProfile();
   renderQuickStats();
@@ -536,7 +546,76 @@ function renderMasteryBars() {
   });
 }
 
-// 10. Render Riwayat Simulasi Try Out & Pembahasan
+// Helper hitung analisis waktu dari data questionTimes
+function calculateTimeAnalyticsFromHistory(qTimes) {
+  let totalSecs = 0;
+  let twkSecs = 0, twkCount = 0;
+  let tiuSecs = 0, tiuCount = 0;
+  let tkpSecs = 0, tkpCount = 0;
+  const breakdown = [];
+
+  Object.keys(qTimes).forEach(idxStr => {
+    const idx = parseInt(idxStr);
+    const t = qTimes[idx] || 0;
+    totalSecs += t;
+
+    let kategori = 'TIU';
+    if (idx < 30) {
+      kategori = 'TWK';
+      twkSecs += t;
+      twkCount++;
+    } else if (idx < 65) {
+      kategori = 'TIU';
+      tiuSecs += t;
+      tiuCount++;
+    } else {
+      kategori = 'TKP';
+      tkpSecs += t;
+      tkpCount++;
+    }
+
+    if (t > 0) {
+      breakdown.push({
+        index: idx,
+        number: idx + 1,
+        kategori: kategori,
+        seconds: t
+      });
+    }
+  });
+
+  const totalQuestions = Object.keys(qTimes).length || 110;
+  const avgPace = Math.round(totalSecs / totalQuestions);
+  const avgTwk = twkCount > 0 ? Math.round(twkSecs / twkCount) : 0;
+  const avgTiu = tiuCount > 0 ? Math.round(tiuSecs / tiuCount) : 0;
+  const avgTkp = tkpCount > 0 ? Math.round(tkpSecs / tkpCount) : 0;
+
+  let slowestPillar = 'TIU';
+  let slowestPillarAvg = avgTiu;
+  if (avgTwk > slowestPillarAvg) {
+    slowestPillar = 'TWK';
+    slowestPillarAvg = avgTwk;
+  }
+  if (avgTkp > slowestPillarAvg) {
+    slowestPillar = 'TKP';
+    slowestPillarAvg = avgTkp;
+  }
+
+  const topSlowest = [...breakdown].sort((a, b) => b.seconds - a.seconds).slice(0, 3);
+
+  return {
+    totalSeconds: totalSecs,
+    avgSecondsPerQuestion: avgPace,
+    twk: { totalSeconds: twkSecs, avgSeconds: avgTwk, count: twkCount },
+    tiu: { totalSeconds: tiuSecs, avgSeconds: avgTiu, count: tiuCount },
+    tkp: { totalSeconds: tkpSecs, avgSeconds: avgTkp, count: tkpCount },
+    slowestPillar: slowestPillar,
+    slowestPillarAvg: slowestPillarAvg,
+    topSlowestQuestions: topSlowest
+  };
+}
+
+// 10. Render Riwayat Simulasi Try Out & Pembahasan (Termasuk Statistik Waktu Per Soal)
 function renderRiwayatCards() {
   const container = document.getElementById('riwayatCardsContainer');
   const countBadge = document.getElementById('riwayatCountBadge');
@@ -580,6 +659,60 @@ function renderRiwayatCards() {
       : 'Tanggal pengerjaan';
 
     const durationMins = item.durationSeconds ? Math.round(item.durationSeconds / 60) : 75;
+
+    // Hitung atau ambil statistik waktu pengerjaan
+    const tAnalytics = item.timeAnalytics || ((item.questionTimes && Object.keys(item.questionTimes).length > 0) ? calculateTimeAnalyticsFromHistory(item.questionTimes) : null);
+    
+    let timeAnalyticsHtml = '';
+    if (tAnalytics) {
+      const slowestPillarLabel = tAnalytics.slowestPillar === 'TIU' ? '🧠 TIU' : (tAnalytics.slowestPillar === 'TWK' ? '🛡️ TWK' : '❤️ TKP');
+      
+      let topSlowestItems = '';
+      if (tAnalytics.topSlowestQuestions && tAnalytics.topSlowestQuestions.length > 0) {
+        topSlowestItems = tAnalytics.topSlowestQuestions.map(q => 
+          `<span class="slowest-item-tag">No. ${q.number} (${q.kategori}): <b>${q.seconds}s</b></span>`
+        ).join(' ');
+      }
+
+      timeAnalyticsHtml = `
+        <div class="riwayat-time-analytics-box">
+          <div class="time-analytics-title">
+            <i class="fa-solid fa-stopwatch" style="color: #166534;"></i>
+            <span>Analisis Waktu Pengerjaan Soal:</span>
+          </div>
+
+          <div class="time-metrics-grid">
+            <div class="time-metric-card">
+              <span class="tm-label">Rata-rata / Soal</span>
+              <span class="tm-val">${tAnalytics.avgSecondsPerQuestion || 0}s</span>
+            </div>
+            <div class="time-metric-card highlight">
+              <span class="tm-label">Bagian Terlama</span>
+              <span class="tm-val">${slowestPillarLabel} (${tAnalytics.slowestPillarAvg || 0}s)</span>
+            </div>
+            <div class="time-metric-card">
+              <span class="tm-label">Rata-rata TWK</span>
+              <span class="tm-val">${tAnalytics.twk ? tAnalytics.twk.avgSeconds : 0}s</span>
+            </div>
+            <div class="time-metric-card">
+              <span class="tm-label">Rata-rata TIU</span>
+              <span class="tm-val">${tAnalytics.tiu ? tAnalytics.tiu.avgSeconds : 0}s</span>
+            </div>
+            <div class="time-metric-card">
+              <span class="tm-label">Rata-rata TKP</span>
+              <span class="tm-val">${tAnalytics.tkp ? tAnalytics.tkp.avgSeconds : 0}s</span>
+            </div>
+          </div>
+
+          ${topSlowestItems ? `
+            <div class="top-slowest-row">
+              <span class="slowest-header-label"><i class="fa-solid fa-hourglass-half"></i> 3 Soal Terlama:</span>
+              <div class="slowest-tags-list">${topSlowestItems}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
 
     const card = document.createElement('div');
     card.className = 'riwayat-card';
@@ -631,6 +764,8 @@ function renderRiwayatCards() {
         </div>
       </div>
 
+      ${timeAnalyticsHtml}
+
       <div class="riwayat-actions-bar">
         <a href="simulasi.html?reviewHistoryId=${item.id}&packageId=${item.packageId || ''}" class="btn-open-review">
           <i class="fa-solid fa-book-open"></i>
@@ -648,8 +783,8 @@ function renderRiwayatCards() {
   });
 }
 
-// 11. Hapus Riwayat Spesifik & Sesuaikan Akumulasi Statistik
-function handleDeleteHistoryItem(historyId) {
+// 11. Hapus Riwayat Spesifik & Sesuaikan Akumulasi Statistik (Lokal & Supabase Cloud)
+async function handleDeleteHistoryItem(historyId) {
   const username = activeUser.username;
   const historyKey = `cpns_tryout_history_${username}`;
   let historyList = [];
@@ -666,7 +801,7 @@ function handleDeleteHistoryItem(historyId) {
     return;
   }
 
-  // 1. Filter item dari riwayat
+  // 1. Filter item dari riwayat lokal
   const updatedList = historyList.filter(h => h.id !== historyId);
   localStorage.setItem(historyKey, JSON.stringify(updatedList));
 
@@ -722,6 +857,24 @@ function handleDeleteHistoryItem(historyId) {
 
     localStorage.setItem(profileKey, JSON.stringify(profile));
     userProfile = profile;
+  }
+
+  // 4. Hapus dari Supabase Cloud Database (Sinkronisasi Server)
+  if (typeof deleteTryoutFromSupabase === 'function') {
+    try {
+      await deleteTryoutFromSupabase(historyId, username, targetItem.packageId);
+    } catch (e) {
+      console.warn('Delete cloud tryout skip:', e);
+    }
+  }
+
+  // 5. Update profil di Supabase
+  if (profile && typeof syncProfileToSupabase === 'function') {
+    try {
+      await syncProfileToSupabase(profile);
+    } catch (e) {
+      console.warn('Sync profile to cloud after delete skip:', e);
+    }
   }
 
   alert(`Riwayat sesi "${pkgTitle}" berhasil dihapus dan statistik telah disesuaikan.`);

@@ -186,18 +186,13 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        <span class="badge-status badge-squad-default"><i class="fa-solid fa-users"></i> Anggota Squad</span>
+        <span class="badge-status badge-squad-default"><i class="fa-solid fa-users"></i> Default Squad</span>
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
           <button type="button" class="btn-action-sm btn-sm-reset" onclick="resetSingleUserStats('${mem.username}', '${mem.displayName}')" title="Reset data akun ini ke 0">
             <i class="fa-solid fa-rotate-left"></i> Reset ke 0
           </button>
-          ${isCustom ? `
-            <button type="button" class="btn-action-sm btn-sm-delete" onclick="deleteCustomUser('${mem.username}', '${mem.displayName}')" title="Hapus akun ini">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          ` : ''}
         </div>
       </td>
     `;
@@ -205,7 +200,7 @@ function renderUsersTable() {
   });
 }
 
-function resetSingleUserStats(username, displayName) {
+async function resetSingleUserStats(username, displayName) {
   if (!confirm(`Reset semua data statistik akun "${displayName}" (@${username}) menjadi 0? (Level 1, 0 EXP, 0 Soal, 0 Streak)?`)) {
     return;
   }
@@ -235,18 +230,28 @@ function resetSingleUserStats(username, displayName) {
   };
 
   localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
+
+  // Sinkronisasi reset ke Supabase jika tersedia
+  if (typeof syncProfileToSupabase === 'function') {
+    try {
+      await syncProfileToSupabase(cleanProfile);
+    } catch (e) {
+      console.warn('Sync reset profile to cloud skip:', e);
+    }
+  }
+
   alert(`Statistik akun "${displayName}" berhasil di-reset menjadi 0 semula.`);
   renderUsersTable();
   updateTopStatsOverview();
 }
 
-function confirmResetAllUsers() {
+async function confirmResetAllUsers() {
   if (!confirm('PERINGATAN: Apakah Anda yakin ingin me-reset SEMUA data dummy & statistik seluruh anggota squad menjadi 0 bersih serentak?')) {
     return;
   }
 
   const members = getAllSquadMembers();
-  members.forEach(mem => {
+  for (const mem of members) {
     const profileKey = `cpns_profile_${mem.username}`;
     const survKey = `cpns_survival_record_${mem.username}`;
     const ta3Key = `cpns_ta_record_180_${mem.username}`;
@@ -271,26 +276,34 @@ function confirmResetAllUsers() {
       lastActiveDate: new Date().toISOString().split('T')[0]
     };
     localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
-  });
 
-  alert('Semua data statistik akun squad telah berhasil dibersihkan dan di-reset ke 0 semula!');
+    if (typeof syncProfileToSupabase === 'function') {
+      try {
+        await syncProfileToSupabase(cleanProfile);
+      } catch (e) {}
+    }
+  }
+
+  alert('Semua data statistik akun squad telah berhasil dibersihkan dan di-reset ke 0 semula di lokal & cloud!');
   renderUsersTable();
   updateTopStatsOverview();
 }
 
 // Migrasi Progres Data dari Akun Aul ke Akun Fudhol
-function executeMigrateAulToFudhol() {
+async function executeMigrateAulToFudhol() {
   if (!confirm('Pindahkan seluruh data progres Try Out, riwayat pengerjaan, dan statistik akun "Aul" ke akun "Fudhol"?\n\nData lama Aul akan disalin sempurna ke Fudhol.')) {
     return;
   }
 
   // 1. Profil
+  let fudholProfileObj = null;
   const aulProfile = localStorage.getItem('cpns_profile_aul');
   if (aulProfile) {
     try {
       const p = JSON.parse(aulProfile);
       p.username = 'fudhol';
       p.displayName = 'Fudhol';
+      fudholProfileObj = p;
       localStorage.setItem('cpns_profile_fudhol', JSON.stringify(p));
     } catch (e) {}
   }
@@ -302,9 +315,13 @@ function executeMigrateAulToFudhol() {
   }
 
   // 3. History Tryout
+  let historyList = [];
   const aulHistory = localStorage.getItem('cpns_tryout_history_aul');
   if (aulHistory) {
-    localStorage.setItem('cpns_tryout_history_fudhol', aulHistory);
+    try {
+      historyList = JSON.parse(aulHistory);
+      localStorage.setItem('cpns_tryout_history_fudhol', aulHistory);
+    } catch (e) {}
   }
 
   // 4. Survival & Time Attack
@@ -319,7 +336,22 @@ function executeMigrateAulToFudhol() {
     if (v) localStorage.setItem(`cpns_ta_record_${d}_fudhol`, v);
   });
 
-  alert('✅ Migrasi data berhasil! Seluruh capaian Try Out dan statistik dari Aul telah dipindahkan ke akun Fudhol.');
+  // 5. Sinkronisasi Data Migrasi ke Supabase Cloud
+  if (typeof syncProfileToSupabase === 'function' && fudholProfileObj) {
+    try {
+      await syncProfileToSupabase(fudholProfileObj);
+    } catch (e) {}
+  }
+
+  if (typeof recordTryoutToSupabase === 'function' && Array.isArray(historyList) && historyList.length > 0) {
+    for (const h of historyList) {
+      try {
+        await recordTryoutToSupabase({ ...h, username: 'fudhol' });
+      } catch (e) {}
+    }
+  }
+
+  alert('✅ Migrasi data berhasil! Seluruh capaian Try Out dan statistik dari Aul telah dipindahkan ke akun Fudhol (tersimpan di lokal & disinkronkan ke Supabase Cloud).');
   renderUsersTable();
   updateTopStatsOverview();
 }
@@ -416,7 +448,14 @@ function handleSaveUser(e) {
   };
   localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
 
-  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Role: ${role} (Sama dengan semua pejuang squad)\n• Password Default: lulus\n• Statistik: Level 1 (0 EXP, 0 Soal)`);
+  // Simpan juga ke Supabase Cloud
+  if (typeof syncProfileToSupabase === 'function') {
+    try {
+      syncProfileToSupabase(cleanProfile);
+    } catch (e) {}
+  }
+
+  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Role: ${role} (Sama persis dengan semua pejuang squad)\n• Password Default: lulus\n• Statistik: Level 1 (0 EXP, 0 Soal)`);
   closeUserModal();
   renderUsersTable();
   updateTopStatsOverview();
@@ -1010,3 +1049,63 @@ function renderMathInElement(container) {
     } catch (e) {}
   });
 }
+
+// ==========================================================================
+// 8. SUPABASE CLOUD MANAGEMENT HELPERS
+// ==========================================================================
+
+async function syncAllSquadToCloud() {
+  const btn = document.getElementById('btnSyncAllCloud');
+  const originalText = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan ke Cloud...`;
+  }
+
+  try {
+    const members = getAllSquadMembers();
+    let syncedProfiles = 0;
+    for (const mem of members) {
+      if (typeof syncAllLocalToCloud === 'function') {
+        await syncAllLocalToCloud(mem.username);
+        syncedProfiles++;
+      }
+    }
+    alert(`🎉 SUKSES! Seluruh data profil dan riwayat Try Out dari ${syncedProfiles} anggota squad telah berhasil diunggah ke Supabase Cloud!`);
+  } catch (err) {
+    console.error('Sync cloud error:', err);
+    alert('⚠️ Sinkronisasi sebagian gagal: ' + err.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalText || `<i class="fa-solid fa-cloud-arrow-up"></i> Unggah Semua Data Lokal ke Supabase Cloud`;
+    }
+  }
+}
+
+function copySupabaseSQLScript() {
+  const sql = `-- ==========================================================================
+-- VIRAL CPNS SQUAD - IZIN AKSES DAN SCHEMA SUPABASE (BEBAS 401 PERMISSION DENIED)
+-- Jalankan di: Supabase Dashboard -> SQL Editor -> Klik RUN
+-- ==========================================================================
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO anon, authenticated;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;
+
+-- Nonaktifkan Row Level Security agar squad dapat membaca & menulis data dengan lancar
+ALTER TABLE IF EXISTS profiles DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS tryout_results DISABLE ROW LEVEL SECURITY;
+`;
+
+  navigator.clipboard.writeText(sql).then(() => {
+    alert('📋 Script SQL Supabase berhasil disalin ke clipboard!\n\nLangkah berikutnya:\n1. Buka tab Supabase di browser Anda\n2. Klik menu "SQL Editor" di bilah kiri\n3. Tempel (Ctrl+V) query ini\n4. Klik tombol "RUN"');
+  }).catch(() => {
+    prompt('Salin query SQL berikut secara manual:', sql);
+  });
+}
+

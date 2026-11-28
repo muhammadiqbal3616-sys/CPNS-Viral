@@ -92,7 +92,7 @@ function hideAlert() {
 }
 
 // 7. Eksekusi Login
-function handleLogin(event) {
+async function handleLogin(event) {
   event.preventDefault();
 
   const enteredUsername = usernameInput.value.trim().toLowerCase();
@@ -150,21 +150,34 @@ function handleLogin(event) {
 
   localStorage.setItem('cpns_auth_user', JSON.stringify(authPayload));
 
-  // Inisialisasi profil pengguna jika baru
-  initUserProfileData(member.username, member.displayName);
-
   // Animasi Tombol
   const submitBtn = document.getElementById('btnSubmit');
   submitBtn.disabled = true;
-  submitBtn.innerHTML = `<span>Membuka Ruang Belajar...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+  submitBtn.innerHTML = `<span>Sinkronisasi Data Cloud...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+
+  // 1. Sinkronisasi data dari database cloud Supabase TERLEBIH DAHULU (Cross-Device Sync)
+  let cloudLoaded = false;
+  if (typeof loadCloudDataForUser === 'function') {
+    try {
+      const cloudRes = await loadCloudDataForUser(member.username);
+      if (cloudRes && (cloudRes.profile || (cloudRes.history && cloudRes.history.length > 0))) {
+        cloudLoaded = true;
+      }
+    } catch (e) {
+      console.warn('Sync cloud login skip:', e);
+    }
+  }
+
+  // 2. Jika belum ada di cloud dan belum ada di lokal, baru inisialisasi default 0
+  initUserProfileData(member.username, member.displayName, !cloudLoaded);
 
   setTimeout(() => {
     window.location.href = 'index.html';
-  }, 600);
+  }, 400);
 }
 
-// 8. Inisialisasi Data Profil Pengguna
-function initUserProfileData(username, displayName) {
+// 8. Inisialisasi Data Profil Pengguna (Hanya jika belum ada)
+function initUserProfileData(username, displayName, shouldSyncCloud = true) {
   const profileKey = `cpns_profile_${username}`;
   let profile = localStorage.getItem(profileKey);
 
@@ -182,16 +195,9 @@ function initUserProfileData(username, displayName) {
       createdAt: new Date().toISOString()
     };
     localStorage.setItem(profileKey, JSON.stringify(defaultProfile));
-    if (typeof syncProfileToSupabase === 'function') {
+    if (shouldSyncCloud && typeof syncProfileToSupabase === 'function') {
       syncProfileToSupabase(defaultProfile);
     }
-  } else {
-    try {
-      const parsed = JSON.parse(profile);
-      if (typeof syncProfileToSupabase === 'function') {
-        syncProfileToSupabase(parsed);
-      }
-    } catch(e) {}
   }
 }
 
