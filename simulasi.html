@@ -226,7 +226,7 @@
           <div class="question-number-box">
             <span class="q-label">SOAL NO.</span>
             <span class="q-number" id="currentQuestionNumber">1</span>
-            <span class="q-total">/ 110</span>
+            <span class="q-total" id="currentQuestionTotal">/ 110</span>
           </div>
 
           <div class="category-indicator-box">
@@ -347,14 +347,61 @@
         <i class="fa-solid fa-play"></i>
       </div>
       <h3 id="modalStartPkgTitle">Mulai Try Out SKD?</h3>
-      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1.25rem;">
-        Simulasi resmi akan segera dimulai dengan waktu <b>100 Menit</b> untuk <b>110 Butir Soal</b>. Navigasi akan disembunyikan agar Anda fokus penuh seperti kondisi ujian CAT BKN sesungguhnya.
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.85rem;">
+        Pilih mode simulasi yang ingin Anda kerjakan. Anda bisa memilih <b>Simulasi Penuh</b> atau <b>Fokus 1 Bagian Saja</b> dengan waktu ideal yang disesuaikan:
       </p>
 
-      <div class="modal-summary-grid" style="margin-bottom: 1.5rem;">
-        <div class="summary-pill gray">30 TWK (PG: 65)</div>
-        <div class="summary-pill gray">35 TIU (PG: 80)</div>
-        <div class="summary-pill gray">45 TKP (PG: 166)</div>
+      <!-- Pilihan Mode Ujian (Pillar Mode Selector) -->
+      <div class="pillar-modes-grid" style="display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.25rem; text-align: left;">
+        
+        <!-- 1. Full Mode -->
+        <div class="pillar-mode-option active" id="modeCard_FULL" onclick="selectPillarMode('FULL')">
+          <div class="pmo-radio"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="pmo-content">
+            <div class="pmo-title">
+              <span>Simulasi Penuh (Semua Bagian)</span>
+              <span class="pmo-badge full">100 Menit • 110 Soal</span>
+            </div>
+            <div class="pmo-desc">TWK (30) + TIU (35) + TKP (45) serentak standar CAT BKN lengkap.</div>
+          </div>
+        </div>
+
+        <!-- 2. TWK Only -->
+        <div class="pillar-mode-option" id="modeCard_TWK" onclick="selectPillarMode('TWK')">
+          <div class="pmo-radio"><i class="fa-regular fa-circle"></i></div>
+          <div class="pmo-content">
+            <div class="pmo-title">
+              <span>Fokus TWK Saja</span>
+              <span class="pmo-badge twk">25 Menit • 30 Soal</span>
+            </div>
+            <div class="pmo-desc">Khusus Wawasan Kebangsaan (30 Soal). Passing Grade: <b>65</b> (Min. 13 Benar).</div>
+          </div>
+        </div>
+
+        <!-- 3. TIU Only -->
+        <div class="pillar-mode-option" id="modeCard_TIU" onclick="selectPillarMode('TIU')">
+          <div class="pmo-radio"><i class="fa-regular fa-circle"></i></div>
+          <div class="pmo-content">
+            <div class="pmo-title">
+              <span>Fokus TIU Saja</span>
+              <span class="pmo-badge tiu">35 Menit • 35 Soal</span>
+            </div>
+            <div class="pmo-desc">Khusus Inteligensia & Hitungan (35 Soal). Passing Grade: <b>80</b> (Min. 16 Benar).</div>
+          </div>
+        </div>
+
+        <!-- 4. TKP Only -->
+        <div class="pillar-mode-option" id="modeCard_TKP" onclick="selectPillarMode('TKP')">
+          <div class="pmo-radio"><i class="fa-regular fa-circle"></i></div>
+          <div class="pmo-content">
+            <div class="pmo-title">
+              <span>Fokus TKP Saja</span>
+              <span class="pmo-badge tkp">40 Menit • 45 Soal</span>
+            </div>
+            <div class="pmo-desc">Khusus Karakteristik Pribadi (45 Soal). Passing Grade: <b>166</b> (Skala 1–5).</div>
+          </div>
+        </div>
+
       </div>
 
       <div class="modal-actions-row">

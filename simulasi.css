@@ -1168,6 +1168,95 @@ body {
 .summary-pill.yellow { background: #FEF3C7; color: #92400E; }
 .summary-pill.gray { background: #F3F4F6; color: #4B5563; }
 
+/* Pillar Mode Selector in Start Modal */
+#confirmStartModal .modal-card {
+  max-width: 530px;
+}
+
+.pillar-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.pillar-mode-option:hover {
+  border-color: var(--peach-300);
+  background: #FFFDFB;
+}
+
+.pillar-mode-option.active {
+  border-color: var(--peach-500);
+  background: #FFF9F6;
+  box-shadow: 0 2px 8px rgba(255, 122, 69, 0.15);
+}
+
+.pillar-mode-option .pmo-radio {
+  font-size: 1.15rem;
+  color: #CBD5E1;
+  margin-top: 0.1rem;
+  transition: color 0.2s ease;
+}
+
+.pillar-mode-option.active .pmo-radio {
+  color: var(--peach-500);
+}
+
+.pmo-content {
+  flex: 1;
+}
+
+.pmo-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 0.2rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pmo-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.pmo-badge.full {
+  background: #0F172A;
+  color: white;
+}
+
+.pmo-badge.twk {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.pmo-badge.tiu {
+  background: #EDE9FE;
+  color: #6D28D9;
+}
+
+.pmo-badge.tkp {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.pmo-desc {
+  font-size: 0.78rem;
+  color: #64748B;
+  line-height: 1.4;
+}
+
 .modal-actions-row {
   display: flex;
   gap: 0.75rem;

@@ -235,8 +235,24 @@ function renderPackageSelection() {
   }
 }
 
-// 5. Modal Konfirmasi Mulai Tryout
+// 5. Modal Konfirmasi Mulai Tryout & Pemilihan Mode Pilar
 let pendingPkgId = null;
+let selectedPillarMode = 'FULL'; // 'FULL', 'TWK', 'TIU', 'TKP'
+let currentExamTotalSeconds = 100 * 60;
+
+function selectPillarMode(mode) {
+  selectedPillarMode = mode;
+  ['FULL', 'TWK', 'TIU', 'TKP'].forEach(m => {
+    const el = document.getElementById(`modeCard_${m}`);
+    if (el) {
+      el.classList.toggle('active', m === mode);
+      const radio = el.querySelector('.pmo-radio i');
+      if (radio) {
+        radio.className = (m === mode) ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+      }
+    }
+  });
+}
 
 function openStartModal(pkgId) {
   pendingPkgId = pkgId;
@@ -244,6 +260,7 @@ function openStartModal(pkgId) {
   if (!pkg) return;
 
   document.getElementById('modalStartPkgTitle').innerText = `Mulai ${pkg.title}?`;
+  selectPillarMode('FULL');
   document.getElementById('confirmStartModal').style.display = 'flex';
 }
 
@@ -252,7 +269,7 @@ function closeStartModal() {
   pendingPkgId = null;
 }
 
-// 6. Eksekusi Mulai Tryout (UI BERSIH DARI NAVIGASI)
+// 6. Eksekusi Mulai Tryout (Mendukung Simulasi Penuh & Fokus 1 Pilar)
 async function executeStartExam() {
   if (!pendingPkgId) return;
   const pkg = TRYOUT_PACKAGES.find(p => p.id === pendingPkgId);
@@ -280,24 +297,74 @@ async function executeStartExam() {
     }
   }
 
+  // =========================================================================
+  // ALOKASI WAKTU IDEAL & FILTER SOAL SESUAI PILAR:
+  // - FULL: 110 Butir (100 Menit)
+  // - TWK:  30 Butir (25 Menit ~ 50 detik/soal)
+  // - TIU:  35 Butir (35 Menit ~ 60 detik/soal - butuh waktu hitung/cakaran)
+  // - TKP:  45 Butir (40 Menit ~ 53 detik/soal - soal cerita panjang)
+  // =========================================================================
+  if (selectedPillarMode === 'TWK') {
+    questions = questions.filter(q => q.kategori === 'TWK');
+    currentExamTotalSeconds = 25 * 60; // 25 Menit (1500 detik)
+  } else if (selectedPillarMode === 'TIU') {
+    questions = questions.filter(q => q.kategori === 'TIU');
+    currentExamTotalSeconds = 35 * 60; // 35 Menit (2100 detik)
+  } else if (selectedPillarMode === 'TKP') {
+    questions = questions.filter(q => q.kategori === 'TKP');
+    currentExamTotalSeconds = 40 * 60; // 40 Menit (2400 detik)
+  } else {
+    currentExamTotalSeconds = 100 * 60; // 100 Menit (6000 detik)
+  }
+
+  // Update Judul Ujian dengan Label Mode
+  const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL • ${Math.round(currentExamTotalSeconds/60)}M)`;
+  document.getElementById('activeExamTitle').innerText = `${pkg.title}${pillarTag}`;
+
+  // Update Total Soal di Header Lembar Soal
+  const totalDisplay = document.getElementById('currentQuestionTotal');
+  if (totalDisplay) totalDisplay.innerText = `/ ${questions.length}`;
+
+  // Perbarui Filter Kategori di Sidebar Navigasi
+  updateSidebarCategoryTabs();
+
   // Reset State Ujian
   currentIndex = 0;
   userAnswers = {};
   doubtStatus = {};
   questionTimes = {};
   questionStartTime = Date.now();
-  timeRemaining = TOTAL_EXAM_TIME_SECONDS;
+  timeRemaining = currentExamTotalSeconds;
   isExamSubmitted = false;
   isReviewMode = false;
 
-  // Render Grid Navigasi 110 Soal
+  // Render Grid Navigasi Soal
   renderNumbersGrid();
 
   // Load Soal Pertama (No. 1)
   loadQuestion(0);
 
-  // Mulai Countdown Timer 100 Menit
+  // Mulai Countdown Timer
   startTimer();
+}
+
+function updateSidebarCategoryTabs() {
+  const tabsContainer = document.querySelector('.category-filter-tabs');
+  if (!tabsContainer) return;
+
+  if (selectedPillarMode === 'FULL') {
+    tabsContainer.innerHTML = `
+      <button type="button" class="cat-tab active" onclick="filterGrid('ALL')" id="tabAll">Semua (${questions.length})</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TWK')" id="tabTWK">TWK (1-30)</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TIU')" id="tabTIU">TIU (31-65)</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TKP')" id="tabTKP">TKP (66-110)</button>
+    `;
+  } else {
+    tabsContainer.innerHTML = `
+      <button type="button" class="cat-tab active" onclick="filterGrid('ALL')" id="tabAll">Semua (${questions.length})</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('${selectedPillarMode}')" id="tab${selectedPillarMode}">${selectedPillarMode} (1-${questions.length})</button>
+    `;
+  }
 }
 
 // 7. Kembali ke Layar Pilih Paket (Navigasi Muncul Kembali)
@@ -845,11 +912,21 @@ function submitExamNow() {
 
   const totalScore = twkScore + tiuScore + tkpScore;
 
-  // Passing Grade Check
+  // Passing Grade Check Sesuai Mode (Full vs Single Pillar)
   const isTwkPass = twkScore >= PASSING_GRADE.TWK;
   const isTiuPass = tiuScore >= PASSING_GRADE.TIU;
   const isTkpPass = tkpScore >= PASSING_GRADE.TKP;
-  const isAllPass = isTwkPass && isTiuPass && isTkpPass;
+
+  let isAllPass = false;
+  if (selectedPillarMode === 'TWK') {
+    isAllPass = isTwkPass;
+  } else if (selectedPillarMode === 'TIU') {
+    isAllPass = isTiuPass;
+  } else if (selectedPillarMode === 'TKP') {
+    isAllPass = isTkpPass;
+  } else {
+    isAllPass = isTwkPass && isTiuPass && isTkpPass;
+  }
 
   // Render Scorecard
   document.getElementById('scoreTWK').innerText = twkScore;
@@ -865,31 +942,56 @@ function submitExamNow() {
   tagTIU.className = `pass-tag ${isTiuPass ? 'pass' : 'fail'}`;
 
   document.getElementById('scoreTKP').innerText = tkpScore;
-  const tkpAvg = (tkpScore / 45).toFixed(2);
+  const tkpCountTotal = questions.filter(q => q.kategori === 'TKP').length || 45;
+  const tkpAvg = (tkpScore / tkpCountTotal).toFixed(2);
   document.getElementById('statsTKP').innerText = `Rata-rata: ${tkpAvg}/5.0 • Skor 5: ${tkpPerfectFives}`;
   const tagTKP = document.getElementById('tagPassTKP');
   tagTKP.innerText = isTkpPass ? 'LULUS' : 'GAGAL';
   tagTKP.className = `pass-tag ${isTkpPass ? 'pass' : 'fail'}`;
 
-  document.getElementById('grandTotalScore').innerText = totalScore;
+  // Grand Total Score Display
+  document.getElementById('grandTotalScore').innerText = (selectedPillarMode === 'FULL')
+    ? totalScore
+    : (selectedPillarMode === 'TWK' ? twkScore : (selectedPillarMode === 'TIU' ? tiuScore : tkpScore));
 
-  // Status Banner
+  // Status Banner & Dynamic Text
   const statusBanner = document.getElementById('statusBanner');
   const passStatusTitle = document.getElementById('passStatusTitle');
   const passStatusDesc = document.getElementById('passStatusDesc');
 
-  if (isAllPass) {
-    statusBanner.className = 'status-banner pass';
-    passStatusTitle.innerText = 'MEMENUHI AMBANG BATAS (LULUS PG) 🏆';
-    passStatusDesc.innerText = `Selamat! Anda berhasil melampaui seluruh nilai passing grade resmi PermenPAN-RB dengan Total Nilai ${totalScore} Poin!`;
+  if (selectedPillarMode !== 'FULL') {
+    document.getElementById('resultTitle').innerText = `HASIL DRILL FOKUS ${selectedPillarMode}`;
+    document.getElementById('resultSubtitle').innerText = `Simulasi khusus bagian ${selectedPillarMode} (${questions.length} Butir • Alokasi Waktu ${Math.round(currentExamTotalSeconds/60)} Menit)`;
+
+    const myScore = selectedPillarMode === 'TWK' ? twkScore : (selectedPillarMode === 'TIU' ? tiuScore : tkpScore);
+    const pgTarget = PASSING_GRADE[selectedPillarMode];
+
+    if (isAllPass) {
+      statusBanner.className = 'status-banner pass';
+      passStatusTitle.innerText = `LULUS PASSING GRADE ${selectedPillarMode} 🏆`;
+      passStatusDesc.innerText = `Luar biasa! Nilai Anda (${myScore} Poin) melampaui Passing Grade BKN (Minimal ${pgTarget} Poin).`;
+    } else {
+      statusBanner.className = 'status-banner fail';
+      passStatusTitle.innerText = `BELUM MEMENUHI AMBANG BATAS ${selectedPillarMode} ⚠️`;
+      passStatusDesc.innerText = `Nilai Anda (${myScore} Poin) belum mencapai ambang batas resmi BKN (Minimal ${pgTarget} Poin). Terus tingkatkan latihan pada pilar ini!`;
+    }
   } else {
-    statusBanner.className = 'status-banner fail';
-    passStatusTitle.innerText = 'BELUM MEMENUHI AMBANG BATAS ⚠️';
-    const failedSectors = [];
-    if (!isTwkPass) failedSectors.push('TWK');
-    if (!isTiuPass) failedSectors.push('TIU');
-    if (!isTkpPass) failedSectors.push('TKP');
-    passStatusDesc.innerText = `Anda belum memenuhi passing grade pada sektor: ${failedSectors.join(', ')}. Terus drill kelemahan ini untuk meraih tiket perankingan!`;
+    document.getElementById('resultTitle').innerText = 'HASIL SIMULASI CAT SKD';
+    document.getElementById('resultSubtitle').innerText = 'Evaluasi kelulusan resmi sesuai regulasi PermenPAN-RB';
+
+    if (isAllPass) {
+      statusBanner.className = 'status-banner pass';
+      passStatusTitle.innerText = 'MEMENUHI AMBANG BATAS (LULUS PG) 🏆';
+      passStatusDesc.innerText = `Selamat! Anda berhasil melampaui seluruh nilai passing grade resmi PermenPAN-RB dengan Total Nilai ${totalScore} Poin!`;
+    } else {
+      statusBanner.className = 'status-banner fail';
+      passStatusTitle.innerText = 'BELUM MEMENUHI AMBANG BATAS ⚠️';
+      const failedSectors = [];
+      if (!isTwkPass) failedSectors.push('TWK');
+      if (!isTiuPass) failedSectors.push('TIU');
+      if (!isTkpPass) failedSectors.push('TKP');
+      passStatusDesc.innerText = `Anda belum memenuhi passing grade pada sektor: ${failedSectors.join(', ')}. Terus drill kelemahan ini untuk meraih tiket perankingan!`;
+    }
   }
 
   // Simpan record & riwayat tryout lengkap ke localStorage
@@ -904,7 +1006,11 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
   if (!activeUser || !currentPackage) return;
 
   const username = activeUser.username;
-  const durationUsed = Math.max(0, TOTAL_EXAM_TIME_SECONDS - timeRemaining);
+  const durationUsed = Math.max(0, currentExamTotalSeconds - timeRemaining);
+
+  const titleWithPillar = selectedPillarMode === 'FULL'
+    ? currentPackage.title
+    : `${currentPackage.title} (Fokus ${selectedPillarMode})`;
 
   // 1. Simpan ke cpns_tryout_records_${username} (Kompatibilitas kartu pilih paket)
   const recordsKey = `cpns_tryout_records_${username}`;
@@ -916,9 +1022,10 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
 
   userRecords[currentPackage.id] = {
     packageId: currentPackage.id,
-    packageTitle: currentPackage.title,
+    packageTitle: titleWithPillar,
+    pillarMode: selectedPillarMode,
     date: new Date().toISOString(),
-    totalScore: total,
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
     twkScore: twk,
     tiuScore: tiu,
     tkpScore: tkp,
@@ -941,10 +1048,11 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
   const historyItem = {
     id: 'to_' + Date.now(),
     packageId: currentPackage.id,
-    packageTitle: currentPackage.title,
+    packageTitle: titleWithPillar,
     packageFile: currentPackage.file,
+    pillarMode: selectedPillarMode,
     date: new Date().toISOString(),
-    totalScore: total,
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
     twkScore: twk,
     tiuScore: tiu,
     tkpScore: tkp,
@@ -989,18 +1097,20 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
   // Catat tryout terakhir ke profil
   pData.lastTryout = {
     packageId: currentPackage.id,
-    packageTitle: currentPackage.title,
+    packageTitle: titleWithPillar,
     date: new Date().toISOString(),
-    totalScore: total,
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
     twkScore: twk,
     tiuScore: tiu,
     tkpScore: tkp,
     isPass: isPass
   };
 
-  // Berikan EXP (+200 EXP, +100 bonus jika lulus PG)
-  pData.currentExp = (pData.currentExp || 0) + 200;
-  if (isPass) pData.currentExp += 100;
+  // Berikan EXP (+200 EXP untuk Full, +80 EXP untuk single pillar)
+  const baseExp = (selectedPillarMode === 'FULL') ? 200 : 80;
+  const bonusExp = isPass ? ((selectedPillarMode === 'FULL') ? 100 : 50) : 0;
+  pData.currentExp = (pData.currentExp || 0) + baseExp + bonusExp;
+
   while (pData.currentExp >= (pData.nextLevelExp || 150)) {
     pData.level = (pData.level || 1) + 1;
     pData.nextLevelExp = pData.level * 150;
@@ -1018,11 +1128,11 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     recordTryoutToSupabase({
       username: activeUser.username,
       packageId: currentPackage.id,
-      packageTitle: currentPackage.title,
+      packageTitle: titleWithPillar,
       twkScore: twk,
       tiuScore: tiu,
       tkpScore: tkp,
-      totalScore: total,
+      totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
       isPass: isPass,
       durationSeconds: durationUsed,
       questionTimes: questionTimes,
