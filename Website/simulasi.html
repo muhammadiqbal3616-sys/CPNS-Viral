@@ -220,6 +220,7 @@
             <span class="category-pill" id="currentCategoryPill">TWK</span>
             <span class="category-name" id="currentCategoryName">Tes Wawasan Kebangsaan</span>
             <span class="scoring-pill" id="currentScoringRule">Benar +5 • Salah 0</span>
+            <span class="scoring-pill" id="questionResultBadge" style="display: none; font-weight: 800; border-radius: 6px; padding: 3px 8px;"></span>
             <span class="scoring-pill" id="questionTimeSpentBadge" style="display: none; background: #FEF3C7; color: #92400E; border: 1px solid rgba(217, 119, 6, 0.3); font-weight: 700;">
               <i class="fa-regular fa-clock"></i> <span>Dikerjakan: 45s</span>
             </span>
@@ -292,18 +293,18 @@
         </div>
 
         <!-- Grid Status Legend -->
-        <div class="grid-legend">
-          <div class="legend-item">
-            <span class="legend-box answered"></span>
-            <span>Dijawab (<b id="countAnswered">0</b>)</span>
+        <div class="grid-legend" id="gridLegendContainer">
+          <div class="legend-item" id="legendItem1">
+            <span class="legend-box answered" id="legendBox1"></span>
+            <span id="legendLabel1">Dijawab (<b id="countAnswered">0</b>)</span>
           </div>
-          <div class="legend-item">
-            <span class="legend-box doubt"></span>
-            <span>Ragu (<b id="countDoubt">0</b>)</span>
+          <div class="legend-item" id="legendItem2">
+            <span class="legend-box doubt" id="legendBox2"></span>
+            <span id="legendLabel2">Ragu (<b id="countDoubt">0</b>)</span>
           </div>
-          <div class="legend-item">
-            <span class="legend-box empty"></span>
-            <span>Belum (<b id="countEmpty">110</b>)</span>
+          <div class="legend-item" id="legendItem3">
+            <span class="legend-box empty" id="legendBox3"></span>
+            <span id="legendLabel3">Belum (<b id="countEmpty">110</b>)</span>
           </div>
         </div>
 

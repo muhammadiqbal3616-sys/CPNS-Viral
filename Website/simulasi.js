@@ -286,6 +286,54 @@ function loadQuestion(index) {
     }
   }
 
+  // Tampilkan Indikator Status Jawaban (BENAR / SALAH) di Header Soal
+  const resultBadge = document.getElementById('questionResultBadge');
+  if (resultBadge) {
+    if (isReviewMode) {
+      resultBadge.style.display = 'inline-flex';
+      const ans = userAnswers[index];
+      if (q.kategori === 'TWK' || q.kategori === 'TIU') {
+        if (ans !== undefined && ans === q.kunci) {
+          resultBadge.style.background = '#ECFDF5';
+          resultBadge.style.color = '#065F46';
+          resultBadge.style.border = '1px solid #10B981';
+          resultBadge.innerHTML = `<i class="fa-solid fa-check"></i> <span>JAWABAN BENAR (+5)</span>`;
+        } else if (ans === undefined) {
+          resultBadge.style.background = '#F1F5F9';
+          resultBadge.style.color = '#475569';
+          resultBadge.style.border = '1px solid #94A3B8';
+          resultBadge.innerHTML = `<i class="fa-solid fa-minus"></i> <span>TIDAK DIJAWAB (0)</span>`;
+        } else {
+          resultBadge.style.background = '#FEF2F2';
+          resultBadge.style.color = '#991B1B';
+          resultBadge.style.border = '1px solid #EF4444';
+          resultBadge.innerHTML = `<i class="fa-solid fa-xmark"></i> <span>JAWABAN SALAH (0)</span>`;
+        }
+      } else if (q.kategori === 'TKP') {
+        if (ans === undefined) {
+          resultBadge.style.background = '#F1F5F9';
+          resultBadge.style.color = '#475569';
+          resultBadge.style.border = '1px solid #94A3B8';
+          resultBadge.innerHTML = `<i class="fa-solid fa-minus"></i> <span>TIDAK DIJAWAB (0)</span>`;
+        } else if (ans === q.kunci) {
+          resultBadge.style.background = '#ECFDF5';
+          resultBadge.style.color = '#065F46';
+          resultBadge.style.border = '1px solid #10B981';
+          resultBadge.innerHTML = `<i class="fa-solid fa-star"></i> <span>SEMPURNA (+5)</span>`;
+        } else {
+          const dist = Math.abs(ans - q.kunci);
+          const pts = Math.max(1, 5 - dist);
+          resultBadge.style.background = pts >= 4 ? '#FFFBEB' : '#FEF2F2';
+          resultBadge.style.color = pts >= 4 ? '#92400E' : '#991B1B';
+          resultBadge.style.border = `1px solid ${pts >= 4 ? '#F59E0B' : '#EF4444'}`;
+          resultBadge.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>SKOR TKP: +${pts}/5</span>`;
+        }
+      }
+    } else {
+      resultBadge.style.display = 'none';
+    }
+  }
+
   document.getElementById('questionText').innerHTML = q.pertanyaan;
 
   // Options A, B, C, D, E
@@ -302,23 +350,31 @@ function loadQuestion(index) {
     card.className = 'option-card';
     card.dataset.choice = choiceNum;
 
-    if (currentSelectedChoice === choiceNum) {
-      card.classList.add('selected');
-      if (isDoubt) card.classList.add('doubt-selected');
-    }
+    let tagHtml = '';
 
-    // Highlighting di mode Review
+    // Highlighting di mode Review (Kontras Tinggi & Badge Penjelas)
     if (isReviewMode) {
       if (choiceNum === q.kunci) {
         card.classList.add('correct-answer');
-      } else if (currentSelectedChoice === choiceNum && choiceNum !== q.kunci) {
+        if (currentSelectedChoice === choiceNum) {
+          tagHtml = `<span class="review-choice-tag correct"><i class="fa-solid fa-check-double"></i> Pilihan Anda (Benar)</span>`;
+        } else {
+          tagHtml = `<span class="review-choice-tag correct"><i class="fa-solid fa-check"></i> Kunci Benar</span>`;
+        }
+      } else if (currentSelectedChoice === choiceNum) {
         card.classList.add('wrong-answer');
+        tagHtml = `<span class="review-choice-tag wrong"><i class="fa-solid fa-xmark"></i> Pilihan Anda (Salah)</span>`;
+      }
+    } else {
+      if (currentSelectedChoice === choiceNum) {
+        card.classList.add('selected');
+        if (isDoubt) card.classList.add('doubt-selected');
       }
     }
 
     card.innerHTML = `
       <div class="option-letter-badge">${letters[i]}</div>
-      <div class="option-text">${choiceHtml}</div>
+      <div class="option-text">${choiceHtml} ${tagHtml}</div>
     `;
 
     if (!isExamSubmitted) {
@@ -432,24 +488,63 @@ function updateGridStats() {
   let countDoubt = 0;
   let countEmpty = 0;
 
+  let countReviewCorrect = 0;
+  let countReviewWrong = 0;
+  let countReviewEmpty = 0;
+
   questions.forEach((q, i) => {
     const btn = document.getElementById(`gridBtn_${i}`);
     if (!btn) return;
 
     const hasAnswer = (userAnswers[i] !== undefined);
+    const ans = userAnswers[i];
     const isDoubt = !!doubtStatus[i];
 
     btn.className = 'grid-num-btn';
 
-    if (isDoubt) {
-      btn.classList.add('doubt');
-      countDoubt++;
-    } else if (hasAnswer) {
-      btn.classList.add('answered');
-      countAnswered++;
+    if (isReviewMode) {
+      // ===================================================================
+      // MODE PEMBAHASAN: TANDAI WARNA BERBEDA UNTUK SOAL SALAH & BENAR
+      // ===================================================================
+      let isCorrect = false;
+
+      if (q.kategori === 'TWK' || q.kategori === 'TIU') {
+        if (ans !== undefined && ans === q.kunci) {
+          isCorrect = true;
+        }
+      } else if (q.kategori === 'TKP') {
+        // Pada TKP, opsi dengan skor maksimal 5 adalah q.kunci
+        if (ans !== undefined && ans === q.kunci) {
+          isCorrect = true;
+        }
+      }
+
+      if (isCorrect) {
+        btn.classList.add('review-correct');
+        btn.title = `No. ${i + 1} (${q.kategori}): BENAR`;
+        countReviewCorrect++;
+      } else if (ans === undefined) {
+        btn.classList.add('review-empty');
+        btn.title = `No. ${i + 1} (${q.kategori}): KOSONG (Belum Dijawab)`;
+        countReviewEmpty++;
+      } else {
+        // Jawaban SALAH (Merah Nyata)
+        btn.classList.add('review-wrong');
+        btn.title = `No. ${i + 1} (${q.kategori}): SALAH (Jawaban Anda: Opsi ${ans}, Kunci: Opsi ${q.kunci})`;
+        countReviewWrong++;
+      }
     } else {
-      btn.classList.add('empty');
-      countEmpty++;
+      // MODE SIMULASI PENGERJAAN
+      if (isDoubt) {
+        btn.classList.add('doubt');
+        countDoubt++;
+      } else if (hasAnswer) {
+        btn.classList.add('answered');
+        countAnswered++;
+      } else {
+        btn.classList.add('empty');
+        countEmpty++;
+      }
     }
 
     if (i === currentIndex) {
@@ -457,12 +552,37 @@ function updateGridStats() {
     }
   });
 
-  document.getElementById('countAnswered').innerText = countAnswered;
-  document.getElementById('countDoubt').innerText = countDoubt;
-  document.getElementById('countEmpty').innerText = countEmpty;
+  // Perbarui Elemen Legenda di Atas Navigasi Soal
+  const box1 = document.getElementById('legendBox1');
+  const box2 = document.getElementById('legendBox2');
+  const box3 = document.getElementById('legendBox3');
+  const label1 = document.getElementById('legendLabel1');
+  const label2 = document.getElementById('legendLabel2');
+  const label3 = document.getElementById('legendLabel3');
 
-  const mobileBadge = document.getElementById('mobileAnsweredBadge');
-  if (mobileBadge) mobileBadge.innerText = `${countAnswered}/${questions.length}`;
+  if (isReviewMode) {
+    if (box1) box1.className = 'legend-box review-correct';
+    if (box2) box2.className = 'legend-box review-wrong';
+    if (box3) box3.className = 'legend-box review-empty';
+
+    if (label1) label1.innerHTML = `Benar (<b id="countAnswered">${countReviewCorrect}</b>)`;
+    if (label2) label2.innerHTML = `Salah (<b id="countDoubt">${countReviewWrong}</b>)`;
+    if (label3) label3.innerHTML = `Kosong (<b id="countEmpty">${countReviewEmpty}</b>)`;
+
+    const mobileBadge = document.getElementById('mobileAnsweredBadge');
+    if (mobileBadge) mobileBadge.innerText = `${countReviewCorrect} Benar • ${countReviewWrong} Salah`;
+  } else {
+    if (box1) box1.className = 'legend-box answered';
+    if (box2) box2.className = 'legend-box doubt';
+    if (box3) box3.className = 'legend-box empty';
+
+    if (label1) label1.innerHTML = `Dijawab (<b id="countAnswered">${countAnswered}</b>)`;
+    if (label2) label2.innerHTML = `Ragu (<b id="countDoubt">${countDoubt}</b>)`;
+    if (label3) label3.innerHTML = `Belum (<b id="countEmpty">${countEmpty}</b>)`;
+
+    const mobileBadge = document.getElementById('mobileAnsweredBadge');
+    if (mobileBadge) mobileBadge.innerText = `${countAnswered}/${questions.length}`;
+  }
 }
 
 function updateGridActiveState() {
@@ -912,12 +1032,23 @@ async function loadReviewFromHistory(historyId, packageId) {
 
 function enterReviewMode() {
   isReviewMode = true;
+  isExamSubmitted = true;
   document.getElementById('resultScreen').style.display = 'none';
 
-  const btnFinish = document.getElementById('btnFinishExam');
-  btnFinish.innerHTML = `<i class="fa-solid fa-list-check"></i> <span>Daftar Paket</span>`;
-  btnFinish.onclick = () => backToPackageSelection();
+  // Bersihkan interval & set label timer ke Mode Pembahasan
+  clearInterval(timerInterval);
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) timerCountdown.innerText = 'MODE PEMBAHASAN';
+  const timerBox = document.getElementById('timerBox');
+  if (timerBox) timerBox.classList.remove('warning');
 
+  const btnFinish = document.getElementById('btnFinishExam');
+  if (btnFinish) {
+    btnFinish.innerHTML = `<i class="fa-solid fa-list-check"></i> <span>Daftar Paket</span>`;
+    btnFinish.onclick = () => backToPackageSelection();
+  }
+
+  updateGridStats();
   loadQuestion(0);
 }
 
