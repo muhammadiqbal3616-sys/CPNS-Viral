@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Profil & Statistik RPG - VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="profil.css">
+
+  <!-- Auth Guard Check -->
+  <script>
+    (function() {
+      try {
+        const auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK -->
+  <nav class="floating-dock" id="floatingDock">
+    <!-- 1. Beranda (Task Harian) -->
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+
+    <!-- 2. Simulasi CAT -->
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+
+    <!-- 3. Latihan Soal -->
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+
+    <!-- 4. Profil & Statistik (ACTIVE) -->
+    <a href="profil.html" class="dock-item active" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+
+    <!-- 5. Canvas Cakaran -->
+    <a href="canvas.html" class="dock-item" title="Buku Cakaran HVS">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span class="dock-label">Canvas HVS</span>
+    </a>
+  </nav>
+
+  <!-- Main Profil Container -->
+  <main class="profil-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <div class="brand-text">
+          <h1>STATUS & STATISTIK PEJUANG</h1>
+          <span>Analisis Kemampuan & Capaian Belajar</span>
+        </div>
+      </div>
+
+      <div class="nav-user-actions">
+        <button type="button" class="btn-pill-action" onclick="openSwitchProfileModal()" title="Ganti Profil Squad">
+          <i class="fa-solid fa-user-group" style="color: var(--peach-500);"></i>
+          <span>Ganti Profil</span>
+        </button>
+        <a href="index.html" class="btn-pill-action" title="Kembali ke Beranda">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 1. HERO RPG CHARACTER STATUS CARD -->
+    <section class="hero-profile-card" id="heroProfileCard">
+      <div class="profile-avatar-container">
+        <div class="avatar-ring">
+          <div class="avatar-core" id="heroAvatarCore">I</div>
+        </div>
+        <div class="level-badge-float" id="heroLevelBadge">Lv. 3</div>
+      </div>
+
+      <div class="profile-info-col">
+        <h2 id="heroDisplayName">Iqbal</h2>
+        <div class="profile-title-tag" id="heroRoleTag">
+          Tier 2: Calon Terlatih ⚔️
+        </div>
+
+        <div class="exp-bar-wrapper">
+          <div class="exp-labels">
+            <span id="heroExpLabel">240 / 450 EXP</span>
+            <span id="heroExpPercent">53% Menuju Lv. 4</span>
+          </div>
+          <div class="exp-bar-track">
+            <div class="exp-bar-fill" id="heroExpFill" style="width: 53%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions-col">
+        <button type="button" class="btn-switch-squad" onclick="openSwitchProfileModal()">
+          <i class="fa-solid fa-users"></i>
+          <span>Beralih Anggota</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. QUICK STATS HIGHLIGHT TILES (4 KOTAK) -->
+    <section class="quick-stats-grid">
+      <!-- 1. Streak -->
+      <div class="stat-tile">
+        <div class="stat-tile-icon icon-streak">
+          <i class="fa-solid fa-fire"></i>
+        </div>
+        <div class="stat-tile-info">
+          <h4>Streak Belajar</h4>
+          <div class="stat-number" id="statStreakVal">4 Hari</div>
+        </div>
+      </div>
+
+      <!-- 2. Soal Dikerjakan -->
+      <div class="stat-tile">
+        <div class="stat-tile-icon icon-questions">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="stat-tile-info">
+          <h4>Soal Selesai</h4>
+          <div class="stat-number" id="statQuestionsVal">86 Butir</div>
+        </div>
+      </div>
+
+      <!-- 3. Akurasi Global -->
+      <div class="stat-tile">
+        <div class="stat-tile-icon icon-accuracy">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+        <div class="stat-tile-info">
+          <h4>Akurasi Total</h4>
+          <div class="stat-number" id="statAccuracyVal">79%</div>
+        </div>
+      </div>
+
+      <!-- 4. Rekor Survival -->
+      <div class="stat-tile">
+        <div class="stat-tile-icon icon-survival">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="stat-tile-info">
+          <h4>Rekor Survival</h4>
+          <div class="stat-number" id="statSurvivalVal">12 Soal</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DUA KOLOM UTAMA: RADAR POLIGON & STATISTIK BAR -->
+    <div class="analytics-main-grid">
+
+      <!-- A. Visual Poligon Radar (6 Dimensi Atribut RPG) -->
+      <div class="analytics-card">
+        <div class="card-header-styled">
+          <div class="card-title-group">
+            <i class="fa-solid fa-spider"></i>
+            <h3>Radar Poligon Atribut</h3>
+          </div>
+          <span class="badge-tag-soft">6 Dimensi</span>
+        </div>
+
+        <div class="radar-chart-wrapper">
+          <svg class="radar-svg" id="radarSvg" viewBox="0 0 350 350">
+            <!-- Web Grid & Sumbu Radial -->
+            <g id="radarGridGroup"></g>
+            <!-- Poligon Data Area -->
+            <polygon id="radarDataPolygon" class="radar-data-polygon" points=""></polygon>
+            <!-- Titik Vertex Interaktif -->
+            <g id="radarPointsGroup"></g>
+          </svg>
+
+          <div class="radar-legend">
+            <div class="radar-legend-item">
+              <span class="legend-dot"></span>
+              <span>Karakter Pemain</span>
+            </div>
+            <div class="radar-legend-item" style="color: #A39796;">
+              <span style="display:inline-block; width:12px; height:1px; background:#EDE5DE; margin-right:4px;"></span>
+              <span>Web Grid (20% - 100%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Statistik Bar Per Pilar & Ambang Batas BKN -->
+      <div class="analytics-card">
+        <div class="card-header-styled">
+          <div class="card-title-group">
+            <i class="fa-solid fa-chart-column"></i>
+            <h3>Mastery & Ambang Batas</h3>
+          </div>
+          <span class="badge-tag-soft">Passing Grade BKN</span>
+        </div>
+
+        <div class="bars-list" id="barsListContainer">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+
+        <div class="marker-legend">
+          <span style="display:inline-block; width:2px; height:12px; background:#2D2424; margin-right:4px; opacity:0.6;"></span>
+          <span>Garis vertikal hitam menunjukkan batas aman Passing Grade resmi CAT BKN.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. DIAGNOSTIK TAKTIS: KEKUATAN & KELEMAHAN -->
+    <section class="diagnostic-grid">
+      <!-- Kekuatan -->
+      <div class="diagnostic-box strength">
+        <div class="diag-title-row">
+          <i class="fa-solid fa-shield-halved strength-color" style="font-size: 1.25rem;"></i>
+          <h3 class="strength-color">Top 3 Keahlian Terkuat (Strongholds)</h3>
+        </div>
+        <div class="diag-items-list" id="strengthListContainer">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Kelemahan -->
+      <div class="diagnostic-box weakness">
+        <div class="diag-title-row">
+          <i class="fa-solid fa-triangle-exclamation weakness-color" style="font-size: 1.25rem;"></i>
+          <h3 class="weakness-color">Top 3 Titik Perlu Asah (Vulnerabilities)</h3>
+        </div>
+        <div class="diag-items-list" id="weaknessListContainer">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TROPHY ROOM / LENCANA RPG -->
+    <section class="trophy-section">
+      <div class="card-header-styled">
+        <div class="card-title-group">
+          <i class="fa-solid fa-award" style="color: #FFB347;"></i>
+          <h3>Trophy Room & Lencana Prestasi</h3>
+        </div>
+        <span class="badge-tag-soft">Gamified Achievements</span>
+      </div>
+
+      <div class="badges-grid" id="badgesGridContainer">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- 6. SQUAD LEADERBOARD TABLE (9 PEJUANG) -->
+    <section class="squad-leaderboard-section">
+      <div class="card-header-styled">
+        <div class="card-title-group">
+          <i class="fa-solid fa-trophy" style="color: #EAB308;"></i>
+          <h3>Klasemen Squad Belajar (9 Pejuang)</h3>
+        </div>
+        <span class="badge-tag-soft">Realtime Ranking</span>
+      </div>
+
+      <div class="leaderboard-table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th style="width: 60px;">Peringkat</th>
+              <th>Nama Pejuang</th>
+              <th>Level RPG</th>
+              <th>Total EXP</th>
+              <th>Streak Hari</th>
+              <th>Rekor Survival</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL GANTI PROFIL SQUAD -->
+  <div class="modal-overlay" id="switchProfileModal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h3>Pilih Anggota Squad</h3>
+        <button type="button" style="border:none; background:none; font-size:1.2rem; cursor:pointer;" onclick="closeSwitchProfileModal()">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+        Pilih profil salah satu dari 9 pejuang di bawah ini untuk melihat status atau melanjutkan belajar dengan akun tersebut:
+      </p>
+
+      <div class="squad-switch-grid" id="squadSwitchGrid">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <button type="button" class="btn-modal-close" onclick="closeSwitchProfileModal()">Batal</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js"></script>
+  <script src="profil.js"></script>
+</body>
+</html>
