@@ -464,7 +464,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 1: TAMBAH / EDIT AKUN
+       MODAL 1: TAMBAH AKUN ANGGOTA BARU (HANYA USERNAME)
        ===================================================================== -->
   <div class="admin-modal-overlay" id="userModal" style="display: none;">
     <div class="admin-modal-card">
@@ -474,36 +474,31 @@
       </div>
 
       <form id="formUserModal" onsubmit="handleSaveUser(event)">
-        <input type="hidden" id="modalUserIsEdit" value="false">
-
         <div class="form-group">
-          <label>Username (Huruf kecil, tanpa spasi):</label>
-          <input type="text" id="modalUsername" class="admin-input" placeholder="contoh: budi" required>
+          <label for="modalUsername"><i class="fa-solid fa-at"></i> Username (ID Akun Baru):</label>
+          <input type="text" id="modalUsername" class="admin-input" placeholder="contoh: budi, rani, dimas..." required autocomplete="off" style="font-size: 1rem; font-weight: 600;">
+          <span style="font-size: 0.78rem; color: #64748B; margin-top: 0.3rem; display: block;">
+            Cukup masukkan nama pengguna (huruf kecil/angka). Nama tampilan akan otomatis disesuaikan.
+          </span>
         </div>
 
-        <div class="form-group">
-          <label>Nama Tampilan / Panggilan:</label>
-          <input type="text" id="modalDisplayName" class="admin-input" placeholder="contoh: Budi Setiawan" required>
-        </div>
-
-        <div class="form-group">
-          <label>Peran / Role:</label>
-          <input type="text" id="modalRole" class="admin-input" value="Kandidat NIP" required>
-        </div>
-
-        <div class="form-group">
-          <label>Warna Avatar:</label>
-          <div class="color-picker-row">
-            <input type="color" id="modalColor" value="#9B8BE8" class="admin-color-input">
-            <span style="font-size: 0.8rem; color: #666;">Pilih warna identitas profil</span>
+        <!-- Info Card Default Otomatis (Standar Anggota Squad) -->
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
+            <i class="fa-solid fa-circle-info" style="color: #2563EB;"></i> Konfigurasi Otomatis (Sama dengan Semua Akun):
           </div>
+          <ul style="font-size: 0.8rem; color: #475569; margin: 0; padding-left: 1.2rem; line-height: 1.6;">
+            <li><strong>Peran / Role:</strong> <span style="background: #E0E7FF; color: #4338CA; padding: 2px 7px; border-radius: 4px; font-weight: 600;">Kandidat NIP</span> (Otomatis sama seperti Iqbal, Jayadi, Nail, dsb).</li>
+            <li><strong>Password Default:</strong> <code style="background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 4px; font-weight: 700;">lulus</code> (Standar password squad).</li>
+            <li><strong>Statistik Awal:</strong> Level 1, 0 EXP, 0 Soal Selesai (Bersih siap belajar).</li>
+          </ul>
         </div>
 
         <div class="modal-actions-row">
           <button type="button" class="btn-admin-secondary" onclick="closeUserModal()">Batal</button>
           <button type="submit" class="btn-admin-primary">
-            <i class="fa-solid fa-check"></i>
-            <span>Simpan Akun</span>
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Simpan & Buat Akun</span>
           </button>
         </div>
       </form>
