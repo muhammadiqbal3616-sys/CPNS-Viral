@@ -9,6 +9,14 @@ let currentMode = 'CEPAT'; // 'CEPAT', 'NORMAL', 'SURVIVAL'
 
 // Subtopics Metadata per Pilar
 const SUBTOPICS_BY_PILAR = {
+  DASAR: [
+    { id: 'penjumlahan', name: '➕ Penjumlahan Bersusun', desc: 'Operasi Penjumlahan Bersusun ke Bawah & Teknik Menyimpan (Carrying)' },
+    { id: 'pengurangan', name: '➖ Pengurangan Bersusun', desc: 'Operasi Pengurangan Bersusun ke Bawah & Teknik Meminjam (Borrowing)' },
+    { id: 'perkalian', name: '✖️ Perkalian Bersusun', desc: 'Operasi Perkalian Bersusun ke Bawah per Digit & Pergeseran Puluhan' },
+    { id: 'pembagian', name: '➗ Pembagian Bersusun (Porogapit)', desc: 'Pembagian Bersusun ke Bawah (Bagi, Kali, Kurang, Turunkan Angka)' },
+    { id: 'pecahan_dasar', name: '🍰 Pecahan Dasar', desc: 'Operasi Pecahan Biasa & Campuran, KPK Penyebut, Sederhana FPB' },
+    { id: 'ALL', name: '🎲 Semua Operasi Dasar (Campuran)', desc: 'Kombinasi acak latihan operasi dasar matematika' }
+  ],
   TIU: [
     { id: 'silogisme_kuantor', name: '⚖️ Silogisme & Hukum Kuantor', desc: 'Hukum Kuantor Universal & Eksistensial, Penarikan Kesimpulan, Modus Ponens/Tollens' },
     { id: 'hitung_aljabar', name: '🔢 Berhitung Cepat & Aljabar', desc: 'Operasi Pecahan, Aljabar, Persamaan Linier & Kuadrat, Eksponen' },
@@ -214,7 +222,7 @@ function updateSurvivalPreview() {
 
   if (survivalPilar === 'ALL') {
     const total = getMasterPool().length;
-    previewEl.textContent = `Campuran Semua Pilar (TIU, TWK, TKP) • ${total} Soal Tersedia`;
+    previewEl.textContent = `Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${total} Soal Tersedia`;
   } else {
     const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
     const current = subtopics.find(s => s.id === survivalSubtopic);
