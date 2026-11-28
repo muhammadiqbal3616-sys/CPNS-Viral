@@ -442,6 +442,30 @@ body {
   background: var(--peach-100);
 }
 
+.btn-reset-squad {
+  background: #FFF5F5;
+  border: 1.5px solid #FCA5A5;
+  color: #DC2626;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.2s;
+}
+
+.btn-reset-squad:hover {
+  background: #FEE2E2;
+  border-color: #EF4444;
+  color: #B91C1C;
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
    2. 4 QUICK STATS HIGHLIGHT TILES
    ========================================================================== */
