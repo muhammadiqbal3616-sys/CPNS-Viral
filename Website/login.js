@@ -137,6 +137,16 @@ function initUserProfileData(username, displayName) {
       createdAt: new Date().toISOString()
     };
     localStorage.setItem(profileKey, JSON.stringify(defaultProfile));
+    if (typeof syncProfileToSupabase === 'function') {
+      syncProfileToSupabase(defaultProfile);
+    }
+  } else {
+    try {
+      const parsed = JSON.parse(profile);
+      if (typeof syncProfileToSupabase === 'function') {
+        syncProfileToSupabase(parsed);
+      }
+    } catch(e) {}
   }
 }
 

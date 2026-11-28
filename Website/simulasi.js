@@ -607,6 +607,24 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass) {
       pData.nextLevelExp = pData.level * 150;
     }
     localStorage.setItem(profileKey, JSON.stringify(pData));
+    if (typeof syncProfileToSupabase === 'function') {
+      syncProfileToSupabase(pData);
+    }
+  }
+
+  // Sinkronkan hasil tryout ke Supabase
+  if (typeof recordTryoutToSupabase === 'function') {
+    recordTryoutToSupabase({
+      username: activeUser.username,
+      packageId: currentPackage.id,
+      packageTitle: currentPackage.title,
+      twkScore: twk,
+      tiuScore: tiu,
+      tkpScore: tkp,
+      totalScore: total,
+      isPass: isPass,
+      durationSeconds: Math.max(0, (100 * 60) - timeRemaining)
+    });
   }
 }
 

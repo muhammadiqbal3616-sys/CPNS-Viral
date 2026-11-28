@@ -579,6 +579,9 @@ function finishDrillSession() {
         pData.nextLevelExp = pData.level * 150;
       }
       localStorage.setItem(profileKey, JSON.stringify(pData));
+      if (typeof syncProfileToSupabase === 'function') {
+        syncProfileToSupabase(pData);
+      }
     }
   }
 
