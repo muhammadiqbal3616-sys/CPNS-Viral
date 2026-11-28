@@ -87,6 +87,11 @@
 
       <!-- User Status & Quick Badges -->
       <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
         <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
           <i class="fa-solid fa-fire"></i>
           <span id="streakCount">1 Hari</span>
@@ -380,6 +385,12 @@
           }
           if (heroSpeech && activeUser.displayName) {
             heroSpeech.innerHTML = `<span>Hari ini ada 4 misi untukmu, ${activeUser.displayName}! 🎯</span>`;
+          }
+
+          // Tampilkan tombol Admin jika pengguna adalah Super Admin
+          if (activeUser.isAdmin || activeUser.username === 'admin') {
+            const adminPill = document.getElementById('adminShortcutPill');
+            if (adminPill) adminPill.style.display = 'inline-flex';
           }
 
           // Load profile stats
