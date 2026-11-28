@@ -279,12 +279,13 @@ function confirmResetAllUsers() {
   updateTopStatsOverview();
 }
 
-// Modal Tambah Akun Baru
+// Modal Tambah Akun Baru (Hanya Butuh Username)
 function openAddUserModal() {
-  document.getElementById('modalUsername').value = '';
-  document.getElementById('modalDisplayName').value = '';
-  document.getElementById('modalRole').value = 'Kandidat NIP';
-  document.getElementById('modalColor').value = '#2563EB';
+  const usernameInput = document.getElementById('modalUsername');
+  if (usernameInput) {
+    usernameInput.value = '';
+    setTimeout(() => usernameInput.focus(), 80);
+  }
   document.getElementById('userModal').style.display = 'flex';
 }
 
@@ -295,28 +296,54 @@ function closeUserModal() {
 function handleSaveUser(e) {
   e.preventDefault();
 
-  const username = document.getElementById('modalUsername').value.trim().toLowerCase().replace(/\s+/g, '');
-  const displayName = document.getElementById('modalDisplayName').value.trim();
-  const role = document.getElementById('modalRole').value.trim();
-  const color = document.getElementById('modalColor').value;
+  const rawUsername = document.getElementById('modalUsername').value.trim();
+  const username = rawUsername.toLowerCase().replace(/[^a-z0-9_.-]/g, '');
 
-  if (!username || !displayName) {
-    alert('Username dan Nama tampilan wajib diisi.');
+  if (!username) {
+    alert('Silakan masukkan username yang valid (huruf kecil dan angka tanpa spasi).');
     return;
   }
 
+  // Cek apakah username sudah ada
   const allMembers = getAllSquadMembers();
   if (allMembers.some(m => m.username.toLowerCase() === username)) {
     alert(`Username "${username}" sudah digunakan. Silakan gunakan username lain.`);
     return;
   }
 
+  // Display Name otomatis dari username: misal "budi" -> "Budi", "andi_muh" -> "Andi Muh"
+  const displayName = username
+    .split(/[-_.]/)
+    .filter(Boolean)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ') || (username.charAt(0).toUpperCase() + username.slice(1));
+
+  // Role otomatis sama dengan semua akun yang ada (Kandidat NIP)
+  const role = 'Kandidat NIP';
+
+  // Palet warna avatar otomatis untuk identitas profil
+  const AVATAR_PALETTE = [
+    { color: '#FF7A45', bg: '#FFE8DF' },
+    { color: '#9B8BE8', bg: '#EFEBFD' },
+    { color: '#36B37E', bg: '#E3FCEF' },
+    { color: '#FFAB00', bg: '#FFF0B3' },
+    { color: '#00B8D9', bg: '#E6FCFF' },
+    { color: '#6554C0', bg: '#EAE6FF' },
+    { color: '#FF5630', bg: '#FFEBE6' },
+    { color: '#0065FF', bg: '#DEEBFF' },
+    { color: '#57D9A3', bg: '#E3FCEF' },
+    { color: '#EC4899', bg: '#FCE7F3' },
+    { color: '#8B5CF6', bg: '#EDE9FE' },
+    { color: '#06B6D4', bg: '#CFFAFE' }
+  ];
+  const chosenPalette = AVATAR_PALETTE[Math.floor(Math.random() * AVATAR_PALETTE.length)];
+
   const newMember = {
     username: username,
     displayName: displayName,
     role: role,
-    color: color,
-    bg: '#F8FAFC',
+    color: chosenPalette.color,
+    bg: chosenPalette.bg,
     createdAt: new Date().toISOString()
   };
 
@@ -344,7 +371,7 @@ function handleSaveUser(e) {
   };
   localStorage.setItem(profileKey, JSON.stringify(cleanProfile));
 
-  alert(`Akun baru "${displayName}" (@${username}) berhasil ditambahkan! Password default: lulus.`);
+  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Role: ${role} (Sama dengan semua pejuang squad)\n• Password Default: lulus\n• Statistik: Level 1 (0 EXP, 0 Soal)`);
   closeUserModal();
   renderUsersTable();
   updateTopStatsOverview();
