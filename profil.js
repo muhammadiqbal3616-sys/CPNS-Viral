@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderMasteryBars();
   renderDiagnostics();
   renderBadges();
+  renderRiwayatCards();
   await renderSquadLeaderboard();
 });
 
@@ -70,33 +71,202 @@ function loadAuthUser() {
   }
 }
 
-// 4. Load Data Profil & Statistik
-function loadUserProfile() {
-  const key = `cpns_profile_${activeUser.username}`;
-  const raw = localStorage.getItem(key);
+// Helper Migrasi Data Antar Akun (Aul ke Fudhol)
+function migrateUserData(fromUser, toUser) {
+  const fromProfileKey = `cpns_profile_${fromUser}`;
+  const toProfileKey = `cpns_profile_${toUser}`;
+  const fromRecordsKey = `cpns_tryout_records_${fromUser}`;
+  const toRecordsKey = `cpns_tryout_records_${toUser}`;
+  const fromHistoryKey = `cpns_tryout_history_${fromUser}`;
+  const toHistoryKey = `cpns_tryout_history_${toUser}`;
+  const fromSurvKey = `cpns_survival_record_${fromUser}`;
+  const toSurvKey = `cpns_survival_record_${toUser}`;
 
-  if (raw) {
+  // 1. Profil
+  const rawP = localStorage.getItem(fromProfileKey);
+  if (rawP) {
     try {
-      userProfile = JSON.parse(raw);
+      const p = JSON.parse(rawP);
+      p.username = toUser;
+      p.displayName = toUser.charAt(0).toUpperCase() + toUser.slice(1);
+      localStorage.setItem(toProfileKey, JSON.stringify(p));
     } catch (e) {}
   }
 
-  // Jika belum ada profil di storage, inisialisasi default bersih dari 0
-  if (!userProfile) {
-    userProfile = {
-      username: activeUser.username,
-      displayName: activeUser.displayName,
+  // 2. Records
+  const rawR = localStorage.getItem(fromRecordsKey);
+  if (rawR) localStorage.setItem(toRecordsKey, rawR);
+
+  // 3. History
+  const rawH = localStorage.getItem(fromHistoryKey);
+  if (rawH) localStorage.setItem(toHistoryKey, rawH);
+
+  // 4. Survival & Time Attack
+  const rawS = localStorage.getItem(fromSurvKey);
+  if (rawS) localStorage.setItem(toSurvKey, rawS);
+
+  [180, 300, 600].forEach(d => {
+    const k = `cpns_ta_record_${d}_${fromUser}`;
+    const v = localStorage.getItem(k);
+    if (v) localStorage.setItem(`cpns_ta_record_${d}_${toUser}`, v);
+  });
+
+  return true;
+}
+
+// Sinkronisasi Riwayat Tryout & Profil (Menjaga data Try Out part 29 yang telah dikerjakan)
+function syncTryoutHistoryAndProfile(username) {
+  const recordsKey = `cpns_tryout_records_${username}`;
+  const historyKey = `cpns_tryout_history_${username}`;
+  const profileKey = `cpns_profile_${username}`;
+
+  let userRecords = {};
+  let historyList = [];
+  let profile = null;
+
+  try {
+    userRecords = JSON.parse(localStorage.getItem(recordsKey) || '{}');
+  } catch (e) {}
+
+  try {
+    historyList = JSON.parse(localStorage.getItem(historyKey) || '[]');
+  } catch (e) {}
+
+  try {
+    profile = JSON.parse(localStorage.getItem(profileKey) || 'null');
+  } catch (e) {}
+
+  if (!profile) {
+    profile = {
+      username: username,
+      displayName: activeUser.displayName || username,
       level: 1,
       currentExp: 0,
       nextLevelExp: 150,
-      streakDays: 0,
-      survivalBestStreak: 0,
+      streakDays: 1,
       totalQuestionsSolved: 0,
-      totalCorrect: 0,
-      lastActiveDate: new Date().toISOString().split('T')[0]
+      totalCorrect: 0
     };
-    localStorage.setItem(key, JSON.stringify(userProfile));
   }
+
+  // 1. Backfill dari userRecords jika belum masuk ke historyList (misal TO Part 29 yang sudah selesai)
+  let historyUpdated = false;
+  if (userRecords && typeof userRecords === 'object') {
+    Object.keys(userRecords).forEach(pkgId => {
+      const rec = userRecords[pkgId];
+      if (rec && !historyList.some(h => h.packageId === pkgId)) {
+        let title = rec.packageTitle || pkgId;
+        let file = `data/${pkgId}.json`;
+        if (typeof TRYOUT_PACKAGES !== 'undefined') {
+          const pkg = TRYOUT_PACKAGES.find(p => p.id === pkgId);
+          if (pkg) {
+            title = pkg.title;
+            file = pkg.file;
+          }
+        }
+
+        const twkCorrect = Math.round((rec.twkScore || 0) / 5);
+        const tiuCorrect = Math.round((rec.tiuScore || 0) / 5);
+        const tkpPerfectFives = Math.round((rec.tkpScore || 0) / 5);
+
+        historyList.push({
+          id: 'hist_' + pkgId,
+          packageId: pkgId,
+          packageTitle: title,
+          packageFile: file,
+          date: rec.date || new Date().toISOString(),
+          totalScore: rec.totalScore || 0,
+          twkScore: rec.twkScore || 0,
+          tiuScore: rec.tiuScore || 0,
+          tkpScore: rec.tkpScore || 0,
+          twkCorrect: twkCorrect,
+          twkWrong: Math.max(0, 30 - twkCorrect),
+          tiuCorrect: tiuCorrect,
+          tiuWrong: Math.max(0, 35 - tiuCorrect),
+          tkpPerfectFives: tkpPerfectFives,
+          totalQuestions: 110,
+          totalAnswered: 110,
+          isPass: !!rec.isPass,
+          durationSeconds: rec.durationSeconds || (60 * 75),
+          userAnswers: {}
+        });
+        historyUpdated = true;
+      }
+    });
+  }
+
+  if (historyUpdated) {
+    localStorage.setItem(historyKey, JSON.stringify(historyList));
+  }
+
+  // 2. Akumulasi total soal & benar dari riwayat Try Out ke profil
+  let tryoutQuestionsCount = 0;
+  let tryoutCorrectCount = 0;
+  let latestTryout = null;
+
+  if (historyList.length > 0) {
+    historyList.forEach(h => {
+      tryoutQuestionsCount += (h.totalAnswered || 110);
+      tryoutCorrectCount += ((h.twkCorrect || 0) + (h.tiuCorrect || 0) + (h.tkpPerfectFives || 0));
+    });
+    latestTryout = historyList[0];
+  }
+
+  let profileUpdated = false;
+  const currentSolved = profile.totalQuestionsSolved || 0;
+  if (currentSolved < tryoutQuestionsCount) {
+    profile.totalQuestionsSolved = tryoutQuestionsCount;
+    profile.totalCorrect = Math.max(profile.totalCorrect || 0, tryoutCorrectCount);
+    profileUpdated = true;
+  }
+
+  if (latestTryout) {
+    profile.lastTryout = {
+      packageId: latestTryout.packageId,
+      packageTitle: latestTryout.packageTitle,
+      totalScore: latestTryout.totalScore,
+      twkScore: latestTryout.twkScore,
+      tiuScore: latestTryout.tiuScore,
+      tkpScore: latestTryout.tkpScore,
+      isPass: latestTryout.isPass,
+      date: latestTryout.date
+    };
+    profileUpdated = true;
+  }
+
+  // Tambahkan EXP dari Try Out (+200 EXP per TO) jika belum terhitung
+  if ((profile.currentExp || 0) === 0 && historyList.length > 0) {
+    profile.currentExp = historyList.length * 200;
+    while (profile.currentExp >= (profile.nextLevelExp || 150)) {
+      profile.level = (profile.level || 1) + 1;
+      profile.nextLevelExp = profile.level * 150;
+    }
+    profileUpdated = true;
+  }
+
+  if (profileUpdated) {
+    localStorage.setItem(profileKey, JSON.stringify(profile));
+  }
+
+  return { historyList, profile };
+}
+
+// 4. Load Data Profil & Statistik
+function loadUserProfile() {
+  const key = `cpns_profile_${activeUser.username}`;
+
+  // Jika akun adalah fudhol, periksa apakah ada data dari aul yang perlu dimigrasi otomatis
+  if (activeUser.username === 'fudhol') {
+    const fudholRecords = localStorage.getItem(`cpns_tryout_records_fudhol`);
+    const aulRecords = localStorage.getItem(`cpns_tryout_records_aul`);
+    if (!fudholRecords && aulRecords) {
+      migrateUserData('aul', 'fudhol');
+    }
+  }
+
+  // Sinkronkan data riwayat & profil
+  const synced = syncTryoutHistoryAndProfile(activeUser.username);
+  userProfile = synced.profile;
 
   // Pastikan properti penting ada
   if (!userProfile.level) userProfile.level = 1;
@@ -178,13 +348,19 @@ function renderRadarPolygonChart() {
   const correct = userProfile.totalCorrect || 0;
   const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
 
-  // Atribut 6 Dimensi (Jika 0 soal, polygon berada di titik origin awal)
+  // Baca capaian Try Out nyata jika ada
+  const to = userProfile.lastTryout;
+  const twkVal = to ? Math.min(100, Math.round((to.twkScore / 150) * 100)) : acc;
+  const tiuVal = to ? Math.min(100, Math.round((to.tiuScore / 175) * 100)) : acc;
+  const tkpVal = to ? Math.min(100, Math.round((to.tkpScore / 225) * 100)) : acc;
+
+  // Atribut 6 Dimensi (Membaca aktivitas Latihan DAN Try Out secara akurat)
   const attributes = [
-    { label: 'Numerik (TIU)', val: acc },
-    { label: 'Logika & Kuantor', val: acc },
-    { label: 'Figural Spasial', val: acc },
-    { label: 'Pilar Bangsa (TWK)', val: acc },
-    { label: 'Karakter ASN (TKP)', val: acc },
+    { label: 'Numerik (TIU)', val: tiuVal || acc },
+    { label: 'Logika & Kuantor', val: tiuVal || acc },
+    { label: 'Figural Spasial', val: tiuVal || acc },
+    { label: 'Pilar Bangsa (TWK)', val: twkVal || acc },
+    { label: 'Karakter ASN (TKP)', val: tkpVal || acc },
     { label: 'Operasi Dasar', val: acc }
   ];
 
@@ -251,7 +427,7 @@ function renderRadarPolygonChart() {
   attributes.forEach((attr, i) => {
     const angle = i * angleStep - Math.PI / 2;
     // Jika belum ada soal (0), tampilkan titik awal 5% sebagai titik awal level 1
-    const ratio = (solved === 0) ? 0.05 : Math.max(0.1, attr.val / 100);
+    const ratio = (solved === 0 && !to) ? 0.05 : Math.max(0.1, attr.val / 100);
     const r = maxRadius * ratio;
     const x = cx + r * Math.cos(angle);
     const y = cy + r * Math.sin(angle);
@@ -262,7 +438,7 @@ function renderRadarPolygonChart() {
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', x);
       circle.setAttribute('cy', y);
-      circle.setAttribute('r', solved === 0 ? 3.5 : 5);
+      circle.setAttribute('r', (solved === 0 && !to) ? 3.5 : 5);
       circle.setAttribute('class', 'radar-point');
       circle.setAttribute('title', `${attr.label}: ${attr.val}%`);
       pointsGroup.appendChild(circle);
@@ -275,11 +451,27 @@ function renderRadarPolygonChart() {
   }
 }
 
-// 9. Render Mastery & Passing Grade Bars
+// 9. Render Mastery & Passing Grade Bars (Membaca Try Out & Latihan Nyata)
 function renderMasteryBars() {
   const solved = userProfile.totalQuestionsSolved || 0;
   const correct = userProfile.totalCorrect || 0;
   const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+  const to = userProfile.lastTryout;
+
+  // TIU
+  const tiuScore = to ? to.tiuScore : (solved > 0 ? Math.round(acc * 1.75) : 0);
+  const tiuPass = tiuScore >= 80;
+  const tiuPercent = Math.min(100, Math.round((tiuScore / 175) * 100));
+
+  // TWK
+  const twkScore = to ? to.twkScore : (solved > 0 ? Math.round(acc * 1.5) : 0);
+  const twkPass = twkScore >= 65;
+  const twkPercent = Math.min(100, Math.round((twkScore / 150) * 100));
+
+  // TKP
+  const tkpScore = to ? to.tkpScore : (solved > 0 ? Math.round(acc * 2.25) : 0);
+  const tkpPass = tkpScore >= 166;
+  const tkpPercent = Math.min(100, Math.round((tkpScore / 225) * 100));
 
   const barsData = [
     {
@@ -293,29 +485,29 @@ function renderMasteryBars() {
     },
     {
       pilar: '🧠 TIU (Tes Inteligensia)',
-      scoreText: solved > 0 ? `${Math.round(acc * 1.75)} / 175 Poin (PG: 80)` : '0 / 175 Poin (PG: 80)',
-      percent: solved > 0 ? Math.round((acc * 1.75 / 175) * 100) : 0,
+      scoreText: (solved > 0 || to) ? `${tiuScore} / 175 Poin (PG: 80)` : '0 / 175 Poin (PG: 80)',
+      percent: (solved > 0 || to) ? tiuPercent : 0,
       fillClass: 'fill-tiu',
-      status: solved > 0 ? ((acc * 1.75) >= 80 ? 'Aman 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: solved > 0 ? ((acc * 1.75) >= 80 ? 'status-safe' : 'status-alert') : 'status-alert',
+      status: (solved > 0 || to) ? (tiuPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: (solved > 0 || to) ? (tiuPass ? 'status-safe' : 'status-alert') : 'status-alert',
       target: 46 // 80 dari 175 adalah 46%
     },
     {
       pilar: '🛡️ TWK (Wawasan Kebangsaan)',
-      scoreText: solved > 0 ? `${Math.round(acc * 1.5)} / 150 Poin (PG: 65)` : '0 / 150 Poin (PG: 65)',
-      percent: solved > 0 ? Math.round((acc * 1.5 / 150) * 100) : 0,
+      scoreText: (solved > 0 || to) ? `${twkScore} / 150 Poin (PG: 65)` : '0 / 150 Poin (PG: 65)',
+      percent: (solved > 0 || to) ? twkPercent : 0,
       fillClass: 'fill-twk',
-      status: solved > 0 ? ((acc * 1.5) >= 65 ? 'Aman 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: solved > 0 ? ((acc * 1.5) >= 65 ? 'status-safe' : 'status-alert') : 'status-alert',
+      status: (solved > 0 || to) ? (twkPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: (solved > 0 || to) ? (twkPass ? 'status-safe' : 'status-alert') : 'status-alert',
       target: 43 // 65 dari 150 adalah 43%
     },
     {
       pilar: '❤️ TKP (Karakteristik Pribadi)',
-      scoreText: solved > 0 ? `${Math.round(acc * 2.25)} / 225 Poin (PG: 166)` : '0 / 225 Poin (PG: 166)',
-      percent: solved > 0 ? Math.round((acc * 2.25 / 225) * 100) : 0,
+      scoreText: (solved > 0 || to) ? `${tkpScore} / 225 Poin (PG: 166)` : '0 / 225 Poin (PG: 166)',
+      percent: (solved > 0 || to) ? tkpPercent : 0,
       fillClass: 'fill-tkp',
-      status: solved > 0 ? ((acc * 2.25) >= 166 ? 'Dominan 👑' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: solved > 0 ? ((acc * 2.25) >= 166 ? 'status-dominant' : 'status-alert') : 'status-alert',
+      status: (solved > 0 || to) ? (tkpPass ? 'Dominan (Lulus PG) 👑' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
+      statusClass: (solved > 0 || to) ? (tkpPass ? 'status-dominant' : 'status-alert') : 'status-alert',
       target: 74 // 166 dari 225 adalah 74%
     }
   ];
@@ -342,6 +534,205 @@ function renderMasteryBars() {
     `;
     container.appendChild(div);
   });
+}
+
+// 10. Render Riwayat Simulasi Try Out & Pembahasan
+function renderRiwayatCards() {
+  const container = document.getElementById('riwayatCardsContainer');
+  const countBadge = document.getElementById('riwayatCountBadge');
+  if (!container) return;
+
+  const historyKey = `cpns_tryout_history_${activeUser.username}`;
+  let historyList = [];
+  try {
+    const raw = localStorage.getItem(historyKey);
+    if (raw) historyList = JSON.parse(raw);
+  } catch (e) {}
+
+  if (countBadge) {
+    countBadge.innerText = `${historyList.length} Sesi Try Out`;
+  }
+
+  if (historyList.length === 0) {
+    container.innerHTML = `
+      <div class="riwayat-empty-state">
+        <div class="riwayat-empty-icon">
+          <i class="fa-solid fa-file-circle-question"></i>
+        </div>
+        <h4>Belum Ada Riwayat Try Out</h4>
+        <p style="font-size: 0.85rem; color: #7A6F6E; max-width: 420px;">
+          Anda belum menyelesaikan simulasi Try Out CAT BKN. Mulai try out sekarang untuk menguji batas ambang kelulusan dan melihat riwayat pembahasan lengkap di sini!
+        </p>
+        <a href="simulasi.html" class="btn-open-review" style="margin-top: 0.5rem;">
+          <i class="fa-solid fa-play"></i> Mulai Try Out CAT
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  historyList.forEach(item => {
+    const isPass = !!item.isPass;
+    const formattedDate = item.date 
+      ? new Date(item.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : 'Tanggal pengerjaan';
+
+    const durationMins = item.durationSeconds ? Math.round(item.durationSeconds / 60) : 75;
+
+    const card = document.createElement('div');
+    card.className = 'riwayat-card';
+    card.innerHTML = `
+      <div class="riwayat-card-top">
+        <div class="riwayat-title-group">
+          <div class="riwayat-icon-badge ${isPass ? 'pass' : 'fail'}">
+            <i class="fa-solid ${isPass ? 'fa-trophy' : 'fa-clipboard-check'}"></i>
+          </div>
+          <div class="riwayat-meta">
+            <h4>${item.packageTitle || 'Simulasi Try Out SKD'}</h4>
+            <div class="riwayat-meta-sub">
+              <span><i class="fa-regular fa-calendar"></i> ${formattedDate}</span>
+              <span>•</span>
+              <span><i class="fa-regular fa-clock"></i> ${durationMins} Menit</span>
+              <span>•</span>
+              <span><i class="fa-solid fa-list-check"></i> ${item.totalQuestions || 110} Soal</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="riwayat-status-pill ${isPass ? 'pass' : 'fail'}">
+            ${isPass ? '<i class="fa-solid fa-circle-check"></i> LULUS PASSING GRADE' : '<i class="fa-solid fa-circle-exclamation"></i> BELUM LULUS PG'}
+          </span>
+        </div>
+      </div>
+
+      <div class="riwayat-score-grid">
+        <div class="score-cell">
+          <span class="score-cell-label">Total Skor</span>
+          <span class="score-cell-val" style="color: ${isPass ? '#0D9488' : '#DC2626'};">${item.totalScore || 0}</span>
+          <span class="score-cell-sub">Maks: 550 Poin</span>
+        </div>
+        <div class="score-cell">
+          <span class="score-cell-label">TWK</span>
+          <span class="score-cell-val">${item.twkScore || 0}</span>
+          <span class="score-cell-sub">PG: 65 ${(item.twkScore >= 65) ? '✅' : '⚠️'}</span>
+        </div>
+        <div class="score-cell">
+          <span class="score-cell-label">TIU</span>
+          <span class="score-cell-val">${item.tiuScore || 0}</span>
+          <span class="score-cell-sub">PG: 80 ${(item.tiuScore >= 80) ? '✅' : '⚠️'}</span>
+        </div>
+        <div class="score-cell">
+          <span class="score-cell-label">TKP</span>
+          <span class="score-cell-val">${item.tkpScore || 0}</span>
+          <span class="score-cell-sub">PG: 166 ${(item.tkpScore >= 166) ? '✅' : '⚠️'}</span>
+        </div>
+      </div>
+
+      <div class="riwayat-actions-bar">
+        <a href="simulasi.html?reviewHistoryId=${item.id}&packageId=${item.packageId || ''}" class="btn-open-review">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Buka Pembahasan Lengkap</span>
+        </a>
+
+        <button type="button" class="btn-delete-history" onclick="handleDeleteHistoryItem('${item.id}')" title="Hapus riwayat ini dan sesuaikan statistik">
+          <i class="fa-solid fa-trash"></i>
+          <span>Hapus Riwayat</span>
+        </button>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// 11. Hapus Riwayat Spesifik & Sesuaikan Akumulasi Statistik
+function handleDeleteHistoryItem(historyId) {
+  const username = activeUser.username;
+  const historyKey = `cpns_tryout_history_${username}`;
+  let historyList = [];
+  try {
+    const raw = localStorage.getItem(historyKey);
+    if (raw) historyList = JSON.parse(raw);
+  } catch (e) {}
+
+  const targetItem = historyList.find(h => h.id === historyId);
+  if (!targetItem) return;
+
+  const pkgTitle = targetItem.packageTitle || 'Try Out';
+  if (!confirm(`Hapus riwayat sesi "${pkgTitle}" (${targetItem.totalScore} Poin)?\n\nData jumlah soal, skor, dan statistik yang terhitung dari sesi ini akan otomatis dikurangkan kembali agar tidak mempengaruhi profil.`)) {
+    return;
+  }
+
+  // 1. Filter item dari riwayat
+  const updatedList = historyList.filter(h => h.id !== historyId);
+  localStorage.setItem(historyKey, JSON.stringify(updatedList));
+
+  // 2. Jika tidak ada lagi riwayat untuk paket tersebut, bersihkan dari cpns_tryout_records_${username}
+  const recordsKey = `cpns_tryout_records_${username}`;
+  try {
+    let recs = JSON.parse(localStorage.getItem(recordsKey) || '{}');
+    if (targetItem.packageId && !updatedList.some(h => h.packageId === targetItem.packageId)) {
+      delete recs[targetItem.packageId];
+      localStorage.setItem(recordsKey, JSON.stringify(recs));
+    }
+  } catch (e) {}
+
+  // 3. Kurangkan dari profil pengguna
+  const profileKey = `cpns_profile_${username}`;
+  let profile = null;
+  try {
+    profile = JSON.parse(localStorage.getItem(profileKey) || 'null');
+  } catch (e) {}
+
+  if (profile) {
+    const questionsToRemove = targetItem.totalAnswered || targetItem.totalQuestions || 110;
+    profile.totalQuestionsSolved = Math.max(0, (profile.totalQuestionsSolved || 0) - questionsToRemove);
+
+    const correctToRemove = (targetItem.twkCorrect || 0) + (targetItem.tiuCorrect || 0) + (targetItem.tkpPerfectFives || 0);
+    profile.totalCorrect = Math.max(0, (profile.totalCorrect || 0) - correctToRemove);
+
+    const expToRemove = targetItem.isPass ? 300 : 200;
+    profile.currentExp = Math.max(0, (profile.currentExp || 0) - expToRemove);
+
+    // Re-adjust RPG level jika exp turun
+    while (profile.level > 1 && profile.currentExp < (profile.level - 1) * 150) {
+      profile.level--;
+    }
+    profile.nextLevelExp = profile.level * 150;
+
+    // Update lastTryout ke sisa riwayat terbaru jika ada
+    if (updatedList.length > 0) {
+      const latest = updatedList[0];
+      profile.lastTryout = {
+        packageId: latest.packageId,
+        packageTitle: latest.packageTitle,
+        totalScore: latest.totalScore,
+        twkScore: latest.twkScore,
+        tiuScore: latest.tiuScore,
+        tkpScore: latest.tkpScore,
+        isPass: latest.isPass,
+        date: latest.date
+      };
+    } else {
+      delete profile.lastTryout;
+    }
+
+    localStorage.setItem(profileKey, JSON.stringify(profile));
+    userProfile = profile;
+  }
+
+  alert(`Riwayat sesi "${pkgTitle}" berhasil dihapus dan statistik telah disesuaikan.`);
+
+  // Refresh UI
+  renderHeroProfile();
+  renderQuickStats();
+  renderRadarPolygonChart();
+  renderMasteryBars();
+  renderDiagnostics();
+  renderRiwayatCards();
 }
 
 // 10. Render Diagnostik Taktis (Stronghold & Vulnerability)

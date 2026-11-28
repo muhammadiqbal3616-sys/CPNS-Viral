@@ -278,6 +278,52 @@ function confirmResetAllUsers() {
   updateTopStatsOverview();
 }
 
+// Migrasi Progres Data dari Akun Aul ke Akun Fudhol
+function executeMigrateAulToFudhol() {
+  if (!confirm('Pindahkan seluruh data progres Try Out, riwayat pengerjaan, dan statistik akun "Aul" ke akun "Fudhol"?\n\nData lama Aul akan disalin sempurna ke Fudhol.')) {
+    return;
+  }
+
+  // 1. Profil
+  const aulProfile = localStorage.getItem('cpns_profile_aul');
+  if (aulProfile) {
+    try {
+      const p = JSON.parse(aulProfile);
+      p.username = 'fudhol';
+      p.displayName = 'Fudhol';
+      localStorage.setItem('cpns_profile_fudhol', JSON.stringify(p));
+    } catch (e) {}
+  }
+
+  // 2. Records Tryout
+  const aulRecords = localStorage.getItem('cpns_tryout_records_aul');
+  if (aulRecords) {
+    localStorage.setItem('cpns_tryout_records_fudhol', aulRecords);
+  }
+
+  // 3. History Tryout
+  const aulHistory = localStorage.getItem('cpns_tryout_history_aul');
+  if (aulHistory) {
+    localStorage.setItem('cpns_tryout_history_fudhol', aulHistory);
+  }
+
+  // 4. Survival & Time Attack
+  const aulSurv = localStorage.getItem('cpns_survival_record_aul');
+  if (aulSurv) {
+    localStorage.setItem('cpns_survival_record_fudhol', aulSurv);
+  }
+
+  [180, 300, 600].forEach(d => {
+    const k = `cpns_ta_record_${d}_aul`;
+    const v = localStorage.getItem(k);
+    if (v) localStorage.setItem(`cpns_ta_record_${d}_fudhol`, v);
+  });
+
+  alert('✅ Migrasi data berhasil! Seluruh capaian Try Out dan statistik dari Aul telah dipindahkan ke akun Fudhol.');
+  renderUsersTable();
+  updateTopStatsOverview();
+}
+
 // Modal Tambah Akun Baru (Hanya Butuh Username)
 function openAddUserModal() {
   const usernameInput = document.getElementById('modalUsername');
