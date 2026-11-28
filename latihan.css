@@ -538,6 +538,29 @@ body.state-drill-active #drillSessionView {
   color: var(--text-muted);
 }
 
+.q-status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.q-status-badge.badge-verified {
+  background: rgba(46, 196, 182, 0.12);
+  color: #107E74;
+  border: 1px solid rgba(46, 196, 182, 0.35);
+}
+
+.q-status-badge.badge-unverified {
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
 .drill-question-text {
   font-size: 1.05rem;
   line-height: 1.7;

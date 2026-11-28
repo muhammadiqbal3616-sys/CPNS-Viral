@@ -56,6 +56,10 @@
       <i class="fa-solid fa-bullseye"></i>
       <span class="dock-label">Latihan Soal</span>
     </a>
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
     <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
       <i class="fa-solid fa-chart-pie"></i>
       <span class="dock-label">Profil & Stats</span>
@@ -161,29 +165,44 @@
         <div class="mode-filter-box">
           <label><i class="fa-solid fa-layer-group"></i> 1. Pilih Pilar Materi:</label>
           <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnPilarALL" onclick="setNormalPilar('ALL', this)">🎲 Semua Pilar</button>
             <button type="button" class="btn-sub-pill" id="btnPilarDASAR" onclick="setNormalPilar('DASAR', this)">📐 DASAR</button>
-            <button type="button" class="btn-sub-pill active" id="btnPilarTIU" onclick="setNormalPilar('TIU', this)">🧠 TIU</button>
+            <button type="button" class="btn-sub-pill" id="btnPilarTIU" onclick="setNormalPilar('TIU', this)">🧠 TIU</button>
             <button type="button" class="btn-sub-pill" id="btnPilarTWK" onclick="setNormalPilar('TWK', this)">🛡️ TWK</button>
             <button type="button" class="btn-sub-pill" id="btnPilarTKP" onclick="setNormalPilar('TKP', this)">❤️ TKP</button>
           </div>
         </div>
 
-        <!-- Step 2: Sub-Materi -->
+        <!-- Step 2: Filter Status Bank Soal (Verified, Unverified, atau Keduanya) -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 2. Pilih Pembahasan / Sub-Materi:</label>
+          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnNormalVerALL" onclick="setNormalVerification('ALL', this)">🎲 Keduanya (Semua)</button>
+            <button type="button" class="btn-sub-pill" id="btnNormalVerVERIFIED" onclick="setNormalVerification('VERIFIED', this)">
+              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
+            </button>
+            <button type="button" class="btn-sub-pill" id="btnNormalVerUNVERIFIED" onclick="setNormalVerification('UNVERIFIED', this)">
+              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Sub-Materi (Default: SEMUA) -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-bullseye"></i> 3. Pilih Pembahasan / Sub-Materi:</label>
           <div class="subtopic-select-wrapper">
             <select id="normalSubtopicSelect" class="subtopic-select-input" onchange="onSubtopicSelectChange()">
               <!-- Diisi otomatis oleh JavaScript -->
             </select>
           </div>
           <div class="subtopic-chip-desc" id="subtopicChipDesc">
-            Silogisme, Hukum Kuantor Universal & Eksistensial, Modus Ponens/Tollens
+            Kombinasi acak butir soal dari seluruh paket bank soal
           </div>
         </div>
 
-        <!-- Step 3: Jumlah Butir Soal (3, 10, 30) -->
+        <!-- Step 4: Jumlah Butir Soal (3, 10, 30) -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-list-ol"></i> 3. Jumlah Butir Soal:</label>
+          <label><i class="fa-solid fa-list-ol"></i> 4. Jumlah Butir Soal:</label>
           <div class="pill-selector">
             <button type="button" class="btn-sub-pill" id="btnCount3" onclick="setNormalCount(3, this)">⚡ 3 Nomor</button>
             <button type="button" class="btn-sub-pill active" id="btnCount10" onclick="setNormalCount(10, this)">🎯 10 Nomor</button>
@@ -194,7 +213,7 @@
         <!-- Selection Summary Badge -->
         <div class="drill-selection-preview" id="drillSelectionPreview">
           <i class="fa-solid fa-circle-check"></i>
-          <span id="drillSelectionPreviewText">TIU • Silogisme & Hukum Kuantor • 10 Nomor</span>
+          <span id="drillSelectionPreviewText">Semua Pilar • Semua Sub-Materi • Keduanya • 10 Nomor</span>
         </div>
 
         <button type="button" class="btn-start-mode btn-normal" onclick="startNormalMode()">
@@ -224,9 +243,23 @@
           </div>
         </div>
 
-        <!-- Step 2: Fokus Pilar Materi -->
+        <!-- Step 2: Filter Status Soal -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-layer-group"></i> 2. Fokus Pilar:</label>
+          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnTAVerALL" onclick="setTimeAttackVerification('ALL', this)">🎲 Keduanya (Semua)</button>
+            <button type="button" class="btn-sub-pill" id="btnTAVerVERIFIED" onclick="setTimeAttackVerification('VERIFIED', this)">
+              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
+            </button>
+            <button type="button" class="btn-sub-pill" id="btnTAVerUNVERIFIED" onclick="setTimeAttackVerification('UNVERIFIED', this)">
+              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Fokus Pilar Materi -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-layer-group"></i> 3. Fokus Pilar:</label>
           <div class="pill-selector">
             <button type="button" class="btn-sub-pill active" id="btnTAPilarALL" onclick="setTimeAttackPilar('ALL', this)">🎲 Semua Pilar</button>
             <button type="button" class="btn-sub-pill" id="btnTAPilarDASAR" onclick="setTimeAttackPilar('DASAR', this)">📐 DASAR</button>
@@ -236,9 +269,9 @@
           </div>
         </div>
 
-        <!-- Step 3: Sub-Materi Tantangan -->
+        <!-- Step 4: Sub-Materi Tantangan (Default: SEMUA) -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 3. Sub-Materi Tantangan:</label>
+          <label><i class="fa-solid fa-bullseye"></i> 4. Sub-Materi Tantangan:</label>
           <div class="subtopic-select-wrapper">
             <select id="timeAttackSubtopicSelect" class="subtopic-select-input" onchange="onTimeAttackSubtopicChange()">
               <!-- Diisi otomatis oleh JavaScript -->
@@ -260,7 +293,7 @@
         <!-- Selection Summary Badge -->
         <div class="drill-selection-preview" id="timeAttackSelectionPreview" style="background: rgba(0, 194, 255, 0.1); border-color: rgba(0, 194, 255, 0.35); color: #0077B6;">
           <i class="fa-solid fa-bolt" style="color: #00B4D8;"></i>
-          <span id="timeAttackSelectionPreviewText">5 Menit • Campuran Semua Pilar • 1.050+ Soal Tersedia</span>
+          <span id="timeAttackSelectionPreviewText">5 Menit • Campuran Semua Pilar • Keduanya • 2.150+ Soal Tersedia</span>
         </div>
 
         <button type="button" class="btn-start-mode btn-timeattack" onclick="startTimeAttackMode()">
@@ -292,9 +325,23 @@
           </div>
         </div>
 
-        <!-- Step 2: Sub-Materi Survival -->
+        <!-- Step 2: Filter Status Soal -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 2. Sub-Materi Tantangan:</label>
+          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill active" id="btnSurvVerALL" onclick="setSurvivalVerification('ALL', this)">🎲 Keduanya (Semua)</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvVerVERIFIED" onclick="setSurvivalVerification('VERIFIED', this)">
+              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
+            </button>
+            <button type="button" class="btn-sub-pill" id="btnSurvVerUNVERIFIED" onclick="setSurvivalVerification('UNVERIFIED', this)">
+              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Sub-Materi Survival (Default: SEMUA) -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-bullseye"></i> 3. Sub-Materi Tantangan:</label>
           <div class="subtopic-select-wrapper">
             <select id="survivalSubtopicSelect" class="subtopic-select-input" onchange="onSurvivalSubtopicChange()">
               <!-- Diisi otomatis oleh JavaScript -->
@@ -387,6 +434,7 @@
       <div class="drill-q-meta">
         <div class="q-cat-tag" id="drillCatTag">TIU</div>
         <span class="q-topic-name" id="drillTopicName">Tes Intelegensi Umum</span>
+        <span class="q-status-badge badge-verified" id="drillStatusBadge"><i class="fa-solid fa-circle-check"></i> Verified</span>
       </div>
 
       <!-- Question Text -->
@@ -503,6 +551,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_client.js"></script>
   <script src="drill_bank.js"></script>
+  <script src="unverified_drill_bank.js"></script>
   <script src="dasar_bank.js"></script>
   <script src="tryout_data.js"></script>
   <script src="latihan.js"></script>
