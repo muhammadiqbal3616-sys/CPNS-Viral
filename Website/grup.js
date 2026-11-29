@@ -284,123 +284,26 @@ function initCurrentUser() {
 }
 
 function initSeedGroups() {
+  // Database dinormalisasi murni: Tidak ada seed grup atau postingan dummy.
+  // Seluruh grup belajar hanya dapat terbentuk dari akun pengguna yang terdaftar secara sah.
   let groups = getStoredGroups();
-  if (!groups || groups.length === 0) {
-    groups = [
-      {
-        id: "grp_garuda",
-        code: "GARUDA2026",
-        name: "Laskar Garuda Emas",
-        motto: "Disiplin setiap subuh, tembus NIP satu kali tes!",
-        equippedTitle: "⚡ Pemburu NIP Kilat",
-        ownerUsername: "iqbal",
-        level: 4,
-        exp: 3450,
-        expTarget: 5000,
-        streakDays: 14,
-        maxMembers: 30,
-        announcement: "📌 Target hari ini: Seluruh anggota wajib selesaikan 3 soal Boss Harian sebelum jam 21.00 WITA. Mari pertahankan streak 14 hari!",
-        announcementUpdatedBy: "iqbal",
-        announcementUpdatedAt: new Date().toISOString(),
-        members: [
-          { username: "iqbal", name: "Andi Muhammad Iqbal", role: "kepsek", joinedAt: "2026-03-01", damageContributed: 4200, avgScore: 485 },
-          { username: "fajar_cpns", name: "Fajar Pratama", role: "wakepsek", joinedAt: "2026-03-02", damageContributed: 3800, avgScore: 470 },
-          { username: "rere_ambis", name: "Rere Azzahra", role: "ketua_kelas", joinedAt: "2026-03-02", damageContributed: 3500, avgScore: 465 },
-          { username: "dian_skd", name: "Dian Wahyuni", role: "tentor", joinedAt: "2026-03-03", damageContributed: 3100, avgScore: 480 },
-          { username: "budi_tiu", name: "Budi Santoso", role: "bendahara", joinedAt: "2026-03-03", damageContributed: 2900, avgScore: 450 },
-          { username: "siti_twk", name: "Siti Rahma", role: "kutu_buku", joinedAt: "2026-03-04", damageContributed: 2700, avgScore: 460 },
-          { username: "andi_tkp", name: "Andi Saputra", role: "maskot", joinedAt: "2026-03-05", damageContributed: 2100, avgScore: 440 }
-        ]
-      },
-      {
-        id: "grp_bintang",
-        code: "BINTANG5",
-        name: "Squad Bintang Lima",
-        motto: "Bedah tuntas silogisme dan TKP anti jebakan.",
-        equippedTitle: "🔥 Skuad Pantang Rehat",
-        ownerUsername: "sarah_asn",
-        level: 3,
-        exp: 2100,
-        expTarget: 3500,
-        streakDays: 9,
-        maxMembers: 30,
-        announcement: "Simulasi akbar mingguan dijadwalkan Sabtu jam 19.30 WIB via Room Quiz!",
-        announcementUpdatedBy: "sarah_asn",
-        announcementUpdatedAt: new Date().toISOString(),
-        members: [
-          { username: "sarah_asn", name: "Sarah Amanda", role: "kepsek", joinedAt: "2026-03-05", damageContributed: 2600, avgScore: 460 },
-          { username: "hendra_w", name: "Hendra Wijaya", role: "wakepsek", joinedAt: "2026-03-06", damageContributed: 2200, avgScore: 455 },
-          { username: "maya_k", name: "Maya Kartika", role: "siswa", joinedAt: "2026-03-07", damageContributed: 1800, avgScore: 445 }
-        ]
-      },
-      {
-        id: "grp_integritas",
-        code: "INTEGRITAS",
-        name: "Pejuang Integritas 100",
-        motto: "Kejujuran nomor satu, prestasi nomor utama.",
-        equippedTitle: "🛡️ Benteng Pejuang",
-        ownerUsername: "reza_p",
-        level: 2,
-        exp: 1250,
-        expTarget: 2000,
-        streakDays: 6,
-        maxMembers: 30,
-        announcement: "Selamat datang para pejuang integritas! Jangan lupa absen harian.",
-        announcementUpdatedBy: "reza_p",
-        announcementUpdatedAt: new Date().toISOString(),
-        members: [
-          { username: "reza_p", name: "Reza Pahlevi", role: "kepsek", joinedAt: "2026-03-08", damageContributed: 1500, avgScore: 440 },
-          { username: "nisa_a", name: "Annisa Aulia", role: "siswa", joinedAt: "2026-03-08", damageContributed: 1100, avgScore: 435 }
-        ]
-      }
-    ];
-    saveStoredGroups(groups);
+  if (Array.isArray(groups) && groups.length > 0) {
+    const DUMMY_IDS = ['grp_garuda', 'grp_bintang', 'grp_integritas', 'group_viral_cpns'];
+    const clean = groups.filter(g => !DUMMY_IDS.includes(g.id));
+    if (clean.length !== groups.length) {
+      saveStoredGroups(clean);
+    }
   }
 
-  // Seed default posts jika kosong
+  // Bersihkan postingan dummy
   let posts = getStoredPosts();
-  if (!posts || posts.length === 0) {
-    posts = [
-      {
-        id: "post_1",
-        groupId: "grp_garuda",
-        authorUsername: "dian_skd",
-        authorName: "Dian Wahyuni",
-        authorRole: "tentor",
-        type: "question",
-        title: "Trik Cepat Soal Kecepatan Rata-Rata Bolak-Balik (TIU)",
-        content: "Banyak yang terjebak pakai (v1 + v2) / 2! Rumus aslinya adalah 2*(v1*v2) / (v1 + v2). Kalau pergi 60 km/jam dan pulang 40 km/jam, hasilnya 48 km/jam, bukan 50 km/jam! Coba buktikan ya teman-teman.",
-        spoiler: "Ingat prinsip waktu tempuh total: t_total = (s/v1) + (s/v2).",
-        createdAt: new Date(Date.now() - 3600000 * 4).toISOString(),
-        likes: ["iqbal", "fajar_cpns", "rere_ambis"],
-        comments: [
-          {
-            id: "c_1",
-            authorUsername: "budi_tiu",
-            authorName: "Budi Santoso",
-            authorRole: "bendahara",
-            text: "Wah makasih kak Dian! Kemarin aku sempat salah di simulasi 3 gara-gara rumus rata-rata biasa 😭",
-            createdAt: new Date(Date.now() - 3600000 * 3).toISOString()
-          }
-        ]
-      },
-      {
-        id: "post_2",
-        groupId: "grp_garuda",
-        authorUsername: "iqbal",
-        authorName: "Andi Muhammad Iqbal",
-        authorRole: "kepsek",
-        type: "quiz_share",
-        title: "Tantangan Bareng: Room Quiz Simulasi TIU 35 Soal!",
-        content: "Halo pejuang garuda! Aku baru buka Room Quiz khusus materi Numerik Berhitung Cepat & Deret Angka. Ayo join sekarang dan kita adu kecepatan!",
-        quizRoomCode: "GARUDA-TIU",
-        createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
-        likes: ["rere_ambis", "fajar_cpns"],
-        comments: []
-      }
-    ];
-    saveStoredPosts(posts);
+  if (Array.isArray(posts) && posts.length > 0) {
+    const cleanPosts = posts.filter(p => p.id !== 'post_1' && p.id !== 'post_2');
+    if (cleanPosts.length !== posts.length) {
+      saveStoredPosts(cleanPosts);
+    }
   }
+}
 }
 
 // Storage Helpers

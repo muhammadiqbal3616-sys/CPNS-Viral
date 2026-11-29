@@ -441,29 +441,6 @@ async function fetchUserStudyGroup(username) {
     groupData = localGroups.find(g => g.id === userGroupCodeOrId || g.code === userGroupCodeOrId || g.name === userGroupCodeOrId);
   }
 
-  // Jika tetap belum ada dan merupakan SQUAD-2027, buat objek default
-  if (!groupData && (userGroupCodeOrId === 'SQUAD-2027' || userGroupCodeOrId === 'VIRAL CPNS SQUAD')) {
-    groupData = {
-      id: "group_viral_cpns",
-      name: "VIRAL CPNS SQUAD",
-      code: "SQUAD-2027",
-      owner_username: "iqbal",
-      owner_name: "Iqbal",
-      description: "Markas resmi pejuang NIP 2027. Drill soal, mabar quiz, dan taklukkan passing grade bersama!",
-      member_count: 10,
-      max_members: 30,
-      level: 3,
-      current_exp: 840,
-      streak_days: 12,
-      announcement: "📢 Selamat datang di Squad! Target kita minggu ini: Kuasai Penalaran Logis TIU dan tancapkan skor Try Out tembus 450+!",
-      banner_color: "gradient-orange",
-      boss_data: DEFAULT_BOSS_STATE,
-      quests_data: DEFAULT_GROUP_QUESTS,
-      status: "Aktif"
-    };
-    saveLocalStudyGroup(groupData);
-  }
-
   return groupData;
 }
 
@@ -551,27 +528,6 @@ async function joinStudyGroupByCode(code, userProfile) {
   if (!group) {
     const list = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
     group = list.find(g => g.code === cleanCode || g.name.toLowerCase() === cleanCode.toLowerCase());
-  }
-
-  if (!group && cleanCode === 'SQUAD-2027') {
-    group = {
-      id: "group_viral_cpns",
-      name: "VIRAL CPNS SQUAD",
-      code: "SQUAD-2027",
-      owner_username: "iqbal",
-      owner_name: "Iqbal",
-      description: "Markas resmi pejuang NIP 2027.",
-      member_count: 10,
-      max_members: 30,
-      level: 3,
-      current_exp: 840,
-      streak_days: 12,
-      announcement: "📢 Selamat datang di Squad!",
-      boss_data: DEFAULT_BOSS_STATE,
-      quests_data: DEFAULT_GROUP_QUESTS,
-      status: "Aktif"
-    };
-    saveLocalStudyGroup(group);
   }
 
   if (!group) {

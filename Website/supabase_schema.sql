@@ -169,19 +169,56 @@ ALTER TABLE IF EXISTS group_members DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS group_posts DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS group_comments DISABLE ROW LEVEL SECURITY;
 
--- 5. SEED 10 AKUN ANGGOTA RESMI SQUAD (Termasuk Fudhol)
+-- 5. AKUN UTAMA ADMINISTRATOR SISTEM (Satu-Satunya Akun Bawaan)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)
 VALUES
-  ('aul', 'Aul', 'Kandidat NIP', '#FF7A45', '#FFE8DF', 1, 0, 1),
-  ('iqbal', 'Iqbal', 'Kandidat NIP', '#9B8BE8', '#EFEBFD', 1, 0, 1),
-  ('nawwaf', 'Nawwaf', 'Kandidat NIP', '#36B37E', '#E3FCEF', 1, 0, 1),
-  ('jayadi', 'Jayadi', 'Kandidat NIP', '#FFAB00', '#FFF0B3', 1, 0, 1),
-  ('ariel', 'Ariel', 'Kandidat NIP', '#00B8D9', '#E6FCFF', 1, 0, 1),
-  ('nail', 'Nail', 'Kandidat NIP', '#6554C0', '#EAE6FF', 1, 0, 1),
-  ('ariq', 'Ariq', 'Kandidat NIP', '#FF5630', '#FFEBE6', 1, 0, 1),
-  ('sul', 'Sul', 'Kandidat NIP', '#0065FF', '#DEEBFF', 1, 0, 1),
-  ('rendy', 'Rendy', 'Kandidat NIP', '#57D9A3', '#E3FCEF', 1, 0, 1),
-  ('fudhol', 'Fudhol', 'Kandidat NIP', '#00B8D9', '#E6FCFF', 1, 0, 1)
+  ('admin', 'Administrator CPNS', 'Admin', '#10B981', '#D1FAE5', 1, 0, 1)
 ON CONFLICT (username) DO UPDATE SET
   display_name = EXCLUDED.display_name,
   role = EXCLUDED.role;
+
+-- 6. NORMALISASI RELASIONAL & INTEGRITAS REFERENSIAL (FOREIGN KEY CONSTRAINTS)
+-- Membersihkan data dummy dan grup yatim yang owner-nya tidak terdaftar di profiles:
+DELETE FROM group_comments WHERE post_id NOT IN (SELECT id FROM group_posts);
+DELETE FROM group_posts WHERE group_id NOT IN (SELECT id FROM study_groups);
+DELETE FROM group_posts WHERE author_username NOT IN (SELECT username FROM profiles);
+DELETE FROM group_members WHERE group_id NOT IN (SELECT id FROM study_groups);
+DELETE FROM group_members WHERE username NOT IN (SELECT username FROM profiles);
+DELETE FROM study_groups WHERE owner_username NOT IN (SELECT username FROM profiles);
+
+-- Menerapkan Relasi Foreign Key Bersyarat Cascade (ON DELETE CASCADE)
+ALTER TABLE study_groups
+  DROP CONSTRAINT IF EXISTS fk_study_groups_owner,
+  ADD CONSTRAINT fk_study_groups_owner
+  FOREIGN KEY (owner_username)
+  REFERENCES profiles(username)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE;
+
+ALTER TABLE group_members
+  DROP CONSTRAINT IF EXISTS fk_group_members_group,
+  DROP CONSTRAINT IF EXISTS fk_group_members_user,
+  ADD CONSTRAINT fk_group_members_group
+  FOREIGN KEY (group_id)
+  REFERENCES study_groups(id)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE,
+  ADD CONSTRAINT fk_group_members_user
+  FOREIGN KEY (username)
+  REFERENCES profiles(username)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE;
+
+ALTER TABLE group_posts
+  DROP CONSTRAINT IF EXISTS fk_group_posts_group,
+  DROP CONSTRAINT IF EXISTS fk_group_posts_author,
+  ADD CONSTRAINT fk_group_posts_group
+  FOREIGN KEY (group_id)
+  REFERENCES study_groups(id)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE,
+  ADD CONSTRAINT fk_group_posts_author
+  FOREIGN KEY (author_username)
+  REFERENCES profiles(username)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE;
