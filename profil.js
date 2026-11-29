@@ -249,7 +249,7 @@ function syncTryoutHistoryAndProfile(username) {
       level: 1,
       currentExp: 0,
       nextLevelExp: 150,
-      streakDays: 1,
+      streakDays: 0,
       totalQuestionsSolved: 0,
       totalCorrect: 0
     };

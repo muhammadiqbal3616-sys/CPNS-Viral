@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Beranda (Task Harian) - VIRAL CPNS SQUAD</title>
 
+  <!-- Strict Immediate Auth Guard Check (Zero Flash & Immediate Blocking) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,18 +33,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="home.css">
-
-  <!-- Auth Guard Check -->
-  <script>
-    (function() {
-      try {
-        const auth = localStorage.getItem('cpns_auth_user');
-        if (!auth) {
-          window.location.replace('login.html');
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -100,7 +109,7 @@
 
         <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
           <i class="fa-solid fa-fire"></i>
-          <span id="streakCount">1 Hari</span>
+          <span id="streakCount">0</span>
         </div>
 
         <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
@@ -321,45 +330,6 @@
 
       </div>
 
-      <!-- Streak 7-Day Habit Tracker Card -->
-      <div class="streak-card">
-        <div class="streak-card-header">
-          <h4><i class="fa-solid fa-calendar-check" style="color: #FFB347; margin-right: 0.35rem;"></i> Habit Belajar Mingguan</h4>
-          <span style="font-size: 0.78rem; font-weight: 700; color: #D97706;">🔥 Aktif 7 Hari Beruntun</span>
-        </div>
-
-        <div class="streak-pills-row">
-          <div class="day-pill active">
-            <span class="day-name">Sen</span>
-            <div class="day-check"><i class="fa-solid fa-check"></i></div>
-          </div>
-          <div class="day-pill active">
-            <span class="day-name">Sel</span>
-            <div class="day-check"><i class="fa-solid fa-check"></i></div>
-          </div>
-          <div class="day-pill active">
-            <span class="day-name">Rab</span>
-            <div class="day-check"><i class="fa-solid fa-check"></i></div>
-          </div>
-          <div class="day-pill active">
-            <span class="day-name">Kam</span>
-            <div class="day-check"><i class="fa-solid fa-check"></i></div>
-          </div>
-          <div class="day-pill active">
-            <span class="day-name">Jum</span>
-            <div class="day-check"><i class="fa-solid fa-check"></i></div>
-          </div>
-          <div class="day-pill active">
-            <span class="day-name">Sab</span>
-            <div class="day-check"><i class="fa-solid fa-fire"></i></div>
-          </div>
-          <div class="day-pill">
-            <span class="day-name">Min</span>
-            <div class="day-check"><i class="fa-regular fa-circle"></i></div>
-          </div>
-        </div>
-      </div>
-
     </main>
 
     <!-- Dashboard Footer -->
@@ -426,7 +396,7 @@
             const levelLabel = document.getElementById('levelLabel');
             const streakCount = document.getElementById('streakCount');
             if (levelLabel && profile.level) levelLabel.innerText = `Lv. ${profile.level} Pejuang`;
-            if (streakCount && profile.streakDays) streakCount.innerText = `${profile.streakDays} Hari`;
+            if (streakCount) streakCount.innerText = `${profile.streakDays !== undefined ? profile.streakDays : 0}`;
           }
 
           // Inisialisasi Task Harian dari Server Database / Local Fallback
@@ -468,10 +438,7 @@
           isTaskCompletedToday = !!data.taskCompleted;
           dailyExpEarned = data.expEarnedToday || 0;
 
-          if (data.streakDays) {
-            const streakCount = document.getElementById('streakCount');
-            if (streakCount) streakCount.innerText = `${data.streakDays} Hari`;
-          }
+          if (streakCount) streakCount.innerText = `${data.streakDays !== undefined ? data.streakDays : 0}`;
 
           updateStreakHeaderUI();
           renderQuestion(0);
@@ -765,7 +732,7 @@
 
       // Update Nav Streak Count & Level
       const streakCount = document.getElementById('streakCount');
-      if (streakCount) streakCount.innerText = `${newStreak} Hari`;
+      if (streakCount) streakCount.innerText = `${newStreak}`;
 
       // Trigger Celebration Slime
       setSlimeMood('celebration');

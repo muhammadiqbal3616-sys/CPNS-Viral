@@ -247,7 +247,7 @@ function initUserProfileData(username, displayName, shouldSyncCloud = true) {
       level: 1,
       currentExp: 0,
       nextLevelExp: 100,
-      streakDays: 1,
+      streakDays: 0,
       lastActiveDate: new Date().toISOString().split('T')[0],
       totalQuestionsSolved: 0,
       totalCorrect: 0,
