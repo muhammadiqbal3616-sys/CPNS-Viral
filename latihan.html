@@ -308,14 +308,27 @@
           <div class="mode-icon icon-survival">
             <i class="fa-solid fa-heart-pulse"></i>
           </div>
-          <span class="mode-badge badge-amber">3 Nyawa • 45s / Soal</span>
+          <span class="mode-badge badge-amber" id="survivalBadgeHeader">3 Nyawa • 45s / Soal</span>
         </div>
         <h3>3. Survival Mode 🔥</h3>
-        <p>Uji ketahanan mental! Soal berjalan tanpa batas dengan 45 detik/soal. Pilih fokus pilar atau sub-materi tertentu, atau uji diri di mode campuran!</p>
+        <p>Uji ketahanan mental! Soal berjalan tanpa batas dengan pilihan durasi per soal (15s – 3m). Pilih fokus pilar atau sub-materi tertentu, atau uji diri di mode campuran!</p>
 
-        <!-- Step 1: Pilar Materi Survival -->
+        <!-- Step 1: Pilihan Durasi Waktu Per Soal -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-layer-group"></i> 1. Fokus Pilar:</label>
+          <label><i class="fa-solid fa-stopwatch"></i> 1. Durasi Waktu Per Soal:</label>
+          <div class="pill-selector">
+            <button type="button" class="btn-sub-pill" id="btnSurvTime15s" onclick="setSurvivalDuration(15, this)">⚡ 15 Detik</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvTime30s" onclick="setSurvivalDuration(30, this)">⏱️ 30 Detik</button>
+            <button type="button" class="btn-sub-pill active" id="btnSurvTime45s" onclick="setSurvivalDuration(45, this)">🎯 45 Detik</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvTime60s" onclick="setSurvivalDuration(60, this)">⏳ 1 Menit</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvTime120s" onclick="setSurvivalDuration(120, this)">🕰️ 2 Menit</button>
+            <button type="button" class="btn-sub-pill" id="btnSurvTime180s" onclick="setSurvivalDuration(180, this)">🏆 3 Menit</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Pilar Materi Survival -->
+        <div class="mode-filter-box">
+          <label><i class="fa-solid fa-layer-group"></i> 2. Fokus Pilar:</label>
           <div class="pill-selector">
             <button type="button" class="btn-sub-pill active" id="btnSurvPilarALL" onclick="setSurvivalPilar('ALL', this)">🎲 Semua Pilar</button>
             <button type="button" class="btn-sub-pill" id="btnSurvPilarDASAR" onclick="setSurvivalPilar('DASAR', this)">📐 DASAR</button>
@@ -325,9 +338,9 @@
           </div>
         </div>
 
-        <!-- Step 2: Filter Status Soal -->
+        <!-- Step 3: Filter Status Soal -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
+          <label><i class="fa-solid fa-shield-halved"></i> 3. Filter Status Bank Soal:</label>
           <div class="pill-selector">
             <button type="button" class="btn-sub-pill active" id="btnSurvVerALL" onclick="setSurvivalVerification('ALL', this)">🎲 Keduanya (Semua)</button>
             <button type="button" class="btn-sub-pill" id="btnSurvVerVERIFIED" onclick="setSurvivalVerification('VERIFIED', this)">
@@ -339,9 +352,9 @@
           </div>
         </div>
 
-        <!-- Step 3: Sub-Materi Survival (Default: SEMUA) -->
+        <!-- Step 4: Sub-Materi Survival (Default: SEMUA) -->
         <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 3. Sub-Materi Tantangan:</label>
+          <label><i class="fa-solid fa-bullseye"></i> 4. Sub-Materi Tantangan:</label>
           <div class="subtopic-select-wrapper">
             <select id="survivalSubtopicSelect" class="subtopic-select-input" onchange="onSurvivalSubtopicChange()">
               <!-- Diisi otomatis oleh JavaScript -->
