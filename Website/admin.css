@@ -462,6 +462,26 @@ body {
 }
 .btn-sm-delete:hover { background: #DC2626; color: white; }
 
+.btn-sm-ban {
+  background: #FFF1F2;
+  color: #BE123C;
+  border: 1px solid #FECDD3;
+}
+.btn-sm-ban:hover {
+  background: #BE123C;
+  color: white;
+}
+
+.btn-sm-unban {
+  background: #F0FDF4;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+.btn-sm-unban:hover {
+  background: #15803D;
+  color: white;
+}
+
 /* ==========================================================================
    TABLES
    ========================================================================== */
