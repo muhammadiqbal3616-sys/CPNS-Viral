@@ -33,50 +33,62 @@ function setUserPassword(username, newPassword) {
 }
 
 // 1.1 Database Grup Belajar (Study Groups - Opsional)
-const DEFAULT_STUDY_GROUPS = [
-  {
-    id: 'group_viral_cpns',
-    name: 'VIRAL CPNS SQUAD',
-    code: 'SQUAD-2027',
-    ownerUsername: 'iqbal',
-    ownerName: 'Iqbal',
-    description: 'Kelompok belajar intensif pejuang NIP 2027 (Tryout & Drill Soal Mandiri)',
-    memberCount: 10,
-    status: 'Aktif',
-    createdAt: '2026-11-01'
-  }
-];
+// Database dinormalisasi murni: Tidak ada grup dummy bawaan.
+// Grup belajar hanya dapat dibuat oleh akun pelajar yang terdaftar resmi sebagai Owner.
+const DEFAULT_STUDY_GROUPS = [];
 
 function getAllStudyGroups() {
-  let list = [...DEFAULT_STUDY_GROUPS];
+  const allMembers = getAllSquadMembers();
+  const validUsernames = new Map();
+  allMembers.forEach(m => validUsernames.set(m.username.toLowerCase(), m.displayName));
+  validUsernames.set('admin', 'Administrator CPNS');
+
+  let list = [];
   try {
     const custom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
-    if (Array.isArray(custom)) {
-      custom.forEach(g => {
-        if (!list.some(item => item.id === g.id || item.code === g.code)) {
-          list.push(g);
-        }
-      });
-    }
     const store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
-    if (Array.isArray(store)) {
-      store.forEach(g => {
-        if (!list.some(item => item.id === g.id || item.code === g.code)) {
-          list.push({
-            id: g.id,
-            name: g.name,
-            code: g.code,
-            ownerUsername: g.owner_username || g.ownerUsername,
-            ownerName: g.owner_name || g.ownerName || g.owner_username,
-            description: g.description,
-            memberCount: g.member_count || g.memberCount || 1,
-            status: g.status || 'Aktif',
-            createdAt: g.created_at || g.createdAt || 'Baru'
-          });
-        }
-      });
-    }
+    const combined = [...custom, ...store];
+
+    // Filter relasi (Foreign Key Integrity): Hanya grup yang memiliki owner akun valid
+    const validGroups = [];
+    combined.forEach(g => {
+      if (!g || !g.name) return;
+      const owner = (g.owner_username || g.ownerUsername || '').toLowerCase();
+      
+      // Hapus / tolak grup yatim (orphaned) yang owner-nya tidak terdaftar di database
+      if (!validUsernames.has(owner)) {
+        return;
+      }
+
+      if (!list.some(item => item.id === g.id || item.code === g.code || item.name.toLowerCase() === g.name.toLowerCase())) {
+        // Hitung jumlah anggota nyata dari akun aktif yang memilih grup ini
+        const actualMembers = allMembers.filter(m => {
+          const uGroup = (m.studyGroup || m.study_group || '').toLowerCase();
+          return uGroup === g.name.toLowerCase() || uGroup === (g.code || '').toLowerCase();
+        });
+
+        const memberCount = Math.max(actualMembers.length, 1);
+
+        const groupObj = {
+          id: g.id || `group_${Date.now()}`,
+          name: g.name,
+          code: g.code,
+          ownerUsername: owner,
+          ownerName: validUsernames.get(owner) || g.ownerName || g.owner_name || owner,
+          description: g.description || g.motto || 'Kelompok Belajar CPNS Mandiri',
+          memberCount: memberCount,
+          status: g.status || 'Aktif',
+          createdAt: g.created_at || g.createdAt || 'Baru'
+        };
+        list.push(groupObj);
+        validGroups.push(groupObj);
+      }
+    });
+
+    // Bersihkan penyimpanan lokal dari grup yatim
+    localStorage.setItem('cpns_custom_study_groups', JSON.stringify(validGroups));
   } catch (e) {}
+
   return list;
 }
 
@@ -418,24 +430,8 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        ${isBanned ? `
-          <span class="badge-status" style="background: #FEE2E2; color: #991B1B; font-weight: 700;">
-            <i class="fa-solid fa-user-lock"></i> Akun Dibekukan
-          </span>
-        ` : `
-          <span class="badge-status badge-squad-custom" style="background: #E0F2FE; color: #0369A1;">
-            <i class="fa-solid fa-cloud"></i> Akun Database
-          </span>
-        `}
-        <div style="margin-top: 0.25rem;">
-          <span style="font-size: 0.7rem; color: ${isCustomPwd ? '#4F46E5' : '#64748B'}; font-weight: 600;">
-            <i class="fa-solid ${isCustomPwd ? 'fa-key' : 'fa-lock'}"></i> ${isCustomPwd ? 'Sandi Kustom' : 'Sandi Bawaan'}
-          </span>
-        </div>
-      </td>
-      <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
-          <button type="button" class="btn-action-sm btn-sm-pwd" onclick="openAdminPasswordModal('${mem.username}', '${mem.displayName}')" title="Ubah kata sandi akun ${mem.displayName}">
+          <button type="button" class="btn-action-sm btn-sm-pwd" onclick="openAdminPasswordModal('${mem.username}', '${mem.displayName}')" title="Ubah kata sandi akun ${mem.displayName} (${isCustomPwd ? 'Sandi Kustom' : 'Sandi Standar: lulus'})">
             <i class="fa-solid fa-key"></i> Sandi
           </button>
           ${isBanned ? `
@@ -679,7 +675,7 @@ async function handleSaveUser(e) {
     username: username,
     displayName: displayName,
     role: role,
-    studyGroup: 'VIRAL CPNS SQUAD', // Opsional: default grup awal
+    studyGroup: null, // Opsional: default null (belum ada grup)
     color: chosenPalette.color,
     bg: chosenPalette.bg,
     createdAt: new Date().toISOString()
@@ -699,7 +695,7 @@ async function handleSaveUser(e) {
     username: username,
     displayName: displayName,
     role: role,
-    studyGroup: 'VIRAL CPNS SQUAD',
+    studyGroup: null, // Opsional: default null (belum ada grup)
     level: 1,
     currentExp: 0,
     nextLevelExp: 150,
@@ -719,7 +715,7 @@ async function handleSaveUser(e) {
     } catch (e) {}
   }
 
-  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Username: @${username} (Telah terverifikasi UNIK)\n• Peran: ${role}\n• Grup Belajar: VIRAL CPNS SQUAD (Opsional)\n• Password Default: ${DEFAULT_PASSWORD}\n• Status: Siap Login`);
+  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Username: @${username} (Telah terverifikasi UNIK)\n• Peran: ${role}\n• Grup Belajar: Belum Ada (Opsional)\n• Password Default: ${DEFAULT_PASSWORD}\n• Status: Siap Login`);
   closeUserModal();
   renderUsersTable();
   updateTopStatsOverview();
@@ -956,8 +952,16 @@ function renderGroupsTable() {
   if (groups.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="8" style="text-align: center; padding: 2rem; color: #64748B;">
-          Belum ada grup belajar terdaftar.
+        <td colspan="8" style="text-align: center; padding: 3.5rem 1rem; color: #64748B;">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #F1F5F9; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 1.8rem; margin-bottom: 0.25rem;">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: #1E293B;">Belum Ada Grup Belajar Terdaftar</div>
+            <p style="font-size: 0.88rem; color: #64748B; max-width: 480px; line-height: 1.5; margin: 0;">
+              Sesuai prinsip integritas relasional database, grup belajar hanya dapat dibuat langsung oleh akun pelajar yang terdaftar resmi sebagai Owner (Kepala Sekolah).
+            </p>
+          </div>
         </td>
       </tr>
     `;
@@ -1054,10 +1058,23 @@ async function deleteCustomUser(username, displayName) {
       localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
     } catch (e) {}
 
-    // Hapus dari cloud Supabase jika terhubung
+    // CASCADE DELETE: Hapus grup belajar yang dimiliki oleh user ini jika ada
+    try {
+      let customGroups = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
+      customGroups = customGroups.filter(g => (g.ownerUsername || g.owner_username || '').toLowerCase() !== username.toLowerCase());
+      localStorage.setItem('cpns_custom_study_groups', JSON.stringify(customGroups));
+
+      let storeGroups = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
+      storeGroups = storeGroups.filter(g => (g.ownerUsername || g.owner_username || '').toLowerCase() !== username.toLowerCase());
+      localStorage.setItem('cpns_study_groups_store', JSON.stringify(storeGroups));
+    } catch (e) {}
+
+    // Hapus dari cloud Supabase jika terhubung (profiles & study_groups cascade)
     if (typeof getSupabase === 'function') {
       const sb = getSupabase();
       if (sb) {
+        await sb.from('study_groups').delete().eq('owner_username', username.toLowerCase());
+        await sb.from('group_members').delete().eq('username', username.toLowerCase());
         await sb.from('profiles').delete().eq('username', username.toLowerCase());
         await sb.from('tryout_results').delete().eq('username', username.toLowerCase());
       }
