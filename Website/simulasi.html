@@ -75,27 +75,42 @@
        ===================================================================== -->
   <div class="package-selection-container" id="packageSelectionView">
     
-    <!-- Topbar -->
+    <!-- Top Navigation Bar -->
     <header class="navbar-top">
-      <div class="nav-brand">
+      <a href="index.html" class="nav-brand">
         <div class="brand-icon">
-          <i class="fa-solid fa-stopwatch"></i>
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
         <div class="brand-text">
-          <h1>SIMULASI CAT SKD</h1>
-          <span>Pilih Paket Tryout Resmi BKN</span>
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
         </div>
-      </div>
+      </a>
 
+      <!-- User Status & Quick Badges -->
       <div class="nav-user-status">
-        <div class="user-profile-badge">
-          <div class="user-avatar-circle" id="pkgAvatarCircle">I</div>
-          <span class="user-name-label" id="pkgUserNameLabel">Iqbal</span>
-        </div>
-        <a href="index.html" class="stat-pill" style="text-decoration: none; color: var(--text-main);" title="Kembali ke Beranda">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Beranda</span>
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
         </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">1 Hari</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">I</div>
+          <span class="user-name-label" id="userNameLabel">Iqbal</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -729,6 +744,7 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_client.js"></script>
+  <script src="topbar.js"></script>
   <script src="packages_catalog.js"></script>
   <script src="simulasi.js"></script>
 </body>
