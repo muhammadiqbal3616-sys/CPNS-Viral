@@ -31,24 +31,22 @@ async function syncProfileToSupabase(profile) {
   const sb = getSupabase();
   if (!sb) return;
 
+  const usernameLower = profile.username.toLowerCase();
   const payload = {
-    username: profile.username.toLowerCase(),
-    display_name: profile.displayName || profile.display_name,
+    username: usernameLower,
+    display_name: profile.displayName || profile.display_name || profile.username,
+    role: (usernameLower === 'admin') ? 'Admin' : 'Pelajar',
+    avatar_color: profile.avatarColor || profile.avatar_color || (profile.color || '#4F46E5'),
+    avatar_bg: profile.avatarBg || profile.avatar_bg || (profile.bg || '#EEF2FF'),
     level: profile.level || 1,
     current_exp: profile.currentExp || profile.current_exp || 0,
     next_level_exp: profile.nextLevelExp || profile.next_level_exp || 150,
-    streak_days: profile.streakDays || profile.streak_days || 1,
+    streak_days: profile.streakDays || profile.streak_days || 0,
     total_questions_solved: profile.totalQuestionsSolved || profile.total_questions_solved || 0,
     total_correct: profile.totalCorrect || profile.total_correct || 0,
     survival_best_streak: profile.survivalBestStreak || profile.survival_best_streak || 0,
-    last_tryout: profile.lastTryout || null,
-    study_group: profile.studyGroup || profile.study_group || null,
     last_active_date: new Date().toISOString().split('T')[0]
   };
-
-  if (profile.password) {
-    payload.password = profile.password;
-  }
 
   try {
     const { data, error } = await sb
@@ -58,7 +56,7 @@ async function syncProfileToSupabase(profile) {
     if (error) {
       console.warn('[Supabase Sync Profile Error]:', error.message);
     } else {
-      console.log('☁️ [Supabase] Profil berhasil disinkronkan ke cloud untuk:', profile.username);
+      console.log('☁️ [Supabase] Profil berhasil disinkronkan ke cloud untuk:', usernameLower);
     }
   } catch (e) {
     console.warn('[Supabase Sync Profile Exception]:', e);
@@ -417,14 +415,6 @@ async function fetchUserStudyGroup(username) {
         userGroupCodeOrId = prof.study_group;
       }
     } catch (e) {}
-  }
-
-  // Default fallback untuk squad utama jika belum terdata
-  if (!userGroupCodeOrId) {
-    const defaultSquad = ['iqbal', 'aul', 'nawwaf', 'jayadi', 'ariel', 'nail', 'ariq', 'sul', 'rendy', 'fudhol'];
-    if (defaultSquad.includes(username.toLowerCase())) {
-      userGroupCodeOrId = 'SQUAD-2027';
-    }
   }
 
   if (!userGroupCodeOrId) return null;
