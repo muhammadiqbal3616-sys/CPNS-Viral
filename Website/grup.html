@@ -111,11 +111,10 @@
          ========================================================================= -->
     <section class="group-view-section" id="viewNoGroup" style="display: none;">
       <div class="onboarding-hero-card">
-        <div class="hero-badge-tag"><i class="fa-solid fa-sparkles"></i> Belajar Lebih Konsisten Bersama</div>
+        <div class="hero-badge-tag"><i class="fa-solid fa-circle-info"></i> Kamu Belum Tergabung di Dalam Grup Belajar</div>
         <h2 class="onboarding-title">Bentuk Kelompok Belajarmu & Taklukkan NIP Bersama!</h2>
         <p class="onboarding-desc">
-          Bergabunglah dengan maksimal 30 pejuang pilihan. Kerjakan quest harian, serang Raid Boss bersama, 
-          dan bagikan soal-soal pembahasan yang menantang.
+          Kamu saat ini belum tergabung dalam kelompok belajar manapun. Belajar bersama rekan pejuang dapat melipatgandakan konsistensi, saling bedah soal, dan menundukkan Boss Harian bersama.
         </p>
 
         <div class="onboarding-action-grid">
@@ -124,7 +123,7 @@
             <div class="card-icon-box">
               <i class="fa-solid fa-crown"></i>
             </div>
-            <h3>Bentuk Grup Baru</h3>
+            <h3>Buat Grup Belajar</h3>
             <p>Jadilah <strong>Kepala Sekolah</strong>, undang hingga 30 anggota, bagikan role unik ke murid, dan tentukan arah belajar kelompokmu.</p>
             <button class="btn-onboard primary"><i class="fa-solid fa-plus"></i> Buat Grup Sekarang</button>
           </div>
@@ -134,9 +133,9 @@
             <div class="card-icon-box">
               <i class="fa-solid fa-key"></i>
             </div>
-            <h3>Gabung Lewat Kode</h3>
+            <h3>Gabung Grup Belajar</h3>
             <p>Punya kode undangan dari teman atau Kepala Sekolah? Masukkan kode 6 digit dan langsung masuk ke ruang belajar.</p>
-            <button class="btn-onboard secondary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Masukkan Kode</button>
+            <button class="btn-onboard secondary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Gabung dengan Kode</button>
           </div>
         </div>
 
@@ -588,7 +587,7 @@
   <!-- =========================================================================
        MODAL 1: BUAT GRUP BARU
        ========================================================================= -->
-  <div class="modal-overlay" id="modalCreateGroup">
+  <div class="modal-overlay" id="modalCreateGroup" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -641,7 +640,7 @@
   <!-- =========================================================================
        MODAL 2: GABUNG DENGAN KODE
        ========================================================================= -->
-  <div class="modal-overlay" id="modalJoinGroup">
+  <div class="modal-overlay" id="modalJoinGroup" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -671,7 +670,7 @@
   <!-- =========================================================================
        MODAL 3: EDIT PENGUMUMAN (KHUSUS KEPALA SEKOLAH & WAKIL KEPALA SEKOLAH)
        ========================================================================= -->
-  <div class="modal-overlay" id="modalEditNotice">
+  <div class="modal-overlay" id="modalEditNotice" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -699,7 +698,7 @@
   <!-- =========================================================================
        MODAL 4: OPSI KELOLA ANGGOTA (KICK & UBAH ROLE SEKOLAH)
        ========================================================================= -->
-  <div class="modal-overlay" id="modalManageMember">
+  <div class="modal-overlay" id="modalManageMember" style="display: none;">
     <div class="modal-card" style="max-width: 520px;">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -781,7 +780,7 @@
   <!-- =========================================================================
        MODAL 5: ARENA PERTEMPURAN BOSS HARIAN (3 RONDE SOAL TWK, TIU, TKP)
        ========================================================================= -->
-  <div class="modal-overlay" id="modalDailyBossBattle">
+  <div class="modal-overlay" id="modalDailyBossBattle" style="display: none;">
     <div class="modal-card modal-battle-card">
       <div class="battle-modal-header">
         <div class="battle-boss-meta">
@@ -879,7 +878,7 @@
   <!-- =========================================================================
        MODAL 6: PENGATURAN GRUP (GROUP SETTINGS & RENAME)
        ========================================================================= -->
-  <div class="modal-overlay" id="modalGroupSettings">
+  <div class="modal-overlay" id="modalGroupSettings" style="display: none;">
     <div class="modal-card" style="max-width: 520px;">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -963,7 +962,7 @@
   <!-- =========================================================================
        MODAL 7: LEMARI PRESTASI & GELAR GRUP (GROUP ACHIEVEMENTS & TITLES)
        ========================================================================= -->
-  <div class="modal-overlay" id="modalGroupAchievements">
+  <div class="modal-overlay" id="modalGroupAchievements" style="display: none;">
     <div class="modal-card" style="max-width: 600px;">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -987,7 +986,7 @@
   <!-- =========================================================================
        MODAL 8: TRANSFER OTORITAS KEPALA SEKOLAH
        ========================================================================= -->
-  <div class="modal-overlay" id="modalTransferOwnership">
+  <div class="modal-overlay" id="modalTransferOwnership" style="display: none;">
     <div class="modal-card" style="max-width: 480px;">
       <div class="modal-header">
         <div class="modal-title-wrap">

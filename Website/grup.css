@@ -1769,15 +1769,14 @@
   z-index: 999;
   background: rgba(45, 36, 36, 0.45);
   backdrop-filter: blur(8px);
-  display: none;
+  display: none !important;
   align-items: center;
   justify-content: center;
   padding: 1rem;
 }
 
-.modal-overlay.active,
-.modal-overlay:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
-  display: flex;
+.modal-overlay.active {
+  display: flex !important;
 }
 
 .hidden {

@@ -256,6 +256,12 @@ const KEY_BOSS_BATTLE = "cpns_boss_battle_store";
 // 4. INISIALISASI APLIKASI
 // ==========================================
 document.addEventListener("DOMContentLoaded", async () => {
+  // Pastikan seluruh modal tertutup secara default saat halaman dimuat
+  document.querySelectorAll(".modal-overlay").forEach(m => {
+    m.classList.remove("active");
+    m.style.display = "none";
+  });
+
   initCurrentUser();
   initSeedGroups();
   renderApp();
@@ -303,7 +309,6 @@ function initSeedGroups() {
       saveStoredPosts(cleanPosts);
     }
   }
-}
 }
 
 // Storage Helpers
@@ -391,21 +396,22 @@ function isWeekendToday() {
 // ==========================================
 function renderApp() {
   const groups = getStoredGroups();
-  const userGroupName = currentUser.studyGroup || (currentUser.study_group);
+  const userGroupName = (currentUser && (currentUser.studyGroup || currentUser.study_group)) ? String(currentUser.studyGroup || currentUser.study_group).trim() : null;
 
   let userGroup = null;
   if (userGroupName) {
-    userGroup = groups.find(g => g.name.toLowerCase() === userGroupName.toLowerCase() || g.code.toLowerCase() === userGroupName.toLowerCase() || g.id === userGroupName);
-  }
-
-  if (!userGroup && currentUser.username) {
-    userGroup = groups.find(g => g.members && g.members.some(m => m.username.toLowerCase() === currentUser.username.toLowerCase()));
+    userGroup = groups.find(g => 
+      g.name.toLowerCase() === userGroupName.toLowerCase() || 
+      g.code.toLowerCase() === userGroupName.toLowerCase() || 
+      g.id.toLowerCase() === userGroupName.toLowerCase()
+    );
   }
 
   // Handle kedua varian selector (viewNoGroup & noGroupSection) agar kompatibel dengan template
   const viewNoGroup = document.getElementById("viewNoGroup") || document.getElementById("noGroupSection");
   const viewGroupHub = document.getElementById("viewGroupHub") || document.getElementById("groupHubSection");
 
+  // Jika akun ini BELUM memiliki grup belajar (baik akun baru maupun akun lama)
   if (!userGroup) {
     currentGroup = null;
     if (viewNoGroup) {
@@ -1891,7 +1897,8 @@ function setupEventListeners() {
   // Modal Buat Grup
   const btnOpenCreate = document.getElementById("btnOpenCreateGroupModal");
   const modalCreate = document.getElementById("modalCreateGroup");
-  const btnCloseCreate = document.getElementById("btnCloseCreateGroupModal") || document.getElementById("btnCancelCreateGroup");
+  const btnCloseCreate = document.getElementById("btnCloseCreateGroupModal");
+  const btnCancelCreate = document.getElementById("btnCancelCreateGroup");
   const formCreate = document.getElementById("formCreateGroup");
 
   if (btnOpenCreate && modalCreate) {
@@ -1899,6 +1906,9 @@ function setupEventListeners() {
   }
   if (btnCloseCreate && modalCreate) {
     btnCloseCreate.addEventListener("click", () => hideModal(modalCreate));
+  }
+  if (btnCancelCreate && modalCreate) {
+    btnCancelCreate.addEventListener("click", () => hideModal(modalCreate));
   }
   if (formCreate) {
     formCreate.addEventListener("submit", (e) => {
@@ -1913,7 +1923,8 @@ function setupEventListeners() {
   // Modal Gabung Grup via Kode
   const btnOpenJoin = document.getElementById("btnOpenJoinGroupModal");
   const modalJoin = document.getElementById("modalJoinGroup");
-  const btnCloseJoin = document.getElementById("btnCloseJoinGroupModal") || document.getElementById("btnCancelJoinGroup");
+  const btnCloseJoin = document.getElementById("btnCloseJoinGroupModal");
+  const btnCancelJoin = document.getElementById("btnCancelJoinGroup");
   const formJoin = document.getElementById("formJoinGroup");
 
   if (btnOpenJoin && modalJoin) {
@@ -1921,6 +1932,9 @@ function setupEventListeners() {
   }
   if (btnCloseJoin && modalJoin) {
     btnCloseJoin.addEventListener("click", () => hideModal(modalJoin));
+  }
+  if (btnCancelJoin && modalJoin) {
+    btnCancelJoin.addEventListener("click", () => hideModal(modalJoin));
   }
   if (formJoin) {
     formJoin.addEventListener("submit", (e) => {
@@ -1980,7 +1994,8 @@ function setupEventListeners() {
   // Transfer Otoritas Kepala Sekolah
   const btnOpenTransfer = document.getElementById("btnOpenTransferOwnerModal");
   const modalTransfer = document.getElementById("modalTransferOwnership");
-  const btnCloseTransfer = document.getElementById("btnCloseTransferModal") || document.getElementById("btnCancelTransferOwner");
+  const btnCloseTransfer = document.getElementById("btnCloseTransferModal");
+  const btnCancelTransfer = document.getElementById("btnCancelTransferOwner");
   const formTransfer = document.getElementById("formTransferOwnership");
 
   if (btnOpenTransfer) {
@@ -1988,6 +2003,9 @@ function setupEventListeners() {
   }
   if (btnCloseTransfer && modalTransfer) {
     btnCloseTransfer.addEventListener("click", () => hideModal(modalTransfer));
+  }
+  if (btnCancelTransfer && modalTransfer) {
+    btnCancelTransfer.addEventListener("click", () => hideModal(modalTransfer));
   }
   if (formTransfer) {
     formTransfer.addEventListener("submit", (e) => {
@@ -2006,7 +2024,8 @@ function setupEventListeners() {
   // Modal Edit Pengumuman (Kepsek & Wakepsek)
   const btnEditNotice = document.getElementById("btnEditNotice") || document.getElementById("btnEditAnnouncement");
   const modalNotice = document.getElementById("modalEditNotice") || document.getElementById("modalEditAnnouncement");
-  const btnCloseNotice = document.getElementById("btnCloseEditNoticeModal") || document.getElementById("btnCancelEditNotice");
+  const btnCloseNotice = document.getElementById("btnCloseEditNoticeModal");
+  const btnCancelNotice = document.getElementById("btnCancelEditNotice");
   const formNotice = document.getElementById("formEditNotice") || document.getElementById("formEditAnnouncement");
 
   if (btnEditNotice && modalNotice) {
@@ -2019,6 +2038,9 @@ function setupEventListeners() {
   }
   if (btnCloseNotice && modalNotice) {
     btnCloseNotice.addEventListener("click", () => hideModal(modalNotice));
+  }
+  if (btnCancelNotice && modalNotice) {
+    btnCancelNotice.addEventListener("click", () => hideModal(modalNotice));
   }
   if (formNotice) {
     formNotice.addEventListener("submit", (e) => {
@@ -2048,6 +2070,15 @@ function setupEventListeners() {
   if (btnCloseManage && modalManage) {
     btnCloseManage.addEventListener("click", () => hideModal(modalManage));
   }
+
+  // Tutup Modal Otomatis saat Klik Area Luar (Backdrop Overlay)
+  document.querySelectorAll(".modal-overlay").forEach(modal => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        hideModal(modal);
+      }
+    });
+  });
 
   // Absensi Button
   const btnCheckin = document.getElementById("btnDoCheckin") || document.getElementById("btnDailyCheckin");
