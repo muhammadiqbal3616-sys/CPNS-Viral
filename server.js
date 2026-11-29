@@ -204,7 +204,7 @@ function syncUserToSupabase(userObj) {
     level: userObj.level || 1,
     current_exp: userObj.currentExp || 0,
     next_level_exp: userObj.nextLevelExp || 120,
-    streak_days: userObj.streakDays || 1,
+    streak_days: userObj.streakDays !== undefined ? userObj.streakDays : 0,
     last_active_date: userObj.lastActiveDate || new Date().toISOString().split('T')[0]
   });
 
@@ -258,7 +258,7 @@ function getOrCreateUser(username) {
       currentExp: 0,
       nextLevelExp: 120,
       level: 1,
-      streakDays: 1,
+      streakDays: 0,
       equippedTitle: '🌱 Pejuang Baru',
       avatarImg: '',
       avatarColor: '#4F46E5',
@@ -358,7 +358,7 @@ function handleApiRequest(req, res) {
       remainingExpCap: Math.max(0, DAILY_EXP_CAP - dailyRec.expEarnedToday),
       taskCompleted: dailyRec.taskCompleted,
       savedAnswers: dailyRec.answers || {},
-      streakDays: user.streakDays || 1,
+      streakDays: user.streakDays !== undefined ? user.streakDays : 0,
       questions: questions.map((q, idx) => ({
         index: idx,
         id: q.id,
@@ -569,7 +569,7 @@ function handleApiRequest(req, res) {
       expEarnedToday: dailyRec.expEarnedToday,
       remainingExpCap: Math.max(0, DAILY_EXP_CAP - dailyRec.expEarnedToday),
       taskCompleted: dailyRec.taskCompleted,
-      streakDays: user.streakDays || 1,
+      streakDays: user.streakDays !== undefined ? user.streakDays : 0,
       totalExp: user.totalExp || 0,
       level: user.level || 1,
       currentExp: user.currentExp || 0,
@@ -690,13 +690,10 @@ loadMasterBank();
 // ============================================================================
 // Real-time Live Sharing WebSocket Engine
 // ============================================================================
-const wss = new WebSocket.Server({ server });
-
-// Map: roomId -> { hostWs, hostName, activePageData, paperStyle, pageIndex, totalPages, spectators: Set, createdAt }
 const rooms = new Map();
 
 function sendWsJson(ws, obj) {
-  if (ws && ws.readyState === WebSocket.OPEN) {
+  if (ws && ws.readyState === 1) { // 1 = OPEN
     try {
       ws.send(JSON.stringify(obj));
     } catch (e) {
@@ -712,144 +709,17 @@ function broadcastToRoom(roomId, obj, excludeWs = null) {
   const msg = JSON.stringify(obj);
 
   // Kirim ke host jika bukan excluded
-  if (room.hostWs && room.hostWs !== excludeWs && room.hostWs.readyState === WebSocket.OPEN) {
+  if (room.hostWs && room.hostWs !== excludeWs && room.hostWs.readyState === 1) {
     try { room.hostWs.send(msg); } catch (e) {}
   }
 
   // Kirim ke semua spectators
   for (const client of room.spectators) {
-    if (client !== excludeWs && client.readyState === WebSocket.OPEN) {
+    if (client !== excludeWs && client.readyState === 1) {
       try { client.send(msg); } catch (e) {}
     }
   }
 }
-
-wss.on('connection', (ws) => {
-  ws.roomId = null;
-  ws.isHost = false;
-  ws.userName = 'Peserta';
-
-  ws.on('message', (data) => {
-    try {
-      const msg = JSON.parse(data.toString());
-
-      if (msg.type === 'CREATE_ROOM') {
-        const roomId = (msg.roomId || `CPNS-${Math.floor(1000 + Math.random() * 9000)}`).toUpperCase();
-        
-        // Bersihkan room lama jika host membuat room baru
-        if (ws.roomId && rooms.has(ws.roomId) && rooms.get(ws.roomId).hostWs === ws) {
-          broadcastToRoom(ws.roomId, { type: 'ROOM_CLOSED', message: 'Host telah menutup room ini.' });
-          rooms.delete(ws.roomId);
-        }
-
-        ws.roomId = roomId;
-        ws.isHost = true;
-        ws.userName = msg.hostName || 'Host Cakaran';
-
-        rooms.set(roomId, {
-          roomId,
-          hostWs: ws,
-          hostName: ws.userName,
-          activePageData: msg.activePageData || '',
-          paperStyle: msg.paperStyle || 'grid',
-          pageIndex: msg.pageIndex || 0,
-          totalPages: msg.totalPages || 1,
-          spectators: new Set(),
-          createdAt: Date.now()
-        });
-
-        console.log(`[LiveSharing] Room dibuat: ${roomId} oleh ${ws.userName}`);
-        sendWsJson(ws, {
-          type: 'ROOM_CREATED',
-          roomId,
-          hostName: ws.userName
-        });
-      }
-
-      else if (msg.type === 'JOIN_ROOM') {
-        const targetRoomId = (msg.roomId || '').trim().toUpperCase();
-        const room = rooms.get(targetRoomId);
-
-        if (!room) {
-          sendWsJson(ws, {
-            type: 'ERROR',
-            message: `Room "${targetRoomId}" tidak ditemukan atau siaran sudah berakhir.`
-          });
-          return;
-        }
-
-        ws.roomId = targetRoomId;
-        ws.isHost = false;
-        ws.userName = msg.userName || 'Penonton';
-
-        room.spectators.add(ws);
-        console.log(`[LiveSharing] ${ws.userName} bergabung ke room ${targetRoomId} (Total: ${room.spectators.size})`);
-
-        // Balas ke spectator dengan data canvas & halaman host terkini
-        sendWsJson(ws, {
-          type: 'ROOM_JOINED',
-          roomId: targetRoomId,
-          hostName: room.hostName,
-          activePageData: room.activePageData,
-          paperStyle: room.paperStyle,
-          pageIndex: room.pageIndex,
-          totalPages: room.totalPages,
-          spectatorCount: room.spectators.size
-        });
-
-        // Beritahu Host & penonton lain tentang perubahan jumlah penonton
-        broadcastToRoom(targetRoomId, {
-          type: 'SPECTATOR_COUNT',
-          count: room.spectators.size
-        });
-      }
-
-      else if (msg.type === 'HOST_CANVAS_UPDATE') {
-        if (!ws.isHost || !ws.roomId) return;
-        const room = rooms.get(ws.roomId);
-        if (!room) return;
-
-        room.activePageData = msg.activePageData;
-        if (msg.paperStyle) room.paperStyle = msg.paperStyle;
-        if (typeof msg.pageIndex === 'number') room.pageIndex = msg.pageIndex;
-        if (typeof msg.totalPages === 'number') room.totalPages = msg.totalPages;
-
-        // Siarkan update canvas ke semua spectator
-        for (const client of room.spectators) {
-          sendWsJson(client, {
-            type: 'CANVAS_UPDATE',
-            activePageData: msg.activePageData,
-            paperStyle: room.paperStyle,
-            pageIndex: room.pageIndex,
-            totalPages: room.totalPages
-          });
-        }
-      }
-
-      else if (msg.type === 'HOST_CLEAR_CANVAS') {
-        if (!ws.isHost || !ws.roomId) return;
-        const room = rooms.get(ws.roomId);
-        if (!room) return;
-
-        room.activePageData = '';
-        for (const client of room.spectators) {
-          sendWsJson(client, { type: 'CANVAS_CLEARED' });
-        }
-      }
-
-      else if (msg.type === 'LEAVE_ROOM') {
-        cleanupClient(ws);
-      }
-
-    } catch (err) {
-      console.error('[LiveSharing] Error handling WS message:', err);
-    }
-  });
-
-  ws.on('close', () => {
-    cleanupClient(ws);
-  });
-});
 
 function cleanupClient(ws) {
   if (!ws.roomId) return;
@@ -874,6 +744,139 @@ function cleanupClient(ws) {
 
   ws.roomId = null;
   ws.isHost = false;
+}
+
+if (WebSocket) {
+  const wss = new WebSocket.Server({ server });
+
+  wss.on('connection', (ws) => {
+    ws.roomId = null;
+    ws.isHost = false;
+    ws.userName = 'Peserta';
+
+    ws.on('message', (data) => {
+      try {
+        const msg = JSON.parse(data.toString());
+
+        if (msg.type === 'CREATE_ROOM') {
+          const roomId = (msg.roomId || `CPNS-${Math.floor(1000 + Math.random() * 9000)}`).toUpperCase();
+          
+          // Bersihkan room lama jika host membuat room baru
+          if (ws.roomId && rooms.has(ws.roomId) && rooms.get(ws.roomId).hostWs === ws) {
+            broadcastToRoom(ws.roomId, { type: 'ROOM_CLOSED', message: 'Host telah menutup room ini.' });
+            rooms.delete(ws.roomId);
+          }
+
+          ws.roomId = roomId;
+          ws.isHost = true;
+          ws.userName = msg.hostName || 'Host Cakaran';
+
+          rooms.set(roomId, {
+            roomId,
+            hostWs: ws,
+            hostName: ws.userName,
+            activePageData: msg.activePageData || '',
+            paperStyle: msg.paperStyle || 'grid',
+            pageIndex: msg.pageIndex || 0,
+            totalPages: msg.totalPages || 1,
+            spectators: new Set(),
+            createdAt: Date.now()
+          });
+
+          console.log(`[LiveSharing] Room dibuat: ${roomId} oleh ${ws.userName}`);
+          sendWsJson(ws, {
+            type: 'ROOM_CREATED',
+            roomId,
+            hostName: ws.userName
+          });
+        }
+
+        else if (msg.type === 'JOIN_ROOM') {
+          const targetRoomId = (msg.roomId || '').trim().toUpperCase();
+          const room = rooms.get(targetRoomId);
+
+          if (!room) {
+            sendWsJson(ws, {
+              type: 'ERROR',
+              message: `Room "${targetRoomId}" tidak ditemukan atau siaran sudah berakhir.`
+            });
+            return;
+          }
+
+          ws.roomId = targetRoomId;
+          ws.isHost = false;
+          ws.userName = msg.userName || 'Penonton';
+
+          room.spectators.add(ws);
+          console.log(`[LiveSharing] ${ws.userName} bergabung ke room ${targetRoomId} (Total: ${room.spectators.size})`);
+
+          // Balas ke spectator dengan data canvas & halaman host terkini
+          sendWsJson(ws, {
+            type: 'ROOM_JOINED',
+            roomId: targetRoomId,
+            hostName: room.hostName,
+            activePageData: room.activePageData,
+            paperStyle: room.paperStyle,
+            pageIndex: room.pageIndex,
+            totalPages: room.totalPages,
+            spectatorCount: room.spectators.size
+          });
+
+          // Beritahu Host & penonton lain tentang perubahan jumlah penonton
+          broadcastToRoom(targetRoomId, {
+            type: 'SPECTATOR_COUNT',
+            count: room.spectators.size
+          });
+        }
+
+        else if (msg.type === 'HOST_CANVAS_UPDATE') {
+          if (!ws.isHost || !ws.roomId) return;
+          const room = rooms.get(ws.roomId);
+          if (!room) return;
+
+          room.activePageData = msg.activePageData;
+          if (msg.paperStyle) room.paperStyle = msg.paperStyle;
+          if (typeof msg.pageIndex === 'number') room.pageIndex = msg.pageIndex;
+          if (typeof msg.totalPages === 'number') room.totalPages = msg.totalPages;
+
+          // Siarkan update canvas ke semua spectator
+          for (const client of room.spectators) {
+            sendWsJson(client, {
+              type: 'CANVAS_UPDATE',
+              activePageData: msg.activePageData,
+              paperStyle: room.paperStyle,
+              pageIndex: room.pageIndex,
+              totalPages: room.totalPages
+            });
+          }
+        }
+
+        else if (msg.type === 'HOST_CLEAR_CANVAS') {
+          if (!ws.isHost || !ws.roomId) return;
+          const room = rooms.get(ws.roomId);
+          if (!room) return;
+
+          room.activePageData = '';
+          for (const client of room.spectators) {
+            sendWsJson(client, { type: 'CANVAS_CLEARED' });
+          }
+        }
+
+        else if (msg.type === 'LEAVE_ROOM') {
+          cleanupClient(ws);
+        }
+
+      } catch (err) {
+        console.error('[LiveSharing] Error handling WS message:', err);
+      }
+    });
+
+    ws.on('close', () => {
+      cleanupClient(ws);
+    });
+  });
+} else {
+  console.warn('[WebSocket] Layanan WebSocket dinonaktifkan (module ws tidak tersedia).');
 }
 
 server.listen(PORT, '0.0.0.0', () => {
