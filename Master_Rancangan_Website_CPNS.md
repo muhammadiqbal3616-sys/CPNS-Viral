@@ -88,12 +88,13 @@ flowchart TD
 ---
 
 ### 🛡️ Modul 5: Profil Pemain & Statistik Gamifikasi (RPG System)
-*(Mengadopsi penuh rancangan `Rancangan_1_Statistik_Profil_Game.md`)*
+*(Mengadopsi penuh `Rancangan_1_Statistik_Profil_Game.md` dan `Rancangan_2_Sistem_XP_Task_Harian.md`)*
 * **Fungsi Utama:** Visualisasi performa dalam bentuk *Player Card* RPG yang interaktif dan multi-profil.
 * **Elemen Kunci:**
-  * **Level & EXP**: Mendapatkan poin pengalaman dari drill soal dan tryout (+10 XP soal benar, +50 XP modul, +200 XP tryout).
+  * **Level & EXP Progresif (MAX Lv. 20)**: Kurva leveling terkalibrasi (70 hari jalur santai, 14 hari jalur aktif dengan Daily Cap 500 EXP).
+  * **Task Harian (Streak Igniter)**: Card 9 soal harian di Beranda dengan Maskot Slime Reaktif (Santai $\rightarrow$ Marah $\rightarrow$ Super Rage).
   * **Tier / Pangkat ASN**:
-    * *Tier 1: Peserta Baru*
+    * *Tier 1: Pejuang Baru*
     * *Tier 2: Calon Terlatih*
     * *Tier 3: Pejuang Passing Grade*
     * *Tier 4: Elit Perangkingan*

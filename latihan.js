@@ -395,6 +395,81 @@ function updateTimeAttackPreview() {
   }
 }
 
+// 4.1 Modal Konfirmasi Mulai Latihan & Estimasi Reward EXP
+let pendingLatihanMode = null;
+
+function openConfirmLatihanModal(mode) {
+  pendingLatihanMode = mode;
+  const modal = document.getElementById('confirmStartLatihanModal');
+  const title = document.getElementById('modalLatihanTitle');
+  const desc = document.getElementById('modalLatihanDesc');
+  const rewardLabel = document.getElementById('latihanRewardExpLabel');
+  const capLabel = document.getElementById('latihanDailyCapLabel');
+  const modeTag = document.getElementById('latihanModeBelajarTag');
+
+  let baseReward = 25;
+  if (mode === 'NORMAL') {
+    if (normalCount >= 20) baseReward = 40;
+    else if (normalCount >= 10) baseReward = 25;
+    else baseReward = 15;
+    if (title) title.innerText = 'Mulai Latihan Sub-Materi?';
+    if (desc) desc.innerText = `Kamu akan mengerjakan ${normalCount} butir soal latihan terarah.`;
+  } else if (mode === 'TIME_ATTACK') {
+    baseReward = 15;
+    if (title) title.innerText = 'Mulai Time Attack Challenge?';
+    if (desc) desc.innerText = `Selesaikan sebanyak mungkin soal dalam waktu ${Math.round(timeAttackDuration / 60)} menit!`;
+  } else if (mode === 'SURVIVAL') {
+    baseReward = 15;
+    if (title) title.innerText = 'Mulai Survival Mode?';
+    if (desc) desc.innerText = `Uji ketahanan! Jawab benar tanpa henti dengan 3 nyawa.`;
+  }
+
+  if (rewardLabel) rewardLabel.innerText = `+${baseReward} EXP`;
+
+  // Fetch status kuota harian dari server database
+  if (activeUser) {
+    fetch(`/api/daily-status?username=${encodeURIComponent(activeUser.username)}`)
+      .then(r => r.json())
+      .then(data => {
+        const remaining = data.remainingExpCap !== undefined ? data.remainingExpCap : 400;
+        if (capLabel) capLabel.innerText = `Sisa Kuota Harian: ${remaining} / ${data.dailyCap || 400} EXP`;
+        if (modeTag) {
+          if (remaining <= 0) {
+            modeTag.innerText = 'Mode Murni Belajar';
+            modeTag.style.background = '#F3F4F6';
+            modeTag.style.color = '#4B5563';
+          } else {
+            modeTag.innerText = `Dapat +${Math.min(baseReward, remaining)} EXP`;
+            modeTag.style.background = '#FFEDD5';
+            modeTag.style.color = '#C2410C';
+          }
+        }
+      })
+      .catch(() => {
+        if (capLabel) capLabel.innerText = 'Tersinkronisasi ke server database';
+      });
+  }
+
+  if (modal) modal.style.display = 'flex';
+}
+window.openConfirmLatihanModal = openConfirmLatihanModal;
+
+function closeConfirmLatihanModal() {
+  const modal = document.getElementById('confirmStartLatihanModal');
+  if (modal) modal.style.display = 'none';
+  pendingLatihanMode = null;
+}
+window.closeConfirmLatihanModal = closeConfirmLatihanModal;
+
+function executeConfirmedLatihan() {
+  const mode = pendingLatihanMode;
+  closeConfirmLatihanModal();
+  if (mode === 'NORMAL') startNormalMode();
+  else if (mode === 'TIME_ATTACK') startTimeAttackMode();
+  else if (mode === 'SURVIVAL') startSurvivalMode();
+}
+window.executeConfirmedLatihan = executeConfirmedLatihan;
+
 // 5. Start Mode Normal (Latihan Sub-Materi)
 function startNormalMode() {
   currentMode = 'NORMAL';
@@ -982,8 +1057,38 @@ function finishDrillSession() {
     }
   }
 
-  // Tambahkan EXP ke profil
+  // Tambahkan EXP ke profil & Server Database
   if (activeUser && sessionEarnedExp > 0) {
+    let actType = 'LATIHAN_STANDARD';
+    if (currentMode === 'TIME_ATTACK' || currentMode === 'SURVIVAL') {
+      actType = 'LATIHAN_SPRINT';
+    } else if (total >= 15) {
+      actType = 'LATIHAN_MARATHON';
+    } else if (total >= 10) {
+      actType = 'LATIHAN_STANDARD';
+    } else {
+      actType = 'LATIHAN_SPRINT';
+    }
+
+    try {
+      fetch('/api/award-exp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: activeUser.username,
+          activityType: actType
+        })
+      }).then(res => res.json()).then(result => {
+        if (result && result.success) {
+          if (result.awardedExp > 0) {
+            console.log(`⚡ [Database Server] Latihan +${result.awardedExp} EXP diberikan! (Total: ${result.totalExp} EXP, Lv. ${result.level})`);
+          } else if (result.modeBelajarMurni) {
+            console.log(`ℹ️ [Database Server] Batas Daily Cap (400 EXP) hari ini telah tercapai.`);
+          }
+        }
+      }).catch(err => console.warn('EXP award exception:', err));
+    } catch (e) {}
+
     const profileKey = `cpns_profile_${activeUser.username}`;
     let profile = localStorage.getItem(profileKey);
     if (profile) {

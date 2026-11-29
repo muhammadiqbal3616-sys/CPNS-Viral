@@ -387,13 +387,59 @@ function loadUserProfile() {
   }
 }
 
-// 5. Hitung Pangkat RPG Berdasarkan Level
+// 5. Tabel Leveling RPG Terkalibrasi (Level 1 s.d. Level 20 MAX = 6.000 EXP)
+const PROFIL_LEVEL_TABLE = [
+  { level: 1,  tier: 1, tierName: 'Tier 1: Pejuang Baru 🌱', title: '🌱 Pejuang Baru', expNeeded: 120, totalExp: 0 },
+  { level: 2,  tier: 1, tierName: 'Tier 1: Pejuang Baru 🌱', title: '⚔️ Kadet Terlatih', expNeeded: 140, totalExp: 120 },
+  { level: 3,  tier: 2, tierName: 'Tier 2: Calon Terlatih 🛡️', title: '🛡️ Penjaga Ambang Batas', expNeeded: 160, totalExp: 260 },
+  { level: 4,  tier: 2, tierName: 'Tier 2: Calon Terlatih 🛡️', title: '📖 Penjelajah Modul', expNeeded: 180, totalExp: 420 },
+  { level: 5,  tier: 2, tierName: 'Tier 2: Calon Terlatih 🛡️', title: '🔍 Analis Soal Muda', expNeeded: 200, totalExp: 600 },
+  { level: 6,  tier: 3, tierName: 'Tier 3: Taktisi Teruji ⚡', title: '⚡ Taktisi TIU Cepat', expNeeded: 220, totalExp: 800 },
+  { level: 7,  tier: 3, tierName: 'Tier 3: Taktisi Teruji ⚡', title: '🏛️ Pengawal Konstitusi', expNeeded: 240, totalExp: 1020 },
+  { level: 8,  tier: 3, tierName: 'Tier 3: Taktisi Teruji ⚡', title: '🎯 Penembak Jitu Passing Grade', expNeeded: 260, totalExp: 1260 },
+  { level: 9,  tier: 3, tierName: 'Tier 3: Taktisi Teruji ⚡', title: '💼 Calon Birokrat Unggul', expNeeded: 280, totalExp: 1520 },
+  { level: 10, tier: 4, tierName: 'Tier 4: Spesialis Ujian 🎖️', title: '🎖️ Penguasa Tryout Akbar', expNeeded: 310, totalExp: 1800 },
+  { level: 11, tier: 4, tierName: 'Tier 4: Spesialis Ujian 🎖️', title: '🔥 Veteran Drill Tanpa Henti', expNeeded: 340, totalExp: 2110 },
+  { level: 12, tier: 4, tierName: 'Tier 4: Spesialis Ujian 🎖️', title: '🧠 Mental Baja CASN', expNeeded: 370, totalExp: 2450 },
+  { level: 13, tier: 4, tierName: 'Tier 4: Spesialis Ujian 🎖️', title: '📊 Ahli Strategi TKP', expNeeded: 400, totalExp: 2820 },
+  { level: 14, tier: 5, tierName: 'Tier 5: Elit Ambang Batas 🌟', title: '🌟 Elit Ruang Ujian', expNeeded: 430, totalExp: 3220 },
+  { level: 15, tier: 5, tierName: 'Tier 5: Elit Ambang Batas 🌟', title: '💎 Kandidat Terpilih', expNeeded: 470, totalExp: 3650 },
+  { level: 16, tier: 5, tierName: 'Tier 5: Elit Ambang Batas 🌟', title: '🦅 Pandu Pertahanan Negara', expNeeded: 510, totalExp: 4120 },
+  { level: 17, tier: 6, tierName: 'Tier 6: Master Legenda 👑', title: '🏆 Jawara Simulasi CAT', expNeeded: 550, totalExp: 4630 },
+  { level: 18, tier: 6, tierName: 'Tier 6: Master Legenda 👑', title: '💫 Pengukir Rekor Tertinggi', expNeeded: 590, totalExp: 5180 },
+  { level: 19, tier: 6, tierName: 'Tier 6: Master Legenda 👑', title: '📜 Penggenggam SK Pengangkatan', expNeeded: 230, totalExp: 5770 },
+  { level: 20, tier: 6, tierName: 'Tier 6: Master Legenda 👑', title: '👑 Legenda Abdi Negara (MAX)', expNeeded: 0, totalExp: 6000 }
+];
+
+function calculateProfilLevel(totalExp) {
+  let exp = Math.max(0, parseInt(totalExp) || 0);
+  let cur = PROFIL_LEVEL_TABLE[0];
+  for (let i = PROFIL_LEVEL_TABLE.length - 1; i >= 0; i--) {
+    if (exp >= PROFIL_LEVEL_TABLE[i].totalExp) {
+      cur = PROFIL_LEVEL_TABLE[i];
+      break;
+    }
+  }
+  const isMax = cur.level >= 20;
+  return {
+    level: cur.level,
+    inLevelExp: isMax ? 0 : (exp - cur.totalExp),
+    nextLevelExp: isMax ? 0 : cur.expNeeded,
+    totalExp: exp,
+    tierName: cur.tierName,
+    title: cur.title,
+    isMax
+  };
+}
+
+// 5.1 Hitung Pangkat RPG Berdasarkan Level
 function getRpgTier(level) {
   if (level <= 2) return { tier: 1, title: 'Tier 1: Pejuang Baru 🌱', color: '#7A6F6E' };
-  if (level <= 4) return { tier: 2, title: 'Tier 2: Calon Terlatih ⚔️', color: '#2EC4B6' };
-  if (level <= 7) return { tier: 3, title: 'Tier 3: Pejuang Passing Grade 🛡️', color: '#9B8BE8' };
-  if (level <= 11) return { tier: 4, title: 'Tier 4: Elit Perangkingan BKN ⚡', color: '#FF7A45' };
-  return { tier: 5, title: 'Tier 5: Calon ASN Siap NIP 👑', color: '#EAB308' };
+  if (level <= 5) return { tier: 2, title: 'Tier 2: Calon Terlatih 🛡️', color: '#2EC4B6' };
+  if (level <= 9) return { tier: 3, title: 'Tier 3: Taktisi Teruji ⚡', color: '#9B8BE8' };
+  if (level <= 13) return { tier: 4, title: 'Tier 4: Spesialis Ujian 🎖️', color: '#FF7A45' };
+  if (level <= 16) return { tier: 5, title: 'Tier 5: Elit Ambang Batas 🌟', color: '#10B981' };
+  return { tier: 6, title: 'Tier 6: Master Legenda 👑', color: '#EAB308' };
 }
 
 // 6. Render Hero Profile Card
@@ -1616,9 +1662,32 @@ window.handleConfirmAvatarSelection = handleConfirmAvatarSelection;
 
 // --------------------------------------------------------------------------
 // 3. KOLEKSI & SEMATKAN GELAR (EQUIPPABLE TITLES)
+// Termasuk 20 Gelar Naik Level + Gelar Keahlian Mandiri (Bebas Batasan Daily Cap)
 // --------------------------------------------------------------------------
 const ALL_GAME_TITLES = [
-  { id: 'nip_candidate', title: 'Kandidat NIP', icon: '🌱', req: 'Gelar bawaan untuk setiap pejuang CPNS baru.', isUnlocked: () => true },
+  // --- A. 20 GELAR NAIK LEVEL (LEVEL PROGRESSION TITLES) ---
+  { id: 'lv_1', title: '🌱 Pejuang Baru', icon: '🌱', req: 'Mencapai Level 1 (Gelar Pejuang Awal).', isUnlocked: (p) => (p && (p.level || 1) >= 1) },
+  { id: 'lv_2', title: '⚔️ Kadet Terlatih', icon: '⚔️', req: 'Mencapai Level 2.', isUnlocked: (p) => (p && (p.level || 1) >= 2) },
+  { id: 'lv_3', title: '🛡️ Penjaga Ambang Batas', icon: '🛡️', req: 'Mencapai Level 3.', isUnlocked: (p) => (p && (p.level || 1) >= 3) },
+  { id: 'lv_4', title: '📖 Penjelajah Modul', icon: '📖', req: 'Mencapai Level 4.', isUnlocked: (p) => (p && (p.level || 1) >= 4) },
+  { id: 'lv_5', title: '🔍 Analis Soal Muda', icon: '🔍', req: 'Mencapai Level 5.', isUnlocked: (p) => (p && (p.level || 1) >= 5) },
+  { id: 'lv_6', title: '⚡ Taktisi TIU Cepat', icon: '⚡', req: 'Mencapai Level 6.', isUnlocked: (p) => (p && (p.level || 1) >= 6) },
+  { id: 'lv_7', title: '🏛️ Pengawal Konstitusi', icon: '🏛️', req: 'Mencapai Level 7.', isUnlocked: (p) => (p && (p.level || 1) >= 7) },
+  { id: 'lv_8', title: '🎯 Penembak Jitu Passing Grade', icon: '🎯', req: 'Mencapai Level 8.', isUnlocked: (p) => (p && (p.level || 1) >= 8) },
+  { id: 'lv_9', title: '💼 Calon Birokrat Unggul', icon: '💼', req: 'Mencapai Level 9.', isUnlocked: (p) => (p && (p.level || 1) >= 9) },
+  { id: 'lv_10', title: '🎖️ Penguasa Tryout Akbar', icon: '🎖️', req: 'Mencapai Level 10.', isUnlocked: (p) => (p && (p.level || 1) >= 10) },
+  { id: 'lv_11', title: '🔥 Veteran Drill Tanpa Henti', icon: '🔥', req: 'Mencapai Level 11.', isUnlocked: (p) => (p && (p.level || 1) >= 11) },
+  { id: 'lv_12', title: '🧠 Mental Baja CASN', icon: '🧠', req: 'Mencapai Level 12.', isUnlocked: (p) => (p && (p.level || 1) >= 12) },
+  { id: 'lv_13', title: '📊 Ahli Strategi TKP', icon: '📊', req: 'Mencapai Level 13.', isUnlocked: (p) => (p && (p.level || 1) >= 13) },
+  { id: 'lv_14', title: '🌟 Elit Ruang Ujian', icon: '🌟', req: 'Mencapai Level 14.', isUnlocked: (p) => (p && (p.level || 1) >= 14) },
+  { id: 'lv_15', title: '💎 Kandidat Terpilih', icon: '💎', req: 'Mencapai Level 15.', isUnlocked: (p) => (p && (p.level || 1) >= 15) },
+  { id: 'lv_16', title: '🦅 Pandu Pertahanan Negara', icon: '🦅', req: 'Mencapai Level 16.', isUnlocked: (p) => (p && (p.level || 1) >= 16) },
+  { id: 'lv_17', title: '🏆 Jawara Simulasi CAT', icon: '🏆', req: 'Mencapai Level 17.', isUnlocked: (p) => (p && (p.level || 1) >= 17) },
+  { id: 'lv_18', title: '💫 Pengukir Rekor Tertinggi', icon: '💫', req: 'Mencapai Level 18.', isUnlocked: (p) => (p && (p.level || 1) >= 18) },
+  { id: 'lv_19', title: '📜 Penggenggam SK Pengangkatan', icon: '📜', req: 'Mencapai Level 19.', isUnlocked: (p) => (p && (p.level || 1) >= 19) },
+  { id: 'lv_20', title: '👑 Legenda Abdi Negara (MAX)', icon: '👑', req: 'Mencapai Level 20 (MAX Pangkat Tertinggi).', isUnlocked: (p) => (p && (p.level || 1) >= 20) },
+
+  // --- B. GELAR PENCAPAIAN KEAHLIAN / SKILL (MANDIRI & BEBAS BATASAN DAILY CAP) ---
   { id: 'tiu_master', title: '🧠 TIU Master', icon: '🧠', req: 'Akurasi TIU minimal 85% atau skor TIU ≥ 120.', isUnlocked: (p, s) => {
     if (p && p.lastTryout && p.lastTryout.tiuScore >= 120) return true;
     return s.some(item => (item.tiuScore >= 120));
@@ -1659,7 +1728,7 @@ function renderTitleCards() {
   if (!container) return;
 
   const allSessions = getFilteredSessions('ALL');
-  const equipped = userProfile.equippedTitle || 'Kandidat NIP';
+  const equipped = userProfile.equippedTitle || '🌱 Pejuang Baru';
 
   container.innerHTML = ALL_GAME_TITLES.map(t => {
     const unlocked = t.isUnlocked(userProfile, allSessions);
@@ -1689,10 +1758,22 @@ function renderTitleCards() {
   }).join('');
 }
 
-function equipTitle(title) {
+async function equipTitle(title) {
   userProfile.equippedTitle = title;
   const profileKey = `cpns_profile_${activeUser.username}`;
   localStorage.setItem(profileKey, JSON.stringify(userProfile));
+
+  // Simpan ke Central Server Database & Supabase
+  try {
+    await fetch('/api/update-profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: activeUser.username,
+        equippedTitle: title
+      })
+    });
+  } catch (e) {}
 
   renderHeroProfile();
   renderTitleCards();
@@ -1700,13 +1781,24 @@ function equipTitle(title) {
 }
 window.equipTitle = equipTitle;
 
-function unequipTitle() {
-  userProfile.equippedTitle = 'Kandidat NIP';
+async function unequipTitle() {
+  userProfile.equippedTitle = '🌱 Pejuang Baru';
   const profileKey = `cpns_profile_${activeUser.username}`;
   localStorage.setItem(profileKey, JSON.stringify(userProfile));
 
+  try {
+    await fetch('/api/update-profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: activeUser.username,
+        equippedTitle: '🌱 Pejuang Baru'
+      })
+    });
+  } catch (e) {}
+
   renderHeroProfile();
   renderTitleCards();
-  alert('Gelar telah dikembalikan ke bawaan ("Kandidat NIP").');
+  alert('Gelar telah dikembalikan ke bawaan ("🌱 Pejuang Baru").');
 }
 window.unequipTitle = unequipTitle;

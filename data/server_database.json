@@ -1,0 +1,241 @@
+{
+  "users": {
+    "admin": {
+      "username": "admin",
+      "displayName": "Admin",
+      "totalExp": 0,
+      "currentExp": 0,
+      "nextLevelExp": 120,
+      "level": 1,
+      "streakDays": 1,
+      "equippedTitle": "🌱 Pejuang Baru",
+      "avatarImg": "",
+      "avatarColor": "#4F46E5",
+      "avatarBg": "#EEF2FF",
+      "lastActiveDate": "2026-11-29",
+      "lastDailyCompletedDate": null
+    },
+    "iqbal_pejuang": {
+      "username": "iqbal_pejuang",
+      "displayName": "Iqbal_pejuang",
+      "totalExp": 200,
+      "currentExp": 80,
+      "nextLevelExp": 140,
+      "level": 2,
+      "streakDays": 1,
+      "equippedTitle": "🌱 Pejuang Baru",
+      "avatarImg": "",
+      "avatarColor": "#4F46E5",
+      "avatarBg": "#EEF2FF",
+      "lastActiveDate": "2026-11-29",
+      "lastDailyCompletedDate": "2026-11-29"
+    }
+  },
+  "daily_records": {
+    "2026-11-29": {
+      "admin": {
+        "date": "2026-11-29",
+        "username": "admin",
+        "expEarnedToday": 0,
+        "dailyCap": 400,
+        "taskCompleted": false,
+        "answers": {},
+        "completedAt": null
+      },
+      "iqbal_pejuang": {
+        "date": "2026-11-29",
+        "username": "iqbal_pejuang",
+        "expEarnedToday": 200,
+        "dailyCap": 400,
+        "taskCompleted": true,
+        "answers": {
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "8": 2
+        },
+        "completedAt": "2026-11-29T18:57:25.101Z"
+      }
+    }
+  },
+  "daily_questions": {
+    "2026-11-29": [
+      {
+        "id": 158306,
+        "no": 15,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">Seorang warga ingin melestarikan lingkungan di daerahnya dengan menanam pohon di ruang terbuka hijau. Namun, beberapa warga lain merasa kegiatan tersebut menghambat aktivitas mereka di area tersebut. Dalam situasi ini, bagaimana cara terbaik warga yang ingin menanam pohon menunjukkan rasa cinta kepada tanah air?</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengajak warga memilih jenis pohon yang sesuai agar penghijauan tidak mengganggu aktivitas bersama.</p>\n",
+          "<p style=\"text-align:justify\">Mengusulkan penanaman di bagian tepi ruang hijau agar aktivitas warga tetap dapat berlangsung.</p>\n",
+          "<p style=\"text-align:justify\">Mengatur waktu penanaman bersama warga agar kegiatan penghijauan tidak menghambat aktivitas lain.</p>\n",
+          "<p style=\"text-align:justify\">Mengajak warga menyepakati lokasi penanaman agar penghijauan dan aktivitas bersama tetap terjaga.</p>\n",
+          "<p style=\"text-align:justify\">Melakukan penanaman secara bertahap sambil mempertimbangkan dampaknya terhadap aktivitas warga.</p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\">Jawaban yang tepat adalah D karena mengutamakan kesepakatan bersama untuk menjaga kelestarian lingkungan tanpa mengabaikan kebutuhan warga. Sikap ini mencerminkan cinta tanah air melalui kepedulian terhadap lingkungan dan kepentingan masyarakat. Pilihan A cukup baik karena mempertimbangkan jenis pohon, tetapi belum menyelesaikan persoalan penggunaan ruang. Pilihan B juga relevan karena menawarkan lokasi yang tidak mengganggu aktivitas warga, tetapi keputusan tersebut belum melibatkan kesepakatan bersama. Pilihan C menunjukkan kepedulian terhadap kegiatan warga, tetapi hanya menyelesaikan persoalan waktu, bukan penggunaan ruang. Sementara itu, pilihan E memungkinkan penyesuaian kegiatan penghijauan, tetapi berisiko menimbulkan masalah karena penanaman dilakukan sebelum ada kesepakatan. Oleh karena itu, pilihan D paling tepat karena memadukan pelestarian lingkungan dan kepentingan bersama.<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_2",
+        "subKategori": "nasionalisme",
+        "subKategoriNama": "Nasionalisme & Persatuan"
+      },
+      {
+        "id": 167889,
+        "no": 23,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">Peristiwa Perang Diponegoro (1825 &ndash; 1830) menunjukkan perjuangan gigih Pangeran Diponegoro dan rakyatnya dalam melawan ketidakadilan yang dilakukan oleh pemerintah kolonial Belanda. Dalam konteks kehidupan berbangsa dan bernegara saat ini, hikmah yang dapat diambil dari peristiwa tersebut adalah&hellip;</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Menjaga solidaritas di antara masyarakat untuk melawan segala ancaman terhadap keadilan.</p>\n",
+          "<p style=\"text-align:justify\">Mendorong pemerintah untuk selalu bertindak adil dalam kebijakan yang diambil.</p>\n",
+          "<p style=\"text-align:justify\">Mengutamakan perjuangan kolektif untuk mencapai tujuan bersama.</p>\n",
+          "<p style=\"text-align:justify\">Memastikan bahwa konflik diselesaikan melalui pendekatan yang damai dan bermartabat.</p>\n",
+          "<p style=\"text-align:justify\">Pentingnya menolak segala bentuk ketidakadilan dengan sikap yang tegas dan terorganisir.</p>\n"
+        ],
+        "kunci": 5,
+        "pembahasan": "<p style=\"text-align:justify\">Jawaban yang tepat adalah E karena Perang Diponegoro menunjukkan pentingnya keberanian dan ketegasan dalam melawan ketidakadilan meskipun menghadapi tantangan besar. Sikap ini relevan dalam menjaga keadilan di berbagai aspek kehidupan baik dalam hubungan sosial maupun pemerintahan. A juga baik karena solidaritas adalah elemen penting dalam perjuangan tetapi kurang menonjol dibandingkan sikap tegas melawan ketidakadilan. B relevan karena keadilan pemerintah penting tetapi lebih pada refleksi terhadap pihak penguasa. C mencerminkan pentingnya kerja sama tetapi kurang spesifik pada inti melawan ketidakadilan. D baik karena pendekatan damai penting tetapi kurang sesuai dalam konteks perjuangan melawan penindasan yang terjadi pada masa Perang Diponegoro.<br />\n<strong>Jawaban: E.</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_6",
+        "subKategori": "sejarah_kebangsaan",
+        "subKategoriNama": "Sejarah & Tokoh Perjuangan"
+      },
+      {
+        "id": 167771,
+        "no": 3,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">Melestarikan budaya menjadi salah satu cara untuk memperkuat identitas nasional dan kesatuan bangsa. Peran penting masyarakat dalam hal ini adalah&hellip;.</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengikuti tradisi lokal dan lebih fokus pada adopsi budaya asing yang lebih modern.</p>\n",
+          "<p style=\"text-align:justify\">Aktif mempelajari budaya dari daerah yang sesuai dengan preferensinya</p>\n",
+          "<p style=\"text-align:justify\">Aktif berpartisipasi dalam kegiatan sosial dan pelestarian alam</p>\n",
+          "<p style=\"text-align:justify\">Menjaga dan melestarikan tradisi serta adat istiadat yang telah diwariskan oleh leluhur.</p>\n",
+          "<p style=\"text-align:justify\">Aktif terlibat dalam kegiatan budaya lokal untuk lebih fokus pada pengembangan ekonomi pribadi.</p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\">Jawaban yang paling tepat adalah Menjaga dan melestarikan tradisi serta adat istiadat yang telah diwariskan oleh leluhur. Melestarikan budaya adalah kunci dalam memperkuat identitas nasional dan kesatuan bangsa, karena tradisi dan adat istiadat merupakan bagian tak terpisahkan dari jati diri bangsa. Dengan menjaga dan melestarikan warisan budaya, masyarakat berperan langsung dalam mempertahankan identitas nasional yang kuat, yang menjadi fondasi bagi persatuan bangsa. Opsi A salah karena meskipun&nbsp;mengikuti tradisi lokal penting, berfokus pada adopsi budaya asing justru bisa melemahkan identitas nasional. B mempelajari budaya sesuai preferensi pribadi memang baik, tetapi untuk memperkuat identitas nasional, diperlukan upaya kolektif dalam melestarikan budaya asli. C aktif dalam kegiatan sosial dan pelestarian alam penting, namun ini lebih terkait dengan lingkungan daripada langsung dengan pelestarian budaya. E aktif dalam kegiatan budaya lokal untuk fokus pada pengembangan ekonomi pribadi bisa bermanfaat, tetapi tujuan utamanya tidak secara langsung terkait dengan melestarikan budaya sebagai cara memperkuat identitas nasional. Oleh karena itu, D adalah jawaban yang paling tepat karena langsung berkaitan dengan upaya melestarikan budaya dan memperkuat identitas nasional.<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_6",
+        "subKategori": "nasionalisme",
+        "subKategoriNama": "Nasionalisme & Persatuan"
+      },
+      {
+        "id": 230874,
+        "no": 63,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Perhatikan gambar berikut!</p>\n\n<p><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/DCF62B59018E4266A997B70C2B19A9D6.png\" style=\"height:auto; width:auto\" /></p>\n",
+        "pilihan": [
+          "<p>A</p>\n",
+          "<p>B</p>\n",
+          "<p>C</p>\n",
+          "<p>D</p>\n",
+          "<p>E</p>\n"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p>Pola pada kolom pertama adalah sebagai berikut:</p>\n\n<p><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/7D28691AF0FF4EC3ACC4B549999196BB.png\" style=\"height:auto; width:auto\" /></p>\n\n<p style=\"text-align:justify\">Pola juga diaplikasikan pada kolom kedua dan ketiga. Sehingga gambar yang sesuai untuk mengisi posisi kolom tiga baris ketiga adalah</p>\n\n<p><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/1278A0D403804B8EB82440A718A1FD1F.png\" style=\"height:auto; width:auto\" /></p>\n\n<p><strong>Jawaban: B</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_29",
+        "subKategori": "figural",
+        "subKategoriNama": "Kemampuan Figural"
+      },
+      {
+        "id": 229819,
+        "no": 32,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Semua karyawan yang terlambat masuk kerja mendapatkan teguran dari manajer.<br />\nTidak semua karyawan yang mendapatkan teguran dari manajer dipotong insentifnya.</p>\n\n<p style=\"text-align:justify\">Kesimpulan dari kedua premis di atas adalah&hellip;</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Semua karyawan yang terlambat masuk kerja dipotong insentifnya.</p>\n",
+          "<p style=\"text-align:justify\">Sebagian karyawan yang terlambat masuk kerja dipotong insentifnya.</p>\n",
+          "<p style=\"text-align:justify\">Tidak ada karyawan yang terlambat masuk kerja dipotong insentifnya.</p>\n",
+          "<p style=\"text-align:justify\">Sebagian karyawan yang terlambat masuk kerja tidak dipotong insentifnya.</p>\n",
+          "<p style=\"text-align:justify\">Semua karyawan yang tidak terlambat masuk kerja tidak dipotong insentifnya.</p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\">Premis 1: Semua karyawan yang terlambat masuk kerja mendapatkan teguran dari manajer.<br />\np: Semua karyawan yang terlambat masuk kerja<br />\nq: mendapatkan teguran dari manajer.</p>\n\n<p style=\"text-align:justify\">Premis 2: Tidak semua karyawan yang mendapatkan teguran dari manajer dipotong insentifnya.<br />\nArtinya, Sebagian karyawan yang mendapatkan teguran dari manajer tidak dipotong intensifnya).<br />\nq: Sebagian karyawan yang mendapatkan teguran dari manajer<br />\nr: tidak dipotong intensifnya.</p>\n\n<p style=\"text-align:justify\">Maka, dapat kita selesaikan menggunakan rumus silogisme:<br />\nP1: Semua p &rarr; q<br />\nP2: Sebagian q &rarr; r<br />\nKesimpulan: Sebagian p &rarr; r</p>\n\n<p style=\"text-align:justify\">Maka, jawaban yang tepat adalah yang D. Sebagian karyawan yang terlambat masuk kerja tidak dipotong intensifnya<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_27",
+        "subKategori": "silogisme_kuantor",
+        "subKategoriNama": "Silogisme & Hukum Kuantor"
+      },
+      {
+        "id": 157578,
+        "no": 64,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Perhatikan gambar berikut!<br />\n&nbsp;</p>\n\n<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/53B96F22B6814E4A8FEA668619FF3169.png\" style=\"height:auto; width:auto\" /></p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/155F96D209D9418585324340693370F1.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/8DE10B8E1CE944959DF1F31A66578ACA.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/A56ECBFC3E434CCB8A2F8CB6BA8F7735.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/679DD374FF7C4850ABD27484A8B0D52F.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/CE1193550D9E48AAAC395695AC9CD76C.png\" style=\"height:auto; width:100%\" /></p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\">Pola setiap baris pada gambar harus memiliki 6 objek yaitu garis segiempat, garis lingkaran, segiempat hitam, lingkaran hitam, garis tambah, dan garis silang. Pada baris 3 di kolom 1 terdapat objek lingkaran hitam dan garis silang, pada kolom 2 terdapat garis tambah dan garis segiempat. Jadi objek yang belum ada yaitu segiempat hitam (wajik) dan garis lingkaran. Maka opsi yang tepat adalah D.<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_1",
+        "subKategori": "figural",
+        "subKategoriNama": "Kemampuan Figural"
+      },
+      {
+        "id": 162248,
+        "no": 100,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Anda menjadi koordinator relawan rumah belajar yang bermitra dengan yayasan pendidikan. Relawan dan pendamping yayasan berbeda cara membantu anak yang kesulitan membaca sehingga kegiatan sering berganti arah. Sikap Anda adalah .... <strong>(Jejaring Kerja)</strong></p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Menggalang donasi buku tambahan agar rumah belajar memiliki lebih banyak bahan.</p>\n",
+          "<p style=\"text-align:justify\">Mendiskusikan pendekatan pendampingan yang digunakan masing-masing pihak dalam pertemuan koordinasi.</p>\n",
+          "<p>Mengikuti cara yayasan dalam seluruh kegiatan tanpa membahas pengalaman para relawan.</p>\n",
+          "<p style=\"text-align:justify\">Mengadakan lokakarya bersama untuk menyepakati dan mempraktikkan cara pendampingan anak.</p>\n",
+          "<p style=\"text-align:justify\">Mengundang pendamping yayasan mengamati kegiatan relawan dan memberikan catatan perbaikan.</p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/EE33E3366C024BFEAF815934530FEC54.png\" style=\"height:auto; width:auto\" /></p>\n\n<p style=\"text-align:justify\">Opsi D (skor 5) menyatukan pendekatan melalui pembahasan dan latihan yang melibatkan kedua pihak. Opsi B (skor 4) membangun pemahaman, tetapi belum melatih penerapan cara yang disepakati. Opsi E (skor 3) membuka umpan balik, tetapi prosesnya masih lebih banyak berlangsung satu arah. Opsi A (skor 2) menambah sumber daya tanpa menyelesaikan perbedaan pendekatan. Opsi C (skor 1) mengabaikan kontribusi salah satu pihak dalam kemitraan.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_5",
+        "subKategori": "jejaring_kerja",
+        "subKategoriNama": "Jejaring Kerja & Kolaborasi"
+      },
+      {
+        "id": 231320,
+        "no": 107,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Anda adalah Ketua Pelayanan di kantor Dukcapil. Banyak warga mengeluh karena informasi tentang syarat dan prosedur administrasi sering terlambat dan sulit dipahami. Anda ingin memastikan informasi lebih jelas dan tepat waktu. Apa yang Anda lakukan? (<strong>Pelayanan Publik</strong>)</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Menyusun jadwal penyampaian informasi yang teratur dan menyederhankan bahasa yang dipakai dalam penyampaian.</p>\n",
+          "<p style=\"text-align:justify\">Mengajak perwakilan warga terlibat dalam penyusunan materi informasi pelayanan yang akan diimplementasikan.</p>\n",
+          "<p style=\"text-align:justify\">Memberikan pelatihan komunikasi kepada petugas agar penjelasan kepada warga lebih mudah dipahami.</p>\n",
+          "<p style=\"text-align:justify\">Menyederhanakan bahasa pada pengumuman dan brosur agar tidak membingungkan bagi warga.</p>\n",
+          "<p style=\"text-align:justify\">Menggunakan berbagai media seperti papan informasi dan media sosial untuk menyebarkan informasi.</p>\n"
+        ],
+        "kunci": 1,
+        "pembahasan": "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/8388C4593064443D9B95679D90DD9279.png\" style=\"height:auto; width:auto\" /></p>\n\n<p style=\"text-align:justify\">Dalam pelayanan administrasi kependudukan, kejelasan dan ketepatan waktu informasi adalah fondasi kepercayaan publik. Ketika informasi sulit dipahami atau terlambat, maka kualitas pelayanan menurun meskipun prosedur sudah benar. Nilai BerAKHLAK yang relevan adalah Akuntabel, Berorientasi Pelayanan, dan Kompeten. Pilihan A paling tepat karena menyusun jadwal penyampaian informasi yang teratur sekaligus menyederhanakan bahasa memastikan sistem informasi berjalan konsisten dan mudah dipahami sehingga dampaknya luas dan berkelanjutan serta mendapat skor 5. Pilihan C juga sangat baik karena pelatihan komunikasi meningkatkan kualitas penyampaian langsung kepada warga sehingga mendapat skor 4. Pilihan D cukup baik karena penyederhanaan bahasa pada brosur membantu pemahaman namun belum menjamin ketepatan waktu informasi sehingga mendapat skor 3. Pilihan E kurang kuat karena penggunaan berbagai media tanpa sistem konten yang jelas belum tentu efektif sehingga mendapat skor 2. Pilihan B paling tidak tepat karena melibatkan warga dalam penyusunan materi tanpa kerangka teknis berisiko memperlambat proses perbaikan sehingga mendapat skor 1.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_29",
+        "subKategori": "pelayanan_publik",
+        "subKategoriNama": "Pelayanan Publik"
+      },
+      {
+        "id": 157472,
+        "no": 66,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Anda sebagai ASN di sebuah instansi pemerintahan menemukan bahwa ada kampanye yang menggunakan konten berbasis teknologi AI untuk memanipulasi informasi guna menarik perhatian publik. Informasi tersebut terlihat seolah benar, tetapi sebenarnya bersifat menyesatkan. Apa yang akan Anda lakukan sebagai langkah terbaik untuk menjaga netralitas dan integritas sebagai ASN? (<strong>Profesionalisme</strong>)</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengabaikan konten tersebut karena bukan bagian dari tugas pokok dan fungsi Anda sebagai ASN.</p>\n",
+          "<p style=\"text-align:justify\">Melaporkan konten tersebut kepada pihak berwenang untuk ditindaklanjuti sesuai prosedur.</p>\n",
+          "<p style=\"text-align:justify\">Membuat pernyataan pribadi di media sosial yang menyiratkan anda tidak mendukung informasi tersebut.</p>\n",
+          "<p style=\"text-align:justify\">Menghubungi pembuat konten untuk meminta agar konten tersebut diperbaiki atau dihapus.</p>\n",
+          "<p style=\"text-align:justify\">Menyebarkan informasi tandingan yang menonjolkan fakta sebenarnya agar masyarakat tidak terpengaruh.</p>\n"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/C49769DF736A48C2A968A24BD92370C2.png\" style=\"height:auto; width:auto\" /></p>\n\n<p style=\"text-align:justify\">Pilihan terbaik adalah B karena melaporkan konten menyesatkan kepada pihak berwenang adalah langkah yang sesuai dengan prosedur dan menjaga netralitas ASN. Tindakan ini mencerminkan nilai Profesional dan Akuntabel dalam BerAKHLAK, sekaligus memastikan informasi ditangani secara tepat tanpa melibatkan emosi atau subjektivitas pribadi. E cukup baik karena menyebarkan informasi tandingan dapat memberikan klarifikasi kepada masyarakat, tetapi tidak mencerminkan sikap netral dan prosedural sebagai ASN, sehingga mendapat skor 4. D kurang tepat karena langsung menghubungi pembuat konten tidak menjadi tugas ASN dan berpotensi menimbulkan konflik, sehingga mendapat skor 3. C tidak tepat karena menyampaikan pendapat pribadi di media sosial dapat menimbulkan persepsi negatif terhadap netralitas ASN, sehingga mendapat skor 2. A adalah pilihan paling tidak tepat karena mengabaikan masalah menunjukkan kurangnya tanggung jawab sebagai ASN, sehingga mendapat skor 1.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_1",
+        "subKategori": "pelayanan_publik",
+        "subKategoriNama": "Pelayanan Publik"
+      }
+    ]
+  }
+}
