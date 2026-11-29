@@ -259,6 +259,42 @@ function selectPillarMode(mode) {
       }
     }
   });
+
+  refreshSimulasiExpModal();
+}
+
+async function refreshSimulasiExpModal() {
+  const rewardLabel = document.getElementById('simulasiRewardExpLabel');
+  const capLabel = document.getElementById('simulasiDailyCapLabel');
+  const modeTag = document.getElementById('simulasiModeBelajarTag');
+
+  const baseReward = (selectedPillarMode === 'FULL') ? 140 : 50;
+  if (rewardLabel) rewardLabel.innerText = `+${baseReward} EXP`;
+
+  if (!activeUser) return;
+  try {
+    const res = await fetch(`/api/daily-status?username=${encodeURIComponent(activeUser.username)}`);
+    if (res.ok) {
+      const data = await res.json();
+      const remaining = data.remainingExpCap !== undefined ? data.remainingExpCap : 400;
+      if (capLabel) {
+        capLabel.innerText = `Sisa Kuota Harian: ${remaining} / ${data.dailyCap || 400} EXP Hari Ini`;
+      }
+      if (modeTag) {
+        if (remaining <= 0) {
+          modeTag.innerText = 'Mode Murni Belajar';
+          modeTag.style.background = '#F3F4F6';
+          modeTag.style.color = '#4B5563';
+        } else {
+          modeTag.innerText = `Dapat +${Math.min(baseReward, remaining)} EXP`;
+          modeTag.style.background = '#FFEDD5';
+          modeTag.style.color = '#C2410C';
+        }
+      }
+    }
+  } catch (e) {
+    if (capLabel) capLabel.innerText = 'Tersinkronisasi ke server database';
+  }
 }
 
 function openStartModal(pkgId) {
@@ -269,6 +305,7 @@ function openStartModal(pkgId) {
   document.getElementById('modalStartPkgTitle').innerText = `Mulai ${pkg.title}?`;
   selectPillarMode('FULL');
   document.getElementById('confirmStartModal').style.display = 'flex';
+  refreshSimulasiExpModal();
 }
 
 function closeStartModal() {
@@ -1158,6 +1195,29 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
   pData.lastActiveDate = new Date().toISOString().split('T')[0];
 
   localStorage.setItem(profileKey, JSON.stringify(pData));
+
+  // Simpan reward EXP via Server Database API (Validasi Daily Cap 400 EXP)
+  if (activeUser) {
+    const actType = (selectedPillarMode === 'FULL') ? 'TO_FULL' : 'TO_PARTIAL';
+    try {
+      fetch('/api/award-exp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: activeUser.username,
+          activityType: actType
+        })
+      }).then(res => res.json()).then(result => {
+        if (result && result.success) {
+          if (result.awardedExp > 0) {
+            console.log(`⚡ [Database Server] +${result.awardedExp} EXP diberikan! (Total: ${result.totalExp} EXP, Lv. ${result.level})`);
+          } else if (result.modeBelajarMurni) {
+            console.log(`ℹ️ [Database Server] Batas Daily Cap (400 EXP) hari ini telah tercapai. Masuk Mode Murni Belajar.`);
+          }
+        }
+      }).catch(err => console.warn('EXP award exception:', err));
+    } catch (e) {}
+  }
 
   // Sinkronkan ke Supabase Cloud Database (Profil & Hasil Tryout)
   if (typeof syncProfileToSupabase === 'function') {
