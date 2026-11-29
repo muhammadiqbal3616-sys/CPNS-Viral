@@ -420,6 +420,16 @@ function hideModal(idOrEl) {
   el.style.display = "none";
 }
 
+function isGroupBanned(identifier) {
+  if (!identifier) return false;
+  const key = String(identifier).toLowerCase();
+  try {
+    const banned = JSON.parse(localStorage.getItem('cpns_banned_groups') || '[]');
+    if (Array.isArray(banned) && banned.some(b => String(b).toLowerCase() === key)) return true;
+  } catch (e) {}
+  return false;
+}
+
 function getStoredGroups() {
   try {
     return JSON.parse(localStorage.getItem(KEY_STUDY_GROUPS)) || [];
@@ -566,6 +576,13 @@ function renderExploreGroups() {
 // 7. RENDER GROUP HUB (MARKAS KELAS)
 // ==========================================
 function renderGroupHub(g) {
+  // 0. Banned Alert Banner
+  const isBanned = (g.status === 'Banned' || isGroupBanned(g.id) || isGroupBanned(g.code) || isGroupBanned(g.name));
+  const bannedBanner = document.getElementById("groupBannedAlertBanner");
+  if (bannedBanner) {
+    bannedBanner.style.display = isBanned ? "block" : "none";
+  }
+
   // 1. Banner Info
   const titleEl = document.getElementById("groupTitleDisplay") || document.getElementById("groupNameHeader");
   const descEl = document.getElementById("groupDescDisplay") || document.getElementById("groupMottoHeader");
@@ -1824,6 +1841,12 @@ function checkUrlParamsForSharedPosts() {
 function createNewPost(type, title, content, spoiler, quizRoomCode) {
   if (!currentGroup) return;
 
+  const isBanned = (currentGroup.status === 'Banned' || isGroupBanned(currentGroup.id) || isGroupBanned(currentGroup.code) || isGroupBanned(currentGroup.name));
+  if (isBanned) {
+    alert("⛔ KELOMPOK DIBEKUKAN: Kelompok belajar ini sedang di-banned oleh Administrator. Tidak dapat membuat postingan baru.");
+    return;
+  }
+
   const userMember = currentGroup.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
   const role = userMember ? userMember.role : "siswa";
 
@@ -1860,6 +1883,12 @@ function joinGroupByCode(code) {
 
   if (!target) {
     alert("Kode grup tidak ditemukan! Silakan periksa kembali huruf dan angkanya.");
+    return;
+  }
+
+  const isBanned = (target.status === 'Banned' || isGroupBanned(target.id) || isGroupBanned(target.code) || isGroupBanned(target.name));
+  if (isBanned) {
+    alert("⛔ KELOMPOK DIBEKUKAN: Kelompok belajar ini sedang di-banned oleh Administrator dan tidak dapat menerima anggota baru.");
     return;
   }
 

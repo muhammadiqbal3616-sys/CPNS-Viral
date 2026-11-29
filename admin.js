@@ -201,6 +201,101 @@ function getAllSquadMembers() {
   return [];
 }
 
+function isUserBanned(username) {
+  if (!username) return false;
+  const u = username.toLowerCase();
+  try {
+    const banned = JSON.parse(localStorage.getItem('cpns_banned_users') || '[]');
+    if (Array.isArray(banned) && banned.includes(u)) return true;
+  } catch (e) {}
+  try {
+    const p = JSON.parse(localStorage.getItem(`cpns_profile_${u}`) || '{}');
+    if (p.role === 'Banned' || p.isBanned === true) return true;
+  } catch (e) {}
+  const allSquad = getAllSquadMembers();
+  const found = allSquad.find(m => m.username.toLowerCase() === u);
+  if (found && (found.role === 'Banned' || found.isBanned === true)) return true;
+  return false;
+}
+
+async function toggleUserBanStatus(username, displayName) {
+  if (!username) return;
+  const u = username.toLowerCase();
+  if (u === 'admin') {
+    alert('Akun Administrator adalah pengelola sistem dan tidak dapat di-banned.');
+    return;
+  }
+
+  const currentlyBanned = isUserBanned(u);
+  const confirmMsg = currentlyBanned
+    ? `Aktifkan kembali (Unban) akun "${displayName}" (@${username})?\n\nPengguna akan dapat login kembali ke website latihan CPNS.`
+    : `BEKUKAN (BANNED) akun pelajar "${displayName}" (@${username})?\n\nAkun yang di-banned akan diblokir akses login-nya ke sistem.`;
+
+  if (!confirm(confirmMsg)) return;
+
+  // 1. Update cpns_banned_users di localStorage
+  try {
+    let banned = JSON.parse(localStorage.getItem('cpns_banned_users') || '[]');
+    if (!Array.isArray(banned)) banned = [];
+    if (currentlyBanned) {
+      banned = banned.filter(item => item.toLowerCase() !== u);
+    } else {
+      if (!banned.includes(u)) banned.push(u);
+    }
+    localStorage.setItem('cpns_banned_users', JSON.stringify(banned));
+  } catch (e) {}
+
+  // 2. Update cpns_custom_squad
+  try {
+    let customList = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+    customList = customList.map(m => {
+      if (m.username.toLowerCase() === u) {
+        return {
+          ...m,
+          role: currentlyBanned ? 'Pelajar' : 'Banned',
+          isBanned: !currentlyBanned
+        };
+      }
+      return m;
+    });
+    localStorage.setItem('cpns_custom_squad', JSON.stringify(customList));
+  } catch (e) {}
+
+  // 3. Update cpns_profile_${u}
+  try {
+    const pKey = `cpns_profile_${u}`;
+    const pRaw = localStorage.getItem(pKey);
+    if (pRaw) {
+      const p = JSON.parse(pRaw);
+      p.role = currentlyBanned ? 'Pelajar' : 'Banned';
+      p.isBanned = !currentlyBanned;
+      localStorage.setItem(pKey, JSON.stringify(p));
+    }
+  } catch (e) {}
+
+  // 4. Update Supabase Cloud database
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        await sb.from('profiles').update({
+          role: currentlyBanned ? 'Pelajar' : 'Banned'
+        }).eq('username', u);
+      } catch (err) {
+        console.warn('Sync ban to supabase error:', err);
+      }
+    }
+  }
+
+  const successMsg = currentlyBanned
+    ? `✅ Akun @${username} (${displayName}) berhasil diaktifkan kembali (Unban)!`
+    : `⛔ Akun @${username} (${displayName}) berhasil di-banned (dibekukan)! Akses login akun ini telah dinonaktifkan.`;
+  alert(successMsg);
+
+  renderUsersTable();
+  updateTopStatsOverview();
+}
+
 async function syncMembersFromDatabase() {
   if (typeof getSupabase !== 'function') return;
   const sb = getSupabase();
@@ -216,7 +311,8 @@ async function syncMembersFromDatabase() {
       const mapped = data.map(d => ({
         username: d.username,
         displayName: d.display_name || d.username,
-        role: 'Pelajar',
+        role: d.role === 'Banned' ? 'Banned' : 'Pelajar',
+        isBanned: d.role === 'Banned' || isUserBanned(d.username),
         studyGroup: d.study_group || null,
         color: d.avatar_color || '#4F46E5',
         bg: d.avatar_bg || '#EEF2FF',
@@ -268,6 +364,7 @@ function renderUsersTable() {
       if (raw) pData = JSON.parse(raw);
     } catch (e) {}
 
+    const isBanned = isUserBanned(mem.username) || mem.role === 'Banned' || mem.isBanned === true;
     const level = pData ? (pData.level || 1) : 1;
     const exp = pData ? (pData.currentExp || 0) : 0;
     const solved = pData ? (pData.totalQuestionsSolved || 0) : 0;
@@ -282,17 +379,23 @@ function renderUsersTable() {
     tr.innerHTML = `
       <td>
         <div class="user-cell">
-          <div class="user-avatar-tiny" style="background: ${mem.color || '#4F46E5'};">
+          <div class="user-avatar-tiny" style="background: ${isBanned ? '#94A3B8' : (mem.color || '#4F46E5')};">
             ${mem.displayName.charAt(0)}
           </div>
           <div class="user-names">
-            <span class="user-disp-name">${mem.displayName}</span>
+            <span class="user-disp-name" style="${isBanned ? 'text-decoration: line-through; color: #64748B;' : ''}">${mem.displayName}</span>
             <span class="user-username-tag">@${mem.username}</span>
           </div>
         </div>
       </td>
       <td><code>${mem.username}</code></td>
-      <td><span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span></td>
+      <td>
+        ${isBanned ? `
+          <span class="badge-status" style="background:#FEE2E2; color:#991B1B; font-weight:700;"><i class="fa-solid fa-ban"></i> Banned</span>
+        ` : `
+          <span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span>
+        `}
+      </td>
       <td>
         ${groupName ? `
           <span class="badge-group" title="Grup Belajar: ${groupName}">
@@ -315,9 +418,15 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        <span class="badge-status badge-squad-custom" style="background: #E0F2FE; color: #0369A1;">
-          <i class="fa-solid fa-cloud"></i> Akun Database
-        </span>
+        ${isBanned ? `
+          <span class="badge-status" style="background: #FEE2E2; color: #991B1B; font-weight: 700;">
+            <i class="fa-solid fa-user-lock"></i> Akun Dibekukan
+          </span>
+        ` : `
+          <span class="badge-status badge-squad-custom" style="background: #E0F2FE; color: #0369A1;">
+            <i class="fa-solid fa-cloud"></i> Akun Database
+          </span>
+        `}
         <div style="margin-top: 0.25rem;">
           <span style="font-size: 0.7rem; color: ${isCustomPwd ? '#4F46E5' : '#64748B'}; font-weight: 600;">
             <i class="fa-solid ${isCustomPwd ? 'fa-key' : 'fa-lock'}"></i> ${isCustomPwd ? 'Sandi Kustom' : 'Sandi Bawaan'}
@@ -329,6 +438,15 @@ function renderUsersTable() {
           <button type="button" class="btn-action-sm btn-sm-pwd" onclick="openAdminPasswordModal('${mem.username}', '${mem.displayName}')" title="Ubah kata sandi akun ${mem.displayName}">
             <i class="fa-solid fa-key"></i> Sandi
           </button>
+          ${isBanned ? `
+            <button type="button" class="btn-action-sm btn-sm-unban" onclick="toggleUserBanStatus('${mem.username}', '${mem.displayName}')" title="Buka blokir / aktifkan kembali akun ini">
+              <i class="fa-solid fa-unlock"></i> Unban
+            </button>
+          ` : `
+            <button type="button" class="btn-action-sm btn-sm-ban" onclick="toggleUserBanStatus('${mem.username}', '${mem.displayName}')" title="Banned / Bekukan akun pelajar ini">
+              <i class="fa-solid fa-ban"></i> Ban
+            </button>
+          `}
           <button type="button" class="btn-action-sm btn-sm-reset" onclick="resetSingleUserStats('${mem.username}', '${mem.displayName}')" title="Reset data akun ini ke 0">
             <i class="fa-solid fa-rotate-left"></i> Reset
           </button>
@@ -739,6 +857,95 @@ async function handleAdminSavePassword(e) {
 // 5.2 MANAJEMEN DAFTAR GRUP BELAJAR (TAB BARU - OPSIONAL)
 // ==========================================================================
 
+function isGroupBanned(groupIdOrCode) {
+  if (!groupIdOrCode) return false;
+  const key = String(groupIdOrCode).toLowerCase();
+  try {
+    const banned = JSON.parse(localStorage.getItem('cpns_banned_groups') || '[]');
+    if (Array.isArray(banned) && banned.some(b => String(b).toLowerCase() === key)) return true;
+  } catch (e) {}
+  return false;
+}
+
+async function toggleGroupBanStatus(groupIdOrCode, groupName) {
+  if (!groupIdOrCode) return;
+  const key = String(groupIdOrCode).toLowerCase();
+  const currentlyBanned = isGroupBanned(groupIdOrCode);
+
+  const confirmMsg = currentlyBanned
+    ? `Aktifkan kembali (Buka Ban) kelompok belajar "${groupName}"?\n\nAnggota kelompok akan dapat kembali beraktivitas, berdiskusi, dan menantang boss bersama.`
+    : `BEKUKAN (BANNED) kelompok belajar "${groupName}"?\n\nKelompok ini akan ditandai Banned dan seluruh fiturnya dibekukan di halaman Grup Belajar.`;
+
+  if (!confirm(confirmMsg)) return;
+
+  const newStatus = currentlyBanned ? 'Aktif' : 'Banned';
+
+  // 1. Update cpns_banned_groups di localStorage
+  try {
+    let banned = JSON.parse(localStorage.getItem('cpns_banned_groups') || '[]');
+    if (!Array.isArray(banned)) banned = [];
+    if (currentlyBanned) {
+      banned = banned.filter(item => String(item).toLowerCase() !== key && String(item).toLowerCase() !== String(groupName).toLowerCase());
+    } else {
+      if (!banned.includes(key)) banned.push(key);
+      if (groupName && !banned.includes(groupName.toLowerCase())) banned.push(groupName.toLowerCase());
+    }
+    localStorage.setItem('cpns_banned_groups', JSON.stringify(banned));
+  } catch (e) {}
+
+  // 2. Update default study groups memory
+  DEFAULT_STUDY_GROUPS.forEach(g => {
+    if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+      g.status = newStatus;
+    }
+  });
+
+  // 3. Update cpns_custom_study_groups
+  try {
+    let custom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
+    if (Array.isArray(custom)) {
+      custom = custom.map(g => {
+        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+          return { ...g, status: newStatus };
+        }
+        return g;
+      });
+      localStorage.setItem('cpns_custom_study_groups', JSON.stringify(custom));
+    }
+  } catch (e) {}
+
+  // 4. Update cpns_study_groups_store (dipakai grup.js)
+  try {
+    let store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
+    if (Array.isArray(store)) {
+      store = store.map(g => {
+        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+          return { ...g, status: newStatus };
+        }
+        return g;
+      });
+      localStorage.setItem('cpns_study_groups_store', JSON.stringify(store));
+    }
+  } catch (e) {}
+
+  // 5. Update Supabase jika ada tabel study_groups
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        await sb.from('study_groups').update({ status: newStatus }).or(`id.eq.${groupIdOrCode},code.eq.${groupIdOrCode},name.eq.${groupName}`);
+      } catch (err) {}
+    }
+  }
+
+  const successMsg = currentlyBanned
+    ? `✅ Kelompok belajar "${groupName}" berhasil diaktifkan kembali (Buka Ban)!`
+    : `⛔ Kelompok belajar "${groupName}" berhasil di-banned (dibekukan)!`;
+  alert(successMsg);
+
+  renderGroupsTable();
+}
+
 function renderGroupsTable() {
   const tbody = document.getElementById('groupsTableBody');
   if (!tbody) return;
@@ -749,7 +956,7 @@ function renderGroupsTable() {
   if (groups.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="7" style="text-align: center; padding: 2rem; color: #64748B;">
+        <td colspan="8" style="text-align: center; padding: 2rem; color: #64748B;">
           Belum ada grup belajar terdaftar.
         </td>
       </tr>
@@ -758,12 +965,13 @@ function renderGroupsTable() {
   }
 
   groups.forEach(grp => {
+    const isBanned = (grp.status === 'Banned' || isGroupBanned(grp.id) || isGroupBanned(grp.code) || isGroupBanned(grp.name));
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>
         <div style="font-weight: 700; color: #1E293B; font-size: 0.92rem; display: flex; align-items: center; gap: 0.45rem;">
-          <i class="fa-solid fa-people-roof" style="color: #2563EB;"></i>
-          ${grp.name}
+          <i class="fa-solid fa-people-roof" style="color: ${isBanned ? '#94A3B8' : '#2563EB'};"></i>
+          <span style="${isBanned ? 'text-decoration: line-through; color: #64748B;' : ''}">${grp.name}</span>
         </div>
       </td>
       <td>
@@ -784,12 +992,31 @@ function renderGroupsTable() {
         <span style="font-size: 0.82rem; color: #475569;">${grp.description || 'Kelompok Belajar CPNS Mandiri'}</span>
       </td>
       <td>
-        <span class="badge-status badge-squad-default" style="color: #10B981; background: #D1FAE5;">
-          <i class="fa-solid fa-circle-check"></i> ${grp.status || 'Aktif'}
-        </span>
+        ${isBanned ? `
+          <span class="badge-status" style="color: #991B1B; background: #FEE2E2; font-weight: 700;">
+            <i class="fa-solid fa-ban"></i> Banned
+          </span>
+        ` : `
+          <span class="badge-status badge-squad-default" style="color: #10B981; background: #D1FAE5;">
+            <i class="fa-solid fa-circle-check"></i> ${grp.status || 'Aktif'}
+          </span>
+        `}
       </td>
       <td style="font-size: 0.8rem; color: #64748B;">
         ${grp.createdAt || 'November 2026'}
+      </td>
+      <td>
+        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+          ${isBanned ? `
+            <button type="button" class="btn-action-sm btn-sm-unban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name}')" title="Buka blokir kelompok belajar ini">
+              <i class="fa-solid fa-unlock"></i> Buka Ban
+            </button>
+          ` : `
+            <button type="button" class="btn-action-sm btn-sm-ban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name}')" title="Banned / Bekukan kelompok belajar ini">
+              <i class="fa-solid fa-ban"></i> Ban Grup
+            </button>
+          `}
+        </div>
       </td>
     `;
     tbody.appendChild(tr);

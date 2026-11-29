@@ -86,6 +86,20 @@ function hideAlert() {
   alertBox.style.display = 'none';
 }
 
+function isUserBanned(username) {
+  if (!username) return false;
+  const u = username.toLowerCase();
+  try {
+    const banned = JSON.parse(localStorage.getItem('cpns_banned_users') || '[]');
+    if (Array.isArray(banned) && banned.includes(u)) return true;
+  } catch (e) {}
+  try {
+    const p = JSON.parse(localStorage.getItem(`cpns_profile_${u}`) || '{}');
+    if (p.role === 'Banned' || p.isBanned === true) return true;
+  } catch (e) {}
+  return false;
+}
+
 // 7. Eksekusi Login
 async function handleLogin(event) {
   event.preventDefault();
@@ -129,10 +143,12 @@ async function handleLogin(event) {
     try {
       const remote = await fetchProfileFromSupabase(enteredUsername);
       if (remote && remote.username && remote.username !== 'admin') {
+        const isRemoteBanned = (remote.role === 'Banned') || isUserBanned(remote.username);
         member = {
           username: remote.username,
           displayName: remote.display_name || remote.username,
-          role: 'Pelajar',
+          role: isRemoteBanned ? 'Banned' : 'Pelajar',
+          isBanned: isRemoteBanned,
           color: remote.avatar_color || '#4F46E5',
           bg: remote.avatar_bg || '#EEF2FF',
           studyGroup: remote.study_group || null
@@ -144,6 +160,15 @@ async function handleLogin(event) {
         }
       }
     } catch (e) {}
+  }
+
+  // Cek apakah akun di-banned oleh Admin
+  const isBanned = isUserBanned(enteredUsername) || (member && (member.role === 'Banned' || member.isBanned === true));
+  if (isBanned) {
+    showAlert('⛔ AKUN DIBEKUKAN: Akun @' + enteredUsername + ' telah di-banned oleh Administrator.');
+    setMascotSpeech(`⛔ Akun @${enteredUsername} telah dinonaktifkan oleh Administrator.`, 'sad');
+    passwordInput.value = '';
+    return;
   }
 
   let expectedPassword = getUserPassword(enteredUsername);
