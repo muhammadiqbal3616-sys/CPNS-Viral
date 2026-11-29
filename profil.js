@@ -5,16 +5,16 @@
 
 // 1. Data 9 Anggota Squad Bawaan
 const SQUAD_LIST = [
-  { username: 'iqbal', displayName: 'Iqbal', role: 'Kandidat NIP', color: '#9B8BE8', bg: '#EFEBFD' },
-  { username: 'aul', displayName: 'Aul', role: 'Kandidat NIP', color: '#FF7A45', bg: '#FFE8DF' },
-  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Kandidat NIP', color: '#36B37E', bg: '#E3FCEF' },
-  { username: 'jayadi', displayName: 'Jayadi', role: 'Kandidat NIP', color: '#FFAB00', bg: '#FFF0B3' },
-  { username: 'ariel', displayName: 'Ariel', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
-  { username: 'nail', displayName: 'Nail', role: 'Kandidat NIP', color: '#6554C0', bg: '#EAE6FF' },
-  { username: 'ariq', displayName: 'Ariq', role: 'Kandidat NIP', color: '#FF5630', bg: '#FFEBE6' },
-  { username: 'sul', displayName: 'Sul', role: 'Kandidat NIP', color: '#0065FF', bg: '#DEEBFF' },
-  { username: 'rendy', displayName: 'Rendy', role: 'Kandidat NIP', color: '#57D9A3', bg: '#E3FCEF' },
-  { username: 'fudhol', displayName: 'Fudhol', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
+  { username: 'iqbal', displayName: 'Iqbal', role: 'Pelajar', color: '#9B8BE8', bg: '#EFEBFD' },
+  { username: 'aul', displayName: 'Aul', role: 'Pelajar', color: '#FF7A45', bg: '#FFE8DF' },
+  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Pelajar', color: '#36B37E', bg: '#E3FCEF' },
+  { username: 'jayadi', displayName: 'Jayadi', role: 'Pelajar', color: '#FFAB00', bg: '#FFF0B3' },
+  { username: 'ariel', displayName: 'Ariel', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
+  { username: 'nail', displayName: 'Nail', role: 'Pelajar', color: '#6554C0', bg: '#EAE6FF' },
+  { username: 'ariq', displayName: 'Ariq', role: 'Pelajar', color: '#FF5630', bg: '#FFEBE6' },
+  { username: 'sul', displayName: 'Sul', role: 'Pelajar', color: '#0065FF', bg: '#DEEBFF' },
+  { username: 'rendy', displayName: 'Rendy', role: 'Pelajar', color: '#57D9A3', bg: '#E3FCEF' },
+  { username: 'fudhol', displayName: 'Fudhol', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
 ];
 
 // Helper ambil seluruh squad (default + custom dari admin)

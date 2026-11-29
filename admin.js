@@ -5,16 +5,16 @@
 
 // 1. Database Default 9 Anggota Squad
 const DEFAULT_SQUAD_MEMBERS = [
-  { username: 'aul', displayName: 'Aul', role: 'Kandidat NIP', color: '#FF7A45', bg: '#FFE8DF' },
-  { username: 'iqbal', displayName: 'Iqbal', role: 'Kandidat NIP', color: '#9B8BE8', bg: '#EFEBFD' },
-  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Kandidat NIP', color: '#36B37E', bg: '#E3FCEF' },
-  { username: 'jayadi', displayName: 'Jayadi', role: 'Kandidat NIP', color: '#FFAB00', bg: '#FFF0B3' },
-  { username: 'ariel', displayName: 'Ariel', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
-  { username: 'nail', displayName: 'Nail', role: 'Kandidat NIP', color: '#6554C0', bg: '#EAE6FF' },
-  { username: 'ariq', displayName: 'Ariq', role: 'Kandidat NIP', color: '#FF5630', bg: '#FFEBE6' },
-  { username: 'sul', displayName: 'Sul', role: 'Kandidat NIP', color: '#0065FF', bg: '#DEEBFF' },
-  { username: 'rendy', displayName: 'Rendy', role: 'Kandidat NIP', color: '#57D9A3', bg: '#E3FCEF' },
-  { username: 'fudhol', displayName: 'Fudhol', role: 'Kandidat NIP', color: '#00B8D9', bg: '#E6FCFF' },
+  { username: 'aul', displayName: 'Aul', role: 'Pelajar', color: '#FF7A45', bg: '#FFE8DF' },
+  { username: 'iqbal', displayName: 'Iqbal', role: 'Pelajar', color: '#9B8BE8', bg: '#EFEBFD' },
+  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Pelajar', color: '#36B37E', bg: '#E3FCEF' },
+  { username: 'jayadi', displayName: 'Jayadi', role: 'Pelajar', color: '#FFAB00', bg: '#FFF0B3' },
+  { username: 'ariel', displayName: 'Ariel', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
+  { username: 'nail', displayName: 'Nail', role: 'Pelajar', color: '#6554C0', bg: '#EAE6FF' },
+  { username: 'ariq', displayName: 'Ariq', role: 'Pelajar', color: '#FF5630', bg: '#FFEBE6' },
+  { username: 'sul', displayName: 'Sul', role: 'Pelajar', color: '#0065FF', bg: '#DEEBFF' },
+  { username: 'rendy', displayName: 'Rendy', role: 'Pelajar', color: '#57D9A3', bg: '#E3FCEF' },
+  { username: 'fudhol', displayName: 'Fudhol', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
 ];
 
 const DEFAULT_PASSWORD = 'lulus';
@@ -256,7 +256,7 @@ function renderUsersTable() {
         </div>
       </td>
       <td><code>${mem.username}</code></td>
-      <td>${mem.role || 'Kandidat NIP'}</td>
+      <td>${mem.username === 'admin' ? '<span class="badge-status" style="background:#EDE9FE; color:#6D28D9; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Admin</span>' : '<span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span>'}</td>
       <td>
         ${groupName ? `
           <span class="badge-group" title="Grup Belajar: ${groupName}">
@@ -444,73 +444,6 @@ async function confirmResetAllUsers() {
   updateTopStatsOverview();
 }
 
-// Migrasi Progres Data dari Akun Aul ke Akun Fudhol
-async function executeMigrateAulToFudhol() {
-  if (!confirm('Pindahkan seluruh data progres Try Out, riwayat pengerjaan, dan statistik akun "Aul" ke akun "Fudhol"?\n\nData lama Aul akan disalin sempurna ke Fudhol.')) {
-    return;
-  }
-
-  // 1. Profil
-  let fudholProfileObj = null;
-  const aulProfile = localStorage.getItem('cpns_profile_aul');
-  if (aulProfile) {
-    try {
-      const p = JSON.parse(aulProfile);
-      p.username = 'fudhol';
-      p.displayName = 'Fudhol';
-      fudholProfileObj = p;
-      localStorage.setItem('cpns_profile_fudhol', JSON.stringify(p));
-    } catch (e) {}
-  }
-
-  // 2. Records Tryout
-  const aulRecords = localStorage.getItem('cpns_tryout_records_aul');
-  if (aulRecords) {
-    localStorage.setItem('cpns_tryout_records_fudhol', aulRecords);
-  }
-
-  // 3. History Tryout
-  let historyList = [];
-  const aulHistory = localStorage.getItem('cpns_tryout_history_aul');
-  if (aulHistory) {
-    try {
-      historyList = JSON.parse(aulHistory);
-      localStorage.setItem('cpns_tryout_history_fudhol', aulHistory);
-    } catch (e) {}
-  }
-
-  // 4. Survival & Time Attack
-  const aulSurv = localStorage.getItem('cpns_survival_record_aul');
-  if (aulSurv) {
-    localStorage.setItem('cpns_survival_record_fudhol', aulSurv);
-  }
-
-  [180, 300, 600].forEach(d => {
-    const k = `cpns_ta_record_${d}_aul`;
-    const v = localStorage.getItem(k);
-    if (v) localStorage.setItem(`cpns_ta_record_${d}_fudhol`, v);
-  });
-
-  // 5. Sinkronisasi Data Migrasi ke Supabase Cloud
-  if (typeof syncProfileToSupabase === 'function' && fudholProfileObj) {
-    try {
-      await syncProfileToSupabase(fudholProfileObj);
-    } catch (e) {}
-  }
-
-  if (typeof recordTryoutToSupabase === 'function' && Array.isArray(historyList) && historyList.length > 0) {
-    for (const h of historyList) {
-      try {
-        await recordTryoutToSupabase({ ...h, username: 'fudhol' });
-      } catch (e) {}
-    }
-  }
-
-  alert('✅ Migrasi data berhasil! Seluruh capaian Try Out dan statistik dari Aul telah dipindahkan ke akun Fudhol (tersimpan di lokal & disinkronkan ke Supabase Cloud).');
-  renderUsersTable();
-  updateTopStatsOverview();
-}
-
 // Modal Tambah Akun Baru (Hanya Butuh Username)
 function openAddUserModal() {
   const usernameInput = document.getElementById('modalUsername');
@@ -570,8 +503,8 @@ async function handleSaveUser(e) {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ') || (username.charAt(0).toUpperCase() + username.slice(1));
 
-  // Role otomatis sama dengan semua akun yang ada (Kandidat NIP)
-  const role = 'Kandidat NIP';
+  // Role otomatis adalah Pelajar (Satu-satunya role non-admin)
+  const role = 'Pelajar';
 
   // Palet warna avatar otomatis untuk identitas profil
   const AVATAR_PALETTE = [

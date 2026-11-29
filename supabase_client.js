@@ -251,7 +251,7 @@ async function loadCloudDataForUser(username) {
       const profileObj = {
         username: pData.username,
         displayName: pData.display_name,
-        role: pData.role || 'Kandidat NIP',
+        role: (pData.username === 'admin') ? 'Admin' : 'Pelajar',
         avatarColor: pData.avatar_color || '#9B8BE8',
         avatarBg: pData.avatar_bg || '#EFEBFD',
         level: pData.level || 1,
