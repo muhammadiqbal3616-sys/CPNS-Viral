@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Simulasi CAT SKD - VIRAL CPNS SQUAD</title>
 
+  <!-- Strict Immediate Auth Guard Check (Zero Flash & Immediate Blocking) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +39,6 @@
   <link rel="stylesheet" href="katex/katex.min.css">
   <script src="katex/katex.min.js"></script>
   <script src="katex/contrib/auto-render.min.js"></script>
-
-  <!-- Auth Guard Check -->
-  <script>
-    (function() {
-      try {
-        const auth = localStorage.getItem('cpns_auth_user');
-        if (!auth) {
-          window.location.replace('login.html');
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body class="mode-select-pkg" id="simulasiBody">
 
@@ -96,7 +105,7 @@
 
         <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
           <i class="fa-solid fa-fire"></i>
-          <span id="streakCount">1 Hari</span>
+          <span id="streakCount">0</span>
         </div>
 
         <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">

@@ -5,6 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel Administrator - VIRAL CPNS SQUAD</title>
 
+  <!-- STRICT IMMEDIATE AUTH GUARD (Mencegah Flash Tampilan Admin 1 Detik di Incognito) -->
+  <style id="adminAuthGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('cpns_auth_user');
+        if (!raw) {
+          window.location.replace('login.html');
+          return;
+        }
+        var user = JSON.parse(raw);
+        var isAdmin = user && (user.isAdmin === true || user.role === 'Super Admin' || String(user.username).toLowerCase() === 'admin');
+        if (!isAdmin) {
+          window.location.replace('login.html');
+          return;
+        }
+        // Jika akun terbukti Admin sah, buka tampilan halaman seketika
+        var st = document.getElementById('adminAuthGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

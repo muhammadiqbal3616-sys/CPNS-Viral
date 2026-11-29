@@ -37,7 +37,7 @@
 
       // 3. Level & Streak Stats
       let level = 1;
-      let streakDays = 1;
+      let streakDays = 0;
       const uKey = user.username || '';
       let rawProfile = localStorage.getItem(`cpns_profile_${uKey}`);
       if (!rawProfile && uKey) {
@@ -48,14 +48,14 @@
         try {
           const profile = JSON.parse(rawProfile);
           if (profile.level) level = profile.level;
-          if (profile.streakDays) streakDays = profile.streakDays;
+          if (profile.streakDays !== undefined && profile.streakDays !== null) streakDays = profile.streakDays;
         } catch (e) {}
       }
 
       const levelLabel = document.getElementById('levelLabel');
       const streakCount = document.getElementById('streakCount');
       if (levelLabel) levelLabel.innerText = `Lv. ${level} Pejuang`;
-      if (streakCount) streakCount.innerText = `${streakDays} Hari`;
+      if (streakCount) streakCount.innerText = `${streakDays}`;
 
       // 4. Logout Handler
       const btnLogout = document.getElementById('btnLogout');
