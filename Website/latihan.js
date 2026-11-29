@@ -62,9 +62,9 @@ let survivalPilar = 'ALL';
 let survivalSubtopic = 'ALL';
 let survivalVerification = 'ALL'; // 'ALL', 'VERIFIED', 'UNVERIFIED'
 const SURVIVAL_MAX_HEARTS = 3;
-const SURVIVAL_TIME_PER_Q = 45;
+let survivalTimePerQuestion = 45; // 15, 30, 45, 60 (1m), 120 (2m), 180 (3m)
 let survivalHearts = SURVIVAL_MAX_HEARTS;
-let survivalTimer = SURVIVAL_TIME_PER_Q;
+let survivalTimer = survivalTimePerQuestion;
 let survivalInterval = null;
 let survivalStreak = 0;
 
@@ -257,6 +257,20 @@ function onSurvivalSubtopicChange() {
   updateSurvivalPreview();
 }
 
+function setSurvivalDuration(seconds, btn) {
+  survivalTimePerQuestion = seconds;
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll('.btn-sub-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  const badgeHeader = document.getElementById('survivalBadgeHeader');
+  let durLabel = seconds < 60 ? `${seconds}s` : `${seconds / 60}m`;
+  if (badgeHeader) badgeHeader.innerText = `3 Nyawa • ${durLabel} / Soal`;
+
+  updateSurvivalPreview();
+}
+
 function updateSurvivalPreview() {
   const previewEl = document.getElementById('survivalSelectionPreviewText');
   if (!previewEl) return;
@@ -265,9 +279,13 @@ function updateSurvivalPreview() {
     ? 'Keduanya'
     : (survivalVerification === 'VERIFIED' ? 'Verified' : 'Draft');
 
+  const durText = survivalTimePerQuestion < 60 
+    ? `${survivalTimePerQuestion} Detik/Soal` 
+    : `${survivalTimePerQuestion / 60} Menit/Soal`;
+
   if (survivalPilar === 'ALL') {
     const total = getMasterPool(survivalVerification).length;
-    previewEl.textContent = `Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${verLabel} • ${total} Soal Tersedia`;
+    previewEl.textContent = `Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${durText} • ${verLabel} • ${total} Soal Tersedia`;
   } else {
     const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
     const current = subtopics.find(s => s.id === survivalSubtopic);
@@ -277,7 +295,7 @@ function updateSurvivalPreview() {
     const pool = (survivalSubtopic === 'ALL') 
       ? getSubtopicPool(survivalPilar, 'ALL', survivalVerification) 
       : getSubtopicPool(survivalPilar, survivalSubtopic, survivalVerification);
-    previewEl.textContent = `${survivalPilar} • ${subName} • ${verLabel} • ${pool.length} Soal Tersedia`;
+    previewEl.textContent = `${survivalPilar} • ${subName} • ${durText} • ${verLabel} • ${pool.length} Soal Tersedia`;
   }
 }
 
@@ -542,7 +560,8 @@ function startSurvivalMode() {
   survivalHearts = SURVIVAL_MAX_HEARTS;
   survivalStreak = 0;
 
-  let badgeTitle = 'SURVIVAL MODE 🔥';
+  const durLabel = survivalTimePerQuestion < 60 ? `${survivalTimePerQuestion}s` : `${survivalTimePerQuestion / 60}m`;
+  let badgeTitle = `SURVIVAL MODE 🔥 (${durLabel}/SOAL)`;
   if (survivalPilar === 'ALL') {
     badgeTitle += ' (SEMUA PILAR)';
   } else if (survivalSubtopic === 'ALL') {
@@ -816,20 +835,29 @@ function nextDrillQuestion() {
   loadDrillQuestion(sessionCurrentIndex + 1);
 }
 
+// Helper format waktu tampilan timer survival
+function formatSurvivalTimeDisplay(seconds) {
+  if (seconds < 60) return `${seconds}s`;
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
 // 12. Survival Mode Hearts & Timer
 function startSurvivalTimer() {
   clearInterval(survivalInterval);
-  survivalTimer = SURVIVAL_TIME_PER_Q;
+  survivalTimer = survivalTimePerQuestion;
   const label = document.getElementById('survivalTimerSeconds');
-  if (label) label.innerText = `${survivalTimer}s`;
+  if (label) label.innerText = formatSurvivalTimeDisplay(survivalTimer);
 
   survivalInterval = setInterval(() => {
     survivalTimer--;
-    if (label) label.innerText = `${survivalTimer}s`;
+    if (label) label.innerText = formatSurvivalTimeDisplay(survivalTimer);
 
     if (survivalTimer <= 0) {
       clearInterval(survivalInterval);
-      alert('Waktu 45 detik untuk soal ini habis! Anda kehilangan 1 nyawa 💔');
+      const durText = survivalTimePerQuestion < 60 ? `${survivalTimePerQuestion} detik` : `${survivalTimePerQuestion / 60} menit`;
+      alert(`Waktu ${durText} untuk soal ini habis! Anda kehilangan 1 nyawa 💔`);
       loseHeart();
       // Auto highlight & buka pembahasan
       const q = sessionQuestions[sessionCurrentIndex];
