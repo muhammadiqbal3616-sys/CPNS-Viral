@@ -3,19 +3,8 @@
  * Akses Internal Khusus 9 Anggota Belajar
  */
 
-// 1. Database Internal Anggota Squad (9 Akun)
-const SQUAD_MEMBERS = [
-  { username: 'aul', displayName: 'Aul', role: 'Pelajar', color: '#FF7A45', bg: '#FFE8DF' },
-  { username: 'iqbal', displayName: 'Iqbal', role: 'Pelajar', color: '#9B8BE8', bg: '#EFEBFD' },
-  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Pelajar', color: '#36B37E', bg: '#E3FCEF' },
-  { username: 'jayadi', displayName: 'Jayadi', role: 'Pelajar', color: '#FFAB00', bg: '#FFF0B3' },
-  { username: 'ariel', displayName: 'Ariel', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
-  { username: 'nail', displayName: 'Nail', role: 'Pelajar', color: '#6554C0', bg: '#EAE6FF' },
-  { username: 'ariq', displayName: 'Ariq', role: 'Pelajar', color: '#FF5630', bg: '#FFEBE6' },
-  { username: 'sul', displayName: 'Sul', role: 'Pelajar', color: '#0065FF', bg: '#DEEBFF' },
-  { username: 'rendy', displayName: 'Rendy', role: 'Pelajar', color: '#57D9A3', bg: '#E3FCEF' },
-  { username: 'fudhol', displayName: 'Fudhol', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
-];
+// 1. Database Akun Bawaan (Kosong Murni - Semua Akun Disimpan di Database Supabase)
+const SQUAD_MEMBERS = [];
 
 const DEFAULT_PASSWORD = 'lulus';
 
@@ -30,20 +19,15 @@ function getUserPassword(username) {
   return DEFAULT_PASSWORD;
 }
 
-// Helper ambil semua anggota squad (termasuk yang ditambahkan Admin)
+// Helper ambil semua anggota squad (Murni dari Database Cloud & Cache Lokal)
 function getSquadMembers() {
-  let list = [...SQUAD_MEMBERS];
   try {
     const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
     if (Array.isArray(custom)) {
-      custom.forEach(c => {
-        if (!list.some(m => m.username === c.username)) {
-          list.push(c);
-        }
-      });
+      return custom;
     }
   } catch (e) {}
-  return list;
+  return [];
 }
 
 // 2. DOM Elements
@@ -138,11 +122,34 @@ async function handleLogin(event) {
 
   // 2. Validasi Akun Internal Anggota Squad (Default + Custom Admin)
   const allMembers = getSquadMembers();
-  const member = allMembers.find(m => m.username.toLowerCase() === enteredUsername);
+  let member = allMembers.find(m => m.username.toLowerCase() === enteredUsername);
+
+  // Jika belum ada di memori lokal, periksa langsung ke Cloud Supabase
+  if (!member && typeof fetchProfileFromSupabase === 'function') {
+    try {
+      const remote = await fetchProfileFromSupabase(enteredUsername);
+      if (remote && remote.username && remote.username !== 'admin') {
+        member = {
+          username: remote.username,
+          displayName: remote.display_name || remote.username,
+          role: 'Pelajar',
+          color: remote.avatar_color || '#4F46E5',
+          bg: remote.avatar_bg || '#EEF2FF',
+          studyGroup: remote.study_group || null
+        };
+        let custom = getSquadMembers();
+        if (!custom.some(c => c.username === member.username)) {
+          custom.push(member);
+          localStorage.setItem('cpns_custom_squad', JSON.stringify(custom));
+        }
+      }
+    } catch (e) {}
+  }
+
   let expectedPassword = getUserPassword(enteredUsername);
 
-  // Jika password berbeda di lokal, sinkronkan pengecekan ke Supabase jika baru saja diubah oleh Admin
-  if (enteredPassword !== expectedPassword && typeof fetchProfileFromSupabase === 'function') {
+  // Jika password diubah di cloud oleh Admin
+  if (typeof fetchProfileFromSupabase === 'function') {
     try {
       const remote = await fetchProfileFromSupabase(enteredUsername);
       if (remote && remote.password) {
@@ -157,7 +164,7 @@ async function handleLogin(event) {
   }
 
   if (!member || enteredPassword !== expectedPassword) {
-    showAlert('Username atau password salah. Pastikan kamu anggota resmi VIRAL CPNS SQUAD atau Admin.');
+    showAlert('Username atau password salah. Pastikan akun kamu telah dibuat oleh Administrator di database.');
     passwordInput.value = '';
     passwordInput.focus();
     return;

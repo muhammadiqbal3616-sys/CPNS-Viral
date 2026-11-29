@@ -3,19 +3,8 @@
  * Panel Pengelolaan Akun, Bank Soal (Verified & Unverified), dan Pembersih Dummy Data
  */
 
-// 1. Database Default 9 Anggota Squad
-const DEFAULT_SQUAD_MEMBERS = [
-  { username: 'aul', displayName: 'Aul', role: 'Pelajar', color: '#FF7A45', bg: '#FFE8DF' },
-  { username: 'iqbal', displayName: 'Iqbal', role: 'Pelajar', color: '#9B8BE8', bg: '#EFEBFD' },
-  { username: 'nawwaf', displayName: 'Nawwaf', role: 'Pelajar', color: '#36B37E', bg: '#E3FCEF' },
-  { username: 'jayadi', displayName: 'Jayadi', role: 'Pelajar', color: '#FFAB00', bg: '#FFF0B3' },
-  { username: 'ariel', displayName: 'Ariel', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
-  { username: 'nail', displayName: 'Nail', role: 'Pelajar', color: '#6554C0', bg: '#EAE6FF' },
-  { username: 'ariq', displayName: 'Ariq', role: 'Pelajar', color: '#FF5630', bg: '#FFEBE6' },
-  { username: 'sul', displayName: 'Sul', role: 'Pelajar', color: '#0065FF', bg: '#DEEBFF' },
-  { username: 'rendy', displayName: 'Rendy', role: 'Pelajar', color: '#57D9A3', bg: '#E3FCEF' },
-  { username: 'fudhol', displayName: 'Fudhol', role: 'Pelajar', color: '#00B8D9', bg: '#E6FCFF' },
-];
+// 1. Database Akun Bawaan (Kosong Murni - Semua Akun Disimpan di Database Supabase)
+const DEFAULT_SQUAD_MEMBERS = [];
 
 const DEFAULT_PASSWORD = 'lulus';
 
@@ -106,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateTopStatsOverview();
   renderUsersTable();
   renderQuestionsTable();
+  syncMembersFromDatabase();
 });
 
 function checkAdminAuth() {
@@ -202,18 +192,43 @@ function updateTopStatsOverview() {
 // ==========================================================================
 
 function getAllSquadMembers() {
-  let list = [...DEFAULT_SQUAD_MEMBERS];
   try {
     const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
     if (Array.isArray(custom)) {
-      custom.forEach(c => {
-        if (!list.some(m => m.username === c.username)) {
-          list.push(c);
-        }
-      });
+      return custom;
     }
   } catch (e) {}
-  return list;
+  return [];
+}
+
+async function syncMembersFromDatabase() {
+  if (typeof getSupabase !== 'function') return;
+  const sb = getSupabase();
+  if (!sb) return;
+  try {
+    const { data, error } = await sb
+      .from('profiles')
+      .select('*')
+      .neq('username', 'admin')
+      .order('created_at', { ascending: true });
+
+    if (!error && Array.isArray(data)) {
+      const mapped = data.map(d => ({
+        username: d.username,
+        displayName: d.display_name || d.username,
+        role: 'Pelajar',
+        studyGroup: d.study_group || null,
+        color: d.avatar_color || '#4F46E5',
+        bg: d.avatar_bg || '#EEF2FF',
+        createdAt: d.created_at
+      }));
+      localStorage.setItem('cpns_custom_squad', JSON.stringify(mapped));
+      renderUsersTable();
+      updateTopStatsOverview();
+    }
+  } catch (e) {
+    console.warn('Sync members from database exception:', e);
+  }
 }
 
 function renderUsersTable() {
@@ -223,6 +238,28 @@ function renderUsersTable() {
   const members = getAllSquadMembers();
   tbody.innerHTML = '';
 
+  if (members.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8" style="text-align: center; padding: 3.5rem 1rem; color: #64748B;">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #F1F5F9; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 1.8rem; margin-bottom: 0.25rem;">
+              <i class="fa-solid fa-users-slash"></i>
+            </div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: #1E293B;">Belum Ada Akun Pelajar Terdaftar</div>
+            <p style="font-size: 0.88rem; color: #64748B; max-width: 480px; line-height: 1.5; margin: 0;">
+              Semua akun bawaan telah dibersihkan agar data tersimpan murni dari database cloud. Klik tombol di bawah untuk membuat akun pelajar baru satu per satu.
+            </p>
+            <button type="button" class="btn-admin-primary" onclick="openAddUserModal()" style="margin-top: 0.75rem;">
+              <i class="fa-solid fa-user-plus"></i> <span>Tambah Akun Pelajar Pertama</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
   members.forEach(mem => {
     const profileKey = `cpns_profile_${mem.username}`;
     let pData = null;
@@ -231,14 +268,13 @@ function renderUsersTable() {
       if (raw) pData = JSON.parse(raw);
     } catch (e) {}
 
-    const isCustom = !DEFAULT_SQUAD_MEMBERS.some(d => d.username === mem.username);
     const level = pData ? (pData.level || 1) : 1;
     const exp = pData ? (pData.currentExp || 0) : 0;
     const solved = pData ? (pData.totalQuestionsSolved || 0) : 0;
     const correct = pData ? (pData.totalCorrect || 0) : 0;
     const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
 
-    const groupName = pData?.studyGroup || pData?.study_group || mem.studyGroup || (mem.username === 'fudhol' || DEFAULT_SQUAD_MEMBERS.some(d => d.username === mem.username) ? 'VIRAL CPNS SQUAD' : null);
+    const groupName = pData?.studyGroup || pData?.study_group || mem.studyGroup || null;
     const userPwd = getUserPassword(mem.username);
     const isCustomPwd = (userPwd !== 'lulus');
 
@@ -246,7 +282,7 @@ function renderUsersTable() {
     tr.innerHTML = `
       <td>
         <div class="user-cell">
-          <div class="user-avatar-tiny" style="background: ${mem.color || '#9B8BE8'};">
+          <div class="user-avatar-tiny" style="background: ${mem.color || '#4F46E5'};">
             ${mem.displayName.charAt(0)}
           </div>
           <div class="user-names">
@@ -256,7 +292,7 @@ function renderUsersTable() {
         </div>
       </td>
       <td><code>${mem.username}</code></td>
-      <td>${mem.username === 'admin' ? '<span class="badge-status" style="background:#EDE9FE; color:#6D28D9; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Admin</span>' : '<span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span>'}</td>
+      <td><span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span></td>
       <td>
         ${groupName ? `
           <span class="badge-group" title="Grup Belajar: ${groupName}">
@@ -279,8 +315,8 @@ function renderUsersTable() {
         </span>
       </td>
       <td>
-        <span class="badge-status ${isCustom ? 'badge-squad-custom' : 'badge-squad-default'}">
-          <i class="fa-solid ${isCustom ? 'fa-user-tag' : 'fa-users'}"></i> ${isCustom ? 'Akun Kustom' : 'Default Squad'}
+        <span class="badge-status badge-squad-custom" style="background: #E0F2FE; color: #0369A1;">
+          <i class="fa-solid fa-cloud"></i> Akun Database
         </span>
         <div style="margin-top: 0.25rem;">
           <span style="font-size: 0.7rem; color: ${isCustomPwd ? '#4F46E5' : '#64748B'}; font-weight: 600;">
@@ -296,11 +332,9 @@ function renderUsersTable() {
           <button type="button" class="btn-action-sm btn-sm-reset" onclick="resetSingleUserStats('${mem.username}', '${mem.displayName}')" title="Reset data akun ini ke 0">
             <i class="fa-solid fa-rotate-left"></i> Reset
           </button>
-          ${isCustom ? `
-            <button type="button" class="btn-action-sm btn-sm-delete" onclick="deleteCustomUser('${mem.username}', '${mem.displayName}')" title="Hapus akun kustom ini">
-              <i class="fa-solid fa-trash-can"></i> Hapus
-            </button>
-          ` : ''}
+          <button type="button" class="btn-action-sm btn-sm-delete" onclick="deleteCustomUser('${mem.username}', '${mem.displayName}')" title="Hapus akun pelajar ini">
+            <i class="fa-solid fa-trash-can"></i> Hapus
+          </button>
         </div>
       </td>
     `;
@@ -762,8 +796,13 @@ function renderGroupsTable() {
   });
 }
 
-function deleteCustomUser(username, displayName) {
-  if (!confirm(`Hapus akun kustom "${displayName}" (@${username})? Akun dan datanya akan dihapus permanen.`)) {
+async function deleteCustomUser(username, displayName) {
+  if (username === 'admin') {
+    alert('Akun Administrator adalah pengelola sistem dan tidak dapat dihapus.');
+    return;
+  }
+
+  if (!confirm(`Hapus akun pelajar "${displayName}" (@${username})? Akun dan seluruh data belajarnya akan dihapus permanen dari lokal dan database cloud.`)) {
     return;
   }
 
@@ -777,9 +816,30 @@ function deleteCustomUser(username, displayName) {
     localStorage.removeItem(`cpns_ta_record_180_${username}`);
     localStorage.removeItem(`cpns_ta_record_300_${username}`);
     localStorage.removeItem(`cpns_ta_record_600_${username}`);
-  } catch (err) {}
+    localStorage.removeItem(`cpns_tryout_history_${username}`);
+    localStorage.removeItem(`cpns_tryout_records_${username}`);
+    localStorage.removeItem(`cpns_simulasi_state_${username}`);
+    localStorage.removeItem(`cpns_simulasi_answers_${username}`);
 
-  alert(`Akun "${displayName}" telah dihapus.`);
+    try {
+      const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+      delete creds[username.toLowerCase()];
+      localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+    } catch (e) {}
+
+    // Hapus dari cloud Supabase jika terhubung
+    if (typeof getSupabase === 'function') {
+      const sb = getSupabase();
+      if (sb) {
+        await sb.from('profiles').delete().eq('username', username.toLowerCase());
+        await sb.from('tryout_results').delete().eq('username', username.toLowerCase());
+      }
+    }
+  } catch (err) {
+    console.warn('Error deleting user:', err);
+  }
+
+  alert(`Akun "${displayName}" (@${username}) telah berhasil dihapus.`);
   renderUsersTable();
   updateTopStatsOverview();
 }
