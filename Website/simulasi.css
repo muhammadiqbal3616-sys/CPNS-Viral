@@ -1839,37 +1839,6 @@ body.mode-select-pkg #examFullscreenView {
 }
 
 /* ==========================================================================
-   SUPER NEUTRAL, CRISP & CLEAR EXAM MODE (ZERO DISTRACTION)
-   Saat tryout aktif: semua warna menyala & animasi dihilangkan total.
-   Warna super netral: Pure Paper White (#FFFFFF), Slate Dark (#0F172A / #18181B),
-   dan abu-abu netral (#F8F9FA, #E2E8F0).
-   ========================================================================== */
-
-body.mode-exam-running {
-  background-color: #F8FAFC !important;
-  color: #0F172A !important;
-}
-
-body.mode-exam-running .bg-mesh,
-body.mode-exam-running .grain-overlay {
-  display: none !important;
-}
-
-body.mode-exam-running #floatingDock {
-  display: none !important;
-}
-
-body.mode-exam-running #packageSelectionView {
-  display: none !important;
-}
-
-body.mode-exam-running #examFullscreenView {
-  display: flex !important;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* ==========================================================================
    CPNS SQUAD UNIFIED EXAM & REVIEW THEME (SELARAS DENGAN DESAIN WEBSITE)
    Cozy Warm Porcelain (#FAF8F5), Soft Squircles, Peach (#FF7A45), Emerald (#2EC4B6)
    ========================================================================== */

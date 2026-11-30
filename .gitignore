@@ -1,4 +1,7 @@
 node_modules/
 Website/node_modules/
+Mobile/node_modules/
+Mobile/android/.gradle/
+Mobile/android/app/build/
 .DS_Store
 Thumbs.db

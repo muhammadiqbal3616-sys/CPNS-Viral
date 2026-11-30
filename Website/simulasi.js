@@ -24,6 +24,10 @@ let timeRemaining = TOTAL_EXAM_TIME_SECONDS;
 let timerInterval = null;
 let isExamSubmitted = false;
 let isReviewMode = false;
+let currentReviewItem = null;
+let allReviewTakes = [];
+let activeCompareTakeId = null;
+let isCompareModeActive = false;
 let activeGridFilter = 'ALL';
 let fontSizeLevel = 0;
 const EXAM_SESSION_STORAGE_KEY = 'cpns_active_exam_session';
@@ -397,6 +401,27 @@ async function executeStartExam() {
   timeRemaining = currentExamTotalSeconds;
   isExamSubmitted = false;
   isReviewMode = false;
+  currentReviewItem = null;
+  allReviewTakes = [];
+  activeCompareTakeId = null;
+  isCompareModeActive = false;
+
+  // Pastikan elemen komparasi dan UI review disembunyikan
+  const compBarWrapper = document.getElementById('reviewCompareBarWrapper');
+  if (compBarWrapper) compBarWrapper.style.display = 'none';
+  const compStrip = document.getElementById('questionCompareStrip');
+  if (compStrip) compStrip.style.display = 'none';
+
+  const autosave = document.getElementById('autosaveIndicator');
+  if (autosave) autosave.style.display = 'inline-flex';
+  const btnExit = document.getElementById('btnExitExam');
+  if (btnExit) btnExit.style.display = 'inline-flex';
+  const btnFinish = document.getElementById('btnFinishExam');
+  if (btnFinish) {
+    btnFinish.className = 'btn-finish-exam';
+    btnFinish.innerHTML = `<i class="fa-solid fa-check"></i> <span>Selesai Ujian</span>`;
+    btnFinish.onclick = confirmFinishExam;
+  }
 
   // Render Grid Navigasi Soal
   renderNumbersGrid();
@@ -435,6 +460,21 @@ function updateSidebarCategoryTabs() {
 // 7. Kembali ke Layar Pilih Paket (Navigasi Muncul Kembali)
 function backToPackageSelection() {
   clearInterval(timerInterval);
+  const compBarWrapper = document.getElementById('reviewCompareBarWrapper');
+  if (compBarWrapper) compBarWrapper.style.display = 'none';
+  const compStrip = document.getElementById('questionCompareStrip');
+  if (compStrip) compStrip.style.display = 'none';
+
+  isReviewMode = false;
+  isCompareModeActive = false;
+  activeCompareTakeId = null;
+  currentReviewItem = null;
+
+  const autosave = document.getElementById('autosaveIndicator');
+  if (autosave) autosave.style.display = 'inline-flex';
+  const btnExit = document.getElementById('btnExitExam');
+  if (btnExit) btnExit.style.display = 'inline-flex';
+
   document.getElementById('resultScreen').style.display = 'none';
   document.getElementById('simulasiBody').className = 'mode-select-pkg';
   renderPackageSelection();
@@ -573,6 +613,64 @@ function loadQuestion(index) {
     }
   }
 
+  // Strip Komparasi Per-Butir Soal (Take 1 vs Take 2)
+  const compStrip = document.getElementById('questionCompareStrip');
+  if (compStrip) {
+    if (isReviewMode && isCompareModeActive && activeCompareTakeId) {
+      const compareTake = allReviewTakes.find(t => t.id === activeCompareTakeId);
+      if (compareTake) {
+        compStrip.style.display = 'flex';
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const currAns = userAnswers[index];
+        const compAns = compareTake.userAnswers ? compareTake.userAnswers[index] : undefined;
+
+        const isCurrCorrect = (q.kategori === 'TKP') ? (currAns === q.kunci) : (currAns !== undefined && currAns === q.kunci);
+        const isCompCorrect = (q.kategori === 'TKP') ? (compAns === q.kunci) : (compAns !== undefined && compAns === q.kunci);
+
+        const currTakeIdx = allReviewTakes.findIndex(t => t.id === currentReviewItem.id) + 1;
+        const compTakeIdx = allReviewTakes.findIndex(t => t.id === compareTake.id) + 1;
+
+        const currAnsLabel = currAns ? `Opsi ${letters[currAns - 1]}` : 'Kosong';
+        const compAnsLabel = compAns ? `Opsi ${letters[compAns - 1]}` : 'Kosong';
+        const kunciLabel = `Opsi ${letters[q.kunci - 1]}`;
+
+        let statusClass = 'status-still_wrong';
+        let badgeHtml = '';
+        let detailMsg = '';
+
+        if (!isCompCorrect && isCurrCorrect) {
+          statusClass = 'status-improved';
+          badgeHtml = `<i class="fa-solid fa-arrow-trend-up"></i> <span>Meningkat! (Take ${compTakeIdx} ➔ Take ${currTakeIdx})</span>`;
+          detailMsg = `Di Take ${compTakeIdx} sebelumnya Anda belum tepat (${compAnsLabel}), sekarang di Take ${currTakeIdx} <b>Benar (${currAnsLabel})</b>!`;
+        } else if (isCompCorrect && isCurrCorrect) {
+          statusClass = 'status-consistent';
+          badgeHtml = `<i class="fa-solid fa-circle-check"></i> <span>Konsisten Benar</span>`;
+          detailMsg = `Luar biasa! Pilihan Anda konsisten benar di Take ${compTakeIdx} maupun Take ${currTakeIdx} (${currAnsLabel}).`;
+        } else if (isCompCorrect && !isCurrCorrect) {
+          statusClass = 'status-regressed';
+          badgeHtml = `<i class="fa-solid fa-arrow-trend-down"></i> <span>Perhatian: Menurun</span>`;
+          detailMsg = `Di Take ${compTakeIdx} Anda sudah benar (${compAnsLabel}), namun di Take ${currTakeIdx} Anda memilih ${currAnsLabel}. Kunci: ${kunciLabel}.`;
+        } else {
+          statusClass = 'status-still_wrong';
+          badgeHtml = `<i class="fa-solid fa-circle-info"></i> <span>Perlu Penguatan</span>`;
+          detailMsg = `Take ${compTakeIdx}: ${compAnsLabel} ➔ Take ${currTakeIdx}: ${currAnsLabel}. Kunci Resmi: <b>${kunciLabel}</b>.`;
+        }
+
+        compStrip.className = `question-compare-strip ${statusClass}`;
+        compStrip.innerHTML = `
+          <div class="q-comp-badge">${badgeHtml}</div>
+          <div class="q-comp-detail">
+            <span>${detailMsg}</span>
+          </div>
+        `;
+      } else {
+        compStrip.style.display = 'none';
+      }
+    } else {
+      compStrip.style.display = 'none';
+    }
+  }
+
   document.getElementById('questionText').innerHTML = q.pertanyaan;
 
   // Options A, B, C, D, E
@@ -607,6 +705,24 @@ function loadQuestion(index) {
       } else if (currentSelectedChoice === choiceNum) {
         card.classList.add('wrong-answer');
         tagHtml = `<span class="review-choice-tag wrong"><i class="fa-solid fa-xmark"></i> Pilihan Anda (Salah)</span>`;
+      }
+
+      // Tag Komparasi Antar-Take (Take 1 vs Take 2) jika mode komparasi aktif
+      if (isCompareModeActive && activeCompareTakeId) {
+        const compareTake = allReviewTakes.find(t => t.id === activeCompareTakeId);
+        if (compareTake) {
+          const compAns = compareTake.userAnswers ? compareTake.userAnswers[index] : undefined;
+          const currTakeIdx = allReviewTakes.findIndex(t => t.id === currentReviewItem.id) + 1;
+          const compTakeIdx = allReviewTakes.findIndex(t => t.id === compareTake.id) + 1;
+
+          if (compAns === choiceNum && currentSelectedChoice === choiceNum) {
+            tagHtml += `<span class="take-compare-tag take-both" title="Dipilih di kedua take"><i class="fa-solid fa-arrows-to-dot"></i> Pilihan Take ${compTakeIdx} & ${currTakeIdx}</span>`;
+          } else if (compAns === choiceNum) {
+            tagHtml += `<span class="take-compare-tag take-prev" title="Dipilih di Take ${compTakeIdx}"><i class="fa-solid fa-clock-rotate-left"></i> Pilihan Take ${compTakeIdx}</span>`;
+          } else if (currentSelectedChoice === choiceNum) {
+            tagHtml += `<span class="take-compare-tag take-curr" title="Dipilih di Take ${currTakeIdx}"><i class="fa-solid fa-crosshairs"></i> Pilihan Take ${currTakeIdx}</span>`;
+          }
+        }
       }
     } else {
       if (currentSelectedChoice === choiceNum) {
@@ -817,6 +933,30 @@ function updateGridStats() {
         btn.classList.add('review-wrong');
         btn.title = `No. ${i + 1} (${q.kategori}): SALAH (Jawaban Anda: Opsi ${ans}, Kunci: Opsi ${q.kunci})`;
         countReviewWrong++;
+      }
+
+      // Indikator Trend Komparasi (▲ Meningkat, ▼ Menurun, ✓ Konsisten)
+      btn.classList.remove('trend-improved', 'trend-regressed', 'trend-consistent');
+      const existingTrend = btn.querySelector('.trend-indicator');
+      if (existingTrend) existingTrend.remove();
+
+      if (isCompareModeActive && activeCompareTakeId) {
+        const compareTake = allReviewTakes.find(t => t.id === activeCompareTakeId);
+        if (compareTake) {
+          const compAns = compareTake.userAnswers ? compareTake.userAnswers[i] : undefined;
+          const isCompCorrect = (q.kategori === 'TKP') ? (compAns === q.kunci) : (compAns !== undefined && compAns === q.kunci);
+
+          if (!isCompCorrect && isCorrect) {
+            btn.classList.add('trend-improved');
+            btn.insertAdjacentHTML('beforeend', '<span class="trend-indicator" title="Meningkat dari take sebelumnya">▲</span>');
+          } else if (isCompCorrect && !isCorrect) {
+            btn.classList.add('trend-regressed');
+            btn.insertAdjacentHTML('beforeend', '<span class="trend-indicator" title="Menurun dari take sebelumnya">▼</span>');
+          } else if (isCompCorrect && isCorrect) {
+            btn.classList.add('trend-consistent');
+            btn.insertAdjacentHTML('beforeend', '<span class="trend-indicator" title="Konsisten benar">✓</span>');
+          }
+        }
       }
     } else {
       // MODE SIMULASI PENGERJAAN
@@ -1328,7 +1468,7 @@ async function loadReviewFromHistory(historyId, packageId) {
   }
 
   // Tentukan package
-  const targetPkgId = (item && item.packageId) ? item.packageId : (packageId || 'TO_SKD_CASN_2027_PART_29');
+  const targetPkgId = (item && item.packageId) ? item.packageId : (packageId || 'TO_SKD_CASN_2027_PART_1');
   let pkg = null;
   if (typeof TRYOUT_PACKAGES !== 'undefined') {
     pkg = TRYOUT_PACKAGES.find(p => p.id === targetPkgId);
@@ -1336,23 +1476,27 @@ async function loadReviewFromHistory(historyId, packageId) {
   if (!pkg) {
     pkg = {
       id: targetPkgId,
-      title: (item && item.packageTitle) ? item.packageTitle : 'TRY OUT SKD CASN 2027 - PART 29',
+      title: (item && item.packageTitle) ? item.packageTitle : 'TRY OUT SKD CASN 2027 - PART 1',
       file: `data/${targetPkgId}.json`
     };
   }
 
   currentPackage = pkg;
+  selectedPillarMode = (item && item.pillarMode) ? item.pillarMode : 'FULL';
 
   // Ubah UI ke tampilan exam
   document.getElementById('simulasiBody').className = 'mode-exam-running';
-  const examTitle = document.getElementById('activeExamTitle');
-  if (examTitle) {
-    examTitle.innerHTML = `${pkg.title} <span style="background: #2EC4B6; color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-left: 8px;">PEMBAHASAN RESMI</span>`;
-  }
+
+  // Sembunyikan indikator autosave dan tombol keluar saat mode pembahasan
+  const autosave = document.getElementById('autosaveIndicator');
+  if (autosave) autosave.style.display = 'none';
+  const btnExit = document.getElementById('btnExitExam');
+  if (btnExit) btnExit.style.display = 'none';
 
   // Ubah tombol "Selesai Ujian" jadi "Kembali ke Riwayat"
   const btnFinish = document.getElementById('btnFinishExam');
   if (btnFinish) {
+    btnFinish.className = 'btn-finish-exam btn-back-history';
     btnFinish.innerHTML = `<i class="fa-solid fa-arrow-left"></i> <span>Kembali ke Riwayat</span>`;
     btnFinish.onclick = () => { window.location.href = 'profil.html#riwayatSection'; };
   }
@@ -1361,8 +1505,10 @@ async function loadReviewFromHistory(historyId, packageId) {
   clearInterval(timerInterval);
   const timerCountdown = document.getElementById('timerCountdown');
   if (timerCountdown) timerCountdown.innerText = 'MODE PEMBAHASAN';
+  const timerBox = document.getElementById('timerBox');
+  if (timerBox) timerBox.classList.remove('warning');
 
-  // Load file soal
+  // Load file butir soal
   try {
     const res = await fetch(pkg.file);
     if (!res.ok) throw new Error('Fetch failed');
@@ -1377,12 +1523,63 @@ async function loadReviewFromHistory(historyId, packageId) {
     }
   }
 
-  // Restore user answers, doubt & question times
-  userAnswers = (item && item.userAnswers) ? item.userAnswers : {};
-  doubtStatus = (item && item.doubtStatus) ? item.doubtStatus : {};
-  questionTimes = (item && item.questionTimes) ? item.questionTimes : {};
+  // Filter butir soal sesuai mode pilar (FULL, TWK, TIU, TKP)
+  if (selectedPillarMode === 'TWK') {
+    questions = questions.filter(q => q.kategori === 'TWK');
+  } else if (selectedPillarMode === 'TIU') {
+    questions = questions.filter(q => q.kategori === 'TIU');
+  } else if (selectedPillarMode === 'TKP') {
+    questions = questions.filter(q => q.kategori === 'TKP');
+  }
+
+  // Update Judul & Subtitle Ujian dengan Label Mode Pembahasan
+  const examTitle = document.getElementById('activeExamTitle');
+  const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL)`;
+  if (examTitle) {
+    examTitle.innerHTML = `${pkg.title}${pillarTag} <span style="background: #2EC4B6; color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-left: 8px;">PEMBAHASAN RESMI</span>`;
+  }
+
+  const subTitleEl = document.getElementById('activeExamSubtitle');
+  if (subTitleEl) {
+    subTitleEl.innerText = selectedPillarMode === 'FULL'
+      ? 'Standar PermenPAN-RB • 110 Butir • Pembahasan Resmi'
+      : `Drill Fokus ${selectedPillarMode} • ${questions.length} Butir • Pembahasan Resmi`;
+  }
+
+  const totalDisplay = document.getElementById('currentQuestionTotal');
+  if (totalDisplay) totalDisplay.innerText = `/ ${questions.length}`;
+
+  // Restore user answers, doubt & question times dengan normalisasi index pilar
+  let rawAnswers = (item && item.userAnswers) ? { ...item.userAnswers } : {};
+  if (selectedPillarMode === 'TIU' && rawAnswers[30] !== undefined && rawAnswers[0] === undefined) {
+    const normalized = {};
+    Object.keys(rawAnswers).forEach(k => {
+      const numKey = parseInt(k, 10);
+      if (numKey >= 30 && numKey < 65) normalized[numKey - 30] = rawAnswers[k];
+      else normalized[k] = rawAnswers[k];
+    });
+    rawAnswers = normalized;
+  } else if (selectedPillarMode === 'TKP' && rawAnswers[65] !== undefined && rawAnswers[0] === undefined) {
+    const normalized = {};
+    Object.keys(rawAnswers).forEach(k => {
+      const numKey = parseInt(k, 10);
+      if (numKey >= 65 && numKey < 110) normalized[numKey - 65] = rawAnswers[k];
+      else normalized[k] = rawAnswers[k];
+    });
+    rawAnswers = normalized;
+  }
+  userAnswers = rawAnswers;
+  doubtStatus = (item && item.doubtStatus) ? { ...item.doubtStatus } : {};
+  questionTimes = (item && item.questionTimes) ? { ...item.questionTimes } : {};
   isExamSubmitted = true;
   isReviewMode = true;
+  currentReviewItem = item;
+
+  // Perbarui Tab Kategori di Sidebar
+  updateSidebarCategoryTabs();
+
+  // Inisialisasi Fitur Komparasi Antar-Take pada Paket yang Sama
+  initReviewComparison(historyList, pkg.id, selectedPillarMode, item ? item.id : null);
 
   // Render navigasi soal & buka nomor 1
   renderNumbersGrid();
@@ -1401,14 +1598,230 @@ function enterReviewMode() {
   const timerBox = document.getElementById('timerBox');
   if (timerBox) timerBox.classList.remove('warning');
 
+  // Sembunyikan indikator autosave dan tombol keluar saat mode pembahasan
+  const autosave = document.getElementById('autosaveIndicator');
+  if (autosave) autosave.style.display = 'none';
+  const btnExit = document.getElementById('btnExitExam');
+  if (btnExit) btnExit.style.display = 'none';
+
   const btnFinish = document.getElementById('btnFinishExam');
   if (btnFinish) {
-    btnFinish.innerHTML = `<i class="fa-solid fa-list-check"></i> <span>Daftar Paket</span>`;
-    btnFinish.onclick = () => backToPackageSelection();
+    btnFinish.className = 'btn-finish-exam btn-back-history';
+    btnFinish.innerHTML = `<i class="fa-solid fa-arrow-left"></i> <span>Kembali ke Riwayat</span>`;
+    btnFinish.onclick = () => { window.location.href = 'profil.html#riwayatSection'; };
   }
+
+  // Load history list untuk komparasi
+  const username = activeUser ? activeUser.username : 'pejuang';
+  let historyList = [];
+  try {
+    historyList = JSON.parse(localStorage.getItem(`cpns_tryout_history_${username}`) || '[]');
+  } catch(e) {}
+
+  initReviewComparison(historyList, currentPackage.id, selectedPillarMode, historyList[0] ? historyList[0].id : null);
 
   updateGridStats();
   loadQuestion(0);
+}
+
+// =========================================================================
+// ENGINE KOMPARASI ANTAR-TAKE PADA PAKET YANG SAMA (EKSKLUSIF DI PEMBAHASAN)
+// =========================================================================
+function initReviewComparison(historyList, packageId, pillarMode, currentTakeId) {
+  const compBarWrapper = document.getElementById('reviewCompareBarWrapper');
+  const compStrip = document.getElementById('questionCompareStrip');
+  if (!compBarWrapper) return;
+
+  const targetPillar = pillarMode || 'FULL';
+  // Filter seluruh take yang cocok dengan paket dan pilar ini
+  const matchingTakes = (historyList || []).filter(h => 
+    h.packageId === packageId && ((h.pillarMode || 'FULL') === targetPillar)
+  );
+
+  // Urutkan kronologis dari tertua ke terbaru (Take 1, Take 2, dst.)
+  matchingTakes.sort((a, b) => new Date(a.date) - new Date(b.date));
+  allReviewTakes = matchingTakes;
+
+  if (allReviewTakes.length >= 2) {
+    isCompareModeActive = true;
+    compBarWrapper.style.display = 'block';
+
+    // Tentukan sesi aktif saat ini
+    if (currentTakeId) {
+      currentReviewItem = allReviewTakes.find(t => t.id === currentTakeId) || allReviewTakes[allReviewTakes.length - 1];
+    } else {
+      currentReviewItem = allReviewTakes[allReviewTakes.length - 1];
+    }
+
+    // Default sesi pembanding: Jika sesi aktif adalah take terakhir, bandingkan dengan take sebelumnya
+    const currIdx = allReviewTakes.findIndex(t => t.id === currentReviewItem.id);
+    if (currIdx > 0) {
+      activeCompareTakeId = allReviewTakes[currIdx - 1].id;
+    } else {
+      activeCompareTakeId = allReviewTakes[1].id;
+    }
+
+    renderCompareBar();
+  } else if (allReviewTakes.length === 1) {
+    isCompareModeActive = false;
+    activeCompareTakeId = null;
+    compBarWrapper.style.display = 'block';
+    if (compStrip) compStrip.style.display = 'none';
+
+    const compBar = document.getElementById('reviewCompareBar');
+    if (compBar) {
+      compBar.innerHTML = `
+        <div class="single-take-notice">
+          <i class="fa-solid fa-lightbulb"></i>
+          <div>
+            <b>Fitur Komparasi Otomatis (Take 1 vs Take 2):</b> Anda baru mengerjakan paket ini <b>1 kali</b> (Take 1). Kerjakan paket ini sekali lagi nanti untuk langsung membandingkan peningkatan skor, akurasi, dan progres jawaban per butir soal secara berdampingan di sini!
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    isCompareModeActive = false;
+    activeCompareTakeId = null;
+    compBarWrapper.style.display = 'none';
+    if (compStrip) compStrip.style.display = 'none';
+  }
+}
+
+function renderCompareBar() {
+  const compBar = document.getElementById('reviewCompareBar');
+  if (!compBar || !isCompareModeActive || allReviewTakes.length < 2) return;
+
+  const activeTake = currentReviewItem || allReviewTakes[allReviewTakes.length - 1];
+  const compareTake = allReviewTakes.find(t => t.id === activeCompareTakeId) || allReviewTakes[0];
+
+  // Render opsi dropdown sesi aktif
+  const activeOptions = allReviewTakes.map((take, idx) => {
+    const takeNum = idx + 1;
+    const dateStr = new Date(take.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const isSelected = (take.id === activeTake.id) ? 'selected' : '';
+    return `<option value="${take.id}" ${isSelected}>Take ${takeNum} (${dateStr} • Skor: ${take.totalScore})</option>`;
+  }).join('');
+
+  // Render opsi dropdown sesi pembanding
+  const compareOptions = allReviewTakes.map((take, idx) => {
+    const takeNum = idx + 1;
+    const dateStr = new Date(take.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const isSelected = (take.id === compareTake.id) ? 'selected' : '';
+    const isDisabled = (take.id === activeTake.id) ? 'disabled' : '';
+    return `<option value="${take.id}" ${isSelected} ${isDisabled}>Take ${takeNum} (${dateStr} • Skor: ${take.totalScore})</option>`;
+  }).join('');
+
+  // Delta Skor
+  const scoreDiff = (activeTake.totalScore || 0) - (compareTake.totalScore || 0);
+  const scoreSign = scoreDiff > 0 ? `+${scoreDiff}` : `${scoreDiff}`;
+  const scoreClass = scoreDiff > 0 ? 'positive' : (scoreDiff < 0 ? 'negative' : '');
+  const scoreIcon = scoreDiff > 0 ? '▲' : (scoreDiff < 0 ? '▼' : '•');
+
+  // Delta Soal Benar / Akurasi
+  let correctActive = 0;
+  let correctCompare = 0;
+  questions.forEach((q, i) => {
+    const ans1 = activeTake.userAnswers ? activeTake.userAnswers[i] : undefined;
+    const ans2 = compareTake.userAnswers ? compareTake.userAnswers[i] : undefined;
+    if (q.kategori === 'TKP') {
+      if (ans1 === q.kunci) correctActive++;
+      if (ans2 === q.kunci) correctCompare++;
+    } else {
+      if (ans1 !== undefined && ans1 === q.kunci) correctActive++;
+      if (ans2 !== undefined && ans2 === q.kunci) correctCompare++;
+    }
+  });
+
+  const correctDiff = correctActive - correctCompare;
+  const correctSign = correctDiff > 0 ? `+${correctDiff}` : `${correctDiff}`;
+  const correctClass = correctDiff > 0 ? 'positive' : (correctDiff < 0 ? 'negative' : '');
+  const correctIcon = correctDiff > 0 ? '▲' : (correctDiff < 0 ? '▼' : '•');
+
+  // Delta Durasi Pengerjaan
+  const durActive = activeTake.durationSeconds || 0;
+  const durCompare = compareTake.durationSeconds || 0;
+  const durDiff = durActive - durCompare;
+  let durText = '0s';
+  let durClass = '';
+  if (durDiff < 0) {
+    const abs = Math.abs(durDiff);
+    const m = Math.floor(abs / 60);
+    const s = abs % 60;
+    durText = `-${m > 0 ? `${m}m ` : ''}${s}s (Lebih Cepat)`;
+    durClass = 'positive';
+  } else if (durDiff > 0) {
+    const m = Math.floor(durDiff / 60);
+    const s = durDiff % 60;
+    durText = `+${m > 0 ? `${m}m ` : ''}${s}s (Lebih Lama)`;
+    durClass = 'negative';
+  } else {
+    durText = 'Durasi Sama';
+  }
+
+  compBar.innerHTML = `
+    <div class="compare-bar-left">
+      <span class="compare-tag"><i class="fa-solid fa-code-compare"></i> Komparasi TO</span>
+      <div class="take-select-group">
+        <div class="take-select-box">
+          <label for="selectActiveTake"><i class="fa-solid fa-bullseye"></i> Sesi Aktif:</label>
+          <select id="selectActiveTake" onchange="switchReviewActiveTake(this.value)">
+            ${activeOptions}
+          </select>
+        </div>
+        <span class="compare-vs">VS</span>
+        <div class="take-select-box">
+          <label for="selectCompareTake"><i class="fa-solid fa-clock-rotate-left"></i> Pembanding:</label>
+          <select id="selectCompareTake" onchange="switchReviewCompareTake(this.value)">
+            ${compareOptions}
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="compare-bar-right">
+      <div class="compare-metrics-row">
+        <div class="c-metric">
+          <span class="c-label">Delta Skor</span>
+          <span class="c-delta ${scoreClass}">${scoreIcon} ${scoreSign} Poin</span>
+        </div>
+        <div class="c-metric">
+          <span class="c-label">Soal Benar</span>
+          <span class="c-delta ${correctClass}">${correctIcon} ${correctSign} Soal</span>
+        </div>
+        <div class="c-metric">
+          <span class="c-label">Efisiensi Waktu</span>
+          <span class="c-delta ${durClass}">${durText}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function switchReviewActiveTake(takeId) {
+  const take = allReviewTakes.find(t => t.id === takeId);
+  if (!take) return;
+
+  currentReviewItem = take;
+  userAnswers = take.userAnswers ? { ...take.userAnswers } : {};
+  doubtStatus = take.doubtStatus ? { ...take.doubtStatus } : {};
+  questionTimes = take.questionTimes ? { ...take.questionTimes } : {};
+
+  // Jika sesi aktif sama dengan pembanding, alihkan pembanding ke take lain
+  if (activeCompareTakeId === takeId) {
+    const other = allReviewTakes.find(t => t.id !== takeId);
+    if (other) activeCompareTakeId = other.id;
+  }
+
+  renderCompareBar();
+  updateGridStats();
+  loadQuestion(currentIndex);
+}
+
+function switchReviewCompareTake(takeId) {
+  if (takeId === currentReviewItem.id) return;
+  activeCompareTakeId = takeId;
+  renderCompareBar();
+  updateGridStats();
+  loadQuestion(currentIndex);
 }
 
 // 18. Adjust Font Size
