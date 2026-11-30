@@ -3,6 +3,49 @@
    Ref: Warm Editorial, Tactical RPG Minimalist, Soft Mesh Squircles
    ========================================================================== */
 
+/* Topbar Inbox Button & Badge */
+.nav-btn-inbox {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(45, 36, 36, 0.12);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  color: var(--text-main);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  font-size: 0.95rem;
+}
+
+.nav-btn-inbox:hover {
+  background: var(--peach-100);
+  color: var(--peach-500);
+  border-color: var(--peach-400);
+  transform: scale(1.06);
+}
+
+.nav-btn-inbox .inbox-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  line-height: 17px;
+  border-radius: 999px;
+  text-align: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+  border: 1.5px solid #FFFFFF;
+}
+
 /* --------------------------------------------------------------------------
    1. HERO IDENTITY CARD (BANNER IDENTITAS SAYA & USERNAME HIGHLIGHT)
    -------------------------------------------------------------------------- */
