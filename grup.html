@@ -345,7 +345,7 @@
                 <i class="fa-solid fa-shuffle"></i>
                 <span>Soal: <strong id="bossWeaknessDisplay">1 TWK, 1 TIU, 1 TKP (Urutan Acak)</strong></span>
               </div>
-              <button type="button" class="btn-attack-boss" id="btnOpenDailyBossBattle">
+              <button type="button" class="btn-attack-boss" id="btnOpenDailyBossBattle" onclick="openDailyBossBattle()">
                 <i class="fa-solid fa-burst"></i> Tantang Boss Harian (3 Soal)
               </button>
             </div>
@@ -607,6 +607,33 @@
 
     </section>
 
+  </div>
+
+  <!-- =========================================================================
+       MODAL KLAIM REWARD POWER-UP ABSEN HARIAN (ANIMASI KARTU SERU)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalClaimPowerupReward" style="display: none; z-index: 10000;">
+    <div class="modal-card modal-claim-powerup" style="max-width: 520px; text-align: center; padding: 2rem 1.75rem; border-radius: 28px; background: #FFFFFF; box-shadow: 0 25px 60px rgba(0,0,0,0.25); border: 2px solid #FDBA74; position: relative; overflow: hidden;">
+      
+      <!-- Glow Effect Header -->
+      <div style="position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 220px; height: 120px; background: radial-gradient(circle, rgba(255, 122, 69, 0.35) 0%, transparent 70%); pointer-events: none;"></div>
+
+      <div style="font-size: 3.2rem; margin-bottom: 0.25rem;">🎉</div>
+      <h3 style="font-size: 1.5rem; font-weight: 900; color: #1F2937; margin-bottom: 0.3rem;">Absen Berhasil!</h3>
+      <p style="font-size: 0.88rem; color: #6B7280; line-height: 1.5; margin-bottom: 1.35rem;">
+        Streak kelompok terjaga &amp; <b style="color: #EA580C;">+50 EXP</b> disumbangkan ke kelompok!<br>
+        Kamu membuka <b>2 Kartu Kekuatan (Power-Up)</b> baru hari ini:
+      </p>
+
+      <!-- 2 Kartu Power-Up Grid -->
+      <div class="claimed-powerup-cards-grid" id="claimedPowerupCardsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; text-align: left;">
+        <!-- Diisi otomatis oleh JS -->
+      </div>
+
+      <button type="button" class="btn-claim-confirm" onclick="closePowerupRewardModal()" style="width: 100%; padding: 0.95rem 1.5rem; border-radius: 9999px; border: none; background: linear-gradient(135deg, #FF7A45, #EA580C); color: white; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4); transition: transform 0.2s;">
+        <span>Klaim &amp; Simpan ke Tas Kekuatan 🎒</span>
+      </button>
+    </div>
   </div>
 
   <!-- =========================================================================

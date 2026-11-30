@@ -705,6 +705,19 @@ function loadDrillQuestion(index) {
 
   sessionCurrentIndex = index;
   isOptionLocked = false;
+  selectedOptionChoice = null;
+
+  // Reset Tombol Kunci Jawaban
+  const confirmBar = document.getElementById('drillConfirmBar');
+  const btnConfirm = document.getElementById('btnConfirmDrillAnswer');
+  if (confirmBar) confirmBar.style.display = 'flex';
+  if (btnConfirm) {
+    btnConfirm.disabled = true;
+    btnConfirm.style.background = '#E5E7EB';
+    btnConfirm.style.color = '#9CA3AF';
+    btnConfirm.style.cursor = 'not-allowed';
+    btnConfirm.innerHTML = `<span>Pilih Jawaban Dulu</span> <i class="fa-solid fa-check"></i>`;
+  }
 
   const q = sessionQuestions[index];
   const qNum = index + 1;
@@ -753,7 +766,7 @@ function loadDrillQuestion(index) {
       <div class="drill-option-text">${choiceHtml}</div>
     `;
 
-    opt.addEventListener('click', () => handleOptionClick(choiceNum, opt));
+    opt.addEventListener('click', () => selectDrillChoice(choiceNum, opt));
     optionsList.appendChild(opt);
   });
 
@@ -766,11 +779,46 @@ function loadDrillQuestion(index) {
   }
 }
 
+// 9.1 Seleksi Pilihan Opsi (Cegah Misklik & Tombol Kunci Jawaban)
+let selectedOptionChoice = null;
+
+function selectDrillChoice(choiceNum, optionElement) {
+  if (isOptionLocked) return;
+  selectedOptionChoice = choiceNum;
+
+  // Highlight opsi terpilih, hilangkan dari yang lain
+  document.querySelectorAll('.drill-option').forEach(el => el.classList.remove('selected'));
+  if (optionElement) optionElement.classList.add('selected');
+
+  // Aktifkan Tombol Kunci Jawaban
+  const btnConfirm = document.getElementById('btnConfirmDrillAnswer');
+  if (btnConfirm) {
+    btnConfirm.disabled = false;
+    btnConfirm.style.background = 'linear-gradient(135deg, #FF7A45, #EA580C)';
+    btnConfirm.style.color = '#FFFFFF';
+    btnConfirm.style.cursor = 'pointer';
+    const letter = ['A', 'B', 'C', 'D', 'E'][choiceNum - 1];
+    btnConfirm.innerHTML = `<span>Kunci Jawaban (${letter})</span> <i class="fa-solid fa-check"></i>`;
+  }
+}
+window.selectDrillChoice = selectDrillChoice;
+
+function confirmSelectedDrillChoice() {
+  if (!selectedOptionChoice || isOptionLocked) return;
+  const optEl = document.querySelector(`.drill-option[data-choice="${selectedOptionChoice}"]`);
+  handleOptionClick(selectedOptionChoice, optEl);
+}
+window.confirmSelectedDrillChoice = confirmSelectedDrillChoice;
+
 // 10. Handler Klik Opsi Jawaban
 function handleOptionClick(selectedChoice, optionElement) {
   if (isOptionLocked) return;
   isOptionLocked = true;
   clearInterval(survivalInterval);
+
+  // Sembunyikan Tombol Kunci setelah dikunci
+  const confirmBar = document.getElementById('drillConfirmBar');
+  if (confirmBar) confirmBar.style.display = 'none';
 
   const q = sessionQuestions[sessionCurrentIndex];
   const isTKP = (q.kategori === 'TKP');

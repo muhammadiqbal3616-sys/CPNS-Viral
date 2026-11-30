@@ -647,6 +647,27 @@ body.state-drill-active #drillSessionView {
   color: white !important;
 }
 
+.drill-option.selected {
+  background: #EFF6FF !important;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.22);
+  transform: translateX(4px);
+}
+
+.drill-option.selected .drill-option-badge {
+  background: #3B82F6 !important;
+  border-color: #3B82F6 !important;
+  color: white !important;
+}
+
+.btn-confirm-drill:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FF7A45, #EA580C) !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45) !important;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
 .tkp-score-pill {
   font-size: 0.75rem;
   font-weight: 800;

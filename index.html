@@ -422,50 +422,80 @@
     });
 
     // =========================================================================
-    // 1. ENGINE TASK HARIAN (STREAK IGNITER)
+    // 1. ENGINE TASK HARIAN (STREAK IGNITER - 0ms INSTANT LOAD)
     // =========================================================================
+    function getQuestionsBank() {
+      if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
+        return ALL_DRILL_QUESTIONS;
+      }
+      if (typeof window !== 'undefined' && window.ALL_DRILL_QUESTIONS && Array.isArray(window.ALL_DRILL_QUESTIONS)) {
+        return window.ALL_DRILL_QUESTIONS;
+      }
+      return [];
+    }
+
     async function initDailyTaskEngine() {
       if (!activeUser) return;
       const username = activeUser.username;
 
+      // 1. Muat secara instan dari bank soal lokal (0 detik delay)
+      ensureDailyQuestionsLoaded(username);
+
+      // 2. Cek apakah ada backend REST API aktif di latar belakang (server lokal)
       try {
-        // Coba muat dari backend server database
         const res = await fetch(`/api/daily-task?username=${encodeURIComponent(username)}`);
         if (res.ok) {
           const data = await res.json();
-          dailyQuestions = data.questions || [];
-          userLockedAnswers = data.savedAnswers || {};
-          isTaskCompletedToday = !!data.taskCompleted;
-          dailyExpEarned = data.expEarnedToday || 0;
+          if (Array.isArray(data.questions) && data.questions.length === 9) {
+            dailyQuestions = data.questions;
+          }
+          if (data.savedAnswers) userLockedAnswers = data.savedAnswers;
+          if (data.taskCompleted !== undefined) isTaskCompletedToday = !!data.taskCompleted;
+          if (data.expEarnedToday !== undefined) dailyExpEarned = data.expEarnedToday;
 
-          if (streakCount) streakCount.innerText = `${data.streakDays !== undefined ? data.streakDays : 0}`;
+          if (data.streakDays !== undefined) {
+            const streakCount = document.getElementById('streakCount');
+            if (streakCount) streakCount.innerText = `${data.streakDays}`;
+          }
 
           updateStreakHeaderUI();
-          renderQuestion(0);
+          renderQuestion(currentQuestionIdx);
           updateAllBulletsUI();
-          return;
         }
       } catch (err) {
-        console.warn('⚠️ [API Daily Task] Gagal terhubung ke REST API server, beralih ke engine lokal fallback:', err);
+        // Berjalan murni di Vercel / serverless static
       }
-
-      // FALLBACK ENGINE LOKAL (Jika offline / file:// protocol)
-      initLocalDailyTaskFallback(username);
     }
 
-    function initLocalDailyTaskFallback(username) {
+    function ensureDailyQuestionsLoaded(username) {
+      const bank = getQuestionsBank();
+      if (bank.length > 0) {
+        initLocalDailyTaskFallback(username, bank);
+      } else {
+        setTimeout(() => {
+          const retryBank = getQuestionsBank();
+          if (retryBank.length > 0) {
+            initLocalDailyTaskFallback(username, retryBank);
+          } else {
+            initEmergencyFallback(username);
+          }
+        }, 150);
+      }
+    }
+
+    function initLocalDailyTaskFallback(username, allQ) {
       const todayStr = new Date().toISOString().split('T')[0];
-      const allQ = window.ALL_DRILL_QUESTIONS || [];
+      if (!allQ || allQ.length === 0) allQ = getQuestionsBank();
       if (allQ.length === 0) return;
 
-      // Seeded selection 3 TWK, 3 TIU, 3 TKP
+      // Seeded selection 3 TWK, 3 TIU, 3 TKP (Deterministik: 100% sama untuk semua akun)
       let seed = 0;
       for (let i = 0; i < todayStr.length; i++) seed += todayStr.charCodeAt(i);
       const seeded = (offset) => Math.abs(Math.sin(seed + offset) * 10000) % 1;
 
-      const twk = allQ.filter(q => q.kategori === 'TWK');
-      const tiu = allQ.filter(q => q.kategori === 'TIU');
-      const tkp = allQ.filter(q => q.kategori === 'TKP');
+      const twk = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TWK');
+      const tiu = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TIU');
+      const tkp = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TKP');
 
       const pick = (list, count, offset) => {
         const res = [];
@@ -480,12 +510,12 @@
       };
 
       dailyQuestions = [
-        ...pick(twk, 3, 10),
-        ...pick(tiu, 3, 20),
-        ...pick(tkp, 3, 30)
+        ...pick(twk, 3, 101),
+        ...pick(tiu, 3, 203),
+        ...pick(tkp, 3, 307)
       ];
 
-      // Muat jawaban tersimpan lokal
+      // Muat jawaban tersimpan
       const savedKey = `cpns_daily_task_${username}_${todayStr}`;
       try {
         const raw = localStorage.getItem(savedKey);
@@ -493,8 +523,81 @@
           const parsed = JSON.parse(raw);
           userLockedAnswers = parsed.answers || {};
           isTaskCompletedToday = !!parsed.completed;
+          dailyExpEarned = parsed.expEarnedToday || (isTaskCompletedToday ? 200 : 0);
         }
       } catch (e) {}
+
+      updateStreakHeaderUI();
+      renderQuestion(0);
+      updateAllBulletsUI();
+    }
+
+    function initEmergencyFallback(username) {
+      dailyQuestions = [
+        {
+          id: 1, kategori: 'TWK', subKategoriNama: 'Pilar Negara',
+          pertanyaan: '<p>Pancasila sebagai dasar negara dan pandangan hidup bangsa memiliki kedudukan tertinggi. Nilai yang menekankan penghormatan terhadap martabat kemanusiaan dan keadilan sosial termaktub dalam sila ke...</p>',
+          pilihan: ['Sila Pertama', 'Sila Kedua', 'Sila Ketiga', 'Sila Keempat', 'Sila Kelima'],
+          kunci: 2,
+          pembahasan: '<p>Sila Kedua "Kemanusiaan yang adil dan beradab" secara eksplisit menekankan penghormatan terhadap harkat dan martabat kemanusiaan.</p>'
+        },
+        {
+          id: 2, kategori: 'TWK', subKategoriNama: 'UUD 1945',
+          pertanyaan: '<p>Berdasarkan Pasal 1 Ayat 3 UUD 1945 hasil amandemen, dinyatakan bahwa Negara Indonesia adalah negara...</p>',
+          pilihan: ['Kepulauan', 'Agraris', 'Hukum', 'Demokrasi Pancasila', 'Kesatuan'],
+          kunci: 3,
+          pembahasan: '<p>Pasal 1 Ayat (3) UUD 1945 menegaskan: "Negara Indonesia adalah negara hukum".</p>'
+        },
+        {
+          id: 3, kategori: 'TWK', subKategoriNama: 'Integritas',
+          pertanyaan: '<p>Seorang pegawai ASN menolak gratifikasi tiket perjalanan dari rekanan tender pengadaan barang. Tindakan ini mencerminkan integritas nilai...</p>',
+          pilihan: ['Jujur dan Mandiri', 'Transparan dan Terbuka', 'Anti Korupsi dan Profesional', 'Disiplin dan Tanggung Jawab', 'Berani dan Sederhana'],
+          kunci: 3,
+          pembahasan: '<p>Penolakan gratifikasi merupakan bentuk nyata penegakan nilai integritas anti korupsi dan kepatuhan kode etik ASN.</p>'
+        },
+        {
+          id: 4, kategori: 'TIU', subKategoriNama: 'Analogi Kata',
+          pertanyaan: '<p>GELAS : PECAH = BESI : ...</p>',
+          pilihan: ['Keras', 'Berkarat', 'Bengkok', 'Padat', 'Logam'],
+          kunci: 2,
+          pembahasan: '<p>Gelas yang mengalami kerusakan atau perubahan wujud dapat PECAH, sebagaimana Besi yang mengalami kerusakan wujud dapat BERKARAT.</p>'
+        },
+        {
+          id: 5, kategori: 'TIU', subKategoriNama: 'Silogisme',
+          pertanyaan: '<p>Semua ASN memiliki Nomor Induk Pegawai (NIP). Sebagian pejuang ujian CPNS resmi diangkat menjadi ASN. Kesimpulan yang tepat adalah...</p>',
+          pilihan: ['Semua pejuang ujian memiliki NIP', 'Sebagian pejuang ujian memiliki NIP', 'Tidak ada pejuang ujian yang memiliki NIP', 'Semua ASN belum tentu pejuang ujian', 'NIP hanya dimiliki oleh pelamar umum'],
+          kunci: 2,
+          pembahasan: '<p>Premis 1: Semua ASN memiliki NIP. Premis 2: Sebagian pejuang ujian diangkat jadi ASN. Maka sebagian pejuang ujian memiliki NIP.</p>'
+        },
+        {
+          id: 6, kategori: 'TIU', subKategoriNama: 'Berhitung Cepat',
+          pertanyaan: '<p>Berapakah hasil dari 25% dari 240 ditambah 15?</p>',
+          pilihan: ['60', '70', '75', '80', '85'],
+          kunci: 3,
+          pembahasan: '<p>25% dari 240 = 1/4 * 240 = 60. Kemudian 60 + 15 = 75.</p>'
+        },
+        {
+          id: 7, kategori: 'TKP', subKategoriNama: 'Pelayanan Publik',
+          pertanyaan: '<p>Ketika loket pelayanan publik ramai, seorang warga lansia kesulitan mengisi formulir digital. Sikap Anda sebagai petugas adalah...</p>',
+          pilihan: ['Meminta warga lain membantu beliau', 'Membimbing dan mendampingi beliau mengisi formulir hingga tuntas', 'Menyuruh beliau membawa pulang formulir', 'Meminta beliau antre ulang di jalur khusus', 'Melanjutkan melayani antrean berikutnya'],
+          kunci: 2,
+          pembahasan: '<p>Mendampingi warga rentan/lansia merupakan prioritas pelayanan prima berorientasi publik (Skor 5).</p>'
+        },
+        {
+          id: 8, kategori: 'TKP', subKategoriNama: 'Jejaring Kerja',
+          pertanyaan: '<p>Dalam tim kerja lintas divisi yang baru dibentuk, rekan kerja Anda pasif dalam diskusi kelompok. Tindakan Anda adalah...</p>',
+          pilihan: ['Melaporkan rekan tersebut ke pimpinan proyek', 'Mengambil alih seluruh tugas rekan tersebut', 'Mengajak rekan berdiskusi santai dan membagi peran yang sesuai keahliannya', 'Membiarkannya hingga ia sadar sendiri', 'Menegurnya di depan anggota tim lain'],
+          kunci: 3,
+          pembahasan: '<p>Membangun kolaborasi dan merangkul rekan secara proaktif merupakan nilai jejaring kerja tertinggi (Skor 5).</p>'
+        },
+        {
+          id: 9, kategori: 'TKP', subKategoriNama: 'TIK & Profesionalisme',
+          pertanyaan: '<p>Instansi tempat Anda bekerja meluncurkan aplikasi arsip digital baru. Anda belum terbiasa menggunakannya. Sikap Anda...</p>',
+          pilihan: ['Tetap memakai sistem arsip kertas manual', 'Mempelajari panduan dan antusias mencoba sistem digital baru', 'Menunggu pegawai lain mahir terlebih dahulu', 'Mengusulkan kembali ke sistem lama', 'Menolak perubahan sistem'],
+          kunci: 2,
+          pembahasan: '<p>Kemampuan adaptasi teknologi informasi dan kemauan belajar tinggi adalah ciri profesionalisme ASN era modern (Skor 5).</p>'
+        }
+      ];
 
       updateStreakHeaderUI();
       renderQuestion(0);
