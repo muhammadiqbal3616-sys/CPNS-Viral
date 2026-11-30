@@ -49,47 +49,94 @@ function getAllStudyGroups() {
     const store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
     const combined = [...custom, ...store];
 
-    // Filter relasi (Foreign Key Integrity): Hanya grup yang memiliki owner akun valid
-    const validGroups = [];
     combined.forEach(g => {
       if (!g || !g.name) return;
       const owner = (g.owner_username || g.ownerUsername || '').toLowerCase();
-      
-      // Hapus / tolak grup yatim (orphaned) yang owner-nya tidak terdaftar di database
-      if (!validUsernames.has(owner)) {
-        return;
-      }
+      const gId = g.id || g.code;
+      if (!gId) return;
 
-      if (!list.some(item => item.id === g.id || item.code === g.code || item.name.toLowerCase() === g.name.toLowerCase())) {
-        // Hitung jumlah anggota nyata dari akun aktif yang memilih grup ini
-        const actualMembers = allMembers.filter(m => {
-          const uGroup = (m.studyGroup || m.study_group || '').toLowerCase();
-          return uGroup === g.name.toLowerCase() || uGroup === (g.code || '').toLowerCase();
-        });
-
-        const memberCount = Math.max(actualMembers.length, 1);
+      // Deduplikasi murni berdasarkan ID unik dan Kode Akses unik (bukan nama!)
+      if (!list.some(item => (g.id && item.id === g.id) || (g.code && item.code === g.code))) {
+        // Hitung jumlah anggota nyata
+        let memberCount = 1;
+        if (Array.isArray(g.members) && g.members.length > 0) {
+          memberCount = g.members.length;
+        } else if (g.memberCount || g.member_count) {
+          memberCount = g.memberCount || g.member_count;
+        } else {
+          const actualMembers = allMembers.filter(m => {
+            const uGroup = (m.studyGroup || m.study_group || '').toLowerCase();
+            return (g.code && uGroup === g.code.toLowerCase()) || (g.id && uGroup === g.id.toLowerCase());
+          });
+          memberCount = Math.max(actualMembers.length, 1);
+        }
 
         const groupObj = {
           id: g.id || `group_${Date.now()}`,
           name: g.name,
-          code: g.code,
-          ownerUsername: owner,
-          ownerName: validUsernames.get(owner) || g.ownerName || g.owner_name || owner,
+          code: g.code || `GRP${Math.floor(1000 + Math.random() * 9000)}`,
+          ownerUsername: owner || 'pengguna',
+          ownerName: validUsernames.get(owner) || g.ownerName || g.owner_name || owner || 'Kepala Sekolah',
           description: g.description || g.motto || 'Kelompok Belajar CPNS Mandiri',
           memberCount: memberCount,
           status: g.status || 'Aktif',
           createdAt: g.created_at || g.createdAt || 'Baru'
         };
         list.push(groupObj);
-        validGroups.push(groupObj);
       }
     });
 
-    // Bersihkan penyimpanan lokal dari grup yatim
-    localStorage.setItem('cpns_custom_study_groups', JSON.stringify(validGroups));
+    // Simpan data tersinkronisasi ke kedua key penyimpanan
+    localStorage.setItem('cpns_custom_study_groups', JSON.stringify(list));
+    localStorage.setItem('cpns_study_groups_store', JSON.stringify(list));
   } catch (e) {}
 
   return list;
+}
+
+async function syncStudyGroupsFromDatabase() {
+  if (typeof getSupabase !== 'function') return;
+  const sb = getSupabase();
+  if (!sb) return;
+
+  try {
+    const { data, error } = await sb
+      .from('study_groups')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      const localStore = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
+      const localCustom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
+      const combined = [...localStore, ...localCustom];
+
+      data.forEach(cloudG => {
+        const idx = combined.findIndex(l => (cloudG.id && l.id === cloudG.id) || (cloudG.code && l.code === cloudG.code));
+        const mapped = {
+          id: cloudG.id,
+          code: cloudG.code,
+          name: cloudG.name,
+          ownerUsername: cloudG.owner_username,
+          ownerName: cloudG.owner_name || cloudG.owner_username,
+          description: cloudG.description || 'Kelompok Belajar CPNS Mandiri',
+          memberCount: cloudG.member_count || 1,
+          status: cloudG.status || 'Aktif',
+          createdAt: cloudG.created_at || 'Baru'
+        };
+        if (idx === -1) {
+          combined.push(mapped);
+        } else {
+          combined[idx] = { ...combined[idx], ...mapped };
+        }
+      });
+
+      localStorage.setItem('cpns_study_groups_store', JSON.stringify(combined));
+      localStorage.setItem('cpns_custom_study_groups', JSON.stringify(combined));
+      renderGroupsTable();
+    }
+  } catch (e) {
+    console.warn('Sync study groups from DB error:', e);
+  }
 }
 
 // State Global Admin
@@ -106,8 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
   checkAdminAuth();
   updateTopStatsOverview();
   renderUsersTable();
+  renderGroupsTable();
   renderQuestionsTable();
   syncMembersFromDatabase();
+  syncStudyGroupsFromDatabase();
 });
 
 function checkAdminAuth() {
@@ -162,6 +211,7 @@ function switchAdminTab(tabKey) {
     document.getElementById('tabBtnGroups').classList.add('active');
     document.getElementById('paneGroups').classList.add('active');
     renderGroupsTable();
+    syncStudyGroupsFromDatabase();
   } else if (tabKey === 'questions') {
     document.getElementById('tabBtnQuestions').classList.add('active');
     document.getElementById('paneQuestions').classList.add('active');
@@ -881,17 +931,16 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
     let banned = JSON.parse(localStorage.getItem('cpns_banned_groups') || '[]');
     if (!Array.isArray(banned)) banned = [];
     if (currentlyBanned) {
-      banned = banned.filter(item => String(item).toLowerCase() !== key && String(item).toLowerCase() !== String(groupName).toLowerCase());
+      banned = banned.filter(item => String(item).toLowerCase() !== key);
     } else {
       if (!banned.includes(key)) banned.push(key);
-      if (groupName && !banned.includes(groupName.toLowerCase())) banned.push(groupName.toLowerCase());
     }
     localStorage.setItem('cpns_banned_groups', JSON.stringify(banned));
   } catch (e) {}
 
   // 2. Update default study groups memory
   DEFAULT_STUDY_GROUPS.forEach(g => {
-    if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+    if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key)) {
       g.status = newStatus;
     }
   });
@@ -901,7 +950,7 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
     let custom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
     if (Array.isArray(custom)) {
       custom = custom.map(g => {
-        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key)) {
           return { ...g, status: newStatus };
         }
         return g;
@@ -915,7 +964,7 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
     let store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
     if (Array.isArray(store)) {
       store = store.map(g => {
-        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key) || (g.name && g.name.toLowerCase() === groupName.toLowerCase())) {
+        if ((g.id && String(g.id).toLowerCase() === key) || (g.code && String(g.code).toLowerCase() === key)) {
           return { ...g, status: newStatus };
         }
         return g;
@@ -929,7 +978,7 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
     const sb = getSupabase();
     if (sb) {
       try {
-        await sb.from('study_groups').update({ status: newStatus }).or(`id.eq.${groupIdOrCode},code.eq.${groupIdOrCode},name.eq.${groupName}`);
+        await sb.from('study_groups').update({ status: newStatus }).or(`id.eq.${groupIdOrCode},code.eq.${groupIdOrCode}`);
       } catch (err) {}
     }
   }
@@ -940,6 +989,32 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
   alert(successMsg);
 
   renderGroupsTable();
+}
+
+async function deleteStudyGroupByAdmin(groupId, groupName) {
+  if (!confirm(`Hapus kelompok belajar "${groupName}" secara permanen? Seluruh data kelompok ini akan dihapus dari sistem.`)) return;
+
+  try {
+    let custom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
+    custom = custom.filter(g => g.id !== groupId && g.code !== groupId);
+    localStorage.setItem('cpns_custom_study_groups', JSON.stringify(custom));
+
+    let store = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
+    store = store.filter(g => g.id !== groupId && g.code !== groupId);
+    localStorage.setItem('cpns_study_groups_store', JSON.stringify(store));
+
+    if (typeof getSupabase === 'function') {
+      const sb = getSupabase();
+      if (sb) {
+        await sb.from('study_groups').delete().or(`id.eq.${groupId},code.eq.${groupId}`);
+      }
+    }
+
+    alert(`Kelompok belajar "${groupName}" berhasil dihapus.`);
+    renderGroupsTable();
+  } catch (e) {
+    console.warn('Error deleting group:', e);
+  }
 }
 
 function renderGroupsTable() {
@@ -969,7 +1044,7 @@ function renderGroupsTable() {
   }
 
   groups.forEach(grp => {
-    const isBanned = (grp.status === 'Banned' || isGroupBanned(grp.id) || isGroupBanned(grp.code) || isGroupBanned(grp.name));
+    const isBanned = (grp.status === 'Banned' || isGroupBanned(grp.id) || isGroupBanned(grp.code));
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>
@@ -1007,19 +1082,22 @@ function renderGroupsTable() {
         `}
       </td>
       <td style="font-size: 0.8rem; color: #64748B;">
-        ${grp.createdAt || 'November 2026'}
+        ${grp.createdAt || 'Baru'}
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
           ${isBanned ? `
-            <button type="button" class="btn-action-sm btn-sm-unban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name}')" title="Buka blokir kelompok belajar ini">
+            <button type="button" class="btn-action-sm btn-sm-unban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name.replace(/'/g, "\\'")}')" title="Buka blokir kelompok belajar ini">
               <i class="fa-solid fa-unlock"></i> Buka Ban
             </button>
           ` : `
-            <button type="button" class="btn-action-sm btn-sm-ban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name}')" title="Banned / Bekukan kelompok belajar ini">
+            <button type="button" class="btn-action-sm btn-sm-ban" onclick="toggleGroupBanStatus('${grp.id || grp.code}', '${grp.name.replace(/'/g, "\\'")}')" title="Banned / Bekukan kelompok belajar ini">
               <i class="fa-solid fa-ban"></i> Ban Grup
             </button>
           `}
+          <button type="button" class="btn-action-sm btn-sm-reset" style="color: #DC2626; border-color: rgba(220, 38, 38, 0.25);" onclick="deleteStudyGroupByAdmin('${grp.id || grp.code}', '${grp.name.replace(/'/g, "\\'")}')" title="Hapus grup belajar ini secara permanen">
+            <i class="fa-solid fa-trash"></i> Hapus
+          </button>
         </div>
       </td>
     `;

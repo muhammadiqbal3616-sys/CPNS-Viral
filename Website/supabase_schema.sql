@@ -33,9 +33,10 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS study_group TEXT DEFAULT NULL;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS group_role TEXT DEFAULT NULL;
 
 -- 1.1 TABEL DAFTAR GRUP BELAJAR (STUDY GROUPS & RPG GUILD)
+-- Catatan: Nama grup TIDAK unik (grup memiliki id unik dan code unik tersendiri)
 CREATE TABLE IF NOT EXISTS study_groups (
   id TEXT PRIMARY KEY,
-  name TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
   code TEXT UNIQUE NOT NULL,
   owner_username TEXT NOT NULL,
   owner_name TEXT NOT NULL,
@@ -52,6 +53,9 @@ CREATE TABLE IF NOT EXISTS study_groups (
   status TEXT DEFAULT 'Aktif',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
+
+-- Hapus unique constraint pada nama grup jika ada
+ALTER TABLE study_groups DROP CONSTRAINT IF EXISTS study_groups_name_key;
 
 ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS max_members INTEGER DEFAULT 30;
 ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS level INTEGER DEFAULT 1;
