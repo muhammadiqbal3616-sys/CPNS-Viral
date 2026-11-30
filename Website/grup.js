@@ -637,10 +637,47 @@ function handleDailyCheckin() {
     currentGroup = groups[gIdx];
   }
 
-  alert(`🎉 Absen Berhasil!\n\nKamu mendapatkan 2 Kartu Kekuatan baru:\n1. ${POWER_UPS[picked1].icon} ${POWER_UPS[picked1].name}\n2. ${POWER_UPS[picked2].icon} ${POWER_UPS[picked2].name}\n\nStreak kelompok terjaga & +50 EXP disumbangkan!`);
+  // Tampilkan Modal Visual Reward Seru (Bukan alert bawaan browser!)
+  showPowerUpRewardModal(picked1, picked2);
 
   renderApp();
 }
+
+function showPowerUpRewardModal(p1Key, p2Key) {
+  const modal = document.getElementById("modalClaimPowerupReward");
+  const grid = document.getElementById("claimedPowerupCardsGrid");
+  if (!modal || !grid) return;
+
+  const p1 = POWER_UPS[p1Key] || { name: p1Key, icon: '⚡', type: 'Buff', desc: 'Kartu Kekuatan Squad' };
+  const p2 = POWER_UPS[p2Key] || { name: p2Key, icon: '🛡️', type: 'Buff', desc: 'Kartu Pertahanan Squad' };
+
+  const renderCard = (p) => `
+    <div style="background: #FFF7ED; border: 1.8px solid #FDBA74; border-radius: 18px; padding: 1.15rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.08); transition: transform 0.2s;">
+      <div style="width: 52px; height: 52px; border-radius: 16px; background: white; border: 1.5px solid #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        ${p.icon}
+      </div>
+      <div>
+        <div style="font-size: 0.95rem; font-weight: 800; color: #9A3412; margin-bottom: 0.2rem;">${escapeHtml(p.name)}</div>
+        <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: #FFEDD5; color: #C2410C; padding: 0.15rem 0.55rem; border-radius: 9999px;">${escapeHtml(p.type)}</span>
+      </div>
+      <p style="font-size: 0.78rem; color: #7C2D12; line-height: 1.4; margin: 0;">${escapeHtml(p.desc)}</p>
+    </div>
+  `;
+
+  grid.innerHTML = renderCard(p1) + renderCard(p2);
+  modal.style.display = "flex";
+  modal.classList.add("active");
+}
+window.showPowerUpRewardModal = showPowerUpRewardModal;
+
+function closePowerupRewardModal() {
+  const modal = document.getElementById("modalClaimPowerupReward");
+  if (modal) {
+    modal.style.display = "none";
+    modal.classList.remove("active");
+  }
+}
+window.closePowerupRewardModal = closePowerupRewardModal;
 
 function renderPowerupsInventory() {
   const container = document.getElementById("powerupInventoryList") || document.getElementById("userPowerupInventory");
@@ -2087,10 +2124,11 @@ function setupEventListeners() {
   }
 
   // Battle Boss Button
-  const btnBattle = document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
+  const btnBattle = document.getElementById("btnOpenDailyBossBattle") || document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
   if (btnBattle) {
     btnBattle.addEventListener("click", openDailyBossBattle);
   }
+  window.openDailyBossBattle = openDailyBossBattle;
 
   // Finish Battle Button
   const btnFinishBattle = document.getElementById("btnFinishBattle");

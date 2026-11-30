@@ -85,6 +85,17 @@
         "answers": {},
         "completedAt": null
       }
+    },
+    "2026-11-30": {
+      "fadel": {
+        "date": "2026-11-30",
+        "username": "fadel",
+        "expEarnedToday": 0,
+        "dailyCap": 400,
+        "taskCompleted": false,
+        "answers": {},
+        "completedAt": null
+      }
     }
   },
   "daily_questions": {
@@ -259,6 +270,179 @@
         "paketAsal": "TO_SKD_CASN_2027_PART_1",
         "subKategori": "pelayanan_publik",
         "subKategoriNama": "Pelayanan Publik"
+      }
+    ],
+    "2026-11-30": [
+      {
+        "id": 229878,
+        "no": 26,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">(1) Bencana tanah longsor sering melanda wilayah pegunungan di Indonesia, terutama saat memasuki puncak musim penghujan dengan intensitas tinggi. (2) Faktor pemicu utamanya adalah kondisi tanah yang labil serta kemiringan lereng yang sangat curam di kawasan tersebut. (3) Aktivitas manusia, seperti penebangan hutan secara liar dan pengalihan fungsi lahan di area resapan air, turut memperbesar risiko terjadinya longsor. (4) Dampak yang ditimbulkan bencana ini sangat masif, mulai dari kerusakan infrastruktur jalan hingga hilangnya pemukiman warga. (5) Upaya mitigasi seperti penanaman pohon berakar kuat dan pembuatan terasering harus terus digalakkan untuk mengurangi potensi kerugian. (6) Selain itu, edukasi mengenai tanda-tanda awal longsor sangat penting diberikan kepada masyarakat yang tinggal di zona merah.</p>\n\n<p style=\"text-align:justify\">Kalimat utama pada paragraf tersebut adalah nomor ...</p>\n",
+        "pilihan": [
+          "<p>(1)</p>\n",
+          "<p>(2)</p>\n",
+          "<p>(3)</p>\n",
+          "<p>(4)</p>\n",
+          "<p>(5)</p>\n"
+        ],
+        "kunci": 1,
+        "pembahasan": "<p style=\"text-align:justify\">Kalimat (1) merupakan pernyataan umum yang memperkenalkan topik &quot;bencana tanah longsor di wilayah pegunungan Indonesia&quot; sebagai inti pembicaraan. Semua informasi pada kalimat (2) hingga (6) berfungsi untuk menguraikan atau menjelaskan pernyataan umum yang ada di kalimat (1). Oleh karena itu, kalimat nomor (1) adalah kalimat utamanya.<br />\n<strong>Jawaban: A</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_27",
+        "subKategori": "bahasa_indonesia",
+        "subKategoriNama": "Bahasa Indonesia"
+      },
+      {
+        "id": 231873,
+        "no": 20,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">Pasal 36A UUD 1945 menetapkan Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika sebagai Lambang Negara Indonesia. Dalam kehidupan berbangsa, makna ketentuan tersebut paling tepat tercermin melalui sikap &hellip;</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Memberi ruang berkembangnya identitas budaya daerah sebagai wujud kekayaan nasional.</p>\n",
+          "<p style=\"text-align:justify\">Menjaga keharmonisan sosial dengan menghindari isu perbedaan yang sensitif di masyarakat.</p>\n",
+          "<p style=\"text-align:justify\">Menguatkan identitas nasional dengan menyesuaikan ekspresi kebangsaan terhadap perkembangan zaman.</p>\n",
+          "<p style=\"text-align:justify\">Menghargai keberagaman suku, agama, dan budaya dengan menempatkannya sebagai bagian dari persatuan bangsa.</p>\n",
+          "<p style=\"text-align:justify\">Menumbuhkan rasa kebangsaan melalui sikap saling menghormati dalam kehidupan sehari-hari.</p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\">Pasal 36A UUD 1945 menegaskan Garuda Pancasila beserta semboyan Bhinneka Tunggal Ika sebagai Lambang Negara Indonesia yang berfungsi sebagai simbol pemersatu bangsa. Makna utama semboyan tersebut bukan sekadar pengakuan atas keberagaman, melainkan penegasan bahwa perbedaan suku, agama, dan budaya disatukan dalam satu persatuan nasional. Opsi D paling tepat karena secara jelas menempatkan keberagaman sebagai bagian integral dari persatuan bangsa, sesuai esensi Bhinneka Tunggal Ika dan fungsi lambang negara. Opsi A menekankan pengembangan identitas budaya daerah yang bernilai positif, tetapi belum menegaskan aspek persatuan. Opsi B terlihat menjaga keharmonisan, namun cenderung menghindari perbedaan, bukan merangkulnya. Opsi C relevan dengan dinamika zaman, tetapi tidak secara langsung mencerminkan fungsi simbol negara sebagai pemersatu. Opsi E menekankan sikap saling menghormati yang penting, namun masih bersifat umum dan belum secara eksplisit menunjukkan persatuan dalam keberagaman. Oleh karena itu, jawaban yang paling tepat adalah opsi D.<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_29",
+        "subKategori": "nasionalisme",
+        "subKategoriNama": "Nasionalisme & Persatuan"
+      },
+      {
+        "id": 168658,
+        "no": 29,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">Bacalah paragraf berikut dengan cermat!<br />\nPerkembangan teknologi digital semakin memengaruhi dunia pendidikan. Saat ini, siswa dapat mengakses berbagai sumber belajar secara daring melalui platform <em>e-learning</em>, video pembelajaran, dan diskusi <em>online</em>. Teknologi ini memungkinkan siswa untuk memperoleh pengetahuan secara fleksibel tanpa terbatas ruang dan waktu. Namun, tantangan muncul karena tidak semua daerah memiliki infrastruktur yang mendukung akses internet dan perangkat teknologi. Kesenjangan digital ini menyebabkan perbedaan kualitas pembelajaran antara siswa di kota besar dan daerah terpencil. Siswa di perkotaan dapat memanfaatkan teknologi secara optimal sementara siswa di daerah yang minim akses harus bergantung pada metode pembelajaran konvensional. Untuk menciptakan pemerataan pendidikan diperlukan kebijakan yang dapat mengatasi hambatan akses teknologi di berbagai daerah.</p>\n\n<p style=\"text-align:justify\">Gagasan utama dari paragraf di atas adalah&hellip;</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Peran teknologi digital dalam meningkatkan kualitas pendidikan.</p>\n",
+          "<p style=\"text-align:justify\">Ketimpangan akses teknologi dalam sistem pendidikan Indonesia.</p>\n",
+          "<p style=\"text-align:justify\">Perbedaan fasilitas pendidikan antara daerah perkotaan dan pedesaan.</p>\n",
+          "<p>Pentingnya kebijakan pemerintah dalam pemerataan pendidikan berbasis teknologi.</p>\n",
+          "<p style=\"text-align:justify\">Siswa dapat belajar secara fleksibel dengan adanya platform digital.</p>\n"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Gagasan utama pada paragraf di atas terletak pada kalimat &ldquo;Namun, tantangan muncul karena tidak semua daerah memiliki infrastruktur yang mendukung akses internet dan perangkat teknologi.&rdquo; Dengan kata lain, paragraf ini sedang membahas tentang ketimpangan akses teknologi dalam pendidikan di Indonesia.<br />\n<strong>Jawaban: B</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_7",
+        "subKategori": "bahasa_indonesia",
+        "subKategoriNama": "Bahasa Indonesia"
+      },
+      {
+        "id": 158268,
+        "no": 48,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Sebuah percetakan menggunakan sejumlah mesin cetak dengan kapasitas yang sama. Jika jumlah mesin ditambah 5 mesin, apakah waktu yang diperlukan untuk mencetak buku menjadi kurang dari 10 jam?</p>\n\n<p style=\"text-align:justify\">Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut!<br />\n(1) 15 mesin dapat mencetak buku dalam waktu 16 jam.<br />\n(2) Terdapat 3.000 eksemplar buku yang harus dicetak.</p>\n",
+        "pilihan": [
+          "<p>Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</p>\n",
+          "<p>Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</p>\n",
+          "<p>DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</p>\n",
+          "<p>Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</p>\n",
+          "<p style=\"text-align:justify\">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</p>\n"
+        ],
+        "kunci": 1,
+        "pembahasan": "<p style=\"text-align:justify\">(1) 15 mesin dapat mencetak buku dalam waktu 16 jam.<br />\nKarena informasi (1) sudah memberikan hubungan antara jumlah mesin dan waktu produksi.<br />\nDiketahui:<br />\n<img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/0A5AECEC348A477DBEA725B789D9C00E.png\" style=\"height:auto; width:auto\" /><br />\nKarena semakin banyak mesin, waktu yang dibutuhkan semakin sedikit, maka digunakan perbandingan berbalik nilai.<br />\n<span class=\"math-tex\">\\(x=\\frac{15\\times16}{20}\\\\ x=\\frac{3\\times16}{4}\\\\ x=\\frac{48}{4}\\)</span><br />\n&nbsp; &nbsp; = 12 jam<br />\nKarena 12 jam &gt; 10 jam, maka waktu yang diperlukan tidak kurang dari 10 jam.<br />\nSehingga pertanyaan dapat dijawab dengan pasti, yaitu waktu produksi tidak kurang dari 10 jam.<br />\nJadi, pernyataan (1) cukup.</p>\n\n<p style=\"text-align:justify\">(2) Terdapat 3.000 eksemplar buku yang harus dicetak.<br />\nInformasi (2) hanya menyebutkan jumlah buku, tetapi tidak memberikan hubungan antara jumlah mesin dan waktu produksi, sehingga tidak dapat digunakan untuk menjawab pertanyaan.<br />\nMaka, pernyataan (2) tidak cukup.<br />\n<strong>Jawaban: A</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_2",
+        "subKategori": "hitung_aljabar",
+        "subKategoriNama": "Berhitung Cepat & Aljabar"
+      },
+      {
+        "id": 161453,
+        "no": 34,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\"><strong>KEMAMPUAN VERBAL - SILOGISME</strong><br />\n<br />\nRapat koordinasi dapat meningkatkan produktivitas tim karena membantu anggota menyamakan pemahaman dan membagi tugas dengan jelas. Oleh karena itu, semakin sering rapat koordinasi diadakan, semakin tinggi produktivitas tim.<br />\nManakah pernyataan yang MEMPERLEMAH argumen di atas?</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Rapat koordinasi memberikan kesempatan kepada anggota tim untuk menyampaikan kendala pekerjaan.</p>\n",
+          "<p style=\"text-align:justify\">Banyak perusahaan menyediakan ruang khusus untuk kegiatan rapat koordinasi.</p>\n",
+          "<p style=\"text-align:justify\">Pembagian tugas yang jelas dapat membantu anggota tim memahami tanggung jawabnya.</p>\n",
+          "<p style=\"text-align:justify\">Sebagian anggota tim lebih menyukai rapat tatap muka daripada rapat daring.</p>\n",
+          "<p style=\"text-align:justify\">Rapat koordinasi yang terlalu sering dapat mengurangi waktu pengerjaan tugas sehingga jumlah pekerjaan yang diselesaikan justru menurun.</p>\n"
+        ],
+        "kunci": 5,
+        "pembahasan": "<p style=\"text-align:justify\">Pilihan E memperlemah argumen bahwa semakin sering rapat koordinasi diadakan, semakin tinggi produktivitas tim. Rapat yang terlalu sering justru dapat menyita waktu pengerjaan tugas sehingga jumlah pekerjaan yang diselesaikan menurun. Dengan demikian, peningkatan frekuensi rapat tidak selalu meningkatkan produktivitas tim. Opsi A dan C mendukung alasan dalam argumen, sedangkan B dan D tidak melemahkannya.<br />\n<strong>Jawaban: E</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_5",
+        "subKategori": "silogisme_kuantor",
+        "subKategoriNama": "Silogisme & Hukum Kuantor"
+      },
+      {
+        "id": 158610,
+        "no": 62,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p><strong>KETAKSAMAAN GAMBAR</strong><br />\n<br />\nPerhatikan gambar berikut! Tentukan gambar yang berbeda dari keempat gambar lainnya.</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/B74AE05818C54D67B07A32A0502AA609.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/BD364738991241789824AE3680F1CE3D.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/622CF725C9364A77A47311F71FA0EC7D.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/76EBB86BC1014FE9BB1DAB0C8CF236B9.png\" style=\"height:auto; width:100%\" /></p>\n",
+          "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/6F5ABE5734224A64BC23F6B9A3589029.png\" style=\"height:auto; width:100%\" /></p>\n"
+        ],
+        "kunci": 4,
+        "pembahasan": "<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/9C331381DA3A46C4891B500B8EDA24E8.png\" style=\"height:auto; width:auto\" /><br />\nDari kelima opsi tersebut, opsi D memiliki objek yang tak sama dibanding keempat opsi lainnya. Pada opsi D terdapat dua lingkaran sedangkan pada opsi lain hanya terdapat satu lingkaran.<br />\n<strong>Jawaban: D</strong></p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_3",
+        "subKategori": "soal_cerita",
+        "subKategoriNama": "Soal Cerita & Aritmetika Sosial"
+      },
+      {
+        "id": 168631,
+        "no": 97,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Anda baru menjabat sebagai kepala divisi dan menghadapi tantangan dalam meningkatkan kinerja tim. Anda ingin membangun kepercayaan diri anggota sekaligus memperkuat kepemimpinan. Sikap Anda adalah ....<strong> (JEJARING KERJA)</strong></p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengadakan rapat reguler untuk menetapkan tujuan yang jelas dan memberikan umpan balik.</p>\n",
+          "<p style=\"text-align:justify\">Memberikan otoritas kepada anggota tim untuk membuat keputusan dalam proyek mereka.</p>\n",
+          "<p style=\"text-align:justify\">Menyelenggarakan sesi brainstorming untuk mendorong inovasi dan solusi kreatif.</p>\n",
+          "<p>Mengambil kursus kepemimpinan untuk meningkatkan keterampilan manajerial Anda.</p>\n",
+          "<p style=\"text-align:justify\">Meminta bantuan mentor dari manajemen atas untuk mendapatkan perspektif baru.</p>\n"
+        ],
+        "kunci": 1,
+        "pembahasan": "<p><strong>SKOR JAWABAN:</strong></p>\n\n<p style=\"text-align:justify\"><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/E05DECB1460246CAA0D65FD550870A28.png\" style=\"height:auto; width:auto\" /><br />\nPilihan terbaik adalah A karena mengadakan rapat reguler untuk menetapkan tujuan yang jelas dan memberikan umpan balik membantu memastikan semua anggota tim memahami tujuan bersama, menciptakan keterlibatan, dan memberikan arahan serta dukungan yang diperlukan untuk meningkatkan kinerja, mencerminkan nilai Kompeten dan Kolaboratif, sehingga mendapat skor 5. C juga baik karena menyelenggarakan sesi brainstorming mendorong inovasi dan solusi kreatif, memperkuat kerja sama, serta menunjukkan bahwa Anda menghargai kontribusi ide dari anggota tim, meskipun dampaknya tidak selalu terfokus pada tujuan langsung sehingga mendapat skor 4. B cukup baik karena memberikan otoritas kepada anggota tim untuk membuat keputusan dalam proyek meningkatkan rasa tanggung jawab dan pemberdayaan, tetapi memerlukan pengawasan lebih untuk memastikan keputusan sesuai dengan tujuan tim sehingga mendapat skor 3. E kurang tepat karena meminta bantuan mentor dari manajemen atas memberikan perspektif baru yang bermanfaat, tetapi fokusnya lebih pada pengembangan kepemimpinan Anda daripada dampak langsung pada tim sehingga mendapat skor 2. D adalah pilihan paling tidak tepat karena mengambil kursus kepemimpinan penting untuk pengembangan pribadi Anda sebagai pemimpin, tetapi tidak memberikan dampak langsung pada tim dalam jangka pendek sehingga mendapat skor 1.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_6",
+        "subKategori": "jejaring_kerja",
+        "subKategoriNama": "Jejaring Kerja & Kolaborasi"
+      },
+      {
+        "id": 168607,
+        "no": 73,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Sebagai kepala dinas kebudayaan, Anda ingin mengintegrasikan teknologi digital untuk melestarikan budaya lokal. Apa langkah yang akan Anda ambil? (<strong>TIK</strong>)</p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengembangkan aplikasi seluler yang menampilkan informasi tentang budaya lokal.</p>\n",
+          "<p style=\"text-align:justify\">Mengadakan lomba inovasi digital untuk kreasi budaya berbasis teknologi.</p>\n",
+          "<p style=\"text-align:justify\">Mengembangkan platform media sosial instansi yang khusus untuk promosi budaya.</p>\n",
+          "<p style=\"text-align:justify\">Menyelenggarakan webinar tentang pentingnya teknologi dalam pelestarian budaya di masyarakat</p>\n",
+          "<p style=\"text-align:justify\">Melakukan kerja sama dengan startup teknologi untuk mengembangkan aplikasi terintegrasi budaya</p>\n"
+        ],
+        "kunci": 5,
+        "pembahasan": "<p style=\"text-align:justify\"><strong>SKOR JAWABAN:</strong><br />\n<img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/DA2A31168FB041FCADA2D34C556C745F.png\" style=\"height:auto; width:auto\" /><br />\nPilihan terbaik adalah E karena kolaborasi dengan startup teknologi memungkinkan pengembangan aplikasi yang lebih komprehensif dan inovatif untuk mendukung pelestarian budaya secara luas serta berkelanjutan mencerminkan nilai Kolaboratif dan Adaptif sehingga mendapat skor 5. A juga baik karena aplikasi seluler dapat menjadi sarana edukatif dan promosi budaya tetapi cakupannya terbatas dibanding aplikasi terintegrasi sehingga mendapat skor 4. C cukup baik karena media sosial dapat meningkatkan kesadaran masyarakat namun tidak memiliki aspek inovasi teknologi yang mendukung pelestarian jangka panjang sehingga mendapat skor 3. B kurang tepat karena lomba inovasi hanya menghasilkan ide tanpa kepastian implementasi yang berdampak nyata sehingga mendapat skor 2. D adalah pilihan paling tidak tepat karena webinar hanya bersifat informatif tanpa aksi konkret dalam penerapan teknologi untuk pelestarian budaya sehingga mendapat skor 1.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_6",
+        "subKategori": "pelayanan_publik",
+        "subKategoriNama": "Pelayanan Publik"
+      },
+      {
+        "id": 229249,
+        "no": 110,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">Anda sebagai koordinator kru dalam acara internasional melihat anggota tim mulai terpecah karena perbedaan budaya dan gaya kerja. Jika tidak segera ditangani, kerja sama tim bisa terganggu. Apa langkah paling tepat yang Anda lakukan? <strong>(Sosial Budaya)</strong></p>\n",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengarahkan tim untuk menghindari pembahasan isu perbedaan budaya agar tidak terjadi konflik.</p>\n",
+          "<p style=\"text-align:justify\">Membuat proyek kolaboratif yang melibatkan semua anggota agar fokus pada tujuan bersama.</p>\n",
+          "<p style=\"text-align:justify\">Mengadakan pertemuan untuk membahas pentingnya saling menghargai perbedaan.</p>\n",
+          "<p>Menekankan pentingnya toleransi tanpa membuat langkah kerja baru.</p>\n",
+          "<p style=\"text-align:justify\">Mengundang pembicara yang berpengalaman dalam kerja lintas budaya untuk berbagi inspirasi.</p>\n"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p><strong>SKOR JAWABAN:</strong></p>\n\n<p><img alt=\"\" src=\"https://soal121.tryoutsiswa.com/Images/SoalFile/BC113599D9B643C08BD361DCEED7C4B5.png\" style=\"height:auto; width:auto\" /></p>\n\n<p style=\"text-align:justify\">Perpecahan tim lintas budaya harus ditangani dengan langkah yang menyatukan kerja pada tujuan bersama, bukan sekadar imbauan normatif. Semakin konkret langkah kolaboratif yang dibuat dan semakin banyak anggota terlibat dalam satu sistem kerja, maka semakin tinggi efektivitasnya. Pilihan B paling tepat karena membuat proyek kolaboratif yang melibatkan semua anggota mengalihkan energi dari perbedaan menuju tujuan bersama, sekaligus membangun interaksi kerja yang nyata. Ini mencerminkan nilai Kolaboratif dan Harmonis, sehingga mendapat skor 5. Pilihan E juga sangat baik karena menghadirkan pembicara berpengalaman memberi inspirasi dan perspektif praktis, sehingga mendapat skor 4. Pilihan D cukup tepat karena menekankan toleransi membantu sikap, namun tanpa langkah kerja baru dampaknya bisa terbatas, sehingga mendapat skor 3. Pilihan C membahas pentingnya saling menghargai bermanfaat, tetapi cenderung normatif jika tidak diikuti mekanisme kerja kolaboratif, sehingga mendapat skor 2. Pilihan A paling rendah karena menghindari pembahasan isu perbedaan budaya justru menutup ruang pemahaman dan membuat masalah berpotensi terpendam, sehingga mendapat skor 1.</p>\n",
+        "paketAsal": "TO_SKD_CASN_2027_PART_28",
+        "subKategori": "sosial_budaya",
+        "subKategoriNama": "Sosial Budaya & Toleransi"
       }
     ]
   }

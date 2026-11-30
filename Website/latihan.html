@@ -484,6 +484,14 @@
         <!-- Rendered by JS -->
       </div>
 
+      <!-- Action Bar: Tombol Kunci Jawaban (Cegah Misklik) -->
+      <div class="drill-confirm-bar" id="drillConfirmBar" style="display: flex; justify-content: flex-end; margin-top: 1.25rem;">
+        <button type="button" class="btn-confirm-drill" id="btnConfirmDrillAnswer" onclick="confirmSelectedDrillChoice()" disabled style="display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 2rem; border-radius: 9999px; border: none; background: #E5E7EB; color: #9CA3AF; font-weight: 800; font-size: 0.95rem; cursor: not-allowed; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);">
+          <span>Pilih Jawaban Dulu</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+
       <!-- Instant Feedback & Discussion Box -->
       <div class="drill-feedback-box" id="drillFeedbackBox" style="display: none;">
         <div class="feedback-banner" id="feedbackBanner">
