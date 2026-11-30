@@ -174,7 +174,7 @@
             <span class="stat-val" id="myOnlineFriendsCount">0</span>
             <span class="stat-lbl"><i class="fa-solid fa-circle text-emerald"></i> Sedang Online</span>
           </div>
-          <div class="stat-mini-box" onclick="switchFriendTab('requests')" style="cursor: pointer;" title="Klik untuk lihat permintaan masuk">
+          <div class="stat-mini-box" onclick="switchFriendTab('friends'); switchFriendsSubTab('requests');" style="cursor: pointer;" title="Klik untuk lihat permintaan masuk">
             <span class="stat-val text-peach" id="myPendingRequestsCount">0</span>
             <span class="stat-lbl"><i class="fa-solid fa-user-clock"></i> Permintaan</span>
           </div>
@@ -183,7 +183,7 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- MAIN SOCIAL TABS -->
+    <!-- LEVEL 1: PRIMARY SOCIAL TABS (3 MENU UTAMA) -->
     <!-- ========================================================================= -->
     <div class="social-tabs-nav">
       <button class="social-tab-btn active" id="tabBtnFriends" onclick="switchFriendTab('friends')">
@@ -194,65 +194,144 @@
 
       <button class="social-tab-btn" id="tabBtnFeed" onclick="switchFriendTab('feed')">
         <i class="fa-solid fa-bolt text-peach"></i>
-        <span>Feed Prestasi & Log</span>
+        <span>Feed Prestasi Teman</span>
         <span class="tab-counter" id="tabFeedBadgeCount">Baru</span>
       </button>
 
-      <button class="social-tab-btn" id="tabBtnSearch" onclick="switchFriendTab('search')">
-        <i class="fa-solid fa-user-plus"></i>
-        <span>Cari & Tambah Teman</span>
-      </button>
-
-      <button class="social-tab-btn" id="tabBtnRequests" onclick="switchFriendTab('requests')">
-        <i class="fa-solid fa-user-clock"></i>
-        <span>Permintaan</span>
-        <span class="tab-counter-badge" id="tabRequestsBadge" style="display: none;">0</span>
-      </button>
-
       <button class="social-tab-btn" id="tabBtnLeaderboard" onclick="switchFriendTab('leaderboard')">
-        <i class="fa-solid fa-trophy"></i>
+        <i class="fa-solid fa-trophy text-amber"></i>
         <span>Klasemen Teman</span>
       </button>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- TAB 1: LINGKARAN TEMAN SAYA -->
+    <!-- PRIMARY TAB 1: LINGKARAN TEMAN (MEMILIKI 3 SUB-MENU) -->
     <!-- ========================================================================= -->
     <section class="tab-pane active" id="paneFriends">
-      <!-- Toolbar Filter & Search di Daftar Teman -->
-      <div class="friends-toolbar">
-        <div class="friends-search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="filterFriendsInput" placeholder="Saring teman berdasarkan nama atau @username..." oninput="handleFilterFriends()">
-        </div>
-
-        <div class="friends-filter-chips">
-          <button class="chip-filter active" data-filter="all" onclick="setFriendStatusFilter('all')">Semua (<span id="countFilterAll">0</span>)</button>
-          <button class="chip-filter" data-filter="online" onclick="setFriendStatusFilter('online')">🟢 Online (<span id="countFilterOnline">0</span>)</button>
-          <button class="chip-filter" data-filter="offline" onclick="setFriendStatusFilter('offline')">⚪ Offline (<span id="countFilterOffline">0</span>)</button>
-        </div>
-      </div>
-
-      <!-- Grid Daftar Teman -->
-      <div class="friends-grid" id="friendsGridContainer">
-        <!-- Diisi dinamis oleh teman.js -->
-      </div>
-
-      <!-- State Kosong jika Belum Punya Teman -->
-      <div class="empty-state-card" id="emptyFriendsState" style="display: none;">
-        <div class="empty-icon-circle">
-          <i class="fa-solid fa-user-group"></i>
-        </div>
-        <h3>Belum Ada Teman di Lingkaran Anda</h3>
-        <p>Belajar bersama rekan pejuang CPNS jauh lebih bersemangat! Cari username rekan Anda atau bagikan username unik Anda untuk mulai saling pantau progres.</p>
-        <button class="btn-primary-action" onclick="switchFriendTab('search')">
-          <i class="fa-solid fa-user-plus"></i> Cari & Tambah Rekan Belajar
+      <!-- SUB-NAVIGATION LEVEL 2 DI DALAM LINGKARAN TEMAN -->
+      <div class="social-subtabs-nav">
+        <button class="subtab-btn active" id="subTabBtnList" onclick="switchFriendsSubTab('list')">
+          <i class="fa-solid fa-address-book"></i>
+          <span>List Teman</span>
+          <span class="subtab-count" id="subListCount">0</span>
         </button>
+
+        <button class="subtab-btn" id="subTabBtnAdd" onclick="switchFriendsSubTab('add')">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Tambahkan Teman</span>
+        </button>
+
+        <button class="subtab-btn" id="subTabBtnRequests" onclick="switchFriendsSubTab('requests')">
+          <i class="fa-solid fa-user-clock"></i>
+          <span>Permintaan Teman</span>
+          <span class="subtab-badge" id="subRequestsBadge" style="display: none;">0</span>
+        </button>
+      </div>
+
+      <!-- --------------------------------------------------------------------- -->
+      <!-- SUB-MENU 1.1: LIST TEMAN SAYA -->
+      <!-- --------------------------------------------------------------------- -->
+      <div class="friends-subpane active" id="subPaneList">
+        <!-- Toolbar Filter & Search di Daftar Teman -->
+        <div class="friends-toolbar">
+          <div class="friends-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="filterFriendsInput" placeholder="Saring teman berdasarkan nama atau @username..." oninput="handleFilterFriends()">
+          </div>
+
+          <div class="friends-filter-chips">
+            <button class="chip-filter active" data-filter="all" onclick="setFriendStatusFilter('all')">Semua (<span id="countFilterAll">0</span>)</button>
+            <button class="chip-filter" data-filter="online" onclick="setFriendStatusFilter('online')">🟢 Online (<span id="countFilterOnline">0</span>)</button>
+            <button class="chip-filter" data-filter="offline" onclick="setFriendStatusFilter('offline')">⚪ Offline (<span id="countFilterOffline">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Grid Daftar Teman -->
+        <div class="friends-grid" id="friendsGridContainer">
+          <!-- Diisi dinamis oleh teman.js -->
+        </div>
+
+        <!-- State Kosong jika Belum Punya Teman -->
+        <div class="empty-state-card" id="emptyFriendsState" style="display: none;">
+          <div class="empty-icon-circle">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <h3>Belum Ada Teman di Lingkaran Anda</h3>
+          <p>Belajar bersama rekan pejuang CPNS jauh lebih bersemangat! Cari username rekan Anda atau bagikan username unik Anda untuk mulai saling pantau progres.</p>
+          <button class="btn-primary-action" onclick="switchFriendsSubTab('add')">
+            <i class="fa-solid fa-user-plus"></i> Tambahkan Rekan Belajar
+          </button>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------- -->
+      <!-- SUB-MENU 1.2: TAMBAHKAN TEMAN (PENCARIAN PROFIL & REKOMENDASI) -->
+      <!-- --------------------------------------------------------------------- -->
+      <div class="friends-subpane" id="subPaneAdd">
+        <div class="search-hero-card">
+          <div class="search-hero-content">
+            <h3><i class="fa-solid fa-magnifying-glass"></i> Tambahkan Rekan Pejuang Berdasarkan Username</h3>
+            <p>Ketik <b>@username</b> atau nama lengkap teman Anda untuk menemukan profil publik mereka dan mengirimkan permintaan pertemanan.</p>
+
+            <div class="user-search-input-group">
+              <div class="input-prefix"><i class="fa-solid fa-at"></i></div>
+              <input type="text" id="globalUserSearchInput" placeholder="Contoh: iqbal, rani_nip, squad_pejuang..." onkeyup="if(event.key === 'Enter') executeUserSearch()">
+              <button class="btn-search-submit" onclick="executeUserSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i> Cari Pengguna
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasil Pencarian -->
+        <div class="search-results-section">
+          <div class="section-subheading">
+            <h4 id="searchResultsHeading">Rekomendasi Rekan Belajar Terdaftar</h4>
+            <span class="subheading-note" id="searchResultsCountNote"></span>
+          </div>
+
+          <div class="search-results-grid" id="searchResultsGrid">
+            <!-- Diisi dinamis oleh teman.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------- -->
+      <!-- SUB-MENU 1.3: PERMINTAAN TEMAN (MASUK & TERKIRIM) -->
+      <!-- --------------------------------------------------------------------- -->
+      <div class="friends-subpane" id="subPaneRequests">
+        <div class="requests-layout">
+          <!-- Kolom Kiri: Permintaan Masuk -->
+          <div class="requests-box">
+            <div class="box-header">
+              <h4><i class="fa-solid fa-envelope-open-text text-peach"></i> Permintaan Berteman Masuk</h4>
+              <span class="header-badge" id="incomingRequestsCountBadge">0</span>
+            </div>
+            <p class="box-desc">Rekan pejuang yang ingin terhubung dengan Anda. Terima untuk saling pantau statistik dan invite quiz room.</p>
+            
+            <div class="requests-list" id="incomingRequestsList">
+              <!-- Diisi dinamis -->
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Permintaan Terkirim -->
+          <div class="requests-box">
+            <div class="box-header">
+              <h4><i class="fa-solid fa-paper-plane text-lavender"></i> Permintaan Terkirim</h4>
+              <span class="header-badge" id="outgoingRequestsCountBadge">0</span>
+            </div>
+            <p class="box-desc">Permintaan pertemanan yang sedang menunggu konfirmasi dari rekan Anda.</p>
+
+            <div class="requests-list" id="outgoingRequestsList">
+              <!-- Diisi dinamis -->
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- TAB 2: FEED PRESTASI & ACTIVITY LOG (TIMELINE SUNGGUHAN) -->
+    <!-- PRIMARY TAB 2: FEED PRESTASI TEMAN (ACTIVITY LOG TIMELINE) -->
     <!-- ========================================================================= -->
     <section class="tab-pane" id="paneFeed">
       <div class="feed-header-banner">
@@ -275,72 +354,7 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- TAB 2: CARI PROFIL & TAMBAH TEMAN -->
-    <!-- ========================================================================= -->
-    <section class="tab-pane" id="paneSearch">
-      <div class="search-hero-card">
-        <div class="search-hero-content">
-          <h3><i class="fa-solid fa-magnifying-glass"></i> Cari Rekan Pejuang Berdasarkan Username</h3>
-          <p>Ketik <b>@username</b> atau nama lengkap teman Anda untuk menemukan profil publik mereka dan mengirimkan permintaan pertemanan.</p>
-
-          <div class="user-search-input-group">
-            <div class="input-prefix"><i class="fa-solid fa-at"></i></div>
-            <input type="text" id="globalUserSearchInput" placeholder="Contoh: iqbal, rani_nip, squad_pejuang..." onkeyup="if(event.key === 'Enter') executeUserSearch()">
-            <button class="btn-search-submit" onclick="executeUserSearch()">
-              <i class="fa-solid fa-magnifying-glass"></i> Cari Pengguna
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hasil Pencarian -->
-      <div class="search-results-section">
-        <div class="section-subheading">
-          <h4 id="searchResultsHeading">Rekomendasi Rekan Belajar Terdaftar</h4>
-          <span class="subheading-note" id="searchResultsCountNote"></span>
-        </div>
-
-        <div class="search-results-grid" id="searchResultsGrid">
-          <!-- Diisi dinamis oleh teman.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 3: PERMINTAAN PERTEMANAN (INCOMING & OUTGOING) -->
-    <!-- ========================================================================= -->
-    <section class="tab-pane" id="paneRequests">
-      <div class="requests-layout">
-        <!-- Kolom Kiri: Permintaan Masuk -->
-        <div class="requests-box">
-          <div class="box-header">
-            <h4><i class="fa-solid fa-envelope-open-text text-peach"></i> Permintaan Berteman Masuk</h4>
-            <span class="header-badge" id="incomingRequestsCountBadge">0</span>
-          </div>
-          <p class="box-desc">Rekan pejuang yang ingin terhubung dengan Anda. Terima untuk saling pantau statistik dan invite quiz room.</p>
-          
-          <div class="requests-list" id="incomingRequestsList">
-            <!-- Diisi dinamis -->
-          </div>
-        </div>
-
-        <!-- Kolom Kanan: Permintaan Terkirim -->
-        <div class="requests-box">
-          <div class="box-header">
-            <h4><i class="fa-solid fa-paper-plane text-lavender"></i> Permintaan Terkirim</h4>
-            <span class="header-badge" id="outgoingRequestsCountBadge">0</span>
-          </div>
-          <p class="box-desc">Permintaan pertemanan yang sedang menunggu konfirmasi dari rekan Anda.</p>
-
-          <div class="requests-list" id="outgoingRequestsList">
-            <!-- Diisi dinamis -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 4: LEADERBOARD CIRCLE TEMAN (FRIEND LEADERBOARD) -->
+    <!-- PRIMARY TAB 3: KLASEMEN TEMAN (LEADERBOARD) -->
     <!-- ========================================================================= -->
     <section class="tab-pane" id="paneLeaderboard">
       <div class="leaderboard-card-container">

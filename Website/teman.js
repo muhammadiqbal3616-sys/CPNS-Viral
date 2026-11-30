@@ -485,17 +485,21 @@ function updateQuickStatsCounters() {
   const pendingEl = document.getElementById('myPendingRequestsCount');
   if (pendingEl) pendingEl.innerText = pendingCount;
 
-  // Tab counters
+  // Primary Tab counters
   const tabFCount = document.getElementById('tabFriendsCount');
   if (tabFCount) tabFCount.innerText = total;
 
-  const tabRBadge = document.getElementById('tabRequestsBadge');
-  if (tabRBadge) {
+  // Sub-tab counters di dalam Lingkaran Teman
+  const subLCount = document.getElementById('subListCount');
+  if (subLCount) subLCount.innerText = total;
+
+  const subRBadge = document.getElementById('subRequestsBadge');
+  if (subRBadge) {
     if (pendingCount > 0) {
-      tabRBadge.innerText = pendingCount;
-      tabRBadge.style.display = 'inline-block';
+      subRBadge.innerText = pendingCount;
+      subRBadge.style.display = 'inline-block';
     } else {
-      tabRBadge.style.display = 'none';
+      subRBadge.style.display = 'none';
     }
   }
 
@@ -1677,15 +1681,23 @@ function reactToFeed(feedId, reactType, targetUsername) {
 }
 
 // =============================================================================
-// 15. TAB NAVIGATION SWITCHER & TOAST SYSTEM
+// 15. TAB NAVIGATION SWITCHER (LEVEL 1 & LEVEL 2) & TOAST SYSTEM
 // =============================================================================
+let currentFriendsSubTab = 'list';
+
+/**
+ * LEVEL 1 PRIMARY TABS (3 MENU UTAMA):
+ * - 'friends'     : Lingkaran Teman
+ * - 'feed'        : Feed Prestasi Teman
+ * - 'leaderboard' : Klasemen Teman
+ */
 function switchFriendTab(tabId) {
-  // Update Buttons
+  // Update Buttons Level 1
   document.querySelectorAll('.social-tab-btn').forEach(btn => {
     btn.classList.remove('active');
   });
 
-  // Update Panes
+  // Update Panes Level 1
   document.querySelectorAll('.tab-pane').forEach(pane => {
     pane.classList.remove('active');
   });
@@ -1693,24 +1705,57 @@ function switchFriendTab(tabId) {
   if (tabId === 'friends') {
     document.getElementById('tabBtnFriends')?.classList.add('active');
     document.getElementById('paneFriends')?.classList.add('active');
-    renderFriendsGrid();
+    switchFriendsSubTab(currentFriendsSubTab);
   } else if (tabId === 'feed') {
     document.getElementById('tabBtnFeed')?.classList.add('active');
     document.getElementById('paneFeed')?.classList.add('active');
     renderFriendFeedLog();
-  } else if (tabId === 'search') {
-    document.getElementById('tabBtnSearch')?.classList.add('active');
-    document.getElementById('paneSearch')?.classList.add('active');
-    // Jalankan pencarian default jika input kosong
-    executeUserSearch();
-  } else if (tabId === 'requests') {
-    document.getElementById('tabBtnRequests')?.classList.add('active');
-    document.getElementById('paneRequests')?.classList.add('active');
-    renderRequestsLists();
   } else if (tabId === 'leaderboard') {
     document.getElementById('tabBtnLeaderboard')?.classList.add('active');
     document.getElementById('paneLeaderboard')?.classList.add('active');
     renderFriendLeaderboard();
+  } else if (tabId === 'search' || tabId === 'add') {
+    // Forwarding shortcut
+    switchFriendTab('friends');
+    switchFriendsSubTab('add');
+  } else if (tabId === 'requests') {
+    // Forwarding shortcut
+    switchFriendTab('friends');
+    switchFriendsSubTab('requests');
+  }
+}
+
+/**
+ * LEVEL 2 SUB-TABS (DI DALAM LINGKARAN TEMAN):
+ * - 'list'     : List Teman
+ * - 'add'      : Tambahkan Teman
+ * - 'requests' : Permintaan Teman
+ */
+function switchFriendsSubTab(subId) {
+  currentFriendsSubTab = subId;
+
+  // Update Sub-Buttons
+  document.querySelectorAll('.subtab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  // Update Sub-Panes
+  document.querySelectorAll('.friends-subpane').forEach(pane => {
+    pane.classList.remove('active');
+  });
+
+  if (subId === 'list') {
+    document.getElementById('subTabBtnList')?.classList.add('active');
+    document.getElementById('subPaneList')?.classList.add('active');
+    renderFriendsGrid();
+  } else if (subId === 'add') {
+    document.getElementById('subTabBtnAdd')?.classList.add('active');
+    document.getElementById('subPaneAdd')?.classList.add('active');
+    executeUserSearch();
+  } else if (subId === 'requests') {
+    document.getElementById('subTabBtnRequests')?.classList.add('active');
+    document.getElementById('subPaneRequests')?.classList.add('active');
+    renderRequestsLists();
   }
 }
 
