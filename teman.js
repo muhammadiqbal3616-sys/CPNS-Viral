@@ -225,9 +225,9 @@ function showCopyTooltip() {
 // 4. SISTEM DATA SOSIAL & PRESENCE (ONLINE / LAST SEEN)
 // =============================================================================
 function loadSocialData() {
-  const myUname = currentUser.username.toLowerCase();
+  const myUname = (currentUser && currentUser.username ? currentUser.username : 'pejuang_nip').toLowerCase();
 
-  // 1. Teman
+  // 1. Teman Murni
   try {
     const store = JSON.parse(localStorage.getItem(KEY_FRIENDS)) || {};
     myFriends = store[myUname] || [];
@@ -252,14 +252,37 @@ function loadSocialData() {
     socialNotifications = [];
   }
 
-  // 4. Default Seed Jika Kosong (Agar Pengguna Tidak Mengalami Halaman Kosong Total)
-  if (myFriends.length === 0 && (!localStorage.getItem('cpns_social_seeded'))) {
-    seedInitialDemoNetwork();
-  }
+  // 4. PEMBERSIHAN OTOMATIS DATA DUMMY LAMA (JIKA ADA DARI SESI SEBELUMNYA)
+  try {
+    const dummyUsernames = ['rani_pejuang', 'budi_santoso', 'andi_pratama', 'siti_nurhaliza', 'dimas_anggara', 'fajar_hidayat'];
+    let changed = false;
+
+    if (myFriends.some(f => dummyUsernames.includes((f.username || '').toLowerCase()))) {
+      myFriends = myFriends.filter(f => !dummyUsernames.includes((f.username || '').toLowerCase()));
+      changed = true;
+    }
+    if (friendRequests.incoming.some(r => dummyUsernames.includes((r.senderUsername || '').toLowerCase()))) {
+      friendRequests.incoming = friendRequests.incoming.filter(r => !dummyUsernames.includes((r.senderUsername || '').toLowerCase()));
+      changed = true;
+    }
+    if (friendRequests.outgoing.some(r => dummyUsernames.includes((r.targetUsername || '').toLowerCase()))) {
+      friendRequests.outgoing = friendRequests.outgoing.filter(r => !dummyUsernames.includes((r.targetUsername || '').toLowerCase()));
+      changed = true;
+    }
+    if (socialNotifications.some(n => dummyUsernames.includes((n.sender || '').toLowerCase()))) {
+      socialNotifications = socialNotifications.filter(n => !dummyUsernames.includes((n.sender || '').toLowerCase()));
+      changed = true;
+    }
+
+    localStorage.removeItem('cpns_social_seeded');
+    if (changed) {
+      saveSocialData();
+    }
+  } catch (e) {}
 }
 
 function saveSocialData() {
-  const myUname = currentUser.username.toLowerCase();
+  const myUname = (currentUser && currentUser.username ? currentUser.username : 'pejuang_nip').toLowerCase();
 
   // Simpan Teman
   try {
@@ -282,81 +305,6 @@ function saveSocialData() {
     notifStore[myUname] = socialNotifications;
     localStorage.setItem(KEY_SOCIAL_NOTIFS, JSON.stringify(notifStore));
   } catch (e) {}
-}
-
-/**
- * Seed data simulasi awal jika akun belum memiliki teman
- */
-function seedInitialDemoNetwork() {
-  const myUname = currentUser.username.toLowerCase();
-  
-  // Daftarkan beberapa rekan pejuang contoh
-  const demoFriends = [
-    {
-      username: 'rani_pejuang',
-      name: 'Rani Maharani, S.Kom',
-      level: 7,
-      totalExp: 1140,
-      streakDays: 6,
-      equippedTitle: '🏛️ Pengawal Konstitusi',
-      lastActiveAt: new Date(Date.now() - 2 * 60 * 1000).toISOString(), // 2 menit lalu (ONLINE)
-      currentActivity: 'Sedang Mengerjakan Simulasi CAT',
-      accuracy: { twk: 84, tiu: 88, tkp: 182 },
-      studyGroup: 'VIRAL SQUAD UTAMA'
-    },
-    {
-      username: 'budi_santoso',
-      name: 'Budi Santoso',
-      level: 9,
-      totalExp: 1680,
-      streakDays: 12,
-      equippedTitle: '💼 Calon Birokrat Unggul',
-      lastActiveAt: new Date(Date.now() - 18 * 60 * 1000).toISOString(), // 18 menit lalu (OFFLINE)
-      currentActivity: 'Offline',
-      accuracy: { twk: 92, tiu: 76, tkp: 175 },
-      studyGroup: 'GARUDA CASN'
-    },
-    {
-      username: 'andi_pratama',
-      name: 'Andi Pratama, S.Si',
-      level: 11,
-      totalExp: 2250,
-      streakDays: 14,
-      equippedTitle: '🔥 Veteran Drill Tanpa Henti',
-      lastActiveAt: new Date(Date.now() - 1 * 60 * 1000).toISOString(), // 1 menit lalu (ONLINE)
-      currentActivity: 'Sedang Drill Soal TIU Cepat',
-      accuracy: { twk: 78, tiu: 94, tkp: 188 },
-      studyGroup: 'VIRAL SQUAD UTAMA'
-    }
-  ];
-
-  myFriends = demoFriends;
-
-  // Permintaan berteman masuk contoh
-  friendRequests.incoming = [
-    {
-      id: 'req_101',
-      senderUsername: 'siti_nurhaliza',
-      senderName: 'Siti Nurhaliza',
-      senderLevel: 5,
-      senderTitle: '🔍 Analis Soal Muda',
-      createdAt: new Date(Date.now() - 45 * 60 * 1000).toISOString()
-    }
-  ];
-
-  // Notifikasi contoh
-  socialNotifications = [
-    {
-      id: 'notif_1',
-      type: 'NUDGE',
-      sender: 'rani_pejuang',
-      message: 'Rani menyemangatimu: "Tetap konsisten! Jangan lupa 9 soal harianmu hari ini! 🔥"',
-      createdAt: new Date(Date.now() - 20 * 60 * 1000).toISOString()
-    }
-  ];
-
-  localStorage.setItem('cpns_social_seeded', 'true');
-  saveSocialData();
 }
 
 /**
@@ -758,7 +706,9 @@ function getLocalKnownUsers() {
   let list = [];
   try {
     const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
-    if (Array.isArray(custom)) list.push(...custom);
+    if (Array.isArray(custom)) {
+      list.push(...custom.filter(u => u && u.username));
+    }
   } catch (e) {}
 
   try {
@@ -773,22 +723,6 @@ function getLocalKnownUsers() {
       }
     });
   } catch (e) {}
-
-  // Tambah akun demo pencarian
-  const seeds = [
-    { username: 'rani_pejuang', name: 'Rani Maharani, S.Kom', level: 7, equippedTitle: '🏛️ Pengawal Konstitusi' },
-    { username: 'budi_santoso', name: 'Budi Santoso', level: 9, equippedTitle: '💼 Calon Birokrat Unggul' },
-    { username: 'andi_pratama', name: 'Andi Pratama, S.Si', level: 11, equippedTitle: '🔥 Veteran Drill Tanpa Henti' },
-    { username: 'siti_nurhaliza', name: 'Siti Nurhaliza', level: 5, equippedTitle: '🔍 Analis Soal Muda' },
-    { username: 'dimas_anggara', name: 'Dimas Anggara', level: 4, equippedTitle: '📖 Penjelajah Modul' },
-    { username: 'fajar_hidayat', name: 'Fajar Hidayat', level: 8, equippedTitle: '🎯 Penembak Jitu Passing Grade' }
-  ];
-
-  seeds.forEach(s => {
-    if (!list.some(x => x.username.toLowerCase() === s.username.toLowerCase())) {
-      list.push(s);
-    }
-  });
 
   return list;
 }
@@ -1442,97 +1376,35 @@ function updateSocialNotificationBadge() {
 
 // =============================================================================
 // =============================================================================
-// 14. FEED PRESTASI & ACTIVITY LOG (TIMELINE FEED ENGINE)
+// 14. FEED PRESTASI & ACTIVITY LOG (TIMELINE FEED ENGINE - MURNI AKTIVITAS NYATA)
 // =============================================================================
 let currentFeedCategory = 'all';
 
-const DEFAULT_FEED_LOGS = [
-  {
-    id: 'feed_1',
-    username: 'rani_pejuang',
-    name: 'Rani Maharani, S.Kom',
-    roleTitle: '🏛️ Pengawal Konstitusi',
-    category: 'tryout',
-    categoryLabel: 'Kelulusan Tryout',
-    timeAgo: '15 menit lalu',
-    headline: 'Berhasil menembus Ambang Batas (Passing Grade) Tryout Paket 01 SKD BKN!',
-    details: [
-      { label: 'TWK', value: '95' },
-      { label: 'TIU', value: '145' },
-      { label: 'TKP', value: '185' },
-      { label: 'Total Skor', value: '425 (LULUS PG)', highlight: true }
-    ],
-    reactions: { congrats: 14, fire: 9 }
-  },
-  {
-    id: 'feed_2',
-    username: 'andi_pratama',
-    name: 'Andi Pratama, S.Si',
-    roleTitle: '🔥 Veteran Drill',
-    category: 'level',
-    categoryLabel: 'Kenaikan Pangkat RPG',
-    timeAgo: '1 jam lalu',
-    headline: 'Mencapai Level 11 dan membuka gelar kehormatan baru: "🔥 Veteran Drill Tanpa Henti"!',
-    details: [
-      { label: 'Level Baru', value: 'Level 11', highlight: true },
-      { label: 'Akumulasi EXP', value: '2.250 EXP' },
-      { label: 'Tier', value: '🎖️ Spesialis Ujian' }
-    ],
-    reactions: { congrats: 22, fire: 15 }
-  },
-  {
-    id: 'feed_3',
-    username: 'budi_santoso',
-    name: 'Budi Santoso',
-    roleTitle: '💼 Calon Birokrat Unggul',
-    category: 'streak',
-    categoryLabel: 'Rekor Streak Harian',
-    timeAgo: '3 jam lalu',
-    headline: 'Mempertahankan konsistensi belajar 12 Hari berturut-turut tanpa jeda!',
-    details: [
-      { label: 'Streak Aktif', value: '12 Hari 🔥', highlight: true },
-      { label: 'Task Selesai', value: '9 Soal Harian' },
-      { label: 'Bonus EXP', value: '+200 EXP' }
-    ],
-    reactions: { congrats: 8, fire: 19 }
-  },
-  {
-    id: 'feed_4',
-    username: 'siti_nurhaliza',
-    name: 'Siti Nurhaliza',
-    roleTitle: '🔍 Analis Soal Muda',
-    category: 'streak',
-    categoryLabel: 'Streak Igniter Sempurna',
-    timeAgo: '5 jam lalu',
-    headline: 'Menuntaskan misi 9 Butir Soal Harian hari ini dengan akurasi sempurna 100%!',
-    details: [
-      { label: 'Benar', value: '9 / 9 Soal' },
-      { label: 'Akurasi', value: '100% Sempurna', highlight: true },
-      { label: 'Waktu Pengerjaan', value: '4m 32s' }
-    ],
-    reactions: { congrats: 17, fire: 11 }
-  },
-  {
-    id: 'feed_5',
-    username: 'fajar_hidayat',
-    name: 'Fajar Hidayat',
-    roleTitle: '🎯 Penembak Jitu',
-    category: 'tryout',
-    categoryLabel: 'Kelulusan Tryout',
-    timeAgo: 'Kemarin',
-    headline: 'Meraih skor fantastis pada Tryout Mandiri Paket 02 dan menduduki Top 3 Klasemen!',
-    details: [
-      { label: 'TWK', value: '105' },
-      { label: 'TIU', value: '150' },
-      { label: 'TKP', value: '185' },
-      { label: 'Total Skor', value: '440 (LULUS PG)', highlight: true }
-    ],
-    reactions: { congrats: 31, fire: 24 }
-  }
-];
+function getLiveActivityFeed() {
+  try {
+    const raw = localStorage.getItem('cpns_activity_feed');
+    if (raw) {
+      const list = JSON.parse(raw);
+      if (Array.isArray(list)) return list;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function recordActivityFeed(item) {
+  try {
+    const list = getLiveActivityFeed();
+    list.unshift({
+      id: 'feed_' + Date.now(),
+      createdAt: new Date().toISOString(),
+      reactions: { congrats: 0, fire: 0 },
+      ...item
+    });
+    localStorage.setItem('cpns_activity_feed', JSON.stringify(list.slice(0, 50)));
+  } catch (e) {}
+}
 
 function initTickerMilestones() {
-  // Aliaskan ke render timeline log
   renderFriendFeedLog('all');
 }
 
@@ -1556,35 +1428,44 @@ function renderFriendFeedLog(category = currentFeedCategory) {
   const container = document.getElementById('feedTimelineContainer');
   if (!container) return;
 
+  const allLogs = getLiveActivityFeed();
   const userReactions = getStoredFeedReactions();
 
-  let filtered = DEFAULT_FEED_LOGS;
+  let filtered = allLogs;
   if (category !== 'all') {
-    filtered = DEFAULT_FEED_LOGS.filter(item => item.category === category);
+    filtered = allLogs.filter(item => item.category === category);
   }
 
   const badgeCountEl = document.getElementById('tabFeedBadgeCount');
   if (badgeCountEl) {
-    badgeCountEl.innerText = `${DEFAULT_FEED_LOGS.length}`;
+    badgeCountEl.innerText = `${allLogs.length}`;
+    badgeCountEl.style.display = allLogs.length > 0 ? 'inline-block' : 'none';
   }
 
   if (filtered.length === 0) {
     container.innerHTML = `
-      <div style="text-align: center; padding: 3rem; background: #FFFFFF; border-radius: var(--radius-xl); color: var(--text-muted);">
-        <i class="fa-solid fa-bolt-slash" style="font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.5;"></i>
-        <p>Belum ada catatan log aktivitas untuk kategori ini.</p>
+      <div class="empty-state-card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+        <div class="empty-icon-circle" style="background: rgba(255, 122, 69, 0.1); color: var(--peach-500);">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3>Belum Ada Aktivitas Prestasi Teman</h3>
+        <p>Linimasa ini akan mencatat otomatis setiap pencapaian nyata dari rekan di lingkaran teman Anda: menembus Passing Grade Tryout, kenaikan level RPG, dan rekor streak belajar.</p>
+        <button class="btn-primary-action" onclick="switchFriendsSubTab('add')">
+          <i class="fa-solid fa-user-plus"></i> Tambahkan Rekan Belajar
+        </button>
       </div>
     `;
     return;
   }
 
   container.innerHTML = filtered.map(feed => {
-    const initial = feed.name.charAt(0).toUpperCase();
+    const initial = (feed.name || feed.username || 'P').charAt(0).toUpperCase();
     const tagClass = feed.category === 'tryout' ? 'tag-tryout' : (feed.category === 'level' ? 'tag-level' : 'tag-streak');
     const myReacts = userReactions[feed.id] || {};
 
-    const congratsCount = (feed.reactions.congrats || 0) + (myReacts.congrats ? 1 : 0);
-    const fireCount = (feed.reactions.fire || 0) + (myReacts.fire ? 1 : 0);
+    const congratsCount = (feed.reactions?.congrats || 0) + (myReacts.congrats ? 1 : 0);
+    const fireCount = (feed.reactions?.fire || 0) + (myReacts.fire ? 1 : 0);
+    const timeDisplay = feed.timeAgo || formatRelativeTime(feed.createdAt);
 
     return `
       <div class="feed-card" id="${feed.id}">
@@ -1595,16 +1476,16 @@ function renderFriendFeedLog(category = currentFeedCategory) {
               <span>${initial}</span>
             </div>
             <div class="feed-user-info">
-              <h5>${feed.name}</h5>
+              <h5>${feed.name || feed.username}</h5>
               <div class="feed-user-sub">
                 <span class="feed-username">@${feed.username}</span>
-                <span class="feed-role-badge">${feed.roleTitle}</span>
+                <span class="feed-role-badge">${feed.roleTitle || '🌱 Pejuang Baru'}</span>
               </div>
             </div>
           </div>
           <div class="feed-time-badge">
             <i class="fa-regular fa-clock"></i>
-            <span>${feed.timeAgo}</span>
+            <span>${timeDisplay}</span>
           </div>
         </div>
 
@@ -1612,17 +1493,19 @@ function renderFriendFeedLog(category = currentFeedCategory) {
         <div class="feed-achievement-box">
           <span class="feed-category-tag ${tagClass}">
             <i class="fa-solid fa-${feed.category === 'tryout' ? 'trophy' : (feed.category === 'level' ? 'star' : 'fire')}"></i>
-            ${feed.categoryLabel}
+            ${feed.categoryLabel || 'Pencapaian Belajar'}
           </span>
           <p class="feed-headline">${feed.headline}</p>
 
-          <div class="feed-stats-pills">
-            ${feed.details.map(d => `
-              <span class="feed-pill ${d.highlight ? 'highlight' : ''}">
-                ${d.label}: <b>${d.value}</b>
-              </span>
-            `).join('')}
-          </div>
+          ${Array.isArray(feed.details) && feed.details.length > 0 ? `
+            <div class="feed-stats-pills">
+              ${feed.details.map(d => `
+                <span class="feed-pill ${d.highlight ? 'highlight' : ''}">
+                  ${d.label}: <b>${d.value}</b>
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
 
         <!-- Action / Reaksi Sosial -->
@@ -1649,6 +1532,17 @@ function renderFriendFeedLog(category = currentFeedCategory) {
       </div>
     `;
   }).join('');
+}
+
+function formatRelativeTime(dateStr) {
+  if (!dateStr) return 'Baru saja';
+  const diffSec = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
+  if (diffSec < 60) return 'Baru saja';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} menit lalu`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) return `${diffHours} jam lalu`;
+  return `${Math.floor(diffHours / 24)} hari lalu`;
 }
 
 function reactToFeed(feedId, reactType, targetUsername) {
