@@ -306,64 +306,253 @@
 .text-amber { color: var(--amber-500); }
 
 /* --------------------------------------------------------------------------
-   2. MARQUEE TICKER PRESTASI TEMAN
+   2. FEED PRESTASI & ACTIVITY LOG (TIMELINE SUNGGUHAN)
    -------------------------------------------------------------------------- */
-.friend-ticker-wrapper {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: var(--radius-md);
-  padding: 0.6rem 1rem;
+.feed-header-banner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 244, 238, 0.85));
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.75rem;
   margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px -8px rgba(92, 60, 52, 0.05);
   display: flex;
   align-items: center;
-  gap: 1rem;
-  box-shadow: 0 4px 14px rgba(92, 60, 52, 0.03);
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.ticker-badge {
-  background: linear-gradient(135deg, var(--peach-500), var(--peach-400));
-  color: #FFFFFF;
-  font-size: 0.68rem;
+.feed-header-info h3 {
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: 0.5px;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-full);
-  display: inline-flex;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
-  white-space: nowrap;
+  gap: 0.5rem;
+}
+
+.feed-header-info p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.feed-filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.feed-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feed-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem 1.6rem;
+  box-shadow: 0 10px 30px -6px rgba(92, 60, 52, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feed-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 122, 69, 0.35);
+  box-shadow: 0 16px 40px -8px rgba(92, 60, 52, 0.1);
+}
+
+.feed-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.feed-user-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.feed-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+  color: white;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 122, 69, 0.25);
+  overflow: hidden;
   flex-shrink: 0;
 }
 
-.ticker-marquee-box {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
+.feed-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.ticker-content {
-  display: inline-block;
-  font-size: 0.84rem;
-  font-weight: 600;
+.feed-user-info h5 {
+  font-size: 0.98rem;
+  font-weight: 800;
   color: var(--text-main);
-  animation: marquee-roll 25s linear infinite;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.ticker-content:hover {
-  animation-play-state: paused;
+.feed-user-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
 }
 
-.ticker-item {
+.feed-username {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--peach-500);
+}
+
+.feed-role-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(45, 36, 36, 0.05);
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.feed-time-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.feed-achievement-box {
+  background: rgba(250, 248, 245, 0.85);
+  border: 1px solid rgba(45, 36, 36, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.feed-category-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-right: 2.5rem;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  width: fit-content;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
 }
 
-@keyframes marquee-roll {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+.tag-tryout { background: #FEF3C7; color: #D97706; }
+.tag-level { background: #F3F0FD; color: var(--lavender-500); }
+.tag-streak { background: #FFF4EE; color: var(--peach-500); }
+.tag-boss { background: #E6FAF8; color: #0D9488; }
+
+.feed-headline {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.feed-stats-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.feed-pill {
+  background: #FFFFFF;
+  border: 1px solid rgba(45, 36, 36, 0.08);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.feed-pill.highlight {
+  background: linear-gradient(135deg, var(--peach-500), var(--peach-400));
+  color: #FFFFFF;
+  border-color: var(--peach-500);
+  font-weight: 800;
+}
+
+.feed-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(45, 36, 36, 0.05);
+  padding-top: 0.65rem;
+}
+
+.feed-react-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-feed-react {
+  background: rgba(45, 36, 36, 0.04);
+  border: 1px solid rgba(45, 36, 36, 0.08);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.btn-feed-react:hover {
+  background: var(--peach-100);
+  color: var(--peach-500);
+  border-color: var(--peach-400);
+  transform: scale(1.04);
+}
+
+.btn-feed-react.active {
+  background: var(--peach-500);
+  color: #FFFFFF;
+  border-color: var(--peach-500);
+  box-shadow: 0 2px 8px rgba(255, 122, 69, 0.3);
 }
 
 /* --------------------------------------------------------------------------

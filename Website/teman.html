@@ -183,18 +183,6 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- REALTIME MILESTONE TICKER: AKTIVITAS & PRESTASI TEMAN -->
-    <!-- ========================================================================= -->
-    <div class="friend-ticker-wrapper">
-      <div class="ticker-badge"><i class="fa-solid fa-bolt"></i> FEED PRESTASI TEMAN</div>
-      <div class="ticker-marquee-box">
-        <div class="ticker-content" id="friendActivityTicker">
-          <span>Memuat aktivitas dan pencapaian teman terbaru...</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================================================= -->
     <!-- MAIN SOCIAL TABS -->
     <!-- ========================================================================= -->
     <div class="social-tabs-nav">
@@ -202,6 +190,12 @@
         <i class="fa-solid fa-users"></i>
         <span>Lingkaran Teman</span>
         <span class="tab-counter" id="tabFriendsCount">0</span>
+      </button>
+
+      <button class="social-tab-btn" id="tabBtnFeed" onclick="switchFriendTab('feed')">
+        <i class="fa-solid fa-bolt text-peach"></i>
+        <span>Feed Prestasi & Log</span>
+        <span class="tab-counter" id="tabFeedBadgeCount">Baru</span>
       </button>
 
       <button class="social-tab-btn" id="tabBtnSearch" onclick="switchFriendTab('search')">
@@ -254,6 +248,29 @@
         <button class="btn-primary-action" onclick="switchFriendTab('search')">
           <i class="fa-solid fa-user-plus"></i> Cari & Tambah Rekan Belajar
         </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: FEED PRESTASI & ACTIVITY LOG (TIMELINE SUNGGUHAN) -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="paneFeed">
+      <div class="feed-header-banner">
+        <div class="feed-header-info">
+          <h3><i class="fa-solid fa-bolt text-peach"></i> Catatan Prestasi & Aktivitas Rekan</h3>
+          <p>Linimasa pencapaian nyata rekan seperjuangan CASN: kelulusan passing grade, kenaikan level, dan rekor streak harian.</p>
+        </div>
+
+        <div class="feed-filter-chips">
+          <button class="chip-filter active" data-feed-filter="all" onclick="filterFriendFeed('all')">Semua Log</button>
+          <button class="chip-filter" data-feed-filter="tryout" onclick="filterFriendFeed('tryout')">🎯 Lulus Passing Grade</button>
+          <button class="chip-filter" data-feed-filter="level" onclick="filterFriendFeed('level')">⭐ Naik Pangkat</button>
+          <button class="chip-filter" data-feed-filter="streak" onclick="filterFriendFeed('streak')">🔥 Streak Harian</button>
+        </div>
+      </div>
+
+      <div class="feed-timeline-list" id="feedTimelineContainer">
+        <!-- Diisi dinamis oleh renderFriendFeedLog() -->
       </div>
     </section>
 
