@@ -42,39 +42,73 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // =============================================================================
+// =============================================================================
 // 3. AUTENTIKASI & IDENTITAS PENGGUNA
 // =============================================================================
 function initCurrentUser() {
+  currentUser = null;
+
+  // 1. Cek sesi login utama platform (cpns_auth_user)
   try {
-    const raw = localStorage.getItem(KEY_CURRENT_USER);
-    if (raw) {
-      currentUser = JSON.parse(raw);
+    const rawAuth = localStorage.getItem('cpns_auth_user');
+    if (rawAuth) {
+      currentUser = JSON.parse(rawAuth);
     }
-  } catch (e) {
-    currentUser = null;
+  } catch (e) {}
+
+  // 2. Fallback ke cpns_current_user jika auth belum ada
+  if (!currentUser) {
+    try {
+      const raw = localStorage.getItem(KEY_CURRENT_USER);
+      if (raw) {
+        currentUser = JSON.parse(raw);
+      }
+    } catch (e) {}
   }
 
+  // 3. Fallback default pejuang jika belum login sama sekali
   if (!currentUser || !currentUser.username) {
-    // Akun default jika belum login
     currentUser = {
       username: 'pejuang_nip',
       name: 'Pejuang NIP 2026',
+      displayName: 'Pejuang NIP 2026',
       level: 1,
       totalExp: 150,
-      streakDays: 3,
+      streakDays: 1,
       equippedTitle: '🌱 Pejuang Baru',
       avatarImg: '',
       avatarColor: '#FF7A45',
       avatarBg: '#FFF4EE',
       studyGroup: 'VIRAL SQUAD UTAMA'
     };
-    localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
   }
+
+  // 4. Sinkronkan dengan profil spesifik user (cpns_profile_<uname>) jika ada
+  try {
+    const uKey = (currentUser.username || '').toLowerCase();
+    const rawProf = localStorage.getItem(`cpns_profile_${uKey}`);
+    if (rawProf) {
+      const prof = JSON.parse(rawProf);
+      if (prof.level) currentUser.level = prof.level;
+      if (prof.streakDays !== undefined && prof.streakDays !== null) currentUser.streakDays = prof.streakDays;
+      if (prof.totalExp !== undefined) currentUser.totalExp = prof.totalExp;
+      if (prof.equippedTitle) currentUser.equippedTitle = prof.equippedTitle;
+      if (prof.avatarImg) currentUser.avatarImg = prof.avatarImg;
+      if (prof.avatarColor) currentUser.avatarColor = prof.avatarColor;
+      if (prof.displayName) currentUser.displayName = prof.displayName;
+    }
+  } catch (e) {}
+
+  // Simpan kembali agar konsisten di seluruh modul
+  try {
+    localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+  } catch (e) {}
 
   // Cek apakah admin
   const adminPill = document.getElementById('adminShortcutPill');
-  if (adminPill && (currentUser.isAdmin || currentUser.username.toLowerCase() === 'iqbal' || currentUser.username.toLowerCase() === 'admin')) {
-    adminPill.style.display = 'inline-flex';
+  if (adminPill) {
+    const isAdmin = currentUser.isAdmin === true || ['iqbal', 'admin', 'administrator'].includes(String(currentUser.username).toLowerCase());
+    adminPill.style.display = isAdmin ? 'inline-flex' : 'none';
   }
 }
 
@@ -82,18 +116,43 @@ function renderMyIdentityHeader() {
   if (!currentUser) return;
 
   const uname = currentUser.username.toLowerCase();
-  const dName = currentUser.name || currentUser.displayName || uname;
+  const dName = currentUser.displayName || currentUser.name || uname;
   const level = currentUser.level || 1;
   const title = currentUser.equippedTitle || '🌱 Pejuang Baru';
   const exp = currentUser.totalExp || currentUser.currentExp || 0;
+  const streak = currentUser.streakDays !== undefined ? currentUser.streakDays : 1;
 
-  // Header Nav Top
-  const navExp = document.getElementById('navExpCount');
-  if (navExp) navExp.innerText = exp.toLocaleString('id-ID');
-  const navLevel = document.getElementById('navLevelCount');
-  if (navLevel) navLevel.innerText = level;
+  // Topbar Standar (Streak, Level, Avatar Circle, Name, Logout)
+  const streakCount = document.getElementById('streakCount');
+  if (streakCount) streakCount.innerText = `${streak}`;
 
-  // My Identity Card
+  const levelLabel = document.getElementById('levelLabel');
+  if (levelLabel) levelLabel.innerText = `Lv. ${level} Pejuang`;
+
+  const userNameLabel = document.getElementById('userNameLabel');
+  if (userNameLabel) userNameLabel.innerText = dName;
+
+  const userAvatarCircle = document.getElementById('userAvatarCircle');
+  if (userAvatarCircle) {
+    userAvatarCircle.innerText = dName.charAt(0).toUpperCase();
+    if (currentUser.avatarColor) {
+      userAvatarCircle.style.background = currentUser.avatarColor;
+    }
+  }
+
+  const btnLogout = document.getElementById('btnLogout');
+  if (btnLogout && !btnLogout.dataset.boundLogout) {
+    btnLogout.dataset.boundLogout = 'true';
+    btnLogout.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (confirm('Keluar dari sesi belajar dan ganti akun?')) {
+        localStorage.removeItem('cpns_auth_user');
+        window.location.href = 'login.html';
+      }
+    });
+  }
+
+  // My Identity Card (Hero Section)
   const myUsernameEl = document.getElementById('myUsernameDisplay');
   if (myUsernameEl) myUsernameEl.innerText = uname;
 
@@ -106,20 +165,16 @@ function renderMyIdentityHeader() {
   const myLevelBadgeEl = document.getElementById('myLevelBadge');
   if (myLevelBadgeEl) myLevelBadgeEl.innerText = `Level ${level}`;
 
-  // Avatar Banner
+  // Avatar Banner di Hero
   const avatarBubble = document.getElementById('myAvatarBubble');
   if (avatarBubble) {
     if (currentUser.avatarImg) {
       avatarBubble.innerHTML = `<img src="${currentUser.avatarImg}" alt="${dName}">`;
     } else {
       avatarBubble.style.background = currentUser.avatarColor || 'linear-gradient(135deg, #FF7A45, #FFB347)';
-      avatarBubble.innerHTML = `<span>${(dName || uname).charAt(0).toUpperCase()}</span>`;
+      avatarBubble.innerHTML = `<span>${dName.charAt(0).toUpperCase()}</span>`;
     }
   }
-
-  // Nav Avatar
-  const navInitial = document.getElementById('navAvatarInitial');
-  if (navInitial) navInitial.innerText = (dName || uname).charAt(0).toUpperCase();
 }
 
 /**
