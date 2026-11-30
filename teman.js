@@ -1437,21 +1437,243 @@ function updateSocialNotificationBadge() {
 }
 
 // =============================================================================
-// 14. TICKER MARQUEE MILESTONES TEMAN
 // =============================================================================
+// 14. FEED PRESTASI & ACTIVITY LOG (TIMELINE FEED ENGINE)
+// =============================================================================
+let currentFeedCategory = 'all';
+
+const DEFAULT_FEED_LOGS = [
+  {
+    id: 'feed_1',
+    username: 'rani_pejuang',
+    name: 'Rani Maharani, S.Kom',
+    roleTitle: '🏛️ Pengawal Konstitusi',
+    category: 'tryout',
+    categoryLabel: 'Kelulusan Tryout',
+    timeAgo: '15 menit lalu',
+    headline: 'Berhasil menembus Ambang Batas (Passing Grade) Tryout Paket 01 SKD BKN!',
+    details: [
+      { label: 'TWK', value: '95' },
+      { label: 'TIU', value: '145' },
+      { label: 'TKP', value: '185' },
+      { label: 'Total Skor', value: '425 (LULUS PG)', highlight: true }
+    ],
+    reactions: { congrats: 14, fire: 9 }
+  },
+  {
+    id: 'feed_2',
+    username: 'andi_pratama',
+    name: 'Andi Pratama, S.Si',
+    roleTitle: '🔥 Veteran Drill',
+    category: 'level',
+    categoryLabel: 'Kenaikan Pangkat RPG',
+    timeAgo: '1 jam lalu',
+    headline: 'Mencapai Level 11 dan membuka gelar kehormatan baru: "🔥 Veteran Drill Tanpa Henti"!',
+    details: [
+      { label: 'Level Baru', value: 'Level 11', highlight: true },
+      { label: 'Akumulasi EXP', value: '2.250 EXP' },
+      { label: 'Tier', value: '🎖️ Spesialis Ujian' }
+    ],
+    reactions: { congrats: 22, fire: 15 }
+  },
+  {
+    id: 'feed_3',
+    username: 'budi_santoso',
+    name: 'Budi Santoso',
+    roleTitle: '💼 Calon Birokrat Unggul',
+    category: 'streak',
+    categoryLabel: 'Rekor Streak Harian',
+    timeAgo: '3 jam lalu',
+    headline: 'Mempertahankan konsistensi belajar 12 Hari berturut-turut tanpa jeda!',
+    details: [
+      { label: 'Streak Aktif', value: '12 Hari 🔥', highlight: true },
+      { label: 'Task Selesai', value: '9 Soal Harian' },
+      { label: 'Bonus EXP', value: '+200 EXP' }
+    ],
+    reactions: { congrats: 8, fire: 19 }
+  },
+  {
+    id: 'feed_4',
+    username: 'siti_nurhaliza',
+    name: 'Siti Nurhaliza',
+    roleTitle: '🔍 Analis Soal Muda',
+    category: 'streak',
+    categoryLabel: 'Streak Igniter Sempurna',
+    timeAgo: '5 jam lalu',
+    headline: 'Menuntaskan misi 9 Butir Soal Harian hari ini dengan akurasi sempurna 100%!',
+    details: [
+      { label: 'Benar', value: '9 / 9 Soal' },
+      { label: 'Akurasi', value: '100% Sempurna', highlight: true },
+      { label: 'Waktu Pengerjaan', value: '4m 32s' }
+    ],
+    reactions: { congrats: 17, fire: 11 }
+  },
+  {
+    id: 'feed_5',
+    username: 'fajar_hidayat',
+    name: 'Fajar Hidayat',
+    roleTitle: '🎯 Penembak Jitu',
+    category: 'tryout',
+    categoryLabel: 'Kelulusan Tryout',
+    timeAgo: 'Kemarin',
+    headline: 'Meraih skor fantastis pada Tryout Mandiri Paket 02 dan menduduki Top 3 Klasemen!',
+    details: [
+      { label: 'TWK', value: '105' },
+      { label: 'TIU', value: '150' },
+      { label: 'TKP', value: '185' },
+      { label: 'Total Skor', value: '440 (LULUS PG)', highlight: true }
+    ],
+    reactions: { congrats: 31, fire: 24 }
+  }
+];
+
 function initTickerMilestones() {
-  const tickerEl = document.getElementById('friendActivityTicker');
-  if (!tickerEl) return;
+  // Aliaskan ke render timeline log
+  renderFriendFeedLog('all');
+}
 
-  const milestones = [
-    '🎉 <b>@rani_pejuang</b> menembus Passing Grade Tryout Paket 01 dengan skor 425!',
-    '🔥 <b>@budi_santoso</b> berhasil mempertahankan Streak Belajar 12 Hari berturut-turut!',
-    '⚡ <b>@andi_pratama</b> naik ke Level 11: Veteran Drill Tanpa Henti!',
-    '🌟 <b>@siti_nurhaliza</b> menyelesaikan 9 butir soal harian hari ini dengan akurasi 100%!',
-    '⚔️ <b>VIRAL SQUAD UTAMA</b> berhasil menumbangkan Boss Titan SKD Babak 3!'
-  ];
+function getStoredFeedReactions() {
+  try {
+    return JSON.parse(localStorage.getItem('cpns_feed_reactions') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
 
-  tickerEl.innerHTML = milestones.map(m => `<span class="ticker-item">${m}</span>`).join('');
+function filterFriendFeed(category) {
+  currentFeedCategory = category;
+  document.querySelectorAll('[data-feed-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.feedFilter === category);
+  });
+  renderFriendFeedLog(category);
+}
+
+function renderFriendFeedLog(category = currentFeedCategory) {
+  const container = document.getElementById('feedTimelineContainer');
+  if (!container) return;
+
+  const userReactions = getStoredFeedReactions();
+
+  let filtered = DEFAULT_FEED_LOGS;
+  if (category !== 'all') {
+    filtered = DEFAULT_FEED_LOGS.filter(item => item.category === category);
+  }
+
+  const badgeCountEl = document.getElementById('tabFeedBadgeCount');
+  if (badgeCountEl) {
+    badgeCountEl.innerText = `${DEFAULT_FEED_LOGS.length}`;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 3rem; background: #FFFFFF; border-radius: var(--radius-xl); color: var(--text-muted);">
+        <i class="fa-solid fa-bolt-slash" style="font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.5;"></i>
+        <p>Belum ada catatan log aktivitas untuk kategori ini.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(feed => {
+    const initial = feed.name.charAt(0).toUpperCase();
+    const tagClass = feed.category === 'tryout' ? 'tag-tryout' : (feed.category === 'level' ? 'tag-level' : 'tag-streak');
+    const myReacts = userReactions[feed.id] || {};
+
+    const congratsCount = (feed.reactions.congrats || 0) + (myReacts.congrats ? 1 : 0);
+    const fireCount = (feed.reactions.fire || 0) + (myReacts.fire ? 1 : 0);
+
+    return `
+      <div class="feed-card" id="${feed.id}">
+        <!-- Top Profil Rekan -->
+        <div class="feed-card-header">
+          <div class="feed-user-meta">
+            <div class="feed-avatar">
+              <span>${initial}</span>
+            </div>
+            <div class="feed-user-info">
+              <h5>${feed.name}</h5>
+              <div class="feed-user-sub">
+                <span class="feed-username">@${feed.username}</span>
+                <span class="feed-role-badge">${feed.roleTitle}</span>
+              </div>
+            </div>
+          </div>
+          <div class="feed-time-badge">
+            <i class="fa-regular fa-clock"></i>
+            <span>${feed.timeAgo}</span>
+          </div>
+        </div>
+
+        <!-- Box Isi Pencapaian / Milestone -->
+        <div class="feed-achievement-box">
+          <span class="feed-category-tag ${tagClass}">
+            <i class="fa-solid fa-${feed.category === 'tryout' ? 'trophy' : (feed.category === 'level' ? 'star' : 'fire')}"></i>
+            ${feed.categoryLabel}
+          </span>
+          <p class="feed-headline">${feed.headline}</p>
+
+          <div class="feed-stats-pills">
+            ${feed.details.map(d => `
+              <span class="feed-pill ${d.highlight ? 'highlight' : ''}">
+                ${d.label}: <b>${d.value}</b>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Action / Reaksi Sosial -->
+        <div class="feed-actions-bar">
+          <div class="feed-react-group">
+            <button class="btn-feed-react ${myReacts.congrats ? 'active' : ''}" onclick="reactToFeed('${feed.id}', 'congrats', '${feed.username}')" title="Kirim Tepuk Tangan">
+              <span>👏</span>
+              <span>Selamat</span>
+              <span class="react-val">${congratsCount}</span>
+            </button>
+            <button class="btn-feed-react ${myReacts.fire ? 'active' : ''}" onclick="reactToFeed('${feed.id}', 'fire', '${feed.username}')" title="Kirim Api Semangat">
+              <span>🔥</span>
+              <span>Menyala</span>
+              <span class="react-val">${fireCount}</span>
+            </button>
+          </div>
+
+          <div>
+            <button class="btn-action-sm" onclick="quickInviteRoom('${feed.username}')" title="Ajak Latihan Bareng di Quiz Arena">
+              <i class="fa-solid fa-gamepad"></i> Ajak Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function reactToFeed(feedId, reactType, targetUsername) {
+  const store = getStoredFeedReactions();
+  if (!store[feedId]) store[feedId] = {};
+
+  const wasActive = Boolean(store[feedId][reactType]);
+  if (wasActive) {
+    delete store[feedId][reactType];
+  } else {
+    store[feedId][reactType] = true;
+    showToast(`Anda memberikan apresiasi ${reactType === 'congrats' ? '👏 selamat' : '🔥 semangat'} kepada @${targetUsername}!`, 'success');
+    
+    // Kirim notifikasi ke backend
+    try {
+      fetch('/api/social/nudge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sender: currentUser.username,
+          target: targetUsername,
+          message: `${currentUser.displayName || currentUser.username} memberi reaksi ${reactType === 'congrats' ? '👏 Selamat' : '🔥 Menyala'} atas pencapaianmu!`
+        })
+      });
+    } catch (e) {}
+  }
+
+  localStorage.setItem('cpns_feed_reactions', JSON.stringify(store));
+  renderFriendFeedLog();
 }
 
 // =============================================================================
@@ -1472,6 +1694,10 @@ function switchFriendTab(tabId) {
     document.getElementById('tabBtnFriends')?.classList.add('active');
     document.getElementById('paneFriends')?.classList.add('active');
     renderFriendsGrid();
+  } else if (tabId === 'feed') {
+    document.getElementById('tabBtnFeed')?.classList.add('active');
+    document.getElementById('paneFeed')?.classList.add('active');
+    renderFriendFeedLog();
   } else if (tabId === 'search') {
     document.getElementById('tabBtnSearch')?.classList.add('active');
     document.getElementById('paneSearch')?.classList.add('active');
