@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lingkaran Teman & Kolega Belajar | VIRAL CPNS SQUAD</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script defer src="katex/katex.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="teman.css">
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK -->
+  <nav class="floating-dock" id="floatingDock">
+    <!-- 1. Beranda -->
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+
+    <!-- 2. Simulasi CAT -->
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+
+    <!-- 3. Latihan Soal -->
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+
+    <!-- 4. Quiz Arena -->
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif & Cakaran Live">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+
+    <!-- 5. Grup Belajar -->
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+
+    <!-- 6. Lingkaran Teman (ACTIVE) -->
+    <a href="teman.html" class="dock-item active" title="Lingkaran Teman & Kolega">
+      <i class="fa-solid fa-user-group"></i>
+      <span class="dock-label">Teman</span>
+      <span class="dock-badge-dot" id="dockFriendBadge" style="display: none;"></span>
+    </a>
+
+    <!-- 7. Profil & Stats -->
+    <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="dashboard-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
+        </div>
+      </a>
+
+      <!-- User Status & Quick Badges -->
+      <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <button class="nav-btn-inbox" id="btnSocialInbox" onclick="openNotificationModal()" title="Pemberitahuan & Undangan Teman">
+          <i class="fa-solid fa-bell"></i>
+          <span class="inbox-badge" id="socialInboxBadge" style="display: none;">0</span>
+        </button>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">P</div>
+          <span class="user-name-label" id="userNameLabel">Pejuang</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- HERO SECTION: MY IDENTITY CARD (PENGGUNA MELIHAT USERNAME SENDIRI DENGAN MUDAH) -->
+    <!-- ========================================================================= -->
+    <section class="my-identity-hero">
+      <div class="identity-card-glass">
+        <!-- Sisi Kiri: Profil Saya & Username Banner -->
+        <div class="identity-profile-info">
+          <div class="identity-avatar-box" id="myAvatarBox">
+            <div class="avatar-bubble" id="myAvatarBubble">
+              <span id="myAvatarInitial">P</span>
+            </div>
+            <div class="online-indicator-glow online" title="Status: Online"></div>
+          </div>
+
+          <div class="identity-details">
+            <div class="identity-role-badge">
+              <span id="myTitleBadge">🌱 Pejuang Baru</span>
+              <span class="badge-separator">•</span>
+              <span id="myLevelBadge">Level 1</span>
+            </div>
+
+            <h2 class="identity-display-name" id="myDisplayName">Pejuang NIP</h2>
+
+            <!-- USERNAME BADGE HIGHLIGHT DENGAN TOMBOL SALIN -->
+            <div class="my-username-pill-wrapper">
+              <div class="my-username-pill" title="Username unik Anda untuk dibagikan ke teman">
+                <i class="fa-solid fa-at"></i>
+                <span class="username-text" id="myUsernameDisplay">pejuang_nip</span>
+              </div>
+              <button class="btn-copy-username" id="btnCopyUsername" onclick="copyMyUsername()" title="Salin Username ke Clipboard">
+                <i class="fa-regular fa-copy"></i>
+                <span>Salin ID</span>
+              </button>
+              <div class="copy-success-tooltip" id="copyTooltip">Tersalin!</div>
+            </div>
+
+            <p class="identity-presence-text" id="myPresenceStatus">
+              <span class="pulse-dot"></span> Sedang Aktif di Lingkaran Teman
+            </p>
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Statistik Cepat Lingkaran Teman -->
+        <div class="identity-quick-stats">
+          <div class="stat-mini-box">
+            <span class="stat-val" id="myTotalFriendsCount">0</span>
+            <span class="stat-lbl"><i class="fa-solid fa-user-group"></i> Total Teman</span>
+          </div>
+          <div class="stat-mini-box">
+            <span class="stat-val" id="myOnlineFriendsCount">0</span>
+            <span class="stat-lbl"><i class="fa-solid fa-circle text-emerald"></i> Sedang Online</span>
+          </div>
+          <div class="stat-mini-box" onclick="switchFriendTab('requests')" style="cursor: pointer;" title="Klik untuk lihat permintaan masuk">
+            <span class="stat-val text-peach" id="myPendingRequestsCount">0</span>
+            <span class="stat-lbl"><i class="fa-solid fa-user-clock"></i> Permintaan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- REALTIME MILESTONE TICKER: AKTIVITAS & PRESTASI TEMAN -->
+    <!-- ========================================================================= -->
+    <div class="friend-ticker-wrapper">
+      <div class="ticker-badge"><i class="fa-solid fa-bolt"></i> FEED PRESTASI TEMAN</div>
+      <div class="ticker-marquee-box">
+        <div class="ticker-content" id="friendActivityTicker">
+          <span>Memuat aktivitas dan pencapaian teman terbaru...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MAIN SOCIAL TABS -->
+    <!-- ========================================================================= -->
+    <div class="social-tabs-nav">
+      <button class="social-tab-btn active" id="tabBtnFriends" onclick="switchFriendTab('friends')">
+        <i class="fa-solid fa-users"></i>
+        <span>Lingkaran Teman</span>
+        <span class="tab-counter" id="tabFriendsCount">0</span>
+      </button>
+
+      <button class="social-tab-btn" id="tabBtnSearch" onclick="switchFriendTab('search')">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Cari & Tambah Teman</span>
+      </button>
+
+      <button class="social-tab-btn" id="tabBtnRequests" onclick="switchFriendTab('requests')">
+        <i class="fa-solid fa-user-clock"></i>
+        <span>Permintaan</span>
+        <span class="tab-counter-badge" id="tabRequestsBadge" style="display: none;">0</span>
+      </button>
+
+      <button class="social-tab-btn" id="tabBtnLeaderboard" onclick="switchFriendTab('leaderboard')">
+        <i class="fa-solid fa-trophy"></i>
+        <span>Klasemen Teman</span>
+      </button>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: LINGKARAN TEMAN SAYA -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane active" id="paneFriends">
+      <!-- Toolbar Filter & Search di Daftar Teman -->
+      <div class="friends-toolbar">
+        <div class="friends-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="filterFriendsInput" placeholder="Saring teman berdasarkan nama atau @username..." oninput="handleFilterFriends()">
+        </div>
+
+        <div class="friends-filter-chips">
+          <button class="chip-filter active" data-filter="all" onclick="setFriendStatusFilter('all')">Semua (<span id="countFilterAll">0</span>)</button>
+          <button class="chip-filter" data-filter="online" onclick="setFriendStatusFilter('online')">🟢 Online (<span id="countFilterOnline">0</span>)</button>
+          <button class="chip-filter" data-filter="offline" onclick="setFriendStatusFilter('offline')">⚪ Offline (<span id="countFilterOffline">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- Grid Daftar Teman -->
+      <div class="friends-grid" id="friendsGridContainer">
+        <!-- Diisi dinamis oleh teman.js -->
+      </div>
+
+      <!-- State Kosong jika Belum Punya Teman -->
+      <div class="empty-state-card" id="emptyFriendsState" style="display: none;">
+        <div class="empty-icon-circle">
+          <i class="fa-solid fa-user-group"></i>
+        </div>
+        <h3>Belum Ada Teman di Lingkaran Anda</h3>
+        <p>Belajar bersama rekan pejuang CPNS jauh lebih bersemangat! Cari username rekan Anda atau bagikan username unik Anda untuk mulai saling pantau progres.</p>
+        <button class="btn-primary-action" onclick="switchFriendTab('search')">
+          <i class="fa-solid fa-user-plus"></i> Cari & Tambah Rekan Belajar
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: CARI PROFIL & TAMBAH TEMAN -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="paneSearch">
+      <div class="search-hero-card">
+        <div class="search-hero-content">
+          <h3><i class="fa-solid fa-magnifying-glass"></i> Cari Rekan Pejuang Berdasarkan Username</h3>
+          <p>Ketik <b>@username</b> atau nama lengkap teman Anda untuk menemukan profil publik mereka dan mengirimkan permintaan pertemanan.</p>
+
+          <div class="user-search-input-group">
+            <div class="input-prefix"><i class="fa-solid fa-at"></i></div>
+            <input type="text" id="globalUserSearchInput" placeholder="Contoh: iqbal, rani_nip, squad_pejuang..." onkeyup="if(event.key === 'Enter') executeUserSearch()">
+            <button class="btn-search-submit" onclick="executeUserSearch()">
+              <i class="fa-solid fa-magnifying-glass"></i> Cari Pengguna
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Pencarian -->
+      <div class="search-results-section">
+        <div class="section-subheading">
+          <h4 id="searchResultsHeading">Rekomendasi Rekan Belajar Terdaftar</h4>
+          <span class="subheading-note" id="searchResultsCountNote"></span>
+        </div>
+
+        <div class="search-results-grid" id="searchResultsGrid">
+          <!-- Diisi dinamis oleh teman.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: PERMINTAAN PERTEMANAN (INCOMING & OUTGOING) -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="paneRequests">
+      <div class="requests-layout">
+        <!-- Kolom Kiri: Permintaan Masuk -->
+        <div class="requests-box">
+          <div class="box-header">
+            <h4><i class="fa-solid fa-envelope-open-text text-peach"></i> Permintaan Berteman Masuk</h4>
+            <span class="header-badge" id="incomingRequestsCountBadge">0</span>
+          </div>
+          <p class="box-desc">Rekan pejuang yang ingin terhubung dengan Anda. Terima untuk saling pantau statistik dan invite quiz room.</p>
+          
+          <div class="requests-list" id="incomingRequestsList">
+            <!-- Diisi dinamis -->
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Permintaan Terkirim -->
+        <div class="requests-box">
+          <div class="box-header">
+            <h4><i class="fa-solid fa-paper-plane text-lavender"></i> Permintaan Terkirim</h4>
+            <span class="header-badge" id="outgoingRequestsCountBadge">0</span>
+          </div>
+          <p class="box-desc">Permintaan pertemanan yang sedang menunggu konfirmasi dari rekan Anda.</p>
+
+          <div class="requests-list" id="outgoingRequestsList">
+            <!-- Diisi dinamis -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: LEADERBOARD CIRCLE TEMAN (FRIEND LEADERBOARD) -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="paneLeaderboard">
+      <div class="leaderboard-card-container">
+        <div class="leaderboard-header">
+          <div>
+            <h3><i class="fa-solid fa-crown text-amber"></i> Klasemen Prestasi Lingkaran Teman</h3>
+            <p>Peringkat EXP & performa drill khusus di antara Anda dan teman-teman terdekat.</p>
+          </div>
+          <div class="leaderboard-toggle-group">
+            <button class="btn-toggle-lb active" data-metric="exp" onclick="switchLeaderboardMetric('exp')">Total EXP</button>
+            <button class="btn-toggle-lb" data-metric="streak" onclick="switchLeaderboardMetric('streak')">Streak Harian</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-table-wrapper">
+          <table class="friend-lb-table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">Rank</th>
+                <th>Pejuang / Username</th>
+                <th>Level & Gelar</th>
+                <th>Streak</th>
+                <th style="text-align: right;">Total EXP</th>
+                <th style="text-align: center; width: 120px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="friendLeaderboardTbody">
+              <!-- Diisi dinamis -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p><i class="fa-solid fa-shield-halved"></i> VIRAL CPNS SQUAD • Platform Belajar Mandiri & Kelompok Menuju NIP 2026</p>
+    </footer>
+
+  </div> <!-- End .dashboard-container -->
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: DETAIL STATISTIK TEMAN (VIEW FRIEND STATS) -->
+  <!-- ========================================================================= -->
+  <div class="social-modal-overlay" id="friendStatsModal" onclick="if(event.target === this) closeFriendStatsModal()">
+    <div class="social-modal-content">
+      <div class="modal-header">
+        <div class="modal-title-with-badge">
+          <i class="fa-solid fa-chart-line text-peach"></i>
+          <h3>Statistik Belajar Rekan</h3>
+        </div>
+        <button class="btn-modal-close" onclick="closeFriendStatsModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="friendStatsModalBody">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: HEAD-TO-HEAD COMPARISON (SAYA VS TEMAN) -->
+  <!-- ========================================================================= -->
+  <div class="social-modal-overlay" id="compareModal" onclick="if(event.target === this) closeCompareModal()">
+    <div class="social-modal-content modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-with-badge">
+          <i class="fa-solid fa-scale-balanced text-lavender"></i>
+          <h3>Komparasi Head-to-Head (Evaluasi Bareng)</h3>
+        </div>
+        <button class="btn-modal-close" onclick="closeCompareModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="compareModalBody">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: INBOX SOSIAL (NOTIFIKASI, COLEKAN SEMANGAT & UNDANGAN) -->
+  <!-- ========================================================================= -->
+  <div class="social-modal-overlay" id="socialInboxModal" onclick="if(event.target === this) closeSocialInboxModal()">
+    <div class="social-modal-content">
+      <div class="modal-header">
+        <div class="modal-title-with-badge">
+          <i class="fa-solid fa-bell text-peach"></i>
+          <h3>Pemberitahuan & Undangan Masuk</h3>
+        </div>
+        <button class="btn-modal-close" onclick="closeSocialInboxModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="socialInboxModalBody">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="social-toast-container" id="socialToastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="avatars_catalog.js"></script>
+  <script src="packages_catalog.js"></script>
+  <script src="topbar.js"></script>
+  <script src="teman.js"></script>
+</body>
+</html>
