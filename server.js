@@ -93,7 +93,10 @@ function calculateLevelFromExp(totalExp) {
 let db = {
   users: {},
   daily_records: {}, // [date]: { [username]: { expEarnedToday, answers: {}, completed: false, completedAt } }
-  daily_questions: {} // [date]: [ 9 soal ]
+  daily_questions: {}, // [date]: [ 9 soal ]
+  friendships: {}, // [username]: [ friend usernames ]
+  friend_requests: {}, // [username]: { incoming: [], outgoing: [] }
+  social_notifications: {} // [username]: [ notifications ]
 };
 
 function initDatabase() {
@@ -104,6 +107,9 @@ function initDatabase() {
       if (!db.users) db.users = {};
       if (!db.daily_records) db.daily_records = {};
       if (!db.daily_questions) db.daily_questions = {};
+      if (!db.friendships) db.friendships = {};
+      if (!db.friend_requests) db.friend_requests = {};
+      if (!db.social_notifications) db.social_notifications = {};
       console.log('📦 [Database] Database server dimuat dari:', DB_PATH);
     } else {
       saveDatabase();
@@ -604,6 +610,251 @@ function handleApiRequest(req, res) {
       syncUserToSupabase(user);
 
       return sendJson(200, { success: true, user });
+    });
+    return;
+  }
+
+  // ---------------------------------------------------------------------------
+  // G. SOCIAL & FRIENDS ENGINE API
+  // ---------------------------------------------------------------------------
+
+  // 1. GET /api/friends?username=...
+  if (pathname === '/api/friends' && method === 'GET') {
+    const username = (urlObj.searchParams.get('username') || '').toLowerCase().trim();
+    if (!username) return sendJson(400, { error: 'Username diperlukan' });
+
+    if (!db.friendships) db.friendships = {};
+    if (!db.friend_requests) db.friend_requests = {};
+    if (!db.social_notifications) db.social_notifications = {};
+
+    const friendUsernames = db.friendships[username] || [];
+    const friendsList = friendUsernames.map(u => {
+      const uObj = getOrCreateUser(u);
+      return {
+        username: uObj.username,
+        name: uObj.displayName || uObj.username,
+        level: uObj.level || 1,
+        totalExp: uObj.totalExp || 0,
+        streakDays: uObj.streakDays || 0,
+        equippedTitle: uObj.equippedTitle || '🌱 Pejuang Baru',
+        avatarImg: uObj.avatarImg || '',
+        lastActiveAt: uObj.lastActiveAt || uObj.lastActiveDate || null,
+        currentActivity: uObj.currentActivity || 'Offline'
+      };
+    });
+
+    const requests = db.friend_requests[username] || { incoming: [], outgoing: [] };
+    const notifications = db.social_notifications[username] || [];
+
+    return sendJson(200, {
+      success: true,
+      friends: friendsList,
+      requests,
+      notifications
+    });
+  }
+
+  // 2. GET /api/search-users?q=...&current=...
+  if (pathname === '/api/search-users' && method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || '').toLowerCase().trim();
+    const current = (urlObj.searchParams.get('current') || '').toLowerCase().trim();
+
+    const matches = [];
+    Object.keys(db.users || {}).forEach(u => {
+      if (u === current) return;
+      const uObj = db.users[u];
+      const matchU = u.includes(q);
+      const matchN = (uObj.displayName || '').toLowerCase().includes(q);
+      if (matchU || matchN || !q) {
+        matches.push({
+          username: uObj.username,
+          name: uObj.displayName || uObj.username,
+          level: uObj.level || 1,
+          totalExp: uObj.totalExp || 0,
+          equippedTitle: uObj.equippedTitle || '🌱 Pejuang Baru',
+          avatarImg: uObj.avatarImg || ''
+        });
+      }
+    });
+
+    return sendJson(200, { success: true, users: matches });
+  }
+
+  // 3. POST /api/friends/request
+  if (pathname === '/api/friends/request' && method === 'POST') {
+    readBody((err, body) => {
+      if (err || !body || !body.requester || !body.target) {
+        return sendJson(400, { error: 'Requester dan target diperlukan' });
+      }
+      const reqU = body.requester.toLowerCase().trim();
+      const tarU = body.target.toLowerCase().trim();
+
+      if (reqU === tarU) return sendJson(400, { error: 'Tidak dapat menambahkan diri sendiri' });
+
+      if (!db.friend_requests) db.friend_requests = {};
+      if (!db.friend_requests[reqU]) db.friend_requests[reqU] = { incoming: [], outgoing: [] };
+      if (!db.friend_requests[tarU]) db.friend_requests[tarU] = { incoming: [], outgoing: [] };
+
+      // Cek apakah sudah ada request
+      const existingOut = db.friend_requests[reqU].outgoing.some(r => r.targetUsername === tarU);
+      if (!existingOut) {
+        const reqItem = {
+          id: 'req_' + Date.now(),
+          targetUsername: tarU,
+          targetName: body.targetName || tarU,
+          createdAt: new Date().toISOString()
+        };
+        db.friend_requests[reqU].outgoing.push(reqItem);
+
+        const incItem = {
+          id: reqItem.id,
+          senderUsername: reqU,
+          senderName: body.requesterName || reqU,
+          senderLevel: body.requesterLevel || 1,
+          senderTitle: body.requesterTitle || '🌱 Pejuang Baru',
+          createdAt: reqItem.createdAt
+        };
+        db.friend_requests[tarU].incoming.push(incItem);
+        saveDatabase();
+      }
+
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 4. POST /api/friends/respond
+  if (pathname === '/api/friends/respond' && method === 'POST') {
+    readBody((err, body) => {
+      if (err || !body || !body.username || !body.senderUsername || !body.action) {
+        return sendJson(400, { error: 'Data tidak lengkap' });
+      }
+      const myU = body.username.toLowerCase().trim();
+      const senU = body.senderUsername.toLowerCase().trim();
+      const action = body.action;
+
+      if (!db.friend_requests) db.friend_requests = {};
+      if (!db.friend_requests[myU]) db.friend_requests[myU] = { incoming: [], outgoing: [] };
+      if (!db.friend_requests[senU]) db.friend_requests[senU] = { incoming: [], outgoing: [] };
+      if (!db.friendships) db.friendships = {};
+      if (!db.friendships[myU]) db.friendships[myU] = [];
+      if (!db.friendships[senU]) db.friendships[senU] = [];
+
+      // Hapus dari incoming myU dan outgoing senU
+      db.friend_requests[myU].incoming = db.friend_requests[myU].incoming.filter(r => r.senderUsername !== senU);
+      db.friend_requests[senU].outgoing = db.friend_requests[senU].outgoing.filter(r => r.targetUsername !== myU);
+
+      if (action === 'accept') {
+        if (!db.friendships[myU].includes(senU)) db.friendships[myU].push(senU);
+        if (!db.friendships[senU].includes(myU)) db.friendships[senU].push(myU);
+      }
+
+      saveDatabase();
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 5. POST /api/friends/remove
+  if (pathname === '/api/friends/remove' && method === 'POST') {
+    readBody((err, body) => {
+      if (err || !body || !body.username || !body.targetUsername) {
+        return sendJson(400, { error: 'Data tidak lengkap' });
+      }
+      const myU = body.username.toLowerCase().trim();
+      const tarU = body.targetUsername.toLowerCase().trim();
+
+      if (db.friendships && db.friendships[myU]) {
+        db.friendships[myU] = db.friendships[myU].filter(u => u !== tarU);
+      }
+      if (db.friendships && db.friendships[tarU]) {
+        db.friendships[tarU] = db.friendships[tarU].filter(u => u !== myU);
+      }
+
+      saveDatabase();
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 6. POST /api/heartbeat (Online & Presence Status)
+  if (pathname === '/api/heartbeat' && method === 'POST') {
+    readBody((err, body) => {
+      if (!err && body && body.username) {
+        const u = getOrCreateUser(body.username);
+        u.lastActiveAt = new Date().toISOString();
+        if (body.activity) u.currentActivity = body.activity;
+        saveDatabase();
+      }
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 7. POST /api/social/nudge
+  if (pathname === '/api/social/nudge' && method === 'POST') {
+    readBody((err, body) => {
+      if (!err && body && body.target) {
+        const tarU = body.target.toLowerCase().trim();
+        if (!db.social_notifications) db.social_notifications = {};
+        if (!db.social_notifications[tarU]) db.social_notifications[tarU] = [];
+
+        db.social_notifications[tarU].unshift({
+          id: 'nudge_' + Date.now(),
+          type: 'NUDGE',
+          sender: body.sender,
+          message: body.message || `@${body.sender} menyemangatimu untuk belajar hari ini! 🔥`,
+          createdAt: new Date().toISOString()
+        });
+        saveDatabase();
+      }
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 8. POST /api/social/invite-group
+  if (pathname === '/api/social/invite-group' && method === 'POST') {
+    readBody((err, body) => {
+      if (!err && body && body.target) {
+        const tarU = body.target.toLowerCase().trim();
+        if (!db.social_notifications) db.social_notifications = {};
+        if (!db.social_notifications[tarU]) db.social_notifications[tarU] = [];
+
+        db.social_notifications[tarU].unshift({
+          id: 'grp_inv_' + Date.now(),
+          type: 'GROUP_INVITE',
+          sender: body.sender,
+          message: `@${body.sender} mengundangmu bergabung ke Grup Belajar [${body.groupName || 'Komunitas CPNS'}] 👥`,
+          groupName: body.groupName,
+          createdAt: new Date().toISOString()
+        });
+        saveDatabase();
+      }
+      return sendJson(200, { success: true });
+    });
+    return;
+  }
+
+  // 9. POST /api/social/invite-room
+  if (pathname === '/api/social/invite-room' && method === 'POST') {
+    readBody((err, body) => {
+      if (!err && body && body.target) {
+        const tarU = body.target.toLowerCase().trim();
+        if (!db.social_notifications) db.social_notifications = {};
+        if (!db.social_notifications[tarU]) db.social_notifications[tarU] = [];
+
+        db.social_notifications[tarU].unshift({
+          id: 'room_inv_' + Date.now(),
+          type: 'ROOM_INVITE',
+          sender: body.sender,
+          message: `@${body.sender} mengajakmu masuk ke Quiz Arena / Live Canvas (Room: ${body.roomId || 'Umum'}) 🎮`,
+          roomId: body.roomId,
+          createdAt: new Date().toISOString()
+        });
+        saveDatabase();
+      }
+      return sendJson(200, { success: true });
     });
     return;
   }
