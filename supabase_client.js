@@ -448,13 +448,14 @@ async function fetchUserStudyGroup(username) {
 function saveLocalStudyGroup(group) {
   try {
     let list = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
-    const idx = list.findIndex(g => g.id === group.id || g.code === group.code);
+    const idx = list.findIndex(g => (g.id && group.id && g.id === group.id) || (g.code && group.code && g.code === group.code));
     if (idx >= 0) {
       list[idx] = { ...list[idx], ...group };
     } else {
       list.push(group);
     }
     localStorage.setItem('cpns_study_groups_store', JSON.stringify(list));
+    localStorage.setItem('cpns_custom_study_groups', JSON.stringify(list));
   } catch (e) {}
 }
 
