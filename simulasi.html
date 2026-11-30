@@ -263,6 +263,11 @@
       </div>
     </header>
 
+    <!-- Review Mode Comparison Bar (Komparasi Antar-Take pada Paket yang Sama) -->
+    <div class="review-compare-bar-wrapper" id="reviewCompareBarWrapper" style="display: none;">
+      <div class="review-compare-bar" id="reviewCompareBar"></div>
+    </div>
+
     <!-- Dual Pane Exam Workspace -->
     <div class="exam-layout" id="examLayout">
       
@@ -291,6 +296,9 @@
             <button type="button" class="btn-text-size" onclick="adjustFontSize(1)" title="Perbesar Font">A+</button>
           </div>
         </div>
+
+        <!-- Strip Komparasi Per-Butir Soal (Take 1 vs Take 2) -->
+        <div class="question-compare-strip" id="questionCompareStrip" style="display: none;"></div>
 
         <!-- Question Body Text -->
         <div class="question-body-container" id="questionBodyContainer">
@@ -751,6 +759,19 @@
       <div class="mini-scratch-body">
         <canvas id="miniScratchCanvas"></canvas>
       </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       7. MODAL ZOOM GAMBAR SOAL / PEMBAHASAN (DETAIL FIGURAL TIU)
+       ===================================================================== -->
+  <div class="modal-overlay" id="imageZoomModal" style="display: none; z-index: 10010; cursor: zoom-out;" onclick="closeImageZoomModal()">
+    <div class="image-zoom-box" onclick="event.stopPropagation()">
+      <button type="button" class="btn-close-zoom" onclick="closeImageZoomModal()" title="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="imageZoomImg" src="" alt="Pratinjau Gambar Soal" />
+      <span class="image-zoom-caption">Klik di luar atau tombol X untuk menutup</span>
     </div>
   </div>
 

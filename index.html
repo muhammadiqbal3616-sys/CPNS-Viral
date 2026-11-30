@@ -613,6 +613,31 @@
     // =========================================================================
     // 2. RENDER BUTIR SOAL & PILIHAN
     // =========================================================================
+    function getCorrectOptionIndex(q) {
+      if (!q) return null;
+      if (typeof q.kunci === 'number') {
+        if (q.kunci >= 1 && q.kunci <= 5) return q.kunci - 1;
+        if (q.kunci === 0) return 0;
+      }
+      if (typeof q.kunci === 'string') {
+        const trimmed = q.kunci.trim().toUpperCase();
+        if (/^[A-E]$/.test(trimmed)) {
+          return trimmed.charCodeAt(0) - 65;
+        }
+        const parsed = parseInt(trimmed, 10);
+        if (!isNaN(parsed) && parsed >= 1 && parsed <= 5) {
+          return parsed - 1;
+        }
+      }
+      if (q.pembahasan && typeof q.pembahasan === 'string') {
+        const m = q.pembahasan.match(/(?:Jawaban|Kunci)\s*(?:<\/?[^>]+>|\s)*:\s*(?:<\/?[^>]+>|\s|&nbsp;)*([A-E])\b/i);
+        if (m && m[1]) {
+          return m[1].toUpperCase().charCodeAt(0) - 65;
+        }
+      }
+      return null;
+    }
+
     function switchDailyQuestion(idx) {
       if (idx < 0 || idx >= dailyQuestions.length) return;
       renderQuestion(idx);
@@ -649,10 +674,28 @@
       }
 
       const isLocked = (userLockedAnswers[idx] !== undefined);
+      const userChoice = userLockedAnswers[idx];
+      const correctIdx = isTaskCompletedToday ? getCorrectOptionIndex(q) : null;
+
       if (lockStatus) {
-        lockStatus.innerHTML = isLocked
-          ? `<i class="fa-solid fa-lock" style="color: #10B981;"></i> Jawaban Terkunci (Pilihan ${String.fromCharCode(65 + userLockedAnswers[idx])})`
-          : `<i class="fa-regular fa-circle-question"></i> Belum Dikunci`;
+        if (isTaskCompletedToday && userChoice !== undefined) {
+          const userLetter = String.fromCharCode(65 + userChoice);
+          if (correctIdx !== null) {
+            const isCorrect = (userChoice === correctIdx);
+            const correctLetter = String.fromCharCode(65 + correctIdx);
+            if (isCorrect) {
+              lockStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10B981;"></i> Jawabanmu Benar (Pilihan ${userLetter})`;
+            } else {
+              lockStatus.innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: #EF4444;"></i> Pilihanmu: ${userLetter} (Salah) • <span style="color: #10B981; font-weight: 800;"><i class="fa-solid fa-check"></i> Kunci: ${correctLetter}</span>`;
+            }
+          } else {
+            lockStatus.innerHTML = `<i class="fa-solid fa-lock" style="color: #10B981;"></i> Jawaban Terkunci (Pilihan ${userLetter})`;
+          }
+        } else {
+          lockStatus.innerHTML = isLocked
+            ? `<i class="fa-solid fa-lock" style="color: #10B981;"></i> Jawaban Terkunci (Pilihan ${String.fromCharCode(65 + userChoice)})`
+            : `<i class="fa-regular fa-circle-question"></i> Belum Dikunci`;
+        }
       }
 
       // Update Pertanyaan
@@ -666,13 +709,38 @@
       if (optionsContainer && Array.isArray(q.pilihan)) {
         optionsContainer.innerHTML = q.pilihan.map((p, pIdx) => {
           const letter = String.fromCharCode(65 + pIdx);
-          const isSelected = (selectedOptionIdx === pIdx);
-          const isChoiceLocked = (userLockedAnswers[idx] === pIdx);
+          let itemClass = '';
+          let badgeHtml = '';
+
+          if (isTaskCompletedToday) {
+            const isCorrectKey = (correctIdx !== null && pIdx === correctIdx);
+            const isUserChoice = (userChoice !== undefined && userChoice === pIdx);
+
+            if (isCorrectKey) {
+              itemClass = 'correct-choice';
+              if (isUserChoice) {
+                badgeHtml = `<span class="daily-review-badge correct"><i class="fa-solid fa-circle-check"></i> Jawaban Benar</span>`;
+              } else {
+                badgeHtml = `<span class="daily-review-badge correct"><i class="fa-solid fa-check"></i> Kunci Benar</span>`;
+              }
+            } else if (isUserChoice) {
+              itemClass = 'wrong-choice';
+              badgeHtml = `<span class="daily-review-badge wrong"><i class="fa-solid fa-circle-xmark"></i> Pilihanmu (Salah)</span>`;
+            } else {
+              itemClass = 'review-dimmed';
+            }
+          } else {
+            const isSelected = (selectedOptionIdx === pIdx);
+            const isChoiceLocked = (userChoice === pIdx);
+            if (isSelected) itemClass += ' selected';
+            if (isChoiceLocked) itemClass += ' locked-choice';
+          }
 
           return `
-            <div class="daily-option-item ${isSelected ? 'selected' : ''} ${isChoiceLocked ? 'locked-choice' : ''}" onclick="selectOption(${pIdx})">
+            <div class="daily-option-item ${itemClass}" onclick="selectOption(${pIdx})">
               <div class="daily-option-letter">${letter}</div>
               <div class="daily-option-text">${p}</div>
+              ${badgeHtml}
             </div>
           `;
         }).join('');
@@ -761,8 +829,20 @@
         if (!btn) continue;
 
         btn.classList.toggle('active', i === currentQuestionIdx);
-        const isLocked = (userLockedAnswers[i] !== undefined);
-        btn.classList.toggle('locked', isLocked);
+
+        if (isTaskCompletedToday && dailyQuestions[i]) {
+          const q = dailyQuestions[i];
+          const correctIdx = getCorrectOptionIndex(q);
+          const userChoice = userLockedAnswers[i];
+          const isCorrect = (userChoice !== undefined && correctIdx !== null && userChoice === correctIdx);
+          btn.classList.remove('locked');
+          btn.classList.toggle('result-correct', isCorrect);
+          btn.classList.toggle('result-wrong', !isCorrect);
+        } else {
+          btn.classList.remove('result-correct', 'result-wrong');
+          const isLocked = (userLockedAnswers[i] !== undefined);
+          btn.classList.toggle('locked', isLocked);
+        }
       }
     }
 

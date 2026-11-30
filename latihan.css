@@ -570,9 +570,18 @@ body.state-drill-active #drillSessionView {
 }
 
 .drill-question-text img {
-  max-width: 100%;
-  border-radius: 12px;
-  margin: 0.75rem 0;
+  display: block;
+  margin: 1rem auto;
+  max-width: 560px !important;
+  max-height: 240px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #FFFFFF;
+  padding: 8px;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 /* Options */
@@ -580,6 +589,65 @@ body.state-drill-active #drillSessionView {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+/* Opsi Gambar Figural Grid */
+.drill-options-list.image-choices-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0.85rem !important;
+}
+
+.drill-options-list.image-choices-grid .drill-option {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: center !important;
+  padding: 0.85rem 0.5rem 0.75rem !important;
+  gap: 0.5rem !important;
+  min-height: 145px !important;
+}
+
+.drill-options-list.image-choices-grid .drill-option-badge {
+  margin-bottom: 0.25rem !important;
+}
+
+.drill-options-list.image-choices-grid .drill-option-text {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.drill-options-list.image-choices-grid .drill-option-text img {
+  max-width: 100px !important;
+  max-height: 100px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  padding: 4px !important;
+}
+
+.drill-option-text img,
+.drill-option img {
+  display: block !important;
+  margin: 0 auto !important;
+  max-width: 120px !important;
+  max-height: 110px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  padding: 6px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+.drill-option-text p {
+  margin: 0 !important;
 }
 
 .drill-option {
@@ -1129,6 +1197,86 @@ body.state-drill-active #drillSessionView {
 .bersusun-steps li {
   margin-bottom: 0.45rem;
 }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN: GAMBAR SOAL & OPSI FIGURAL LATIHAN
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .drill-question-text img {
+    max-width: 92% !important;
+    max-height: 200px !important;
+    padding: 6px !important;
+  }
+
+  .drill-options-list.image-choices-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.55rem !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option {
+    padding: 0.65rem 0.35rem !important;
+    min-height: 125px !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option-text img {
+    max-width: 82px !important;
+    max-height: 82px !important;
+  }
+
+  .discussion-content img {
+    max-width: 92% !important;
+    max-height: 190px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .drill-question-text img {
+    max-width: 98% !important;
+    max-height: 160px !important;
+    margin: 0.65rem auto !important;
+    padding: 4px !important;
+  }
+
+  .drill-options-list.image-choices-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.45rem !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option {
+    padding: 0.5rem 0.25rem !important;
+    min-height: 105px !important;
+    border-radius: 10px !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option:nth-child(4) {
+    grid-column-start: 1 !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option-badge {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .drill-options-list.image-choices-grid .drill-option-text img {
+    max-width: 70px !important;
+    max-height: 70px !important;
+    padding: 2px !important;
+  }
+
+  .drill-option-text img,
+  .drill-option img {
+    max-width: 90px !important;
+    max-height: 80px !important;
+  }
+
+  .discussion-content img {
+    max-width: 98% !important;
+    max-height: 150px !important;
+  }
+}
+
 
 
 

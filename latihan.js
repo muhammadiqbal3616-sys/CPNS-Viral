@@ -755,15 +755,25 @@ function loadDrillQuestion(index) {
   optionsList.innerHTML = '';
   const letters = ['A', 'B', 'C', 'D', 'E'];
 
+  // Deteksi apakah opsi berupa gambar (Soal Figural TIU)
+  const hasImageOptions = q.pilihan && q.pilihan.some(p => typeof p === 'string' && p.includes('<img'));
+  optionsList.classList.toggle('image-choices-grid', !!hasImageOptions);
+
   q.pilihan.forEach((choiceHtml, i) => {
     const choiceNum = i + 1;
     const opt = document.createElement('div');
     opt.className = 'drill-option';
     opt.dataset.choice = choiceNum;
 
+    // Bersihkan inline width:100% pada tag img opsi
+    let cleanChoiceHtml = choiceHtml;
+    if (typeof cleanChoiceHtml === 'string' && cleanChoiceHtml.includes('<img')) {
+      cleanChoiceHtml = cleanChoiceHtml.replace(/width:\s*100%/gi, 'width:auto');
+    }
+
     opt.innerHTML = `
       <div class="drill-option-badge">${letters[i]}</div>
-      <div class="drill-option-text">${choiceHtml}</div>
+      <div class="drill-option-text">${cleanChoiceHtml}</div>
     `;
 
     opt.addEventListener('click', () => selectDrillChoice(choiceNum, opt));

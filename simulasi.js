@@ -579,6 +579,10 @@ function loadQuestion(index) {
   const optionsContainer = document.getElementById('optionsContainer');
   optionsContainer.innerHTML = '';
 
+  // Deteksi apakah opsi berupa gambar (Soal Figural TIU Standar CAT BKN)
+  const hasImageOptions = q.pilihan && q.pilihan.some(p => typeof p === 'string' && p.includes('<img'));
+  optionsContainer.classList.toggle('image-choices-grid', !!hasImageOptions);
+
   const letters = ['A', 'B', 'C', 'D', 'E'];
   const currentSelectedChoice = userAnswers[index];
   const isDoubt = !!doubtStatus[index];
@@ -611,9 +615,15 @@ function loadQuestion(index) {
       }
     }
 
+    // Bersihkan inline width:100% pada tag img opsi agar tidak melar raksasa
+    let cleanChoiceHtml = choiceHtml;
+    if (typeof cleanChoiceHtml === 'string' && cleanChoiceHtml.includes('<img')) {
+      cleanChoiceHtml = cleanChoiceHtml.replace(/width:\s*100%/gi, 'width:auto');
+    }
+
     card.innerHTML = `
       <div class="option-letter-badge">${letters[i]}</div>
-      <div class="option-text">${choiceHtml} ${tagHtml}</div>
+      <div class="option-text">${cleanChoiceHtml} ${tagHtml}</div>
     `;
 
     if (!isExamSubmitted) {
@@ -651,10 +661,41 @@ function loadQuestion(index) {
   // Render Rumus Matematika & Pecahan
   renderMathFormulas(document.getElementById('questionBodyContainer'));
 
+  // Pasang click-to-zoom pada gambar soal & pembahasan
+  setupImageZoomHandlers();
+
   updateGridActiveState();
   if (!isExamSubmitted && !isReviewMode) {
     saveActiveExamSession();
   }
+}
+
+// Handler Zoom Gambar Soal & Pembahasan
+function setupImageZoomHandlers() {
+  const container = document.getElementById('questionBodyContainer');
+  if (!container) return;
+  const imgs = container.querySelectorAll('.question-text img, .pembahasan-content img');
+  imgs.forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.onclick = (e) => {
+      e.stopPropagation();
+      openImageZoomModal(img.src);
+    };
+  });
+}
+
+function openImageZoomModal(src) {
+  const modal = document.getElementById('imageZoomModal');
+  const imgEl = document.getElementById('imageZoomImg');
+  if (modal && imgEl) {
+    imgEl.src = src;
+    modal.style.display = 'flex';
+  }
+}
+
+function closeImageZoomModal() {
+  const modal = document.getElementById('imageZoomModal');
+  if (modal) modal.style.display = 'none';
 }
 
 // 10. Handler Opsi Jawaban

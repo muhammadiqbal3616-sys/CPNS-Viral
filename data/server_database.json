@@ -44,6 +44,21 @@
       "avatarBg": "#EEF2FF",
       "lastActiveDate": "2026-11-29",
       "lastDailyCompletedDate": null
+    },
+    "iqbal": {
+      "username": "iqbal",
+      "displayName": "Iqbal",
+      "totalExp": 200,
+      "currentExp": 80,
+      "nextLevelExp": 140,
+      "level": 2,
+      "streakDays": 1,
+      "equippedTitle": "🌱 Pejuang Baru",
+      "avatarImg": "",
+      "avatarColor": "#4F46E5",
+      "avatarBg": "#EEF2FF",
+      "lastActiveDate": "2026-11-30",
+      "lastDailyCompletedDate": "2026-11-30"
     }
   },
   "daily_records": {
@@ -95,6 +110,25 @@
         "taskCompleted": false,
         "answers": {},
         "completedAt": null
+      },
+      "iqbal": {
+        "date": "2026-11-30",
+        "username": "iqbal",
+        "expEarnedToday": 200,
+        "dailyCap": 400,
+        "taskCompleted": true,
+        "answers": {
+          "0": 0,
+          "1": 1,
+          "2": 3,
+          "3": 0,
+          "4": 0,
+          "5": 4,
+          "6": 1,
+          "7": 0,
+          "8": 0
+        },
+        "completedAt": "2026-11-30T07:34:58.342Z"
       }
     }
   },
@@ -445,5 +479,8 @@
         "subKategoriNama": "Sosial Budaya & Toleransi"
       }
     ]
-  }
+  },
+  "friendships": {},
+  "friend_requests": {},
+  "social_notifications": {}
 }

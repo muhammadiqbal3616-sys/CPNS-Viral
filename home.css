@@ -1132,6 +1132,18 @@ body {
   color: #047857;
 }
 
+.bullet-btn.result-correct {
+  background: #ECFDF5 !important;
+  border-color: #10B981 !important;
+  color: #047857 !important;
+}
+
+.bullet-btn.result-wrong {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #DC2626 !important;
+}
+
 .bullet-subtest-tag {
   position: absolute;
   bottom: -4px;
@@ -1225,6 +1237,65 @@ body {
   border-color: #10B981;
 }
 
+/* Review State (Jawaban Benar Hijau & Pilihan Salah Merah) */
+.daily-option-item.correct-choice {
+  background: #F0FDF4 !important;
+  border-color: #10B981 !important;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.16) !important;
+}
+
+.daily-option-item.correct-choice .daily-option-letter {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+.daily-option-item.wrong-choice {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  box-shadow: 0 3px 12px rgba(239, 68, 68, 0.16) !important;
+}
+
+.daily-option-item.wrong-choice .daily-option-letter {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+}
+
+.daily-option-item.review-dimmed {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.daily-option-item.review-dimmed:hover {
+  transform: none;
+  background: #FCFAF8;
+  border-color: #EAE3DC;
+}
+
+.daily-review-badge {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.daily-review-badge.correct {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+
+.daily-review-badge.wrong {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
 .daily-option-letter {
   width: 28px;
   height: 28px;
@@ -1255,6 +1326,7 @@ body {
   line-height: 1.5;
   color: var(--text-main);
   padding-top: 0.15rem;
+  flex: 1;
 }
 
 /* Bottom Controls */
