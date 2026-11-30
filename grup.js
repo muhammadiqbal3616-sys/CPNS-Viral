@@ -819,6 +819,42 @@ function renderDailyBossUI(g) {
 // ==========================================
 // 10. ARENA PERTEMPURAN 3 RONDE & POWER-UP
 // ==========================================
+function getQuestionCorrectLetter(q) {
+  if (!q) return 'A';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  if (typeof q.kunci === 'number') {
+    return letters[q.kunci - 1] || 'A';
+  }
+  if (typeof q.kunci === 'string') {
+    const s = q.kunci.trim().toUpperCase();
+    if (letters.includes(s)) return s;
+    const n = parseInt(s, 10);
+    if (!isNaN(n) && n >= 1 && n <= 5) return letters[n - 1];
+  }
+  return 'A';
+}
+
+function getQuestionNormalizedOptions(q) {
+  if (!q) return [];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  if (Array.isArray(q.pilihan)) {
+    return q.pilihan.map((item, idx) => ({
+      key: letters[idx] || String.fromCharCode(65 + idx),
+      html: item
+    }));
+  } else if (q.pilihan && typeof q.pilihan === 'object') {
+    return Object.entries(q.pilihan).map(([k, v], idx) => {
+      const upper = k.trim().toUpperCase();
+      const validKey = letters.includes(upper) ? upper : (letters[idx] || upper);
+      return {
+        key: validKey,
+        html: v
+      };
+    });
+  }
+  return [];
+}
+
 function openDailyBossBattle() {
   const g = currentGroup;
   if (!g) return;
@@ -828,7 +864,16 @@ function openDailyBossBattle() {
   const userAttemptsLeft = userContrib ? Math.max(0, 3 - userContrib.questionsAnswered) : 3;
 
   if (userAttemptsLeft === 0) {
-    alert("Kamu sudah menyelesaikan kuota 3 soal harianmu hari ini! Sampai jumpa di pertarungan besok subuh!");
+    if (typeof showInAppAlert === "function") {
+      showInAppAlert({
+        title: "Kuota Harian Selesai",
+        message: "Kamu sudah menyelesaikan kuota 3 soal harianmu hari ini! Sampai jumpa di pertarungan besok subuh!",
+        icon: "fa-solid fa-circle-check",
+        type: "success"
+      });
+    } else {
+      alert("Kamu sudah menyelesaikan kuota 3 soal harianmu hari ini! Sampai jumpa di pertarungan besok subuh!");
+    }
     return;
   }
 
@@ -874,6 +919,24 @@ function openDailyBossBattle() {
     totalDamageGenerated: 0
   };
 
+  // Update Header Meta Boss di Modal
+  const bossConfig = getBossDailyConfig(g);
+  const currentDamage = bossState.currentDamage || 0;
+  const remainingHP = Math.max(0, bossConfig.maxHP - currentDamage);
+  const hpPct = Math.min(100, Math.max(0, Math.round((remainingHP / bossConfig.maxHP) * 100)));
+
+  const titleEl = document.getElementById("battleBossTitle");
+  if (titleEl) titleEl.textContent = bossConfig.name;
+
+  const iconEl = document.getElementById("battleBossIcon");
+  if (iconEl) iconEl.textContent = bossConfig.icon;
+
+  const hpNumEl = document.getElementById("battleHpNumber");
+  if (hpNumEl) hpNumEl.textContent = `${formatNumber(remainingHP)} / ${formatNumber(bossConfig.maxHP)} HP (${hpPct}%)`;
+
+  const hpFillEl = document.getElementById("battleHpFill");
+  if (hpFillEl) hpFillEl.style.width = `${hpPct}%`;
+
   showModal("modalDailyBossBattle");
 
   // Render ronde pertama
@@ -910,42 +973,42 @@ function getFallbackQuestion(kategori) {
     return {
       kategori: "TWK",
       soal: "Berdasarkan Pembukaan UUD 1945 alinea keempat, tujuan nasional bangsa Indonesia yang berkaitan dengan kecerdasan kehidupan bangsa mencerminkan komitmen terhadap...",
-      pilihan: {
-        A: "Peningkatan anggaran pertahanan militer",
-        B: "Pendidikan yang merata, berkualitas, dan berkarakter luhur",
-        C: "Pengutamaan tenaga kerja asing di sektor strategis",
-        D: "Penyeragaman kurikulum tanpa memperhatikan kearifan lokal",
-        E: "Pembatasan kebebasan berpendapat di ranah akademik"
-      },
-      kunci: "B",
+      pilihan: [
+        "Peningkatan anggaran pertahanan militer",
+        "Pendidikan yang merata, berkualitas, dan berkarakter luhur",
+        "Pengutamaan tenaga kerja asing di sektor strategis",
+        "Penyeragaman kurikulum tanpa memperhatikan kearifan lokal",
+        "Pembatasan kebebasan berpendapat di ranah akademik"
+      ],
+      kunci: 2,
       pembahasan: "Mencerdaskan kehidupan bangsa adalah amanat Pembukaan UUD 1945 yang diwujudkan melalui sistem pendidikan nasional berkualitas dan bermartabat."
     };
   } else if (kategori === "TIU") {
     return {
       kategori: "TIU",
       soal: "Jika x = 25% dari 120 dan y = 30% dari 100, maka hubungan x dan y yang benar adalah...",
-      pilihan: {
-        A: "x > y",
-        B: "x < y",
-        C: "x = y",
-        D: "2x = 3y",
-        E: "Hubungan x dan y tidak dapat ditentukan"
-      },
-      kunci: "C",
+      pilihan: [
+        "x > y",
+        "x < y",
+        "x = y",
+        "2x = 3y",
+        "Hubungan x dan y tidak dapat ditentukan"
+      ],
+      kunci: 3,
       pembahasan: "x = 0.25 * 120 = 30. y = 0.30 * 100 = 30. Jadi x = y."
     };
   } else {
     return {
       kategori: "TKP",
       soal: "Saat Anda sedang melayani antrean warga yang cukup padat di loket pelayanan terpadu, sistem komputer mendadak offline. Sikap Anda adalah...",
-      pilihan: {
-        A: "Meminta seluruh warga pulang dan kembali esok hari ketika sistem normal",
-        B: "Menginformasikan kendala dengan santun, mencatat permohonan secara manual terlebih dahulu, dan segera berkoordinasi dengan tim IT",
-        C: "Diam saja menunggu rekan kerja lain yang berinisiatif mengambil tindakan",
-        D: "Menyalahkan pihak penyedia internet di depan umum agar warga memaklumi",
-        E: "Menutup loket dan beristirahat sejenak di ruang staf"
-      },
-      kunci: "B",
+      pilihan: [
+        "Meminta seluruh warga pulang dan kembali esok hari ketika sistem normal",
+        "Menginformasikan kendala dengan santun, mencatat permohonan secara manual terlebih dahulu, dan segera berkoordinasi dengan tim IT",
+        "Diam saja menunggu rekan kerja lain yang berinisiatif mengambil tindakan",
+        "Menyalahkan pihak penyedia internet di depan umum agar warga memaklumi",
+        "Menutup loket dan beristirahat sejenak di ruang staf"
+      ],
+      kunci: 2,
       skor_tkp: { A: 2, B: 5, C: 3, D: 1, E: 2 },
       pembahasan: "Dalam situasi krisis pelayanan, ASN wajib bersikap proaktif, ramah, dan mencari solusi alternatif (manual) demi kelancaran kebutuhan publik."
     };
@@ -955,8 +1018,14 @@ function getFallbackQuestion(kategori) {
 function renderBattleRoundQuestion() {
   if (!battleSession) return;
   const currentQ = battleSession.questions[battleSession.roundIndex];
+  if (!currentQ) {
+    finishDailyBattle();
+    return;
+  }
+
   const roundNum = battleSession.roundIndex + 1;
   const kategori = (currentQ.kategori || "SKD").toUpperCase();
+  const correctKey = getQuestionCorrectLetter(currentQ);
 
   // Tampilkan ronde badge
   const roundBadge = document.getElementById("battleRoundBadge");
@@ -971,9 +1040,9 @@ function renderBattleRoundQuestion() {
       pList.innerHTML = `<span class="no-powerup-hint">Tidak ada kartu power-up yang dibawa.</span>`;
     } else {
       pList.innerHTML = battleSession.equippedPowerups.map(pid => {
-        const pMeta = POWER_UPS[pid];
+        const pMeta = POWER_UPS[pid] || { name: pid, icon: "⚡", desc: "Buff Squad" };
         return `
-          <div class="active-buff-chip" title="${escapeHtml(pMeta.desc)}">
+          <div class="active-buff-chip" title="${escapeHtml(pMeta.desc || '')}">
             <span>${pMeta.icon}</span> <strong>${escapeHtml(pMeta.name)}</strong>
           </div>
         `;
@@ -983,7 +1052,10 @@ function renderBattleRoundQuestion() {
 
   // Header Soal & Combo
   const pilarTag = document.getElementById("battleQPilarTag");
-  if (pilarTag) pilarTag.textContent = `${kategori} • Soal Harian`;
+  if (pilarTag) {
+    const sub = currentQ.subKategoriNama || currentQ.subKategori || "Soal Harian";
+    pilarTag.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${kategori} • ${escapeHtml(sub)}`;
+  }
 
   const comboTracker = document.getElementById("battleComboTracker");
   if (comboTracker) {
@@ -992,20 +1064,60 @@ function renderBattleRoundQuestion() {
 
   // Teks Soal
   const qText = document.getElementById("battleQText");
-  if (qText) qText.textContent = currentQ.soal || "";
+  if (qText) {
+    qText.innerHTML = currentQ.pertanyaan || currentQ.soal || "Butir soal tidak tersedia.";
+  }
 
   // Opsi Pilihan
   const optList = document.getElementById("battleOptionsList");
   if (optList) {
-    const entries = Object.entries(currentQ.pilihan || {});
-    optList.innerHTML = entries.map(([k, v]) => {
-      return `
-        <button type="button" class="battle-opt-btn" id="btn_battle_opt_${k}" onclick="handleSelectBattleOption('${k}')">
-          <span class="opt-key-circle">${k}</span>
-          <span class="opt-val-text">${escapeHtml(v)}</span>
-        </button>
+    optList.innerHTML = "";
+    const options = getQuestionNormalizedOptions(currentQ);
+
+    // Cek Power-Up 50:50 Hack
+    let disabledKeys = new Set();
+    if (battleSession.equippedPowerups.includes("fifty") && options.length >= 4) {
+      const wrongKeys = options.map(o => o.key).filter(k => k !== correctKey);
+      shuffleArray(wrongKeys);
+      wrongKeys.slice(0, 2).forEach(k => disabledKeys.add(k));
+    }
+
+    options.forEach(opt => {
+      const is5050Disabled = disabledKeys.has(opt.key);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `battle-option-btn ${is5050Disabled ? "disabled-5050" : ""}`;
+      btn.id = `btn_battle_opt_${opt.key}`;
+      if (is5050Disabled) {
+        btn.disabled = true;
+      } else {
+        btn.onclick = () => handleSelectBattleOption(opt.key);
+      }
+
+      btn.innerHTML = `
+        <div class="battle-option-badge">${opt.key}</div>
+        <div class="battle-option-text">${opt.html}</div>
       `;
-    }).join("");
+
+      optList.appendChild(btn);
+    });
+  }
+
+  // KaTeX rendering jika ada
+  if (typeof renderMathInElement === "function") {
+    try {
+      renderMathInElement(document.getElementById("battleQuestionContainer"), {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn("Math KaTeX render error in battle:", e);
+    }
   }
 
   // Sembunyikan alert perisai
@@ -1022,22 +1134,30 @@ function renderBattleRoundQuestion() {
 function handleSelectBattleOption(selectedKey) {
   if (!battleSession) return;
   const currentQ = battleSession.questions[battleSession.roundIndex];
+  if (!currentQ) return;
   const kategori = (currentQ.kategori || "SKD").toUpperCase();
-  const correctKey = (currentQ.kunci || "").toUpperCase();
+  const correctKey = getQuestionCorrectLetter(currentQ);
+  const letters = ["A", "B", "C", "D", "E"];
 
   let isCorrect = false;
   let baseDamage = 0;
 
   if (kategori === "TKP") {
-    const skorMap = currentQ.skor_tkp || {};
-    let pts = skorMap[selectedKey] || 3;
+    let pts = 3;
     if (battleSession.equippedPowerups.includes("tkp_boost")) {
-      pts = 5; // Aura Pelayanan
+      pts = 5; // Aura Pelayanan Maksimal
+    } else if (currentQ.skor_tkp && typeof currentQ.skor_tkp === "object") {
+      pts = currentQ.skor_tkp[selectedKey] || currentQ.skor_tkp[letters.indexOf(selectedKey) + 1] || 3;
+    } else {
+      const selIdx = letters.indexOf(selectedKey);
+      const corIdx = letters.indexOf(correctKey);
+      const diff = Math.abs(selIdx - corIdx);
+      pts = Math.max(1, 5 - diff);
     }
-    isCorrect = pts >= 4;
-    baseDamage = pts * 20; // 5 -> 100 DMG
+    isCorrect = (pts >= 4);
+    baseDamage = pts * 20; // 5 -> 100 DMG, 4 -> 80 DMG
   } else {
-    isCorrect = selectedKey.toUpperCase() === correctKey;
+    isCorrect = (selectedKey.toUpperCase() === correctKey);
     baseDamage = isCorrect ? 100 : 0;
   }
 
@@ -1047,15 +1167,22 @@ function handleSelectBattleOption(selectedKey) {
     const btnClicked = document.getElementById(`btn_battle_opt_${selectedKey}`);
     if (btnClicked) {
       btnClicked.disabled = true;
-      btnClicked.style.opacity = "0.5";
+      btnClicked.classList.add("wrong");
+      btnClicked.style.opacity = "0.45";
     }
     const shieldAlert = document.getElementById("battleShieldAlert");
-    if (shieldAlert) shieldAlert.style.display = "flex";
+    if (shieldAlert) {
+      shieldAlert.style.display = "flex";
+      shieldAlert.innerHTML = `
+        <i class="fa-solid fa-shield-halved" style="font-size: 1.25rem;"></i>
+        <span><strong>KESEMPATAN KEDUA AKTIF!</strong> Pilihan (${selectedKey}) belum tepat, perisaimu menahan damage. Silakan pilih 1 opsi lainnya!</span>
+      `;
+    }
     return;
   }
 
-  // Kunci tombol
-  document.querySelectorAll(".battle-opt-btn").forEach(b => b.disabled = true);
+  // Kunci semua tombol opsi agar tidak terjadi multiple click
+  document.querySelectorAll(".battle-option-btn").forEach(b => b.disabled = true);
 
   let finalDamage = baseDamage;
   let bonusCrit = 0;
@@ -1100,7 +1227,30 @@ function handleSelectBattleOption(selectedKey) {
   // Highlight pilihan
   const selBtn = document.getElementById(`btn_battle_opt_${selectedKey}`);
   if (selBtn) {
-    selBtn.classList.add(isCorrect ? "opt-correct" : "opt-wrong");
+    selBtn.classList.add(isCorrect ? "correct" : "wrong");
+  }
+
+  // Tunjukkan juga opsi yang benar jika salah (khusus TWK/TIU)
+  if (!isCorrect && kategori !== "TKP") {
+    const corBtn = document.getElementById(`btn_battle_opt_${correctKey}`);
+    if (corBtn) {
+      corBtn.classList.add("correct");
+    }
+  }
+
+  // Update realtime bar HP boss di header modal
+  const g = currentGroup;
+  if (g) {
+    const bossConfig = getBossDailyConfig(g);
+    const bossState = getTodayBossState(g.id);
+    const currTotalDmg = (bossState.currentDamage || 0) + battleSession.totalDamageGenerated;
+    const remainingHP = Math.max(0, bossConfig.maxHP - currTotalDmg);
+    const hpPct = Math.min(100, Math.max(0, Math.round((remainingHP / bossConfig.maxHP) * 100)));
+
+    const hpNumEl = document.getElementById("battleHpNumber");
+    if (hpNumEl) hpNumEl.textContent = `${formatNumber(remainingHP)} / ${formatNumber(bossConfig.maxHP)} HP (${hpPct}%)`;
+    const hpFillEl = document.getElementById("battleHpFill");
+    if (hpFillEl) hpFillEl.style.width = `${hpPct}%`;
   }
 
   setTimeout(() => {
@@ -1110,7 +1260,7 @@ function handleSelectBattleOption(selectedKey) {
     } else {
       finishDailyBattle();
     }
-  }, 1000);
+  }, 1100);
 }
 
 function finishDailyBattle() {
