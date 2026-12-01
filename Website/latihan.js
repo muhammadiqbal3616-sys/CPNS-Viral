@@ -730,6 +730,38 @@ function exitDrillSession() {
   }
 }
 
+// Helper: Pastikan bar tombol "Kunci Jawaban" selalu tersedia di DOM (anti-stuck jika HTML ter-cache)
+function ensureDrillConfirmBar() {
+  let confirmBar = document.getElementById('drillConfirmBar');
+  let btnConfirm = document.getElementById('btnConfirmDrillAnswer');
+
+  if (!confirmBar || !btnConfirm) {
+    const optionsList = document.getElementById('drillOptionsList');
+    if (optionsList && optionsList.parentNode) {
+      if (!confirmBar) {
+        confirmBar = document.createElement('div');
+        confirmBar.className = 'drill-confirm-bar';
+        confirmBar.id = 'drillConfirmBar';
+        confirmBar.style.cssText = 'display: flex; justify-content: flex-end; margin-top: 1.25rem;';
+        optionsList.parentNode.insertBefore(confirmBar, optionsList.nextSibling);
+      }
+      if (!btnConfirm) {
+        btnConfirm = document.createElement('button');
+        btnConfirm.type = 'button';
+        btnConfirm.className = 'btn-confirm-drill';
+        btnConfirm.id = 'btnConfirmDrillAnswer';
+        btnConfirm.disabled = true;
+        btnConfirm.style.cssText = 'display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 2rem; border-radius: 9999px; border: none; background: #E5E7EB; color: #9CA3AF; font-weight: 800; font-size: 0.95rem; cursor: not-allowed; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);';
+        btnConfirm.innerHTML = '<span>Pilih Jawaban Dulu</span> <i class="fa-solid fa-check"></i>';
+        btnConfirm.addEventListener('click', confirmSelectedDrillChoice);
+        confirmBar.innerHTML = '';
+        confirmBar.appendChild(btnConfirm);
+      }
+    }
+  }
+  return { confirmBar, btnConfirm };
+}
+
 // 9. Load & Render Soal Drill
 function loadDrillQuestion(index) {
   if (index >= sessionQuestions.length) {
@@ -741,9 +773,8 @@ function loadDrillQuestion(index) {
   isOptionLocked = false;
   selectedOptionChoice = null;
 
-  // Reset Tombol Kunci Jawaban
-  const confirmBar = document.getElementById('drillConfirmBar');
-  const btnConfirm = document.getElementById('btnConfirmDrillAnswer');
+  // Reset Tombol Kunci Jawaban (buat otomatis jika belum ada di DOM)
+  const { confirmBar, btnConfirm } = ensureDrillConfirmBar();
   if (confirmBar) confirmBar.style.display = 'flex';
   if (btnConfirm) {
     btnConfirm.disabled = true;
@@ -839,8 +870,9 @@ function selectDrillChoice(choiceNum, optionElement) {
   document.querySelectorAll('.drill-option').forEach(el => el.classList.remove('selected'));
   if (optionElement) optionElement.classList.add('selected');
 
-  // Aktifkan Tombol Kunci Jawaban
-  const btnConfirm = document.getElementById('btnConfirmDrillAnswer');
+  // Aktifkan Tombol Kunci Jawaban (pastikan elemen selalu ada)
+  const { confirmBar, btnConfirm } = ensureDrillConfirmBar();
+  if (confirmBar) confirmBar.style.display = 'flex';
   if (btnConfirm) {
     btnConfirm.disabled = false;
     btnConfirm.style.background = 'linear-gradient(135deg, #FF7A45, #EA580C)';
