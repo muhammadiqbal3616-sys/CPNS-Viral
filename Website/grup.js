@@ -697,6 +697,16 @@ function renderGroupHub(g) {
   if (streakBadge) streakBadge.innerHTML = `<i class="fa-solid fa-fire"></i> ${g.streakDays || 0} Hari Streak`;
   if (slotsBadge) slotsBadge.innerHTML = `<i class="fa-solid fa-users"></i> ${g.members ? g.members.length : 0}/${g.maxMembers || 30} Anggota`;
 
+  // Update badge jumlah anggota di Tab Anggota Kelas & Avatar Box Diskusi
+  const tabMemberCountBadge = document.getElementById("tabMemberCountBadge");
+  if (tabMemberCountBadge) {
+    tabMemberCountBadge.textContent = `${g.members ? g.members.length : 0}/${g.maxMembers || 30}`;
+  }
+  const postBoxAvatar = document.getElementById("postBoxAvatar");
+  if (postBoxAvatar && currentUser) {
+    postBoxAvatar.textContent = getInitials(currentUser.displayName || currentUser.name || currentUser.username);
+  }
+
   // 2. Equipped Title Grup
   const titleBadge = document.getElementById("groupEquippedTitleBadge");
   const titleText = document.getElementById("groupEquippedTitleText");
@@ -1778,52 +1788,116 @@ function handleTransferOwnership(newOwnerUsername) {
 // ==========================================
 // 13. KELOLA ROLE ANGGOTA & ATURAN OTORITAS
 // ==========================================
-function renderGroupMembers(g) {
-  const container = document.getElementById("groupLeaderboardBody") || document.getElementById("membersGridList");
-  if (!container) return;
+function renderGroupMembers(g, searchQuery = "") {
+  if (!g) return;
+  const membersList = Array.isArray(g.members) ? g.members : [];
 
-  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  // Selalu sinkronkan badge jumlah anggota di tab Anggota Kelas
+  const tabMemberCountBadge = document.getElementById("tabMemberCountBadge");
+  if (tabMemberCountBadge) {
+    tabMemberCountBadge.textContent = `${membersList.length}/${g.maxMembers || 30}`;
+  }
+
+  const userMember = membersList.find(m => m.username && m.username.toLowerCase() === currentUser.username.toLowerCase());
   const userRoleKey = userMember ? userMember.role : "siswa";
   const userRoleMeta = getRoleMeta(userRoleKey);
   const isKepsek = userRoleMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
   const isWakepsek = userRoleKey === "wakepsek";
-  const hasAuthority = isKepsek || isWakepsek;
 
-  container.innerHTML = g.members.map((m, idx) => {
-    const rMeta = getRoleMeta(m.role);
-    const isSelf = m.username.toLowerCase() === currentUser.username.toLowerCase();
-    const isTargetKepsek = rMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === m.username.toLowerCase());
+  const avatarPalette = ["#FF7A45", "#8B5CF6", "#10B981", "#3B82F6", "#F59E0B", "#EC4899", "#06B6D4"];
+  const q = (searchQuery || "").trim().toLowerCase();
+  const filteredMembers = q
+    ? membersList.filter(m =>
+        (m.name || "").toLowerCase().includes(q) ||
+        (m.username || "").toLowerCase().includes(q) ||
+        (getRoleMeta(m.role).label || "").toLowerCase().includes(q)
+      )
+    : membersList;
 
-    // Opsi Kelola:
-    // - Kepala Sekolah bisa mengelola siapapun kecuali dirinya sendiri
-    // - Wakil Kepala Sekolah HANYA BISA mengelola murid biasa (TIDAK BISA MENGELOLA KEPALA SEKOLAH)
-    let canManage = false;
-    if (isKepsek && !isSelf) canManage = true;
-    if (isWakepsek && !isSelf && !isTargetKepsek) canManage = true;
+  // 1. Render ke Grid Card Tab Anggota Kelas (#membersGrid)
+  const gridContainer = document.getElementById("membersGrid") || document.getElementById("membersGridList");
+  if (gridContainer) {
+    if (filteredMembers.length === 0) {
+      gridContainer.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1; text-align:center; padding:2rem; color:var(--text-muted);">Tidak ada anggota yang cocok dengan pencarian "${escapeHtml(searchQuery)}".</div>`;
+    } else {
+      gridContainer.innerHTML = filteredMembers.map((m, idx) => {
+        const rMeta = getRoleMeta(m.role);
+        const isSelf = m.username.toLowerCase() === currentUser.username.toLowerCase();
+        const isTargetKepsek = rMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === m.username.toLowerCase());
+        let canManage = false;
+        if (isKepsek && !isSelf) canManage = true;
+        if (isWakepsek && !isSelf && !isTargetKepsek) canManage = true;
 
-    return `
-      <tr>
-        <td class="text-center"><strong>#${idx + 1}</strong></td>
-        <td>
-          <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(m.name)} ${isSelf ? '<span class="you-badge">(Anda)</span>' : ''}</div>
-          <div style="font-size: 0.78rem; color: var(--text-muted);">@${escapeHtml(m.username)}</div>
-        </td>
-        <td>
-          <span class="role-chip ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
-        </td>
-        <td class="text-center">💥 ${m.damageContributed || 0} DMG</td>
-        <td class="text-right">
-          ${canManage ? `
-            <button type="button" class="btn-role-mini-chip" onclick="openManageMemberModal('${m.username}')" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
-              <i class="fa-solid fa-user-gear"></i> Kelola
-            </button>
-          ` : `
-            <span style="font-size: 0.75rem; color: var(--text-muted);">-</span>
-          `}
-        </td>
-      </tr>
-    `;
-  }).join("");
+        const mName = m.name || m.displayName || m.username;
+        const safeUser = escapeHtml(m.username);
+        const safeName = escapeHtml(mName);
+        const bgColor = avatarPalette[idx % avatarPalette.length];
+
+        return `
+          <div class="member-profile-card">
+            <div class="mem-left" onclick="openMemberProfileStatsModal('${safeUser}', '${safeName}', '${escapeHtml(rMeta.label)}')" style="cursor:pointer;" title="Klik untuk melihat statistik belajar ${safeName}">
+              <div class="mem-avatar" style="background: ${bgColor};">${getInitials(mName)}</div>
+              <div class="mem-info">
+                <h4>${safeName} ${isSelf ? '<span class="you-badge">(Anda)</span>' : ''}</h4>
+                <div class="mem-sub">
+                  <span>@${safeUser}</span>
+                  <span>•</span>
+                  <span class="role-chip ${rMeta.badgeClass}" style="font-size:0.72rem; padding:0.1rem 0.45rem;">${rMeta.icon} ${rMeta.label}</span>
+                </div>
+                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.25rem; font-weight:600;">
+                  💥 ${(m.damageContributed || 0).toLocaleString("id-ID")} DMG Boss
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              ${canManage ? `
+                <button type="button" class="btn-manage-member" onclick="openManageMemberModal('${safeUser}')" title="Kelola Jabatan & Anggota">
+                  <i class="fa-solid fa-user-gear"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  // 2. Render ke Tabel Top Kontributor Internal (#groupLeaderboardBody)
+  const tableContainer = document.getElementById("groupLeaderboardBody");
+  if (tableContainer) {
+    const sortedMembers = [...membersList].sort((a, b) => (b.damageContributed || 0) - (a.damageContributed || 0));
+    tableContainer.innerHTML = sortedMembers.map((m, idx) => {
+      const rMeta = getRoleMeta(m.role);
+      const isSelf = m.username.toLowerCase() === currentUser.username.toLowerCase();
+      const isTargetKepsek = rMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === m.username.toLowerCase());
+      let canManage = false;
+      if (isKepsek && !isSelf) canManage = true;
+      if (isWakepsek && !isSelf && !isTargetKepsek) canManage = true;
+
+      return `
+        <tr>
+          <td class="text-center"><strong>#${idx + 1}</strong></td>
+          <td>
+            <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(m.name || m.username)} ${isSelf ? '<span class="you-badge">(Anda)</span>' : ''}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">@${escapeHtml(m.username)}</div>
+          </td>
+          <td>
+            <span class="role-chip ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
+          </td>
+          <td class="text-center">💥 ${(m.damageContributed || 0).toLocaleString("id-ID")} DMG</td>
+          <td class="text-right">
+            ${canManage ? `
+              <button type="button" class="btn-role-mini-chip" onclick="openManageMemberModal('${escapeHtml(m.username)}')" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+                <i class="fa-solid fa-user-gear"></i> Kelola
+              </button>
+            ` : `
+              <span style="font-size: 0.75rem; color: var(--text-muted);">-</span>
+            `}
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
 }
 
 function openManageMemberModal(targetUsername) {
@@ -2238,58 +2312,223 @@ async function openMemberProfileStatsModal(username, displayName, roleLabel) {
   `;
 }
 
+let _lastSyncedPostsGroupId = null;
+
+async function syncGroupPostsFromCloud(groupId, force = false) {
+  if (!groupId || typeof getSupabase !== "function") return;
+  if (!force && _lastSyncedPostsGroupId === groupId) return;
+  const sb = getSupabase();
+  if (!sb) return;
+
+  try {
+    const { data, error } = await sb
+      .from("group_posts")
+      .select("*")
+      .eq("group_id", groupId)
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (!error && Array.isArray(data)) {
+      _lastSyncedPostsGroupId = groupId;
+      const localPosts = getStoredPosts();
+      const otherGroupPosts = localPosts.filter(p => p.groupId !== groupId);
+      const currentGroupLocal = localPosts.filter(p => p.groupId === groupId);
+
+      const mappedCloud = data.map(row => {
+        const att = row.attachment_data || {};
+        return {
+          id: row.id,
+          groupId: row.group_id,
+          authorUsername: row.author_username,
+          authorName: row.author_name || row.author_username,
+          authorRole: row.author_role || "siswa",
+          type: row.post_type || "general",
+          title: att.title || att.pilar || "",
+          options: att.options || null,
+          content: row.content || "",
+          spoiler: att.spoiler || null,
+          quizRoomCode: att.quizRoomCode || null,
+          createdAt: row.created_at || new Date().toISOString(),
+          likes: Array.isArray(row.liked_by) ? row.liked_by : [],
+          comments: []
+        };
+      });
+
+      // Pertahankan post lokal yang belum masuk cloud (jika ada)
+      const mergedForGroup = [...mappedCloud];
+      currentGroupLocal.forEach(lp => {
+        const exists = mergedForGroup.some(cp =>
+          cp.id === lp.id ||
+          (cp.authorUsername === lp.authorUsername && cp.content === lp.content && Math.abs(new Date(cp.createdAt) - new Date(lp.createdAt)) < 60000)
+        );
+        if (!exists) mergedForGroup.push(lp);
+      });
+
+      saveStoredPosts([...mergedForGroup, ...otherGroupPosts]);
+      if (currentGroup && currentGroup.id === groupId) {
+        renderGroupFeed(currentGroup);
+      }
+    }
+  } catch (err) {
+    console.warn("Sync group_posts from cloud notice:", err);
+  }
+}
+
 function renderGroupFeed(g) {
-  const container = document.getElementById("feedPostsList");
-  if (!container) return;
+  const container = document.getElementById("postsStream") || document.getElementById("feedPostsList");
+  if (!container || !g) return;
+
+  // Trigger cloud sync di latar belakang jika belum sinkron untuk grup ini
+  if (_lastSyncedPostsGroupId !== g.id) {
+    syncGroupPostsFromCloud(g.id);
+  }
 
   let posts = getStoredPosts().filter(p => p.groupId === g.id);
+
+  // Filter berdasarkan chip aktif
+  if (currentFeedFilter && currentFeedFilter !== "all") {
+    posts = posts.filter(p => {
+      const t = (p.type || "general").toLowerCase();
+      if (currentFeedFilter === "general") return t === "general" || t === "discussion" || t === "tips";
+      if (currentFeedFilter === "quiz_invite") return t === "quiz_invite" || t === "quiz_share";
+      return t === currentFeedFilter;
+    });
+  }
+
   posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   if (posts.length === 0) {
-    container.innerHTML = `<div class="empty-state">Belum ada postingan diskusi. Jadilah yang pertama memulai!</div>`;
+    container.innerHTML = `
+      <div class="empty-feed-placeholder">
+        <i class="fa-solid fa-feather-pointed"></i>
+        <p>${currentFeedFilter === "all"
+          ? "Belum ada postingan di kelas ini. Jadilah yang pertama menyapa atau bertanya soal!"
+          : "Belum ada postingan pada kategori filter ini."}</p>
+      </div>
+    `;
     return;
   }
 
+  const userMember = (g.members || []).find(m => m.username && m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const myRole = userMember ? userMember.role : "siswa";
+  const isModOrKepsek = myRole === "kepsek" || myRole === "wakepsek" || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+
   container.innerHTML = posts.map(p => {
     const rMeta = getRoleMeta(p.authorRole || "siswa");
-    const isLiked = p.likes && p.likes.includes(currentUser.username);
+    const likesArr = Array.isArray(p.likes) ? p.likes : [];
+    const isLiked = likesArr.includes(currentUser.username);
+    const canDelete = isModOrKepsek || (p.authorUsername && p.authorUsername.toLowerCase() === currentUser.username.toLowerCase());
+
+    let typeBadgeHtml = `<span class="post-type-badge">💬 Diskusi</span>`;
+    if (p.type === "question") typeBadgeHtml = `<span class="post-type-badge" style="background:#FEF3C7; color:#B45309;">❓ Tanya Soal</span>`;
+    else if (p.type === "tips") typeBadgeHtml = `<span class="post-type-badge" style="background:#ECFDF5; color:#047857;">💡 Tips Trik</span>`;
+    else if (p.type === "quiz_invite" || p.type === "quiz_share") typeBadgeHtml = `<span class="post-type-badge" style="background:#EDE9FE; color:#6D28D9;">🎮 Quiz Arena</span>`;
+
+    const optionsHtml = (p.options && Object.keys(p.options).length > 0)
+      ? `<div style="display:flex; flex-direction:column; gap:0.35rem; margin:0.65rem 0 0.85rem; padding:0.75rem; background:#FAF8F5; border:1px solid #EDE7E1; border-radius:12px;">
+          ${Object.entries(p.options).map(([k, v]) => `
+            <div style="font-size:0.86rem; color:var(--text-main);"><strong style="color:#EA580C;">${escapeHtml(k)}.</strong> ${escapeHtml(v)}</div>
+          `).join("")}
+        </div>`
+      : "";
+
     return `
-      <div class="post-card" id="post_${p.id}">
-        <div class="post-header">
-          <div class="post-author-info">
-            <span class="author-avatar">${getInitials(p.authorName)}</span>
+      <div class="post-card" id="post_${escapeHtml(p.id)}" style="background:var(--bg-card); border:1.5px solid var(--bg-card-border); border-radius:var(--radius-lg); padding:1.25rem; box-shadow:var(--shadow-card); margin-bottom:1rem;">
+        <div class="post-card-header">
+          <div class="post-author-wrap">
+            <div class="post-user-avatar" style="width:40px; height:40px; font-size:0.9rem;">${getInitials(p.authorName || p.authorUsername)}</div>
             <div>
-              <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
-                <strong>${escapeHtml(p.authorName)}</strong>
-                <span class="role-chip-mini ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <strong style="color:var(--text-main); font-size:0.95rem;">${escapeHtml(p.authorName || p.authorUsername)}</strong>
+                <span class="role-chip ${rMeta.badgeClass}" style="font-size:0.7rem; padding:0.1rem 0.45rem;">${rMeta.icon} ${rMeta.label}</span>
               </div>
-              <span class="post-time">${formatDate(p.createdAt)}</span>
+              <span style="font-size:0.76rem; color:var(--text-muted);">${formatDate(p.createdAt)}</span>
             </div>
           </div>
-          <span class="post-type-badge">${p.type === 'question' ? '❓ Tanya Soal' : p.type === 'quiz_share' ? '🎮 Room Quiz' : '📖 Diskusi'}</span>
+          ${typeBadgeHtml}
         </div>
-        <h3 class="post-title">${escapeHtml(p.title)}</h3>
-        <div class="post-content">${escapeHtml(p.content).replace(/\n/g, "<br>")}</div>
+        ${p.title ? `<h4 style="font-size:0.95rem; font-weight:800; color:var(--text-main); margin:0 0 0.4rem;">${escapeHtml(p.title)}</h4>` : ""}
+        <div class="post-card-content">${escapeHtml(p.content).replace(/\n/g, "<br>")}</div>
+        ${optionsHtml}
         ${p.spoiler ? `
-          <div class="post-spoiler-box">
+          <div class="post-spoiler-box" style="margin-bottom:0.85rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:0.65rem 0.85rem;">
             <details>
-              <summary>💡 Buka Pembahasan / Spoiler</summary>
-              <div class="spoiler-inner">${escapeHtml(p.spoiler).replace(/\n/g, "<br>")}</div>
+              <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:#B45309;">💡 Buka Pembahasan / Jawaban</summary>
+              <div class="spoiler-inner" style="margin-top:0.5rem; font-size:0.86rem; color:#78350F; line-height:1.5;">${escapeHtml(p.spoiler).replace(/\n/g, "<br>")}</div>
             </details>
           </div>
         ` : ""}
         ${p.quizRoomCode ? `
-          <div class="quiz-room-invite-box">
-            <div style="font-weight: 700;">🎮 Undangan Room Quiz: ${escapeHtml(p.quizRoomCode)}</div>
-            <a href="quiz.html?join=${encodeURIComponent(p.quizRoomCode)}" class="btn-onboard primary" style="display: inline-flex; margin-top: 0.5rem; text-decoration: none;">
+          <div class="quiz-invite-box" style="margin-bottom:0.85rem;">
+            <div style="font-weight: 700; color:#FFF;">🎮 Undangan Room Quiz: ${escapeHtml(p.quizRoomCode)}</div>
+            <a href="quiz.html?join=${encodeURIComponent(p.quizRoomCode)}" class="btn-onboard primary" style="display: inline-flex; margin-top: 0.6rem; text-decoration: none;">
               🚀 Masuk ke Room Quiz
             </a>
           </div>
         ` : ""}
+        <div class="post-card-actions">
+          <button type="button" class="btn-post-action ${isLiked ? "liked" : ""}" onclick="toggleLikePost('${escapeHtml(p.id)}')" style="cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; color:${isLiked ? "#EF4444" : "var(--text-muted)"}; font-weight:700;">
+            <i class="fa-${isLiked ? "solid" : "regular"} fa-heart"></i>
+            <span>${likesArr.length} Suka</span>
+          </button>
+          ${canDelete ? `
+            <button type="button" class="btn-post-action" onclick="deleteGroupPost('${escapeHtml(p.id)}')" style="cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; color:#DC2626; margin-left:auto; font-weight:600;">
+              <i class="fa-regular fa-trash-can"></i> Hapus
+            </button>
+          ` : ""}
+        </div>
       </div>
     `;
   }).join("");
 }
+
+async function toggleLikePost(postId) {
+  if (!currentGroup || !currentUser) return;
+  const posts = getStoredPosts();
+  const idx = posts.findIndex(p => p.id === postId);
+  if (idx === -1) return;
+
+  if (!Array.isArray(posts[idx].likes)) posts[idx].likes = [];
+  const u = currentUser.username;
+  const uIdx = posts[idx].likes.indexOf(u);
+  if (uIdx === -1) {
+    posts[idx].likes.push(u);
+  } else {
+    posts[idx].likes.splice(uIdx, 1);
+  }
+  saveStoredPosts(posts);
+  renderGroupFeed(currentGroup);
+
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      sb.from("group_posts")
+        .update({ liked_by: posts[idx].likes, likes_count: posts[idx].likes.length })
+        .eq("id", postId)
+        .then(() => {})
+        .catch(() => {});
+    }
+  }
+}
+
+async function deleteGroupPost(postId) {
+  if (!currentGroup) return;
+  if (!confirm("Hapus postingan ini dari papan diskusi?")) return;
+
+  const posts = getStoredPosts().filter(p => p.id !== postId);
+  saveStoredPosts(posts);
+  renderGroupFeed(currentGroup);
+
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      sb.from("group_posts").delete().eq("id", postId).then(() => {}).catch(() => {});
+    }
+  }
+}
+
+window.toggleLikePost = toggleLikePost;
+window.deleteGroupPost = deleteGroupPost;
 
 // Cek URL params untuk shared posts
 function checkUrlParamsForSharedPosts() {
@@ -2300,7 +2539,7 @@ function checkUrlParamsForSharedPosts() {
     const roomCode = urlParams.get("room");
     if (roomCode) {
       createNewPost(
-        "quiz_share",
+        "quiz_invite",
         `Undangan Room Quiz: ${roomCode}`,
         `Ayo teman-teman, aku baru saja membuka room simulasi "${roomCode}". Mari masuk dan uji kecepatan bersama!`,
         null,
@@ -2312,7 +2551,7 @@ function checkUrlParamsForSharedPosts() {
   }
 }
 
-function createNewPost(type, title, content, spoiler, quizRoomCode) {
+async function createNewPost(type, title, content, spoiler, quizRoomCode, optionsObj) {
   if (!currentGroup) return;
 
   const isBanned = (currentGroup.status === 'Banned' || isGroupBanned(currentGroup.id) || isGroupBanned(currentGroup.code) || isGroupBanned(currentGroup.name));
@@ -2321,24 +2560,68 @@ function createNewPost(type, title, content, spoiler, quizRoomCode) {
     return;
   }
 
-  const userMember = currentGroup.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const cleanContent = (content || "").trim();
+  if (!cleanContent) {
+    alert("Tulis isi diskusi atau pertanyaan terlebih dahulu!");
+    return;
+  }
+
+  const userMember = (currentGroup.members || []).find(m => m.username && m.username.toLowerCase() === currentUser.username.toLowerCase());
   const role = userMember ? userMember.role : "siswa";
+  const authorName = currentUser.displayName || currentUser.name || currentUser.username;
 
   const newPost = {
     id: `post_${Date.now()}`,
     groupId: currentGroup.id,
     authorUsername: currentUser.username,
-    authorName: currentUser.name || currentUser.username,
+    authorName: authorName,
     authorRole: role,
-    type: type || "discussion",
-    title: title.trim(),
-    content: content.trim(),
+    type: type || "general",
+    title: title ? title.trim() : "",
+    options: optionsObj || null,
+    content: cleanContent,
     spoiler: spoiler ? spoiler.trim() : null,
     quizRoomCode: quizRoomCode ? quizRoomCode.trim() : null,
     createdAt: new Date().toISOString(),
     likes: [],
     comments: []
   };
+
+  // Simpan ke Supabase Cloud terlebih dahulu jika terhubung agar mendapat UUID resmi & sinkron lintas perangkat
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        const { data, error } = await sb
+          .from("group_posts")
+          .insert([{
+            group_id: currentGroup.id,
+            author_username: currentUser.username,
+            author_name: authorName,
+            author_role: role,
+            post_type: newPost.type,
+            content: newPost.content,
+            attachment_data: {
+              title: newPost.title,
+              options: newPost.options,
+              spoiler: newPost.spoiler,
+              quizRoomCode: newPost.quizRoomCode
+            },
+            likes_count: 0,
+            liked_by: []
+          }])
+          .select()
+          .maybeSingle();
+
+        if (!error && data && data.id) {
+          newPost.id = data.id;
+          if (data.created_at) newPost.createdAt = data.created_at;
+        }
+      } catch (err) {
+        console.warn("Create group_post cloud notice:", err);
+      }
+    }
+  }
 
   const posts = getStoredPosts();
   posts.unshift(newPost);
@@ -2901,15 +3184,111 @@ function setupEventListeners() {
       const targetPane = document.getElementById(targetTabId);
       if (targetPane) targetPane.classList.add("active");
 
-      if (targetTabId === "tabMembers" && typeof activeGroup !== "undefined" && activeGroup) {
-        if (typeof renderGroupMembers === "function") renderGroupMembers(activeGroup);
+      if (targetTabId === "tabMembers" && currentGroup) {
+        const searchVal = document.getElementById("searchMemberInput")?.value || "";
+        if (typeof renderGroupMembers === "function") renderGroupMembers(currentGroup, searchVal);
       } else if (targetTabId === "tabStats") {
         if (typeof renderLeaderboard === "function") renderLeaderboard();
-      } else if (targetTabId === "tabFeed" && typeof activeGroup !== "undefined" && activeGroup) {
-        if (typeof renderGroupFeed === "function") renderGroupFeed(activeGroup);
+        if (currentGroup && typeof renderGroupMembers === "function") renderGroupMembers(currentGroup);
+      } else if (targetTabId === "tabFeed" && currentGroup) {
+        if (typeof renderGroupFeed === "function") renderGroupFeed(currentGroup);
       }
     });
   });
+
+  // Pencarian Anggota di Tab Anggota Kelas
+  const searchMemberInput = document.getElementById("searchMemberInput");
+  if (searchMemberInput) {
+    searchMemberInput.addEventListener("input", (e) => {
+      if (currentGroup) renderGroupMembers(currentGroup, e.target.value);
+    });
+  }
+
+  // Papan Diskusi: Pilih Tipe Post (Diskusi / Tanya Soal / Tips Trik)
+  let selectedPostType = "general";
+  const questionFields = document.getElementById("questionComposerFields");
+  document.querySelectorAll(".post-type-selector .type-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".post-type-selector .type-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      selectedPostType = pill.dataset.type || "general";
+      if (questionFields) {
+        questionFields.style.display = selectedPostType === "question" ? "flex" : "none";
+      }
+    });
+  });
+
+  // Papan Diskusi: Tombol Publikasikan Post
+  const btnPublishPost = document.getElementById("btnPublishPost");
+  if (btnPublishPost) {
+    btnPublishPost.addEventListener("click", async () => {
+      const contentEl = document.getElementById("inputPostContent");
+      const contentVal = contentEl ? contentEl.value.trim() : "";
+      if (!contentVal) {
+        alert("Tulis isi diskusi, pertanyaan, atau tips terlebih dahulu sebelum mempublikasikan!");
+        if (contentEl) contentEl.focus();
+        return;
+      }
+
+      let titleVal = "";
+      let spoilerVal = null;
+      let optionsObj = null;
+
+      if (selectedPostType === "question") {
+        titleVal = (document.getElementById("inputQuestionPilar")?.value || "").trim();
+        spoilerVal = (document.getElementById("inputQuestionExplanation")?.value || "").trim() || null;
+        const opts = {};
+        ["A", "B", "C", "D", "E"].forEach(k => {
+          const val = (document.getElementById(`inputOption${k}`)?.value || "").trim();
+          if (val) opts[k] = val;
+        });
+        if (Object.keys(opts).length > 0) optionsObj = opts;
+      }
+
+      btnPublishPost.disabled = true;
+      const origHtml = btnPublishPost.innerHTML;
+      btnPublishPost.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+
+      try {
+        await createNewPost(selectedPostType, titleVal, contentVal, spoilerVal, null, optionsObj);
+        if (contentEl) contentEl.value = "";
+        if (selectedPostType === "question") {
+          ["inputQuestionPilar", "inputOptionA", "inputOptionB", "inputOptionC", "inputOptionD", "inputOptionE", "inputQuestionExplanation"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+        }
+      } finally {
+        btnPublishPost.disabled = false;
+        btnPublishPost.innerHTML = origHtml;
+      }
+    });
+  }
+
+  // Papan Diskusi: Filter Chips
+  document.querySelectorAll(".filter-chips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".filter-chips .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFeedFilter = chip.dataset.filter || "all";
+      if (currentGroup) renderGroupFeed(currentGroup);
+    });
+  });
+
+  // Papan Diskusi: Tombol Segarkan Feed dari Cloud
+  const btnRefreshFeed = document.getElementById("btnRefreshFeed");
+  if (btnRefreshFeed) {
+    btnRefreshFeed.addEventListener("click", async () => {
+      if (!currentGroup) return;
+      const icon = btnRefreshFeed.querySelector("i");
+      if (icon) icon.classList.add("fa-spin");
+      try {
+        await syncGroupPostsFromCloud(currentGroup.id, true);
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 400);
+      }
+    });
+  }
 
   // Leaderboard Metric Filters
   document.querySelectorAll(".m-chip").forEach(chip => {
