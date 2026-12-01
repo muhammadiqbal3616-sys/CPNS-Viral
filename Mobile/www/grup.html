@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Grup Belajar & Komunitas - VIRAL CPNS SQUAD</title>
+
+  <!-- Strict Immediate Auth Guard Check (Zero Flash & Immediate Blocking) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- KaTeX for Math Formulas (if needed) -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script defer src="katex/katex.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="grup.css">
+  <link rel="stylesheet" href="mobile-overrides.css">
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK -->
+  <nav class="floating-dock" id="floatingDock">
+    <!-- 1. Beranda -->
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+
+    <!-- 2. Simulasi CAT -->
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+
+    <!-- 3. Latihan Soal -->
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+
+    <!-- 4. Quiz Arena -->
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+
+    <!-- 5. Grup Belajar (ACTIVE) -->
+    <a href="grup.html" class="dock-item active" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+
+    <!-- 6. Lingkaran Teman & Kolega -->
+    <a href="teman.html" class="dock-item" title="Lingkaran Teman & Kolega">
+      <i class="fa-solid fa-user-group"></i>
+      <span class="dock-label">Teman</span>
+    </a>
+
+    <!-- 7. Profil & Stats -->
+    <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="dashboard-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
+        </div>
+      </a>
+
+      <!-- User Status & Quick Badges -->
+      <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">I</div>
+          <span class="user-name-label" id="userNameLabel">Iqbal</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================================
+         VIEW 1: ONBOARDING / EMPTY STATE (JIKA BELUM MEMILIKI / BERGABUNG GRUP)
+         ========================================================================= -->
+    <section class="group-view-section" id="viewNoGroup" style="display: none;">
+      <div class="onboarding-hero-card">
+        <div class="hero-badge-tag"><i class="fa-solid fa-circle-info"></i> Kamu Belum Tergabung di Dalam Grup Belajar</div>
+        <h2 class="onboarding-title">Bentuk Kelompok Belajarmu & Taklukkan NIP Bersama!</h2>
+        <p class="onboarding-desc">
+          Kamu saat ini belum tergabung dalam kelompok belajar manapun. Belajar bersama rekan pejuang dapat melipatgandakan konsistensi, saling bedah soal, dan menundukkan Boss Harian bersama.
+        </p>
+
+        <div class="onboarding-action-grid">
+          <!-- Card 1: Buat Grup -->
+          <div class="onboard-card card-create" id="btnOpenCreateGroupModal">
+            <div class="card-icon-box">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3>Buat Grup Belajar</h3>
+            <p>Jadilah <strong>Kepala Sekolah</strong>, undang hingga 30 anggota, bagikan role unik ke murid, dan tentukan arah belajar kelompokmu.</p>
+            <button class="btn-onboard primary"><i class="fa-solid fa-plus"></i> Buat Grup Sekarang</button>
+          </div>
+
+          <!-- Card 2: Gabung Grup -->
+          <div class="onboard-card card-join" id="btnOpenJoinGroupModal">
+            <div class="card-icon-box">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <h3>Gabung Grup Belajar</h3>
+            <p>Punya kode undangan dari teman atau Kepala Sekolah? Masukkan kode 6 digit dan langsung masuk ke ruang belajar.</p>
+            <button class="btn-onboard secondary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Gabung dengan Kode</button>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Grup Terbuka -->
+        <div class="public-groups-section">
+          <div class="section-heading">
+            <i class="fa-solid fa-compass"></i>
+            <h3>Kelompok Belajar Rekomendasi</h3>
+          </div>
+          <div class="public-groups-grid" id="publicGroupsList">
+            <!-- Render via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 2: GROUP HUB (SUDAH TERGABUNG KE DALAM GRUP BELAJAR)
+         ========================================================================= -->
+    <section class="group-view-section" id="viewGroupHub" style="display: none;">
+      
+      <!-- Banned Group Alert Banner -->
+      <div id="groupBannedAlertBanner" style="display: none; background: #FEE2E2; border: 1.5px solid #F87171; border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.25rem; color: #991B1B; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.12);">
+        <div style="display: flex; align-items: center; gap: 0.9rem;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: #FCA5A5; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #7F1D1D; flex-shrink: 0;">
+            <i class="fa-solid fa-ban"></i>
+          </div>
+          <div>
+            <div style="font-size: 1rem; font-weight: 800; color: #991B1B;">⚠️ KELOMPOK BELAJAR INI DIBEKUKAN (BANNED)</div>
+            <div style="font-size: 0.88rem; color: #7F1D1D; line-height: 1.45; margin-top: 0.2rem;">
+              Kelompok belajar ini dinonaktifkan oleh <strong>Administrator</strong>. Seluruh interaksi kelompok, pembuatan postingan diskusi, dan pertempuran boss dibekukan sementara.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group Hero Banner -->
+      <div class="group-banner-card" id="groupBannerCard">
+        <div class="banner-glass-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-top-meta">
+            <div class="banner-badges">
+              <span class="badge-pill level-pill" id="badgeGroupLevel"><i class="fa-solid fa-shield-halved"></i> Guild Level 1</span>
+              <span class="badge-pill streak-pill" id="badgeGroupStreak"><i class="fa-solid fa-fire"></i> 1 Hari Streak</span>
+              <span class="badge-pill slot-pill" id="badgeGroupSlots"><i class="fa-solid fa-users"></i> 1/30 Anggota</span>
+            </div>
+            <div class="banner-actions">
+              <button class="btn-banner-action" id="btnCopyInviteCode" title="Salin Kode Undangan">
+                <i class="fa-solid fa-copy"></i> Kode: <strong id="groupCodeDisplay">CODE</strong>
+              </button>
+              <button class="btn-banner-action icon-only" id="btnGroupSettings" title="Opsi Grup">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="banner-main-info">
+            <div class="group-title-row" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+              <h1 class="group-name-title" id="groupTitleDisplay" style="margin: 0;">Nama Grup Belajar</h1>
+              <span class="group-equipped-title-badge" id="groupEquippedTitleBadge" style="display: none;">
+                <i class="fa-solid fa-award"></i> <span id="groupEquippedTitleText">Benteng Pejuang</span>
+              </span>
+              <button type="button" class="btn-achievements-badge" id="btnOpenAchievementsModal" title="Lihat Prestasi & Gelar Grup">
+                <i class="fa-solid fa-trophy"></i> <span>Prestasi & Gelar</span>
+              </button>
+            </div>
+            <p class="group-desc-text" id="groupDescDisplay">Deskripsi kelompok belajar pejuang NIP.</p>
+          </div>
+
+          <div class="banner-footer-meta">
+            <div class="user-group-role-badge">
+              <span>Peranmu:</span>
+              <strong id="userRoleBadgeInGroup"><i class="fa-solid fa-crown"></i> Kepala Sekolah</strong>
+            </div>
+            <div class="group-exp-progress-wrap">
+              <div class="exp-text-row">
+                <span>Progress EXP Level:</span>
+                <span id="groupExpValue">0 / 500 EXP</span>
+              </div>
+              <div class="exp-bar-bg">
+                <div class="exp-bar-fill" id="groupExpFill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papan Pengumuman Kelas (Pinned Bulletin) -->
+      <div class="notice-board-card">
+        <div class="notice-header">
+          <div class="notice-title">
+            <i class="fa-solid fa-thumbtack"></i>
+            <span>Papan Pengumuman Sekolah</span>
+          </div>
+          <button class="btn-edit-notice" id="btnEditNotice" style="display: none;">
+            <i class="fa-solid fa-pen"></i> Edit Pengumuman
+          </button>
+        </div>
+        <div class="notice-body" id="noticeBodyText">
+          <p>Belum ada pengumuman resmi dari Kepala Sekolah / Wakil Kepala Sekolah.</p>
+        </div>
+      </div>
+
+      <!-- ABSENSI HARIAN & SAKU POWER-UP -->
+      <div class="daily-checkin-container">
+        <div class="checkin-hero-card">
+          <div class="checkin-info">
+            <div class="checkin-badge"><i class="fa-solid fa-calendar-check"></i> Absensi Harian Sekolah</div>
+            <h3 class="checkin-title">Absen Hari Ini & Ambil 2 Kartu Power-Up!</h3>
+            <p class="checkin-desc">Tingkatkan streak belajar harianmu dan dapatkan 2 kartu kekuatan acak untuk membantumu menundukkan Boss Harian.</p>
+            <div class="checkin-action-wrap">
+              <button class="btn-do-checkin" id="btnDoCheckin">
+                <i class="fa-solid fa-hand-fist"></i> Hadir & Ambil 2 Power-Up
+              </button>
+              <span class="checkin-streak-tag" id="checkinStreakTag">
+                <i class="fa-solid fa-fire"></i> Streak Belajar: <strong id="userStreakDaysText">1 Hari</strong>
+              </span>
+            </div>
+          </div>
+          <div class="powerup-pocket-card">
+            <div class="pocket-header">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Saku Power-Up Kamu</span>
+            </div>
+            <div class="powerup-inventory-grid" id="powerupInventoryList">
+              <!-- Render via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAID BOSS HARIAN (The Daily CPNS Titan) -->
+      <div class="boss-raid-container">
+        <div class="boss-card" id="bossMainCard">
+          <div class="boss-visual-wrap">
+            <div class="boss-avatar-circle" id="bossAvatarCircle">
+              <span class="boss-icon" id="bossIconDisplay">👹</span>
+              <div class="boss-glow"></div>
+            </div>
+            <div class="boss-level-tag" id="bossLevelTag">Daily Boss Lv. 1</div>
+          </div>
+
+          <div class="boss-details-wrap">
+            <div class="boss-header-row">
+              <div>
+                <div class="boss-target-tags">
+                  <span class="boss-sub" id="bossSubTitle">Boss Harian Sekolah • Reset 00:00 WIB</span>
+                  <span class="weekend-enraged-badge" id="weekendEnragedBadge" style="display: none;">
+                    <i class="fa-solid fa-fire-flame-curved"></i> Weekend Enraged (HP 65% & Bonus EXP)
+                  </span>
+                </div>
+                <h3 class="boss-title" id="bossNameDisplay">Titan Silogisme & Logika Analitis</h3>
+              </div>
+              <div class="boss-timer-badge">
+                <i class="fa-regular fa-clock"></i> <span id="bossTimerDisplay">Reset Pukul 00:00 WIB</span>
+              </div>
+            </div>
+
+            <!-- Status Banner (Jika Boss Kalah / Overkill) -->
+            <div class="boss-status-alert" id="bossDefeatedAlert" style="display: none;">
+              <i class="fa-solid fa-trophy"></i>
+              <span><strong>BOSS HARIAN TELAH DITAKLUKKAN!</strong> Mode Overkill Aktif: Anggota yang belum mengerjakan tetap bisa menjawab 3 soal untuk menyumbang Overkill DMG & EXP!</span>
+            </div>
+
+            <!-- HP Bar -->
+            <div class="boss-hp-section">
+              <div class="boss-hp-info">
+                <span><i class="fa-solid fa-heart-pulse"></i> HP Boss Harian</span>
+                <strong id="bossHpNumber">1.500 / 1.500 (100%)</strong>
+              </div>
+              <div class="boss-hp-track">
+                <div class="boss-hp-fill" id="bossHpFill" style="width: 100%;"></div>
+              </div>
+              <div class="boss-quota-info-row">
+                <span><i class="fa-solid fa-list-check"></i> Kuota Soal Kelas: <strong id="bossQuotaTotalDisplay">0/30 Soal Terjawab</strong></span>
+                <span><i class="fa-solid fa-user-clock"></i> Jatah Kamu Hari Ini: <strong id="userDailyQuotaDisplay">3/3 Kesempatan</strong></span>
+              </div>
+            </div>
+
+            <div class="boss-perks-row">
+              <div class="boss-weakness">
+                <i class="fa-solid fa-shuffle"></i>
+                <span>Soal: <strong id="bossWeaknessDisplay">1 TWK, 1 TIU, 1 TKP (Urutan Acak)</strong></span>
+              </div>
+              <button type="button" class="btn-attack-boss" id="btnOpenDailyBossBattle" onclick="openDailyBossBattle()">
+                <i class="fa-solid fa-burst"></i> Tantang Boss Harian (3 Soal)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Combat Hit Logs -->
+        <div class="boss-combat-log-card">
+          <div class="log-header">
+            <i class="fa-solid fa-shield-cat"></i>
+            <span>Log Serangan Anggota Terkini</span>
+          </div>
+          <div class="log-stream" id="bossLogStream">
+            <div class="log-item">
+              <span class="log-user">Squad Pejuang</span> memberikan <strong class="dmg-text">100 DMG</strong> dari Boss Harian
+              <span class="log-time">Baru saja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quest Harian Kolektif -->
+      <div class="daily-quests-section">
+        <div class="quests-header">
+          <div class="title-with-icon">
+            <i class="fa-solid fa-scroll"></i>
+            <h3>Misi Harian Squad</h3>
+          </div>
+          <span class="reset-timer"><i class="fa-solid fa-arrows-rotate"></i> Reset setiap pukul 00:00 WIB</span>
+        </div>
+        <div class="quests-grid" id="questsContainer">
+          <!-- Render via JS -->
+        </div>
+      </div>
+
+      <!-- Tab Menu Hubungan Grup -->
+      <div class="group-tabs-nav">
+        <button class="tab-btn active" data-tab="tabFeed" id="tabBtnFeed">
+          <i class="fa-solid fa-comments"></i> Papan Diskusi & Tanya Soal
+        </button>
+        <button class="tab-btn" data-tab="tabMembers" id="tabBtnMembers">
+          <i class="fa-solid fa-users"></i> Anggota Kelas (<span id="tabMemberCountBadge">1/30</span>)
+        </button>
+        <button class="tab-btn" data-tab="tabStats" id="tabBtnStats">
+          <i class="fa-solid fa-chart-column"></i> Statistik & Leaderboard
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: FEED DISKUSI & TANYA SOAL
+           ===================================================================== -->
+      <div class="tab-pane active" id="tabFeed">
+        
+        <!-- Post Creator Box -->
+        <div class="create-post-card">
+          <div class="create-post-header">
+            <div class="post-user-avatar" id="postBoxAvatar">P</div>
+            <div class="post-type-selector">
+              <button class="type-pill active" data-type="general"><i class="fa-solid fa-message"></i> Diskusi</button>
+              <button class="type-pill" data-type="question"><i class="fa-solid fa-circle-question"></i> Tanya Soal</button>
+              <button class="type-pill" data-type="tips"><i class="fa-solid fa-lightbulb"></i> Tips Trik</button>
+            </div>
+          </div>
+
+          <div class="create-post-body">
+            <textarea id="inputPostContent" placeholder="Bagikan pertanyaan, tips cepat, atau sapa rekan sekelas..."></textarea>
+            
+            <!-- Question Specific Fields (Hidden by default) -->
+            <div class="question-composer-fields" id="questionComposerFields" style="display: none;">
+              <input type="text" id="inputQuestionPilar" placeholder="Topik Soal (Contoh: TIU - Silogisme, TWK - Pilar Negara)">
+              <div class="options-inputs">
+                <input type="text" id="inputOptionA" placeholder="Opsi A">
+                <input type="text" id="inputOptionB" placeholder="Opsi B">
+                <input type="text" id="inputOptionC" placeholder="Opsi C">
+                <input type="text" id="inputOptionD" placeholder="Opsi D">
+                <input type="text" id="inputOptionE" placeholder="Opsi E">
+              </div>
+              <textarea id="inputQuestionExplanation" placeholder="Pembahasan / Jawaban benar (Akan disembunyikan dalam spoiler)..."></textarea>
+            </div>
+          </div>
+
+          <div class="create-post-footer">
+            <span class="post-hint"><i class="fa-regular fa-face-smile"></i> Jaga etika dan saling menyemangati</span>
+            <button class="btn-publish-post" id="btnPublishPost">
+              <i class="fa-solid fa-paper-plane"></i> Publikasikan
+            </button>
+          </div>
+        </div>
+
+        <!-- Feed Filter & Search -->
+        <div class="feed-filter-bar">
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">Semua Post</button>
+            <button class="chip" data-filter="question">❓ Tanya Soal</button>
+            <button class="chip" data-filter="quiz_invite">🎮 Quiz Arena</button>
+            <button class="chip" data-filter="general">💬 Diskusi</button>
+          </div>
+          <button class="btn-refresh-feed" id="btnRefreshFeed" title="Segarkan Feed">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+
+        <!-- Feed Posts Stream -->
+        <div class="posts-stream" id="postsStream">
+          <!-- Render via JS -->
+          <div class="empty-feed-placeholder" id="emptyFeedPlaceholder">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <p>Belum ada postingan di kelas ini. Jadilah yang pertama menyapa atau bertanya soal!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =====================================================================
+           TAB 2: ANGGOTA KELAS (MAKSIMAL 30 ANGGOTA)
+           ===================================================================== -->
+      <div class="tab-pane" id="tabMembers">
+        <div class="members-management-header">
+          <div class="members-stat-info">
+            <h3>Daftar Murid & Perangkat Kelas</h3>
+            <p>Maksimal 30 anggota. <strong>Kepala Sekolah</strong> memegang wewenang penuh mengatur jabatan & mendisiplinkan anggota.</p>
+          </div>
+          <div class="member-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchMemberInput" placeholder="Cari anggota...">
+          </div>
+        </div>
+
+        <div class="members-grid" id="membersGrid">
+          <!-- Render via JS -->
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 3: STATISTIK & LEADERBOARD KELAS
+           ===================================================================== -->
+      <div class="tab-pane" id="tabStats">
+        <div class="stats-overview-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-purple"><i class="fa-solid fa-fire-flame-curved"></i></div>
+            <div class="stat-meta">
+              <span class="stat-label">Total Damage Boss</span>
+              <h3 class="stat-val" id="statTotalBossDmg">0 DMG</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-orange"><i class="fa-solid fa-list-check"></i></div>
+            <div class="stat-meta">
+              <span class="stat-label">Soal Diselesaikan Squad</span>
+              <h3 class="stat-val" id="statTotalQuestionsSquad">0 Butir</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-teal"><i class="fa-solid fa-award"></i></div>
+            <div class="stat-meta">
+              <span class="stat-label">Rata-rata Skor Tryout</span>
+              <h3 class="stat-val" id="statAvgTryoutScore">385.5</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Main Container -->
+        <div class="guild-leaderboard-card">
+          <!-- Switcher Kategori Leaderboard: Antar Grup vs Internal -->
+          <div class="leaderboard-scope-toggle">
+            <button class="scope-btn active" id="btnScopeInterGroup">
+              <i class="fa-solid fa-trophy"></i> <span>Klasemen Liga Antar Grup</span>
+            </button>
+            <button class="scope-btn" id="btnScopeInternal">
+              <i class="fa-solid fa-user-group"></i> <span>Top Kontributor Internal</span>
+            </button>
+          </div>
+
+          <!-- SECTION 1: LIGA ANTAR GRUP BELAJAR (INTER-GROUP LEAGUE) -->
+          <div class="leaderboard-section-content" id="sectionInterGroupLeague">
+            <div class="leaderboard-header">
+              <div class="title-wrap">
+                <i class="fa-solid fa-crown" style="color: #FFB347;"></i>
+                <div>
+                  <h3>Klasemen Grup Belajar Nasional</h3>
+                  <span class="subtitle">Persaingan kelompok belajar terbaik dalam meraih NIP 2027</span>
+                </div>
+              </div>
+              
+              <!-- Metric Filter Buttons -->
+              <div class="metric-filter-chips" id="interGroupMetricFilters">
+                <button class="m-chip active" data-metric="exp">
+                  <i class="fa-solid fa-bolt"></i> Total EXP & Level
+                </button>
+                <button class="m-chip" data-metric="streak">
+                  <i class="fa-solid fa-fire"></i> Streak Hari 🔥
+                </button>
+                <button class="m-chip" data-metric="damage">
+                  <i class="fa-solid fa-burst"></i> Damage Titan 👾
+                </button>
+                <button class="m-chip" data-metric="score">
+                  <i class="fa-solid fa-chart-line"></i> Skor Tryout CAT
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Podium Top 3 Grup -->
+            <div class="group-podium-container" id="groupPodiumWrap">
+              <!-- Render via JS -->
+            </div>
+
+            <!-- Table Peringkat Lengkap Antar Grup -->
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table inter-group-table">
+                <thead>
+                  <tr>
+                    <th style="width: 55px;">Rank</th>
+                    <th>Kelompok Belajar</th>
+                    <th>Kepala Sekolah</th>
+                    <th>Anggota</th>
+                    <th>Guild Level</th>
+                    <th>Streak Belajar</th>
+                    <th style="text-align: right;" id="thActiveMetric">Total EXP</th>
+                  </tr>
+                </thead>
+                <tbody id="interGroupLeaderboardBody">
+                  <!-- Render via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SECTION 2: TOP KONTRIBUTOR INTERNAL ANGGOTA KELAS -->
+          <div class="leaderboard-section-content" id="sectionInternalMembers" style="display: none;">
+            <div class="leaderboard-header">
+              <div class="title-wrap">
+                <i class="fa-solid fa-ranking-star" style="color: #FFAB00;"></i>
+                <div>
+                  <h3>Top Kontributor Kelas Minggu Ini</h3>
+                  <span class="subtitle">Berdasarkan Damage Boss Titan & Jam Drill Latihan</span>
+                </div>
+              </div>
+            </div>
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th style="width: 55px;">Rank</th>
+                    <th>Pejuang</th>
+                    <th>Role</th>
+                    <th>Level Pribadi</th>
+                    <th style="text-align: right;">Total Kontribusi</th>
+                  </tr>
+                </thead>
+                <tbody id="groupLeaderboardBody">
+                  <!-- Render via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- =========================================================================
+       MODAL KLAIM REWARD POWER-UP ABSEN HARIAN (ANIMASI KARTU SERU)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalClaimPowerupReward" style="display: none; z-index: 10000;">
+    <div class="modal-card modal-claim-powerup" style="max-width: 520px; text-align: center; padding: 2rem 1.75rem; border-radius: 28px; background: #FFFFFF; box-shadow: 0 25px 60px rgba(0,0,0,0.25); border: 2px solid #FDBA74; position: relative; overflow: hidden;">
+      
+      <!-- Glow Effect Header -->
+      <div style="position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 220px; height: 120px; background: radial-gradient(circle, rgba(255, 122, 69, 0.35) 0%, transparent 70%); pointer-events: none;"></div>
+
+      <div style="font-size: 3.2rem; margin-bottom: 0.25rem;">🎉</div>
+      <h3 style="font-size: 1.5rem; font-weight: 900; color: #1F2937; margin-bottom: 0.3rem;">Absen Berhasil!</h3>
+      <p style="font-size: 0.88rem; color: #6B7280; line-height: 1.5; margin-bottom: 1.35rem;">
+        Streak kelompok terjaga &amp; <b style="color: #EA580C;">+50 EXP</b> disumbangkan ke kelompok!<br>
+        Kamu membuka <b>2 Kartu Kekuatan (Power-Up)</b> baru hari ini:
+      </p>
+
+      <!-- 2 Kartu Power-Up Grid -->
+      <div class="claimed-powerup-cards-grid" id="claimedPowerupCardsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; text-align: left;">
+        <!-- Diisi otomatis oleh JS -->
+      </div>
+
+      <button type="button" class="btn-claim-confirm" onclick="closePowerupRewardModal()" style="width: 100%; padding: 0.95rem 1.5rem; border-radius: 9999px; border: none; background: linear-gradient(135deg, #FF7A45, #EA580C); color: white; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4); transition: transform 0.2s;">
+        <span>Klaim &amp; Simpan ke Tas Kekuatan 🎒</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: BUAT GRUP BARU
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalCreateGroup" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-crown" style="color: #FF7A45;"></i>
+          <h3>Bentuk Grup Belajar Baru</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseCreateGroupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Kamu otomatis menjadi <strong>Kepala Sekolah</strong> dan memiliki otoritas penuh mengelola murid (maksimal 30 anggota).</p>
+        
+        <form id="formCreateGroup">
+          <div class="form-group">
+            <label for="inputGroupName">Nama Grup Belajar <span class="required">*</span></label>
+            <input type="text" id="inputGroupName" required placeholder="Contoh: Batalyon NIP 2027" maxlength="40">
+          </div>
+
+          <div class="form-group">
+            <label for="inputGroupDesc">Slogan / Deskripsi Singkat</label>
+            <textarea id="inputGroupDesc" placeholder="Contoh: Fokus drill TIU dan kejar passing grade bersama!" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Warna Tema Banner</label>
+            <div class="theme-color-selector">
+              <label class="color-radio">
+                <input type="radio" name="bannerTheme" value="gradient-orange" checked>
+                <span class="color-swatch swatch-orange"></span> Sunset
+              </label>
+              <label class="color-radio">
+                <input type="radio" name="bannerTheme" value="gradient-purple">
+                <span class="color-swatch swatch-purple"></span> Royal Lavender
+              </label>
+              <label class="color-radio">
+                <input type="radio" name="bannerTheme" value="gradient-teal">
+                <span class="color-swatch swatch-teal"></span> Emerald
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-footer-btns">
+            <button type="button" class="btn-modal-cancel" id="btnCancelCreateGroup">Batal</button>
+            <button type="submit" class="btn-modal-submit"><i class="fa-solid fa-check"></i> Buat & Buka Sekolah</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: GABUNG DENGAN KODE
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalJoinGroup" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-key" style="color: #9B8BE8;"></i>
+          <h3>Gabung Grup Belajar</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseJoinGroupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Masukkan kode undangan 6 digit yang diberikan oleh Kepala Sekolah.</p>
+        
+        <form id="formJoinGroup">
+          <div class="form-group">
+            <label for="inputJoinCode">Kode Undangan Grup</label>
+            <input type="text" id="inputJoinCode" required placeholder="Contoh: SQUAD-2027" style="text-transform: uppercase; font-weight: 700; letter-spacing: 2px;">
+          </div>
+
+          <div class="modal-footer-btns">
+            <button type="button" class="btn-modal-cancel" id="btnCancelJoinGroup">Batal</button>
+            <button type="submit" class="btn-modal-submit" style="background: var(--lavender-500);"><i class="fa-solid fa-arrow-right-to-bracket"></i> Gabung Sekarang</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: EDIT PENGUMUMAN (KHUSUS KEPALA SEKOLAH & WAKIL KEPALA SEKOLAH)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalEditNotice" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-pen-to-square" style="color: #FF7A45;"></i>
+          <h3>Edit Pengumuman Sekolah</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseEditNoticeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="formEditNotice">
+          <div class="form-group">
+            <label for="inputNoticeText">Teks Pengumuman Resmi</label>
+            <textarea id="inputNoticeText" rows="4" required placeholder="Tuliskan jadwal mabar, target tryout, atau instruksi resmi sekolah..."></textarea>
+          </div>
+
+          <div class="modal-footer-btns">
+            <button type="button" class="btn-modal-cancel" id="btnCancelEditNotice">Batal</button>
+            <button type="submit" class="btn-modal-submit"><i class="fa-solid fa-save"></i> Simpan Pengumuman</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: OPSI KELOLA ANGGOTA (KICK & UBAH ROLE SEKOLAH)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalManageMember" style="display: none;">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-user-gear" style="color: #FF7A45;"></i>
+          <h3>Kelola Murid: <span id="manageMemberTargetName">User</span></h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseManageMemberModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="manageMemberTargetUsername">
+        
+        <div class="form-group">
+          <label style="margin-bottom: 0.6rem; display: block; font-weight: 800;">Pilih Jabatan & Gelar Siswa:</label>
+
+          <!-- 1. Role Otoritas Penuh -->
+          <div style="font-size: 0.75rem; font-weight: 800; color: #6554C0; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.4rem;">
+            <i class="fa-solid fa-shield-halved"></i> Role Otoritas & Moderasi
+          </div>
+          <div class="role-authority-box" style="margin-bottom: 1.15rem;">
+            <button type="button" class="btn-role-opt-card" data-role="wakepsek">
+              <div class="role-icon-box" style="background: #EFEBFD; color: #6554C0;">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="role-text-box">
+                <strong>Wakil Kepala Sekolah</strong>
+                <span>Memegang hak otoritas: dapat mengedit papan pengumuman resmi & menjaga ketertiban.</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- 2. Role Fungsional & Gelar Unik -->
+          <div style="font-size: 0.75rem; font-weight: 800; color: #FF7A45; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-icons"></i> Role Fungsional & Gelar Kelas Unik
+          </div>
+          <div class="role-fun-grid">
+            <button type="button" class="btn-role-mini-chip" data-role="ketua_kelas">
+              <i class="fa-solid fa-medal" style="color: #FFAB00;"></i> <span>Ketua Kelas</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="tentor">
+              <i class="fa-solid fa-graduation-cap" style="color: #00B8D9;"></i> <span>Tentor</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="bendahara">
+              <i class="fa-solid fa-coins" style="color: #36B37E;"></i> <span>Bendahara</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="sekretaris">
+              <i class="fa-solid fa-pen-nib" style="color: #6554C0;"></i> <span>Sekretaris</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="tukang_foto">
+              <i class="fa-solid fa-camera-retro" style="color: #FF5630;"></i> <span>Tukang Foto</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="seksi_keamanan">
+              <i class="fa-solid fa-shield" style="color: #0065FF;"></i> <span>Seksi Keamanan</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="kutu_buku">
+              <i class="fa-solid fa-book-open-reader" style="color: #57D9A3;"></i> <span>Kutu Buku</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="maskot">
+              <i class="fa-solid fa-star" style="color: #FFAB00;"></i> <span>Maskot Kelas</span>
+            </button>
+            <button type="button" class="btn-role-mini-chip" data-role="siswa">
+              <i class="fa-solid fa-user" style="color: #7A6F6E;"></i> <span>Siswa Biasa</span>
+            </button>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid #ECE7E2; margin: 1.25rem 0;">
+
+        <div class="kick-section">
+          <label style="color: #FF5630; font-weight: 700;">Tindakan Disiplin (Kick):</label>
+          <p style="font-size: 0.825rem; color: #7A6F6E; margin-bottom: 0.75rem;">Keluarkan murid ini dari sekolah jika tidak aktif belajar atau melanggar ketertiban.</p>
+          <button type="button" class="btn-kick-member" id="btnConfirmKickMember">
+            <i class="fa-solid fa-user-xmark"></i> Keluarkan dari Sekolah (Kick)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: ARENA PERTEMPURAN BOSS HARIAN (3 RONDE SOAL TWK, TIU, TKP)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalDailyBossBattle" style="display: none;">
+    <div class="modal-card modal-battle-card">
+      <div class="battle-modal-header">
+        <div class="battle-boss-meta">
+          <div class="battle-boss-icon" id="battleBossIcon">👹</div>
+          <div>
+            <h3 id="battleBossTitle">Titan Silogisme & Logika Analitis</h3>
+            <span class="battle-round-badge" id="battleRoundBadge">Ronde 1/3 • Soal TIU</span>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btnCloseBattleModal">&times;</button>
+      </div>
+
+      <!-- Boss HP Bar Mini in Battle -->
+      <div class="battle-hp-bar-wrap">
+        <div class="battle-hp-labels">
+          <span>HP Boss Harian</span>
+          <strong id="battleHpNumber">1.500 / 1.500</strong>
+        </div>
+        <div class="battle-hp-track">
+          <div class="battle-hp-fill" id="battleHpFill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Power-Up Selection Bar (Pilih sebelum atau selama ronde) -->
+      <div class="battle-powerup-bar">
+        <div class="p-bar-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Gunakan Power-Up:</div>
+        <div class="battle-powerup-chips" id="battleActivePowerupsList">
+          <span class="no-powerup-hint">Belum ada power-up terpasang. Absen harian untuk mendapatkan power-up!</span>
+        </div>
+      </div>
+
+      <!-- Battle Question Container -->
+      <div class="battle-question-container" id="battleQuestionContainer">
+        <!-- Question Content -->
+        <div class="battle-q-header">
+          <span class="q-pilar-tag" id="battleQPilarTag">TIU • Silogisme</span>
+          <div class="q-combo-tracker" id="battleComboTracker">
+            <i class="fa-solid fa-fire"></i> Combo: <strong>0</strong> Streak
+          </div>
+        </div>
+        
+        <div class="battle-q-text" id="battleQText">
+          Memuat soal harian...
+        </div>
+
+        <div class="battle-options-list" id="battleOptionsList">
+          <!-- Render via JS: Opsi A, B, C, D, E -->
+        </div>
+
+        <!-- Shield / Second chance notice -->
+        <div class="battle-shield-alert" id="battleShieldAlert" style="display: none;">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span><strong>KESEMPATAN KEDUA AKTIF!</strong> Jawaban pertamamu kurang tepat. Silakan pilih 1 opsi lainnya!</span>
+        </div>
+      </div>
+
+      <!-- Battle Summary Screen (After 3 Questions) -->
+      <div class="battle-summary-container" id="battleSummaryContainer" style="display: none;">
+        <div class="summary-celebration-badge" id="summaryBadge">
+          <i class="fa-solid fa-bolt"></i> SERANGAN SELESAI!
+        </div>
+        <h2 class="summary-title" id="summaryTitle">Mantap, Pejuang!</h2>
+        <p class="summary-desc" id="summaryDesc">Kamu telah menyelesaikan 3 kesempatan harianmu dan melancarkan serangan masif ke Boss Harian!</p>
+
+        <div class="summary-damage-breakdown">
+          <div class="breakdown-row">
+            <span>Jawaban Benar:</span>
+            <strong id="summaryCorrectCount">2 / 3 Soal</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Base Damage (100 DMG/soal):</span>
+            <strong id="summaryBaseDmg">+200 DMG</strong>
+          </div>
+          <div class="breakdown-row highlight-combo" id="summaryComboRow">
+            <span>Bonus Streak / Combo:</span>
+            <strong id="summaryComboDmg">+50 DMG</strong>
+          </div>
+          <div class="breakdown-row highlight-crit" id="summaryCritRow" style="display: none;">
+            <span>Bonus Critical Strike (2x):</span>
+            <strong id="summaryCritDmg">+200 DMG</strong>
+          </div>
+          <div class="breakdown-total-row">
+            <span>TOTAL DAMAGE KE BOSS:</span>
+            <span class="total-dmg-val" id="summaryTotalDmg">250 DMG</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-finish-battle" id="btnFinishBattle">
+          <i class="fa-solid fa-check"></i> Selesai & Kembali ke Sekolah
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: PENGATURAN GRUP (GROUP SETTINGS & RENAME)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalGroupSettings" style="display: none;">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-sliders" style="color: #FF7A45;"></i>
+          <h3>Pengaturan Kelompok Belajar</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseGroupSettingsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Tab / Bagian Kepala Sekolah: Ganti Nama & Title -->
+        <div id="ownerOnlySettingsSection">
+          <div style="font-size: 0.78rem; font-weight: 800; color: #FF7A45; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-crown"></i> Otoritas Kepala Sekolah
+          </div>
+          
+          <form id="formUpdateGroupInfo">
+            <div class="form-group">
+              <label for="inputEditGroupName">Nama Grup Belajar <span class="required">*</span></label>
+              <input type="text" id="inputEditGroupName" required maxlength="40" placeholder="Contoh: Batalyon Garuda Emas">
+            </div>
+
+            <div class="form-group">
+              <label for="inputEditGroupMotto">Slogan / Motto Kelas</label>
+              <textarea id="inputEditGroupMotto" rows="2" placeholder="Tuliskan motto penyemangat kelompok..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="selectEquippedTitle">Gelar Grup yang Disematkan (Equipped Title):</label>
+              <select id="selectEquippedTitle" class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-md); border: 1.5px solid #ECE7E2; font-family: inherit; font-size: 0.9rem;">
+                <option value="">-- Tanpa Gelar Sematan --</option>
+                <!-- Opsi diisi via JS dari title yang telah di-unlock -->
+              </select>
+              <small style="color: var(--text-muted); font-size: 0.78rem; margin-top: 0.35rem; display: block;">
+                Buka lebih banyak gelar dengan menyelesaikan <strong>Achievement / Prestasi Grup</strong>.
+              </small>
+            </div>
+
+            <div style="text-align: right; margin-bottom: 1.25rem;">
+              <button type="submit" class="btn-modal-submit" style="padding: 0.65rem 1.25rem; font-size: 0.88rem;">
+                <i class="fa-solid fa-save"></i> Simpan Perubahan Grup
+              </button>
+            </div>
+          </form>
+
+          <hr style="border: none; border-top: 1px solid #ECE7E2; margin: 1.25rem 0;">
+
+          <!-- Transfer Kepemilikan -->
+          <div class="transfer-owner-box" style="margin-bottom: 1.25rem;">
+            <label style="font-weight: 700; color: #6554C0; display: block; margin-bottom: 0.3rem;">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i> Pindahkan Jabatan Kepala Sekolah
+            </label>
+            <p style="font-size: 0.825rem; color: #7A6F6E; margin-bottom: 0.6rem;">
+              Serahkan tongkat kepemimpinan grup ini kepada anggota lain. Anda akan otomatis menjadi Wakil Kepala Sekolah.
+            </p>
+            <button type="button" class="btn-role-mini-chip" id="btnOpenTransferOwnerModal" style="background: #EFEBFD; color: #6554C0; border: 1.5px solid #D6CCFB; font-weight: 700; padding: 0.6rem 1rem;">
+              <i class="fa-solid fa-user-shield"></i> Transfer Otoritas Kepala Sekolah
+            </button>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid #ECE7E2; margin: 1.25rem 0;">
+
+        <!-- Opsi Keluar dari Grup (Semua Anggota) -->
+        <div class="leave-group-box">
+          <label style="font-weight: 700; color: #FF5630; display: block; margin-bottom: 0.3rem;">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar dari Grup Belajar
+          </label>
+          <p style="font-size: 0.825rem; color: #7A6F6E; margin-bottom: 0.75rem;">
+            Anda akan keluar dari kelompok belajar ini. Progres kontribusi Anda tetap tersimpan di riwayat kelas.
+          </p>
+          <button type="button" class="btn-kick-member" id="btnLeaveGroupAction">
+            <i class="fa-solid fa-door-open"></i> Keluar dari Grup Belajar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 7: LEMARI PRESTASI & GELAR GRUP (GROUP ACHIEVEMENTS & TITLES)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalGroupAchievements" style="display: none;">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-trophy" style="color: #FFB347;"></i>
+          <h3>Lemari Prestasi & Gelar Grup</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseAchievementsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" style="margin-bottom: 1.25rem;">
+          Selesaikan misi bersama squad untuk membuka <strong>Gelar Bergengsi (Title)</strong> yang bisa disematkan di banner grup dan papan klasemen nasional!
+        </p>
+
+        <div class="achievements-list-wrap" id="groupAchievementsList">
+          <!-- Render via JS: Cards achievement dengan progress bar & status unlock -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 8: TRANSFER OTORITAS KEPALA SEKOLAH
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalTransferOwnership" style="display: none;">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <i class="fa-solid fa-crown" style="color: #6554C0;"></i>
+          <h3>Transfer Otoritas Kepala Sekolah</h3>
+        </div>
+        <button class="btn-close-modal" id="btnCloseTransferModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="notice-box-warning" style="background: #FFF7E6; border: 1.5px solid #FFD591; padding: 0.85rem; border-radius: 12px; margin-bottom: 1.15rem;">
+          <div style="color: #D46B08; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.25rem;">
+            ⚠️ Perhatian Penting:
+          </div>
+          <p style="font-size: 0.825rem; color: #873800; margin: 0; line-height: 1.45;">
+            Tindakan ini akan menyerahkan hak kepemilikan mutlak grup kepada murid yang dipilih. Anda akan menjadi <strong>Wakil Kepala Sekolah</strong>.
+          </p>
+        </div>
+
+        <form id="formTransferOwnership">
+          <div class="form-group">
+            <label for="selectNewOwner">Pilih Kepala Sekolah Baru:</label>
+            <select id="selectNewOwner" required class="form-control" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-md); border: 1.5px solid #ECE7E2; font-family: inherit; font-size: 0.9rem;">
+              <option value="">-- Pilih Anggota --</option>
+              <!-- Opsi anggota via JS -->
+            </select>
+          </div>
+
+          <div class="modal-footer-btns">
+            <button type="button" class="btn-modal-cancel" id="btnCancelTransferOwner">Batal</button>
+            <button type="submit" class="btn-modal-submit" style="background: #6554C0;"><i class="fa-solid fa-check"></i> Konfirmasi Transfer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Question Bank Scripts -->
+  <script src="drill_bank.js"></script>
+  <script src="unverified_drill_bank.js"></script>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js"></script>
+  <script src="topbar.js"></script>
+  <script src="grup.js"></script>
+  <script src="mobile-bridge.js"></script>
+</body>
+</html>

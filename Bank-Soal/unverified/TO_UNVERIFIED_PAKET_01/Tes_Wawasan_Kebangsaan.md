@@ -1,28 +1,22 @@
-# TO UNVERIFIED SQUAD - PAKET 01 - Tes Wawasan Kebangsaan
-
-> Status: **Unverified (Draft Karantina & Kurasi AI - Q-Gen)**  
-> Standar: PermenPAN-RB / BKN (HOTS Penalaran Kasus)  
-> Jumlah Soal: 30 Butir (Soal 1 s.d. 30)
-
----
+# TRY OUT UNVERIFIED PAKET 01 — TWK (30 Soal)
 
 ### Soal 1 (Tes Wawasan Kebangsaan #1)
-Di era perdagangan bebas dan serbuan produk impor berharga murah melalui platform niaga elektronik (*e-commerce*), pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) lokal di sebuah daerah mengalami penurunan omzet yang signifikan. Sebagai warga negara yang memegang teguh komitmen nasionalisme ekonomi, tindakan nyata yang paling mencerminkan rasa cinta tanah air dan pembelaan terhadap kedaulatan ekonomi bangsa adalah .... (Nasionalisme)
+Di tengah derasnya arus perdagangan lintas negara, banyak pelaku UMKM daerah kesulitan bersaing karena produk impor dijual jauh lebih murah melalui lokapasar digital. Sebagai aparatur sipil negara yang menjiwai nasionalisme ekonomi, langkah paling konkret dan berkelanjutan yang dapat dilakukan adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Memboikot seluruh produk luar negeri secara terbuka di media sosial agar masyarakat beralih ke produk UMKM
-- **B.** Mengedepankan konsumsi produk lokal dalam kebutuhan harian secara konsisten serta mempromosikan keunggulannya di jejaring komunitas
-- **C.** Menuntut pemerintah daerah segera menutup akses masuk barang impor demi menyelamatkan produsen dalam negeri
-- **D.** Mengimbau pelaku UMKM untuk menurunkan harga serendah mungkin agar mampu bersaing dengan barang impor murah
-- **E.** Membuat petisi daring yang mewajibkan platform niaga elektronik menghapus akun penjual produk dari luar negeri
+- **A.** Mengajak masyarakat memboikot seluruh platform belanja daring asing melalui media sosial.
+- **B.** Memprioritaskan belanja produk dalam negeri dalam kebutuhan sehari-hari serta membantu kurasi dan promosi produk UMKM binaan.
+- **C.** Mengusulkan larangan total masuknya seluruh barang konsumsi impor ke wilayah kabupaten.
+- **D.** Meminta pelaku UMKM menurunkan harga jual di bawah biaya produksi agar mampu menarik pembeli.
+- **E.** Membatasi akses internet pada jam kerja agar pegawai tidak berbelanja produk luar negeri.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Nasionalisme ekonomi dalam era modern bukan diwujudkan melalui tindakan proteksionisme ekstrem atau pemboikotan sepihak yang tidak realistis (opsi A dan C), melainkan melalui komitmen aktif dan kesadaran kolektif untuk memprioritaskan konsumsi produk dalam negeri (opsi B). Tindakan mengonsumsi dan mempromosikan produk lokal secara konsisten memperkuat daya tahan ekonomi nasional, menjaga kelangsungan usaha masyarakat, serta mempercepat kemandirian bangsa. Opsi D tidak solutif karena menurunkan harga di bawah biaya produksi justru mematikan UMKM. Opsi E tidak sejalan dengan regulasi perdagangan global yang inklusif dan proporsional.
+Nasionalisme ekonomi di era globalisasi diwujudkan melalui keberpihakan nyata terhadap produk dalam negeri secara proporsional dan berkelanjutan, yakni mengonsumsi serta membantu peningkatan daya saing UMKM lokal (opsi B). Opsi A dan C bersifat proteksionisme ekstrem yang melanggar prinsip perdagangan terbuka dan tidak realistis. Opsi D merugikan keberlangsungan usaha UMKM, sedangkan opsi E tidak menyentuh akar permasalahan daya saing produk lokal.
+
 **Jawaban: B**
 
 </details>
@@ -30,114 +24,121 @@ Nasionalisme ekonomi dalam era modern bukan diwujudkan melalui tindakan proteksi
 ---
 
 ### Soal 2 (Tes Wawasan Kebangsaan #2)
-Perhimpunan Indonesia (PI) pada tahun 1925 secara tegas mempopulerkan semboyan *Indonesia Merdeka* dan memelopori prinsip *self-help* (menolong diri sendiri) tanpa bergantung pada penjajah Belanda. Jika dihubungkan dengan tantangan pembangunan nasional saat ini, nilai luhur perjuangan PI yang paling kontekstual untuk diadopsi oleh generasi muda adalah .... (Nasionalisme)
+Kongres Pemuda II tahun 1928 melahirkan Sumpah Pemuda yang menempatkan bahasa Indonesia sebagai bahasa persatuan di tengah ratusan bahasa daerah. Dalam konteks kehidupan berbangsa modern, relevansi utama semangat peristiwa tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Membatasi hubungan diplomatik dan kerja sama teknologi dengan negara-negara maju agar tidak terhegemoni
-- **B.** Membangun kemandirian riset dan inovasi teknologi dalam negeri guna mengoptimalkan potensi sumber daya bangsa
-- **C.** Mengutamakan pemuda daerah tertentu untuk memimpin proyek-proyek strategis di berbagai bidang keilmuan
-- **D.** Menghentikan pendanaan riset yang melibatkan kerja sama kelembagaan dengan pihak korporasi multinasional
-- **E.** Menolak segala bentuk investasi modal asing yang ditawarkan untuk membangun industri strategis nasional
+- **A.** Menghapus penggunaan bahasa daerah di lingkungan keluarga agar generasi muda lebih fasih berbahasa nasional.
+- **B.** Menjadikan bahasa Indonesia semata-mata sebagai syarat administratif dalam dokumen resmi negara.
+- **C.** Menggunakan bahasa Indonesia sebagai sarana komunikasi lintas suku yang mempersatukan tanpa meniadakan pelestarian bahasa daerah.
+- **D.** Mewajibkan seluruh konten media sosial berbahasa Indonesia baku tanpa boleh menyerap istilah asing.
+- **E.** Menggantikan seluruh istilah ilmiah internasional dengan istilah daerah tertentu sebagai bentuk kebanggaan nasional.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** C
 
-**Pembahasan:**
-Inti semangat Perhimpunan Indonesia (1925) adalah *kemandirian* (*self-reliance*) dan persatuan nasional untuk menentukan nasib sendiri. Dalam konteks modern, prinsip ini termanifestasi dalam kemampuan bangsa menghasilkan inovasi, riset, dan penguasaan teknologi secara mandiri (opsi B) agar tidak menjadi sekadar konsumen atau bergantung penuh pada bangsa lain. Opsi A, D, dan E mencerminkan isolasionisme sempit yang justru menghambat kemajuan bangsa di era global. Opsi C bertentangan dengan prinsip inklusivitas dan meritokrasi kebangsaan.
-**Jawaban: B**
+Semangat Sumpah Pemuda menempatkan bahasa Indonesia sebagai perekat persatuan lintas etnis dan wilayah, sementara bahasa daerah tetap dilestarikan sesuai amanat Pasal 32 ayat (2) UUD NRI Tahun 1945 (opsi C). Opsi A bertentangan dengan pelestarian budaya daerah. Opsi B terlalu sempit, sedangkan opsi D dan E bersifat kaku dan tidak adaptif terhadap perkembangan ilmu pengetahuan.
+
+**Jawaban: C**
 
 </details>
 
 ---
 
 ### Soal 3 (Tes Wawasan Kebangsaan #3)
-Dalam pelaksanaan pemilihan kepala desa, terjadi perselisihan sengit antarwarga akibat perbedaan dukungan calon yang berujung pada terputusnya silaturahmi antarkeluarga dan keengganan berpartisipasi dalam agenda sosial desa. Sikap seorang tokoh pemuda yang paling mencerminkan implementasi nasionalisme berlandaskan persatuan bangsa adalah .... (Nasionalisme)
+Pascakontestasi pemilihan kepala daerah, masyarakat di sebuah kecamatan terbelah tajam hingga enggan terlibat bersama dalam kerja bakti lingkungan. Sikap tokoh masyarakat yang paling mencerminkan nasionalisme berlandaskan persatuan adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Mengumpulkan pendukung calon pemenang untuk mendesak pihak yang kalah segera menerima hasil pemilihan secara mutlak
-- **B.** Menginisiasi forum rekonsiliasi dan dialog kekeluargaan yang berfokus pada agenda pembangunan desa demi kepentingan bersama
-- **C.** Mengambil sikap netral dengan tidak mencampuri konflik antarkelompok agar posisinya aman dari kecurigaan warga
-- **D.** Melaporkan seluruh warga yang berselisih kepada pihak kepolisian agar tercipta efek jera secara hukum formal
-- **E.** Menyarankan penundaan seluruh kegiatan sosial kemasyarakatan sampai suasana ketegangan politik mereda dengan sendirinya
+- **A.** Memprakarsai forum dialog lintas pendukung yang memfokuskan kembali energi warga pada agenda pembangunan bersama.
+- **B.** Meminta kelompok pendukung calon yang kalah untuk segera meminta maaf secara terbuka kepada pemenang.
+- **C.** Menghentikan seluruh kegiatan sosial kemasyarakatan sampai ketegangan politik hilang dengan sendirinya.
+- **D.** Melaporkan setiap perbedaan pendapat warga di grup percakapan ke aparat penegak hukum.
+- **E.** Membentuk kelompok kerja bakti terpisah berdasarkan pilihan politik agar tidak terjadi gesekan.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** A
 
-**Pembahasan:**
-Nasionalisme mengutamakan keutuhan dan persatuan bangsa di atas sentimen partisan atau kelompok politik. Inisiatif membangun forum rekonsiliasi dan memusatkan kembali perhatian warga pada tujuan bersama (opsi B) merupakan langkah proaktif dan restoratif yang sesuai dengan asas kekeluargaan dan persatuan Indonesia (Sila ke-3). Opsi A memicu polarisasi baru; Opsi C merupakan sikap pasif/apatis; Opsi D mengedepankan pendekatan represif tanpa menyentuh akar kohesi sosial; Opsi E membiarkan perpecahan berlarut-larut.
-**Jawaban: B**
+Nasionalisme menempatkan keutuhan dan persatuan di atas kepentingan politik sesaat. Memprakarsai ruang dialog rekonsiliatif untuk menyatukan kembali warga pada tujuan bersama (opsi A) mencerminkan semangat persatuan. Opsi B dan E justru memperdalam polarisasi, opsi C bersifat pasif, dan opsi D menggunakan pendekatan represif yang tidak menyelesaikan akar persoalan sosial.
+
+**Jawaban: A**
 
 </details>
 
 ---
 
 ### Soal 4 (Tes Wawasan Kebangsaan #4)
-Fenomena *brain drain*, yaitu banyaknya tenaga ahli dan ilmuwan muda Indonesia yang memilih berkarier dan menetap di luar negeri karena fasilitas serta apresiasi finansial yang lebih memadai, menjadi tantangan tersendiri bagi kemajuan riset nasional. Dalam sudut pandang nasionalisme dan kontribusi bagi negeri, langkah strategis yang paling tepat diambil oleh seorang akademisi Indonesia di luar negeri adalah .... (Nasionalisme)
+Perhatikan pernyataan-pernyataan berikut!  
+1) Mengutamakan produk inovasi dalam negeri dalam pengadaan barang pemerintah.  
+2) Menganggap kebudayaan daerah sendiri jauh lebih unggul dibandingkan budaya daerah lain.  
+3) Berkolaborasi dalam riset internasional sambil membawa pulang transfer teknologi bagi tanah air.  
+4) Menolak segala bentuk kerja sama ekonomi dengan negara lain demi menjaga kemandirian.  
+5) Menghormati simbol negara dan menjaga nama baik bangsa saat bertugas di luar negeri.  
+  
+Pernyataan yang mencerminkan sikap nasionalisme yang sehat dan konstruktif ditunjukkan oleh nomor ...
 
 **Pilihan Jawaban:**
-- **A.** Memutus seluruh jejaring riset luar negeri dan segera kembali ke tanah air meskipun tanpa jaminan ketersediaan sarana penelitian
-- **B.** Membangun kolaborasi riset, transfer keilmuan, dan membuka peluang beasiswa bagi mahasiswa Indonesia sambil memajukan sains di kancah global
-- **C.** Mengkritik keras fasilitas riset pemerintah di berbagai forum ilmiah internasional agar negara segera berbenah
-- **D.** Melepaskan status kewarganegaraan Indonesia agar dapat meniti karier riset tanpa terbebani tuntutan pengabdian domestik
-- **E.** Menolak mempublikasikan karya ilmiah atas nama universitas luar negeri sebagai bentuk loyalitas simbolis kepada tanah air
+- **A.** 1), 2), dan 3)
+- **B.** 1), 2), dan 4)
+- **C.** 2), 3), dan 5)
+- **D.** 1), 3), dan 5)
+- **E.** 3), 4), dan 5)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** D
 
-**Pembahasan:**
-Nasionalisme modern di era keterhubungan global bersifat kontributif dan adaptif. Seorang talenta nasional yang berada di luar negeri tetap dapat membela dan memajukan tanah air dengan menjadi jembatan transfer ilmu, membangun jejaring riset kolaboratif, serta membina akademisi muda tanah air (opsi B). Opsi A bersifat emosional dan berpotensi mematikan produktivitas riset jika sarana belum siap. Opsi C tidak solutif; Opsi D merupakan pengingkaran komitmen kebangsaan; Opsi E adalah tindakan simbolis yang tidak realistis dalam dunia akademik modern.
-**Jawaban: B**
+Nasionalisme yang sehat bersifat inklusif, terbuka, dan konstruktif: memprioritaskan produk dalam negeri (1), berkontribusi melalui transfer teknologi bagi bangsa (3), serta menjaga kehormatan bangsa (5). Pernyataan (2) adalah etnosentrisme/primordialisme sempit, sedangkan pernyataan (4) adalah isolasionisme yang menghambat kemajuan negara.
+
+**Jawaban: D**
 
 </details>
 
 ---
 
 ### Soal 5 (Tes Wawasan Kebangsaan #5)
-Seorang atlet nasional berhasil meraih medali emas pada kejuaraan olahraga multicabang internasional. Di hadapan media asing yang meliputnya, atlet tersebut secara bangga mengenakan jaket bermotif tenun ikat khas daerah asalnya dan menjelaskan filosofi gotong royong yang menjadi sumber kekuatannya. Perilaku atlet tersebut mencerminkan wujud nasionalisme berupa .... (Nasionalisme)
+Banyak peneliti muda Indonesia memilih berkarier di lembaga riset luar negeri karena dukungan laboratorium yang lebih memadai. Dalam perspektif nasionalisme kontemporer, kontribusi paling realistis yang dapat dilakukan diaspora akademisi tersebut bagi Indonesia adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Etnosentrisme positif yang mengagungkan keunggulan suku asal di panggung internasional
-- **B.** Diplomasi budaya dan manifestasi rasa bangga atas jati diri bangsa dalam pergaulan dunia
-- **C.** Upaya komersialisasi produk kerajinan daerah kepada investor dan sponsor multinasional
-- **D.** Tindakan formalitas untuk memenuhi kontrak promosi pariwisata yang ditetapkan kementerian terkait
-- **E.** Penegasan identitas kedaerahan guna menarik perhatian federasi olahraga internasional
+- **A.** Memutus seluruh jejaring akademik global dan pulang seketika meski tanpa rencana riset yang jelas.
+- **B.** Menolak bekerja sama dengan peneliti asing agar hasil temuannya tidak dimanfaatkan negara lain.
+- **C.** Mengkritik kebijakan riset dalam negeri di media asing agar pemerintah merasa tertekan.
+- **D.** Melepaskan perhatian terhadap isu nasional agar fokus penuh pada karier pribadi di luar negeri.
+- **E.** Membangun jejaring riset kolaboratif, membimbing peneliti muda Indonesia, dan memfasilitasi transfer pengetahuan ke lembaga nasional.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** E
 
-**Pembahasan:**
-Tindakan atlet tersebut menunjukkan rasa bangga terhadap identitas dan kekayaan budaya bangsa (*cultural pride*) serta bertindak sebagai duta bangsa (*cultural diplomacy*) di panggung global (opsi B). Hal ini selaras dengan pengamalan nasionalisme kultural yang menghargai keberagaman sebagai bagian integral dari identitas Indonesia. Opsi A keliru karena bukan etnosentrisme; Opsi C, D, dan E menyempitkan tindakan tersebut ke motif materiil atau sekadar formalitas.
-**Jawaban: B**
+Nasionalisme di era keterhubungan global diwujudkan melalui kontribusi nyata sesuai kapasitas, termasuk membangun jembatan kolaborasi riset dan transfer ilmu bagi kemajuan bangsa (opsi E). Opsi A dan B tidak strategis, opsi C tidak konstruktif, dan opsi D mengabaikan komitmen kebangsaan.
+
+**Jawaban: E**
 
 </details>
 
 ---
 
 ### Soal 6 (Tes Wawasan Kebangsaan #6)
-Keberagaman latar belakang kebudayaan, suku, dan bahasa daerah merupakan kekayaan bangsa yang tak ternilai. Namun, fanatisme kedaerahan yang sempit (*primordialisme*) kerap menjadi pemicu friksi antarkelompok masyarakat di wilayah perkotaan heterogen. Cara pandang nasionalis yang paling tepat untuk menanggulangi ancaman primordialisme tersebut adalah .... (Nasionalisme)
+Perhimpunan Indonesia pada tahun 1925 merumuskan asas kemandirian dan persatuan tanpa membeda-bedakan latar belakang daerah mahasiswa Indonesia di Belanda. Nilai utama dari langkah strategis organisasi tersebut bagi generasi ASN saat ini adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Menghapus seluruh simbol dan asosiasi kemahasiswaan/paguyuban daerah di lingkungan kampus dan instansi
-- **B.** Mengakui identitas kedaerahan sebagai mozaik pemerkaya persatuan nasional tanpa merasa kelompoknya lebih unggul dari yang lain
-- **C.** Mewajibkan setiap warga untuk hanya menggunakan bahasa nasional dalam setiap ranah kehidupan, termasuk di ruang domestik
-- **D.** Melebur seluruh perbedaan adat dan tradisi menjadi satu bentuk kebudayaan nasional baru yang tunggal
-- **E.** Memberikan sanksi sosial kepada individu yang masih merayakan festival kebudayaan tradisi leluhur daerahnya
+- **A.** Mendorong pembangunan yang hanya berfokus pada wilayah dengan kontribusi ekonomi terbesar.
+- **B.** Menumbuhkan kepercayaan diri bangsa untuk berdiri di atas kekuatan sendiri sambil menjaga kesetaraan antarwilayah.
+- **C.** Membatasi penerimaan aparatur negara hanya dari lulusan perguruan tinggi dalam negeri.
+- **D.** Menghindari seluruh bentuk pertukaran pelajar dan beasiswa ke luar negeri.
+- **E.** Menyeragamkan seluruh adat istiadat daerah menjadi satu pola budaya nasional tunggal.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Nasionalisme Indonesia berlandaskan konsep *Bhinneka Tunggal Ika*, di mana keragaman lokal diakui dan dihargai sebagai kekayaan komposit kebangsaan, bukan dihilangkan (opsi B). Asimilasi paksa (opsi D) atau pelarangan identitas daerah (opsi A, C, dan E) merupakan bentuk penyeragaman yang bertentangan dengan fitrah kemajemukan bangsa dan berpotensi memicu resistensi budaya.
+Asas Perhimpunan Indonesia menekankan kemandirian (self-help) dan persatuan nasional yang setara melampaui sekat kedaerahan (opsi B). Opsi A memicu ketimpangan, opsi C dan D menutup akses pengembangan SDM, dan opsi E bertentangan dengan kemajemukan bangsa.
+
 **Jawaban: B**
 
 </details>
@@ -145,114 +146,114 @@ Nasionalisme Indonesia berlandaskan konsep *Bhinneka Tunggal Ika*, di mana kerag
 ---
 
 ### Soal 7 (Tes Wawasan Kebangsaan #7)
-Seorang Pejabat Pembuat Komitmen (PPK) di sebuah instansi pemerintah didatangi oleh kerabat dekatnya yang mengikuti proses lelang pengadaan barang dan jasa pemerintah. Kerabat tersebut meminta dokumen rincian estimasi harga (*owner estimate*) dengan imbalan janji bantuan biaya pengobatan orang tua sang pejabat. Berdasarkan nilai integritas dan etika birokrasi, langkah paling tepat yang wajib diambil pejabat tersebut adalah .... (Integritas)
+Seorang Pejabat Pembuat Komitmen (PPK) didatangi kerabat dekat yang perusahaannya sedang mengikuti tender pengadaan alat kesehatan. Kerabat tersebut meminta bocoran harga perkiraan sendiri (HPS) dengan dalih sedang membutuhkan dana untuk biaya pengobatan keluarga. Tindakan yang paling mencerminkan integritas adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Memberikan dokumen tersebut secara rahasia karena kebutuhan darurat pengobatan orang tua merupakan alasan kemanusiaan
-- **B.** Menolak permintaan tersebut secara tegas, mengingatkan kerabat tentang kode etik lelang, dan tetap memproses pengadaan secara profesional
-- **C.** Mengundurkan diri dari kepanitiaan lelang agar kerabatnya bebas berkompetisi tanpa membebani posisi pribadinya
-- **D.** Memberikan sebagian dokumen umum saja yang sudah diketahui publik agar kerabat merasa tidak diabaikan
-- **E.** Menyarankan kerabat untuk menghubungi anggota panitia lelang lainnya yang lebih fleksibel dalam memberikan informasi
-
-<details>
-<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
-
-**Kunci Jawaban:** B
-
-**Pembahasan:**
-Integritas menuntut keteguhan memegang prinsip moral dan regulasi, bahkan dalam situasi tekanan emosional keluarga atau tawaran bernilai kemanusiaan. Memberikan informasi rahasia pengadaan (*owner estimate*) merupakan tindak pidana korupsi dan pelanggaran berat prinsip *fairness* (keadilan) pengadaan. Menolak dengan tegas serta menjaga netralitas dan transparansi (opsi B) adalah kewajiban mutlak pejabat berintegritas. Opsi A adalah kompromi koruptif; Opsi C merupakan sikap lari dari tanggung jawab; Opsi D dan E menunjukkan sikap kompromistis terhadap pelanggaran etik.
-**Jawaban: B**
-
-</details>
-
----
-
-### Soal 8 (Tes Wawasan Kebangsaan #8)
-Saat audit internal berlangsung di sebuah dinas perizinan, seorang staf verifikasi berkas menemukan adanya selisih penerimaan setoran retribusi yang tidak dicatatkan oleh atasannya langsung selama beberapa bulan. Ketika dikonfirmasi secara tertutup, sang atasan berjanji akan membagi selisih dana tersebut kepada staf asalkan tidak dilaporkan ke auditor. Sikap staf yang berintegritas tinggi adalah .... (Integritas)
-
-**Pilihan Jawaban:**
-- **A.** Menolak tawaran pembagian dana tersebut dan segera melaporkan dugaan penyimpangan setoran retribusi melalui saluran resmi *whistleblowing system* instansi
-- **B.** Menerima tawaran dana tersebut sementara waktu untuk dijadikan barang bukti fisik saat melapor ke pihak kepolisian
-- **C.** Mengabaikan temuan tersebut karena posisi staf yang lebih rendah rentan menerima mutasi atau sanksi dari atasan
-- **D.** Meminta atasan mengembalikan uang retribusi ke kas daerah secara diam-diam tanpa perlu adanya pencatatan audit formal
-- **E.** Menceritakan temuan tersebut kepada rekan kerja sejawat untuk mencari dukungan moral sebelum memutuskan bersikap
+- **A.** Menolak permintaan tersebut secara tegas, menjaga kerahasiaan dokumen lelang, dan memastikan proses pengadaan berjalan objektif sesuai aturan.
+- **B.** Memberikan kisaran angka secara lisan tanpa menyerahkan dokumen tertulis agar tidak meninggalkan jejak administratif.
+- **C.** Mengundurkan diri dari panitia pengadaan agar kerabatnya tetap bisa menang melalui panitia lain.
+- **D.** Menyerahkan dokumen tersebut karena alasan kemanusiaan lebih utama dibandingkan prosedur formal.
+- **E.** Mengarahkan kerabat untuk menghubungi staf teknis lain agar keputusan tidak berada di tangannya.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** A
 
-**Pembahasan:**
-Nilai integritas mencakup keberanian menegakkan kebenaran (*courage*) dan menolak suap/kejahatan jabatan. Saluran resmi *whistleblowing system* (opsi A) dirancang khusus untuk melindungi saksi/pelapor dan memproses dugaan korupsi secara akuntabel. Opsi B sangat berisiko karena menerima dana gratifikasi secara hukum dapat dikategorikan sebagai turut serta dalam tindak pidana. Opsi C mencerminkan sikap pasif; Opsi D mentolerir pelanggaran akuntansi publik; Opsi E memicu kegaduhan internal tanpa penyelesaian prosedural.
+Integritas menuntut kepatuhan teguh pada etika dan hukum meskipun menghadapi tekanan emosional atau hubungan keluarga. Membocorkan HPS melanggar prinsip keadilan pengadaan dan termasuk tindak korupsi. Menolak tegas serta menjaga objektivitas (opsi A) adalah sikap berintegritas. Opsi B, D, dan E tetap merupakan pelanggaran integritas, sedangkan opsi C tidak menyelesaikan potensi kecurangan.
+
 **Jawaban: A**
 
 </details>
 
 ---
 
-### Soal 9 (Tes Wawasan Kebangsaan #9)
-Pemberian "uang terima kasih" atau suvenir bernilai tinggi dari masyarakat kepada aparatur sipil setelah mendapatkan layanan publik yang cepat sering kali dianggap sebagai hal lumrah dalam norma ketimuran. Namun, ditinjau dari undang-undang tindak pidana korupsi dan integritas ASN, hal tersebut dikategorikan sebagai .... (Integritas)
+### Soal 8 (Tes Wawasan Kebangsaan #8)
+Ketika melakukan rekonsiliasi keuangan akhir triwulan, seorang staf menemukan selisih setoran retribusi yang sengaja tidak dicatat oleh atasannya. Saat dikonfirmasi, atasan menawarkan sebagian uang tersebut agar staf tidak melaporkannya kepada auditor. Sikap paling tepat yang menunjukkan keberanian moral dan integritas adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Hadiah sukarela yang sah selama tidak diminta secara eksplisit oleh petugas layanan
-- **B.** Gratifikasi yang wajib ditolak atau dilaporkan kepada Unit Pengendalian Gratifikasi (UPG) / KPK dalam batas waktu yang ditentukan
-- **C.** Hak retribusi tambahan bagi petugas sebagai bentuk kompensasi atas efisiensi waktu kerja
-- **D.** Uang pelicin (*facilitation payment*) yang diperbolehkan sepanjang nilainya di bawah upah minimum regional
-- **E.** Bentuk sumbangan pihak ketiga yang dapat langsung digunakan untuk keperluan operasional kantor pelayanan
+- **A.** Menerima uang tersebut sementara waktu untuk disimpan sebagai barang bukti saat pemeriksaan nanti.
+- **B.** Diam saja karena posisi bawahan rentan mendapat sanksi mutasi apabila melawan atasan.
+- **C.** Menolak tawaran tersebut dan melaporkan dugaan penyimpangan secara akuntabel melalui sistem pelaporan pelanggaran resmi instansi.
+- **D.** Meminta atasan mengembalikan uang secara diam-diam tanpa perlu dicatat dalam laporan audit.
+- **E.** Membagikan temuan tersebut di media sosial pribadi agar cepat viral dan ditangani publik.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** C
 
-**Pembahasan:**
-Berdasarkan Pasal 12B UU No. 20 Tahun 2001 tentang Pemberantasan Tindak Pidana Korupsi, setiap penerimaan hadiah atau fasilitas oleh penyelenggara negara yang berhubungan dengan jabatannya dan berlawanan dengan kewajibannya dianggap sebagai **gratifikasi**. Aparatur wajib menolak, atau apabila dalam kondisi tertentu tidak dapat ditolak, wajib dilaporkan kepada KPK/UPG maksimal 30 hari kerja sejak tanggal penerimaan (opsi B). Norma adat/sosial tidak dapat mengesampingkan hukum positif pencegahan korupsi.
-**Jawaban: B**
+Keberanian moral dalam integritas diwujudkan dengan menolak suap/kolusi dan menggunakan saluran resmi seperti whistleblowing system yang melindungi pelapor sekaligus menjamin akuntabilitas hukum (opsi C). Opsi A berisiko hukum karena menerima uang haram, opsi B dan D membiarkan kecurangan, sedangkan opsi E melanggar etika kerahasiaan investigasi internal.
+
+**Jawaban: C**
+
+</details>
+
+---
+
+### Soal 9 (Tes Wawasan Kebangsaan #9)
+Setelah proses penerbitan izin usaha selesai lebih cepat dari jadwal, seorang pengusaha memberikan parsel mewah kepada petugas loket pelayanan sebagai ungkapan terima kasih. Ditinjau dari ketentuan peraturan perundang-undangan tentang pemberantasan tindak pidana korupsi, pemberian tersebut termasuk ...
+
+**Pilihan Jawaban:**
+- **A.** Apresiasi wajar masyarakat yang sah diterima selama petugas tidak pernah memintanya.
+- **B.** Insentif non-anggaran yang boleh dibagi rata kepada seluruh pegawai di unit pelayanan.
+- **C.** Bentuk kearifan lokal dalam tata krama pelayanan sehingga tidak perlu dilaporkan.
+- **D.** Gratifikasi yang berhubungan dengan jabatan sehingga wajib ditolak atau dilaporkan kepada KPK/UPG dalam batas waktu yang ditetapkan.
+- **E.** Sumbangan pihak ketiga yang dapat langsung digunakan untuk biaya operasional kantor.
+
+<details>
+<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
+
+**Kunci Jawaban:** D
+
+Berdasarkan Pasal 12B UU No. 20 Tahun 2001, pemberian hadiah/fasilitas kepada penyelenggara negara yang berkaitan dengan jabatan dan bertentangan dengan kewajiban merupakan gratifikasi. Petugas wajib menolaknya atau melaporkannya kepada KPK/Unit Pengendalian Gratifikasi (UPG) paling lambat 30 hari kerja sejak diterima (opsi D).
+
+**Jawaban: D**
 
 </details>
 
 ---
 
 ### Soal 10 (Tes Wawasan Kebangsaan #10)
-Seorang bendahara pengeluaran unit kerja diminta oleh pimpinan satuan kerja untuk membuat kuitansi fiktif atas sisa anggaran perjalanan dinas yang tidak terpakai di akhir tahun anggaran, dengan alasan dana tersebut akan digunakan untuk cadangan operasional mendesak di tahun mendatang. Tindakan bendahara yang mencerminkan keteguhan integritas adalah .... (Integritas)
+Menjelang penutupan tahun anggaran, seorang bendahara diminta membuat bukti pertanggungjawaban perjalanan dinas fiktif agar sisa anggaran tidak dikembalikan ke kas negara dan dapat dipakai untuk kebutuhan tak terduga tahun depan. Sikap bendahara yang berintegritas adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Menuruti perintah pimpinan karena asas loyalitas bawahan mengharuskan eksekusi instruksi demi kepentingan dinas
-- **B.** Menolak membuat pertanggungjawaban fiktif, mengembalikan sisa anggaran ke kas negara sesuai regulasi, dan menjelaskan risiko hukumnya kepada pimpinan
-- **C.** Membuat kuitansi fiktif tersebut namun meminta surat pernyataan bebas tanggung jawab tertulis yang ditandatangani oleh pimpinan
-- **D.** Mengurangi nilai kuitansi fiktif seminimal mungkin agar tidak terdeteksi oleh Badan Pemeriksa Keuangan (BPK)
-- **E.** Mengajukan cuti kerja di akhir tahun agar proses penutupan pembukuan anggaran dialihkan kepada staf pengganti
+- **A.** Menjalankan perintah tersebut karena loyalitas bawahan mengharuskan kepatuhan penuh kepada pimpinan.
+- **B.** Membuat bukti fiktif tersebut dengan syarat pimpinan menandatangani surat jaminan perlindungan hukum.
+- **C.** Mengambil cuti mendadak agar proses penutupan kas dikerjakan oleh staf pengganti.
+- **D.** Menyetujui sebagian kecil saja agar tidak mencolok saat dilakukan pemeriksaan laporan keuangan.
+- **E.** Menolak pembuatan bukti fiktif, menjelaskan risiko hukumnya secara santun, dan menyetorkan sisa anggaran ke kas negara sesuai ketentuan.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** E
 
-**Pembahasan:**
-Prinsip dasar tata kelola keuangan negara adalah akuntabilitas dan kepatuhan hukum (*compliance*). Rekayasa administrasi dan kuitansi fiktif merupakan tindak manipulasi keuangan negara (*fraud*). Loyalitas seorang aparatur negara adalah kepada hukum dan konstitusi, bukan kepada perintah atasan yang bertentangan dengan undang-undang (opsi B). Sisa anggaran wajib disetorkan kembali ke kas negara (*silpa*). Opsi A, C, dan D merupakan kompromi ilegal; Opsi E adalah tindakan menghindari tanggung jawab.
-**Jawaban: B**
+Loyalitas ASN adalah kepada konstitusi dan peraturan perundang-undangan, bukan kepada perintah yang melanggar hukum. Membuat kuitansi fiktif adalah manipulasi keuangan negara. Menolak secara profesional dan mengembalikan sisa anggaran ke kas negara (opsi E) adalah satu-satunya langkah yang akuntabel dan berintegritas.
+
+**Jawaban: E**
 
 </details>
 
 ---
 
 ### Soal 11 (Tes Wawasan Kebangsaan #11)
-Dalam proses rekrutmen pegawai di sebuah instansi daerah, seorang anggota panitia seleksi mendapati nilai putranya sendiri berada di bawah batas kelulusan (*passing grade*). Rekan sesama panitia menawarkan manipulasi skor pada sistem pangkalan data tanpa diketahui publik karena ia memegang hak akses administrator. Sikap berintegritas yang harus diambil orang tua tersebut adalah .... (Integritas)
+Seorang penguji seleksi jabatan mengetahui bahwa salah satu peserta ujian adalah teman dekatnya sejak kuliah. Agar penilaian tetap objektif dan terbebas dari benturan kepentingan, langkah paling tepat yang harus dilakukan penguji tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Menerima tawaran bantuan tersebut demi masa depan putra tercinta yang telah lama menganggur
-- **B.** Menolak secara tegas tawaran perubahan skor dan menegaskan komitmen objektivitas serta transparansi seleksi
-- **C.** Meminta rekannya menaikkan nilai peserta lain juga agar tercipta kesan persaingan yang adil
-- **D.** Membiarkan perubahan nilai dilakukan asalkan putranya berjanji akan bekerja keras setelah diterima
-- **E.** Mengundurkan diri dari panitia dan meminta putranya mencari lowongan di instansi swasta lain
+- **A.** Tetap menguji teman tersebut namun berjanji dalam hati akan memberi nilai secara objektif.
+- **B.** Melaporkan adanya potensi benturan kepentingan kepada ketua panitia dan meminta pengalihan tugas pengujian untuk peserta tersebut.
+- **C.** Memberikan nilai yang sedikit lebih rendah kepada teman tersebut agar tidak dicurigai melakukan nepotisme.
+- **D.** Mengundurkan diri dari seluruh rangkaian kepanitiaan seleksi tanpa menyampaikan alasannya.
+- **E.** Meminta peserta lain untuk ikut mengawasi jalannya wawancara agar terlihat transparan.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Integritas diuji paling keras saat dihadapkan pada kepentingan pribadi atau keluarga (*conflict of interest*). Mempertahankan objektivitas, meritokrasi, dan transparansi seleksi dengan menolak segala bentuk kecurangan (opsi B) adalah perwujudan karakter berintegritas sejati. Menjunjung tinggi keadilan seleksi melindungi hak peserta lain yang berjuang secara jujur. Opsi A, C, dan D merupakan praktik kolusi dan manipulasi sistem; Opsi E tidak menyelesaikan potensi kecurangan yang ditawarkan rekan kerja.
+Pengelolaan benturan kepentingan (conflict of interest) yang profesional mengharuskan deklarasi terbuka (disclosure) kepada pimpinan/panitia serta menarik diri dari penilaian terhadap pihak yang memiliki kedekatan pribadi (opsi B). Opsi A dan C tetap menyisakan bias, opsi D berlebihan dan tidak komunikatif, sedangkan opsi E tidak menghilangkan konflik kepentingan.
+
 **Jawaban: B**
 
 </details>
@@ -260,114 +261,114 @@ Integritas diuji paling keras saat dihadapkan pada kepentingan pribadi atau kelu
 ---
 
 ### Soal 12 (Tes Wawasan Kebangsaan #12)
-Seseorang yang memiliki integritas tinggi tidak hanya bersikap jujur saat diawasi oleh pimpinan atau kamera pengawas (*CCTV*), melainkan konsisten bertindak benar meskipun dalam kesendirian. Konsep integritas ini dalam kajian etika publik sering disebut sebagai .... (Integritas)
+Salah satu ciri pegawai berintegritas adalah tetap disiplin menaati jam kerja dan menggunakan fasilitas kantor hanya untuk kepentingan dinas meskipun pimpinan sedang bertugas di luar kota dan tidak ada pengawasan langsung. Perilaku tersebut mencerminkan dimensi integritas berupa ...
 
 **Pilihan Jawaban:**
-- **A.** Akuntabilitas eksternal
-- **B.** Otonomi moral dan integritas internal
-- **C.** Kepatuhan formalistis
-- **D.** Kredibilitas situasional
-- **E.** Resiliensi birokrasi
+- **A.** Konsistensi antara nilai moral yang diyakini dengan tindakan nyata tanpa bergantung pada pengawasan eksternal.
+- **B.** Kepatuhan formalistis yang muncul semata-mata untuk menghindari pemotongan tunjangan kinerja.
+- **C.** Strategi pencitraan diri agar memperoleh penilaian positif dari rekan kerja di unit yang sama.
+- **D.** Sikap kaku terhadap prosedur yang menghambat fleksibilitas penyelesaian pekerjaan.
+- **E.** Ketergantungan penuh pada aturan tertulis tanpa mempertimbangkan tujuan organisasi.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** A
 
-**Pembahasan:**
-Integritas internal atau otonomi moral (*moral autonomy*) adalah kemampuan seseorang untuk bertindak sesuai dengan prinsip etika dan kebenaran secara mandiri tanpa memerlukan dorongan, paksaan, atau pengawasan dari luar (*doing the right thing even when no one is watching*). Opsi A berfokus pada pertanggungjawaban kepada pihak luar; Opsi C hanya patuh pada aturan tertulis secara kaku; Opsi D dan E tidak merepresentasikan konsep konsistensi moral pribadi.
-**Jawaban: B**
+Esensi integritas sejati adalah keselarasan antara pikiran, ucapan, dan perbuatan yang bersumber dari kesadaran moral internal, sehingga seseorang tetap berbuat benar bahkan ketika tidak ada pihak yang mengawasi (opsi A). Opsi B dan C didorong motif eksternal, sedangkan opsi D dan E mendistorsi makna disiplin.
+
+**Jawaban: A**
 
 </details>
 
 ---
 
 ### Soal 13 (Tes Wawasan Kebangsaan #13)
-Menghadapi ancaman perang siber (*cyber warfare*) dan serangan peretasan terhadap Pusat Data Nasional (PDN) yang melumpuhkan pelayanan publik keimigrasian dan kesehatan, tindakan seorang programmer muda Indonesia yang paling mencerminkan wujud bela negara non-militer adalah .... (Bela Negara)
+Serangan siber terhadap pusat data layanan publik berpotensi melumpuhkan administrasi kependudukan dan layanan kesehatan nasional. Bagi seorang pranata komputer muda di instansi pemerintah, wujud nyata bela negara non-militer yang paling relevan adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Melakukan serangan balasan secara mandiri ke infrastruktur peladen negara penyerang tanpa koordinasi resmi
-- **B.** Bergabung secara aktif dengan tim tanggap darurat siber pemerintah untuk memperkuat enkripsi dan menutup celah kerentanan sistem
-- **C.** Menyebarkan rincian celah keamanan instansi pemerintah ke forum publik daring agar menjadi perhatian warganet
-- **D.** Menghentikan penggunaan seluruh aplikasi layanan publik dan beralih ke sistem manual konvensional secara permanen
-- **E.** Mengajukan suaka ke luar negeri karena menganggap pertahanan digital nasional sudah tidak dapat diselamatkan
+- **A.** Melakukan peretasan balasan secara mandiri terhadap server luar negeri yang dicurigai sebagai pelaku.
+- **B.** Memublikasikan detail celah keamanan server instansi di forum terbuka agar segera diketahui publik.
+- **C.** Memperkuat keamanan sistem, melakukan audit kerentanan berkala, dan bersinergi dengan tim tanggap insiden siber resmi.
+- **D.** Menghentikan seluruh layanan berbasis digital dan mengembalikan semua proses ke berkas kertas secara permanen.
+- **E.** Menunggu bantuan konsultan asing tanpa melakukan langkah mitigasi awal terhadap data warga.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** C
 
-**Pembahasan:**
-Berdasarkan UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, bela negara tidak melulu soal angkat senjata, melainkan pengabdian sesuai dengan profesi dan keahlian untuk mengatasi ancaman terhadap kedaulatan negara. Memperkuat sistem keamanan siber nasional dan membantu pemulihan layanan publik melalui jalur resmi (opsi B) adalah wujud nyata bela negara profesi. Opsi A merupakan tindakan main hakim sendiri (*vigilantism*) yang melanggar hukum internasional; Opsi C membahayakan keamanan data nasional; Opsi D adalah langkah mundur; Opsi E adalah tindakan defaitis.
-**Jawaban: B**
+Sesuai UU No. 23 Tahun 2019, bela negara diwujudkan melalui pengabdian sesuai profesi untuk menghadapi ancaman non-militer seperti ancaman siber. Memperkuat pertahanan sistem dan berkoordinasi dengan tim resmi (opsi C) adalah wujud konkret bela negara. Opsi A melanggar hukum, opsi B justru membahayakan keamanan nasional, opsi D adalah kemunduran, dan opsi E pasif.
+
+**Jawaban: C**
 
 </details>
 
 ---
 
 ### Soal 14 (Tes Wawasan Kebangsaan #14)
-Di tengah ketidakpastian geopolitik global yang mengancam pasokan pangan dunia, sekelompok pemuda di pedesaan mengorganisasikan diversifikasi pangan lokal dengan membudidayakan sorgum dan ubi kayu untuk menggantikan ketergantungan masyarakat pada gandum impor. Kontribusi kelompok pemuda tersebut dalam konteks bela negara bertujuan untuk .... (Bela Negara)
+Berdasarkan Pasal 30 ayat (2) UUD NRI Tahun 1945, usaha pertahanan dan keamanan negara dilaksanakan melalui Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata). Dalam sistem tersebut, kedudukan TNI dan Polri adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Memonopoli pasar pangan lokal demi keuntungan finansial kelompok
-- **B.** Membangun ketahanan dan kedaulatan pangan nasional dari ancaman krisis global
-- **C.** Menentang kebijakan perdagangan internasional yang dijalin oleh pemerintah pusat
-- **D.** Menghilangkan keberadaan beras sebagai makanan pokok masyarakat Indonesia
-- **E.** Menunjukkan bahwa teknologi pangan tradisional selalu lebih unggul dibanding sains modern
+- **A.** Kekuatan pendukung yang membantu peran utama masyarakat sipil di wilayah perbatasan.
+- **B.** Komponen cadangan yang baru dikerahkan apabila negara berada dalam status darurat perang.
+- **C.** Lembaga penasihat presiden dalam perumusan kebijakan pertahanan dan hubungan luar negeri.
+- **D.** Kekuatan utama pertahanan dan keamanan negara, sedangkan rakyat berperan sebagai kekuatan pendukung.
+- **E.** Satu-satunya unsur negara yang memiliki kewajiban konstitusional dalam upaya bela negara.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** D
 
-**Pembahasan:**
-Ketahanan pangan (*food security*) dan kemandirian pangan merupakan dimensi vital dari pertahanan nir-militer bangsa. Ketergantungan pangan yang berlebihan pada impor membuat sebuah negara rentan terhadap tekanan geopolitik luar negeri. Inisiatif diversifikasi pangan lokal (opsi B) secara nyata memperkuat kedaulatan bangsa dalam memenuhi kebutuhan pokok rakyatnya secara berdikari. Opsi A mengaburkan bela negara dengan motif profit sempit; Opsi C, D, dan E tidak mencerminkan esensi penguatan pertahanan pangan.
-**Jawaban: B**
+Pasal 30 ayat (2) UUD NRI Tahun 1945 menyatakan secara tegas bahwa dalam Sishankamrata, TNI dan Polri berperan sebagai kekuatan utama, sedangkan rakyat berperan sebagai kekuatan pendukung (opsi D). Opsi E keliru karena setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara sesuai Pasal 27 ayat (3).
+
+**Jawaban: D**
 
 </details>
 
 ---
 
 ### Soal 15 (Tes Wawasan Kebangsaan #15)
-Berdasarkan Pasal 30 Ayat 2 UUD 1945 hasil amandemen, sistem pertahanan dan keamanan negara Indonesia menggunakan Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata). Dalam sistem ini, kedudukan rakyat adalah sebagai .... (Bela Negara)
+Untuk mengurangi kerentanan pasokan pangan akibat krisis geopolitik global, sekelompok penyuluh pertanian dan pemuda desa mengembangkan budidaya sorgum serta umbi lokal sebagai pangan alternatif bergizi. Kontribusi tersebut mencerminkan nilai bela negara dalam aspek ...
 
 **Pilihan Jawaban:**
-- **A.** Kekuatan utama pertahanan bersama dengan Kepolisian Negara Republik Indonesia
-- **B.** Kekuatan cadangan dan pendukung yang melengkapi TNI dan Polri sebagai kekuatan utama
-- **C.** Pengambil keputusan operasional strategi militer di wilayah masing-masing
-- **D.** Pihak yang hanya bertugas mendanai kebutuhan persenjataan melalui pembayaran pajak
-- **E.** Pasukan garis depan yang dikerahkan terlebih dahulu sebelum pasukan reguler diterjunkan
+- **A.** Penguasaan monopoli distribusi pangan lokal demi memaksimalkan laba kelompok.
+- **B.** Penolakan total terhadap kerja sama perdagangan pangan dengan negara sahabat.
+- **C.** Penghapusan beras sebagai komoditas pertanian utama masyarakat Indonesia.
+- **D.** Pemenuhan target administratif proyek desa tanpa memperhatikan kebutuhan gizi warga.
+- **E.** Penguatan kemandirian dan ketahanan pangan nasional dalam menghadapi ancaman krisis global.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** E
 
-**Pembahasan:**
-Pasal 30 Ayat (2) UUD 1945 menyatakan: *"Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat, sebagai kekuatan pendukung."* Selanjutnya dalam UU No. 23 Tahun 2019, rakyat diposisikan dalam komponen cadangan dan komponen pendukung guna menopang komponen utama (TNI). Pilihan B secara tepat merefleksikan posisi konstitusional rakyat dalam Sishankamrata.
-**Jawaban: B**
+Ketahanan pangan merupakan bagian strategis dari pertahanan non-militer. Diversifikasi pangan lokal mengurangi ketergantungan impor dan memperkuat kemandirian bangsa dalam menghadapi guncangan global (opsi E). Opsi A–D menyimpang dari substansi bela negara.
+
+**Jawaban: E**
 
 </details>
 
 ---
 
 ### Soal 16 (Tes Wawasan Kebangsaan #16)
-Penyebaran narasi bohong (*hoaks*), ujaran kebencian, dan propaganda disintegrasi yang bermaksud membenturkan antarsuku di wilayah perbatasan Indonesia kian marak di media digital. Tindakan seorang pelajar yang paling tepat sebagai perwujudan bela negara dalam menghadapi ancaman non-fisik ini adalah .... (Bela Negara)
+Di media sosial beredar potongan video hasil rekayasa yang memprovokasi sentimen antarsuku di wilayah perbatasan. Tindakan warga negara yang paling tepat sebagai bentuk bela negara menghadapi ancaman disinformasi tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Membalas narasi tersebut dengan melontarkan ujaran kemarahan yang lebih keras kepada akun penyebar hoaks
-- **B.** Memverifikasi kebenaran informasi melalui sumber terpercaya, menolak membagikan konten provokatif, dan mengedukasi literasi digital bagi teman sebaya
-- **C.** Mematikan akun media sosial pribadi dan tidak peduli terhadap isu-isu kebangsaan yang sedang berkembang
-- **D.** Menganggap hoaks sebagai bagian wajar dari kebebasan berekspresi tanpa batas dalam negara demokrasi
-- **E.** Membagikan hoaks tersebut ke grup pertemanan dengan tujuan sekadar meminta pendapat orang lain
+- **A.** Meneruskan video tersebut ke grup keluarga sambil menanyakan kebenarannya agar orang lain waspada.
+- **B.** Melakukan verifikasi fakta melalui kanal resmi, tidak ikut menyebarkan konten provokatif, dan melaporkan akun penyebar hoaks.
+- **C.** Membalas komentar provokatif tersebut dengan kecaman keras agar pembuat konten jera.
+- **D.** Menghapus seluruh akun media sosial dan bersikap acuh tak acuh terhadap isu persatuan.
+- **E.** Menganggap penyebaran video tersebut sebagai bagian wajar dari kebebasan berpendapat.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Menghadapi perang informasi dan perang asimetris (*asymmetric warfare*), literasi digital kritis dan sikap tidak menyebarkan disinformasi (opsi B) merupakan benteng pertahanan bela negara non-militer yang paling efektif bagi setiap warga negara. Opsi A memicu eskalasi konflik; Opsi C adalah sikap apatis; Opsi D mengaburkan kebebasan berekspresi dengan kejahatan disinformasi; Opsi E justru membantu persebaran hoaks.
+Menghadapi ancaman non-fisik berupa propaganda dan disinformasi yang mengancam integrasi bangsa, langkah bela negara yang tepat adalah literasi digital kritis: verifikasi fakta, memutus rantai penyebaran, dan melaporkannya melalui jalur resmi (opsi B). Opsi A justru memperluas hoaks, opsi C memicu eskalasi, opsi D apatis, dan opsi E salah memaknai kebebasan berpendapat.
+
 **Jawaban: B**
 
 </details>
@@ -375,173 +376,167 @@ Menghadapi perang informasi dan perang asimetris (*asymmetric warfare*), literas
 ---
 
 ### Soal 17 (Tes Wawasan Kebangsaan #17)
-Ketika sebuah pulau terluar Indonesia diklaim secara sepihak oleh kapal patroli negara tetangga, masyarakat nelayan di wilayah perbatasan tetap teguh melaut dan segera melaporkan titik koordinat insiden tersebut kepada pangkalan TNI Angkatan Laut. Tindakan nelayan tersebut mencerminkan nilai dasar bela negara, yaitu .... (Bela Negara)
+Seorang dokter muda menolak tawaran bekerja di rumah sakit swasta bergaji tinggi di luar negeri dan memilih mengabdi di puskesmas wilayah terdepan, terluar, dan tertinggal (3T) untuk menurunkan angka kematian ibu dan bayi. Nilai dasar bela negara yang paling menonjol dari sikap tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Kerelaan berkorban demi mendapatkan kompensasi subsidi bahan bakar dari pemerintah
-- **B.** Cinta tanah air dan kesadaran menjaga kedaulatan wilayah kedaulatan Negara Kesatuan Republik Indonesia
-- **C.** Sikap agresif untuk menantang konfrontasi bersenjata dengan otoritas maritim negara lain
-- **D.** Tindakan kenekatan karena mengabaikan keselamatan jiwa demi mempertahankan alat tangkap ikan
-- **E.** Bentuk ketidakpercayaan nelayan terhadap kemampuan patroli penjaga laut Indonesia
-
-<details>
-<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
-
-**Kunci Jawaban:** B
-
-**Pembahasan:**
-Kehadiran nelayan Indonesia di wilayah terluar (*showing the flag*) serta peran aktif memberikan informasi intelijen maritim kepada otoritas pertahanan mencerminkan implementasi nyata nilai **Cinta Tanah Air** dan **Kesadaran Berbangsa dan Bernegara** (opsi B). Nelayan bertindak sebagai mata dan telinga kedaulatan laut nusantara. Opsi A, C, D, dan E mendistorsi makna pengabdian nelayan ke arah pamrih, agresivitas, atau kenekatan.
-**Jawaban: B**
-
-</details>
-
----
-
-### Soal 18 (Tes Wawasan Kebangsaan #18)
-Seorang dokter spesialis menolak tawaran bekerja di rumah sakit luar negeri dengan gaji berlipat ganda, dan memilih mengabdikan dirinya memimpin layanan kesehatan di daerah Terdepan, Terluar, dan Tertinggal (3T) di Papua demi menurunkan angka kematian ibu dan anak. Nilai bela negara yang paling menonjol dari keputusan dokter tersebut adalah .... (Bela Negara)
-
-**Pilihan Jawaban:**
-- **A.** Rela berkorban untuk bangsa dan negara serta setia pada profesi demi kemanusiaan
-- **B.** Menjalankan kewajiban formal sebagai bentuk kepatuhan terhadap ikatan dinas kementerian
-- **C.** Menghindari persaingan kompetensi medis di negara maju yang sangat ketat
-- **D.** Mempersiapkan diri untuk memperoleh popularitas dan penghargaan dari lembaga sosial
-- **E.** Menjalankan pengasingan diri dari dinamika perkotaan yang padat
+- **A.** Rela berkorban untuk bangsa dan negara melalui pengabdian tulus sesuai keahlian profesi.
+- **B.** Kepatuhan formal untuk menghindari sanksi administratif dari organisasi profesi.
+- **C.** Keinginan menghindari persaingan tenaga medis yang ketat di kota-kota besar.
+- **D.** Strategi jangka pendek untuk memperoleh penghargaan dan popularitas dari pemerintah.
+- **E.** Sikap menolak kemajuan teknologi medis yang berkembang di negara maju.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** A
 
-**Pembahasan:**
-Pengorbanan materi dan kenyamanan hidup pribadi demi menyelamatkan nyawa sesama warga bangsa di daerah terpencil merupakan manifestasi luhur dari nilai **Rela Berkorban untuk Bangsa dan Negara** (opsi A). Hal ini membuktikan bahwa bela negara adalah aksi nyata memajukan kesejahteraan umum dan mencerdaskan/menyehatkan kehidupan bangsa. Opsi B, C, D, dan E mereduksi nilai ketulusan pengabdian tersebut.
+Kesediaan mendahulukan kepentingan masyarakat luas dan kesejahteraan bangsa di atas kenyamanan pribadi merupakan perwujudan nilai Rela Berkorban untuk Bangsa dan Negara (opsi A). Opsi B–E mereduksi ketulusan pengabdian tersebut.
+
 **Jawaban: A**
 
 </details>
 
 ---
 
-### Soal 19 (Tes Wawasan Kebangsaan #19)
-Pemerintah merencanakan pembangunan waduk strategis untuk mengatasi krisis air bersih dan irigasi pertanian di sebuah kabupaten. Namun, proyek tersebut mengharuskan pembebasan sebagian tanah ulayat milik masyarakat adat setempat. Pendekatan penyelesaian yang paling selaras dengan pengamalan nilai Sila Keempat Pancasila adalah .... (Pilar Negara - Pancasila)
+### Soal 18 (Tes Wawasan Kebangsaan #18)
+Nilai praksis Pancasila merupakan realisasi nyata nilai dasar dan nilai instrumental dalam kehidupan sehari-hari. Contoh implementasi nilai praksis Sila Keempat Pancasila di lingkungan kerja instansi pemerintah adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Mengerahkan aparat keamanan untuk mengosongkan lahan secara sepihak demi percepatan proyek strategis nasional
-- **B.** Melakukan musyawarah bermartabat bersama tetua adat dan warga untuk mencapai mufakat terkait relokasi dan perlindungan hak ulayat
-- **C.** Membatalkan proyek waduk tersebut sepenuhnya tanpa mempertimbangkan krisis air yang dialami ribuan warga lainnya
-- **D.** Menitipkan uang ganti rugi di pengadilan (*konsinyasi*) tanpa perlu mendengar keberatan dari masyarakat adat
-- **E.** Melakukan pemungutan suara (*voting*) secara terbuka di tingkat kabupaten yang melibatkan warga di luar wilayah terdampak
+- **A.** Menetapkan keputusan rapat secara sepihak oleh pimpinan agar pelaksanaan program berjalan lebih cepat.
+- **B.** Menerima hasil kesepakatan rapat secara bertanggung jawab meskipun usulan pribadi tidak terpilih dalam musyawarah.
+- **C.** Melakukan pemungutan suara pada setiap persoalan kecil tanpa membuka ruang diskusi terlebih dahulu.
+- **D.** Menghindari penyampaian kritik konstruktif dalam forum dinas demi menjaga suasana tetap tenang.
+- **E.** Menyusun peraturan daerah tentang tata cara pemilihan pejabat publik di tingkat kabupaten.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Sila Keempat Pancasila mengamanatkan *"Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan"*. Prinsip utamanya adalah menghargai martabat manusia melalui musyawarah untuk mufakat, menghormati hak masyarakat rentan/adat, serta mencari titik temu yang berkeadilan bagi semua pihak (opsi B). Opsi A dan D represif dan otoriter; Opsi C reaktif dan mengabaikan kepentingan umum yang lebih luas; Opsi E memaksakan tirani mayoritas terhadap masyarakat lokal yang terdampak langsung.
+Nilai praksis tampak dalam perilaku konkret sehari-hari. Menerima dan melaksanakan hasil musyawarah dengan lapang dada dan bertanggung jawab meskipun usulan sendiri tidak diterima merupakan wujud langsung nilai praksis Sila Keempat (opsi B). Opsi E merupakan nilai instrumental (peraturan tertulis), sedangkan opsi A, C, dan D tidak mencerminkan prinsip hikmat kebijaksanaan dalam permusyawaratan.
+
 **Jawaban: B**
+
+</details>
+
+---
+
+### Soal 19 (Tes Wawasan Kebangsaan #19)
+Ketimpangan fasilitas pendidikan antara sekolah di pusat kota dan wilayah kepulauan terpencil masih menyebabkan perbedaan kualitas lulusan. Dalam kerangka pengamalan Pancasila, kebijakan afirmasi pemerintah berupa beasiswa khusus dan pemerataan sarana sekolah di daerah terpencil paling tepat mencerminkan ...
+
+**Pilihan Jawaban:**
+- **A.** Sila Pertama karena pendidikan merupakan kewajiban moral setiap umat beragama.
+- **B.** Sila Kedua karena setiap individu memiliki hak asasi untuk bersekolah di luar negeri.
+- **C.** Sila Kelima karena negara mewujudkan pemerataan kesempatan dan keadilan distributif bagi seluruh rakyat.
+- **D.** Sila Keempat karena penentuan lokasi sekolah diputuskan melalui pemungutan suara.
+- **E.** Sila Ketiga karena seluruh kurikulum daerah harus diseragamkan tanpa muatan lokal.
+
+<details>
+<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
+
+**Kunci Jawaban:** C
+
+Pemerataan akses sumber daya publik, pengurangan kesenjangan antarwilayah, dan kebijakan afirmasi untuk kelompok tertinggal merupakan perwujudan nyata Sila Kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia (opsi C).
+
+**Jawaban: C**
 
 </details>
 
 ---
 
 ### Soal 20 (Tes Wawasan Kebangsaan #20)
-Pasal 29 Ayat (2) UUD 1945 menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu. Implementasi paling nyata dari pasal ini di lingkungan birokrasi pemerintahan yang heterogen adalah .... (Pilar Negara - UUD 1945)
+Pasal 24C ayat (1) UUD NRI Tahun 1945 mengatur kewenangan konstitusional Mahkamah Konstitusi. Berikut ini yang merupakan salah satu kewenangan Mahkamah Konstitusi tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Membatasi waktu pelaksanaan ibadah seluruh pegawai agar tidak mengurangi jam pelayanan publik
-- **B.** Menyediakan fasilitas tempat ibadah yang layak serta memberikan keleluasaan waktu beribadah sesuai keyakinan tanpa diskriminasi
-- **C.** Menyeragamkan seluruh doa bersama dalam acara kedinasan menggunakan tata cara satu agama mayoritas
-- **D.** Mewajibkan setiap pegawai untuk mengikuti kegiatan keagamaan yang diselenggarakan oleh unit kerja pimpinan
-- **E.** Menghilangkan segala bentuk simbol dan kegiatan perayaan keagamaan di lingkungan kantor dinas
-
-<details>
-<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
-
-**Kunci Jawaban:** B
-
-**Pembahasan:**
-Jaminan kebebasan beribadah Pasal 29 Ayat (2) mewajibkan negara dan aparatur penyelenggara menyediakan ruang yang adil, aman, dan tidak diskriminatif bagi setiap pemeluk agama untuk menunaikan ibadahnya (opsi B). Opsi A bersifat membatasi hak konstitusional; Opsi C melanggar prinsip kebhinekaan; Opsi D memaksakan keyakinan; Opsi E menerapkan sekularisme ekstrem yang tidak sejalan dengan Sila Pertama Pancasila.
-**Jawaban: B**
-
-</details>
-
----
-
-### Soal 21 (Tes Wawasan Kebangsaan #21)
-Mahkamah Konstitusi (MK) memiliki kewenangan yang diatur dalam Pasal 24C Ayat (1) UUD 1945. Di antara wewenang berikut, yang merupakan wewenang atribusi langsung Mahkamah Konstitusi menurut ketentuan tersebut adalah .... (Pilar Negara - Lembaga Negara)
-
-**Pilihan Jawaban:**
-- **A.** Menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang
-- **B.** Mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji undang-undang terhadap UUD 1945
-- **C.** Memberikan pertimbangan hukum kepada Presiden dalam pemberian grasi dan rehabilitasi
-- **D.** Menyelesaikan sengketa pembagian harta waris dan perselisihan perdata antarwarga negara
-- **E.** Menetapkan pengangkatan dan pemberhentian hakim agung di lingkungan Mahkamah Agung
-
-<details>
-<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
-
-**Kunci Jawaban:** B
-
-**Pembahasan:**
-Pasal 24C Ayat (1) UUD 1945 menegaskan 4 wewenang dan 1 kewajiban MK:
-1. Menguji UU terhadap UUD 1945 (opsi B).
-2. Memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD.
-3. Memutus pembubaran partai politik.
-4. Memutus perselisihan tentang hasil pemilihan umum.
-Kewajiban: Memutus pendapat DPR mengenai dugaan pelanggaran hukum oleh Presiden/Wapres.
-Opsi A adalah wewenang Mahkamah Agung (Pasal 24A); Opsi C wewenang Mahkamah Agung (Pasal 14); Opsi D ranah peradilan perdata/agama; Opsi E kewenangan Komisi Yudisial bersama DPR dan Presiden.
-**Jawaban: B**
-
-</details>
-
----
-
-### Soal 22 (Tes Wawasan Kebangsaan #22)
-Dalam sebuah wilayah perkotaan yang padat, terjadi kesenjangan pembangunan di mana kawasan permukiman mewah mendapatkan alokasi drainase modern dan jalan beraspal mulus, sementara perkampungan warga prasejahtera di sekitarnya kerap terendam banjir dan tidak memiliki akses air bersih perpipaan. Situasi ini merupakan pelanggaran mendasar terhadap nilai Pancasila, khususnya .... (Pilar Negara - Pancasila)
-
-**Pilihan Jawaban:**
-- **A.** Sila Kedua: Kemanusiaan yang Adil dan Beradab
-- **B.** Sila Ketiga: Persatuan Indonesia
-- **C.** Sila Keempat: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan
-- **D.** Sila Kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia
-- **E.** Sila Pertama: Ketuhanan Yang Maha Esa
+- **A.** Menguji peraturan pemerintah dan peraturan presiden terhadap undang-undang.
+- **B.** Memberikan pertimbangan kepada Presiden dalam hal pemberian grasi dan rehabilitasi.
+- **C.** Mengusulkan pengangkatan hakim agung kepada Dewan Perwakilan Rakyat.
+- **D.** Mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji undang-undang terhadap UUD.
+- **E.** Memeriksa pengelolaan dan tanggung jawab tentang keuangan negara secara bebas dan mandiri.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** D
 
-**Pembahasan:**
-Sila Kelima menekankan pemerataan kesejahteraan, keadilan distributif dalam pemanfaatan fasilitas publik, dan perlindungan hak-hak dasar ekonomi/sosial bagi seluruh warga negara tanpa diskriminasi kelas ekonomi. Kesenjangan fasilitas dasar (air bersih, drainase) akibat diskriminasi alokasi anggaran adalah pelanggaran nyata terhadap prinsip keadilan sosial (opsi D). Sila Kedua lebih menitikberatkan pada pengakuan harkat, martabat, dan hak asasi manusia secara individu.
+Berdasarkan Pasal 24C ayat (1) UUD NRI Tahun 1945, kewenangan MK meliputi menguji UU terhadap UUD (opsi D), memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu. Opsi A dan B adalah wewenang MA, opsi C wewenang KY, dan opsi E wewenang BPK.
+
 **Jawaban: D**
 
 </details>
 
 ---
 
-### Soal 23 (Tes Wawasan Kebangsaan #23)
-Otonomi daerah diselenggarakan berdasarkan prinsip desentralisasi dalam kerangka Negara Kesatuan Republik Indonesia (NKRI). Berdasarkan UU Pemerintahan Daerah, urusan pemerintahan yang **tetap menjadi kewenangan mutlak pemerintah pusat** dan tidak diserahkan kepada daerah otonom adalah .... (Pilar Negara - NKRI)
+### Soal 21 (Tes Wawasan Kebangsaan #21)
+Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD NRI Tahun 1945, Presiden memiliki kewenangan memberikan amnesti dan abolisi. Berdasarkan Pasal 14 ayat (2) UUD NRI Tahun 1945, pemberian amnesti dan abolisi oleh Presiden dilakukan dengan memperhatikan pertimbangan ...
 
 **Pilihan Jawaban:**
-- **A.** Pendidikan dasar, kesehatan masyarakat, dan pengelolaan pasar tradisional
-- **B.** Politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama
-- **C.** Pengelolaan transportasi perkotaan, tata ruang daerah, dan persampahan
-- **D.** Pertanian tanaman pangan, pariwisata lokal, dan perlindungan ketenagakerjaan daerah
-- **E.** Pengawasan perpustakaan daerah, perikanan darat, dan penataan pemakaman umum
+- **A.** Mahkamah Agung
+- **B.** Mahkamah Konstitusi
+- **C.** Majelis Permusyawaratan Rakyat
+- **D.** Dewan Perwakilan Daerah
+- **E.** Dewan Perwakilan Rakyat
+
+<details>
+<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
+
+**Kunci Jawaban:** E
+
+Pasal 14 ayat (1) mengatur bahwa Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA). Sedangkan Pasal 14 ayat (2) mengatur bahwa Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (DPR) (opsi E).
+
+**Jawaban: E**
+
+</details>
+
+---
+
+### Soal 22 (Tes Wawasan Kebangsaan #22)
+Dalam penyelenggaraan otonomi daerah di kerangka Negara Kesatuan Republik Indonesia (NKRI), terdapat urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan pemerintah pusat. Di bawah ini yang seluruhnya termasuk urusan pemerintahan absolut adalah ...
+
+**Pilihan Jawaban:**
+- **A.** Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama.
+- **B.** Pendidikan dasar, kesehatan masyarakat, pekerjaan umum, dan penataan ruang daerah.
+- **C.** Pertahanan, keamanan, pertanian pangan, pariwisata daerah, dan perdagangan lokal.
+- **D.** Moneter, fiskal nasional, ketenagakerjaan daerah, dan pengelolaan pasar tradisional.
+- **E.** Politik luar negeri, yustisi, perhubungan perkotaan, dan pengelolaan persampahan.
+
+<details>
+<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
+
+**Kunci Jawaban:** A
+
+Berdasarkan Pasal 10 ayat (1) UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, enam urusan pemerintahan absolut yang tetap dipegang pemerintah pusat adalah: politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama (opsi A).
+
+**Jawaban: A**
+
+</details>
+
+---
+
+### Soal 23 (Tes Wawasan Kebangsaan #23)
+Perhatikan pernyataan-pernyataan berikut!  
+1) Menjaga kebebasan setiap pemeluk agama untuk beribadah tanpa intimidasi.  
+2) Menuntut agar hari libur keagamaan hanya diberlakukan bagi kelompok mayoritas.  
+3) Menyediakan ruang kerja yang inklusif bagi pegawai dari berbagai latar belakang suku dan daerah.  
+4) Memaksakan tradisi daerah tertentu sebagai standar tunggal pergaulan di kantor.  
+5) Menjadikan perbedaan adat sebagai kekayaan kolaborasi dalam pelayanan publik.  
+  
+Sikap yang selaras dengan semangat Bhinneka Tunggal Ika ditunjukkan oleh nomor ...
+
+**Pilihan Jawaban:**
+- **A.** 1), 2), dan 3)
+- **B.** 1), 3), dan 5)
+- **C.** 2), 3), dan 4)
+- **D.** 1), 4), dan 5)
+- **E.** 3), 4), dan 5)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Sesuai Pasal 10 UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan pemerintah pusat terdiri dari 6 bidang:
-1. Politik Luar Negeri
-2. Pertahanan
-3. Keamanan
-4. Yustisi (Peradilan)
-5. Moneter dan Fiskal Nasional
-6. Agama
-Urusan pada opsi A, C, D, dan E merupakan urusan pemerintahan konkuren (wajib atau pilihan) yang didelegasikan pengelolaannya kepada pemerintah daerah.
+Bhinneka Tunggal Ika menuntut penghormatan terhadap keberagaman agama, suku, dan adat dalam kesatuan bangsa. Pernyataan (1), (3), dan (5) mencerminkan sikap inklusif dan toleran, sedangkan pernyataan (2) dan (4) bersifat diskriminatif dan memaksakan penyeragaman.
+
 **Jawaban: B**
 
 </details>
@@ -549,191 +544,177 @@ Urusan pada opsi A, C, D, dan E merupakan urusan pemerintahan konkuren (wajib at
 ---
 
 ### Soal 24 (Tes Wawasan Kebangsaan #24)
-Prinsip *Bhinneka Tunggal Ika* yang dipetik dari kitab Sutasoma karya Mpu Tantular pada mulanya menekankan toleransi kerukunan antara penganut agama Siwa dan Buddha di era Majapahit. Dalam konteks kehidupan berbangsa modern di Indonesia, prinsip tersebut mengalami perluasan makna filosofis, yaitu .... (Pilar Negara - Bhinneka Tunggal Ika)
+Pasal 33 ayat (3) UUD NRI Tahun 1945 menegaskan bahwa bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat. Makna konstitusional frasa "dikuasai oleh negara" dalam pasal tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Menyatukan seluruh perbedaan agama menjadi satu aliran kepercayaan tunggal yang disepakati bersama
-- **B.** Pengakuan bahwa perbedaan suku, agama, ras, dan antargolongan merupakan satu kesatuan integral yang menyusun identitas bangsa Indonesia
-- **C.** Pembatasan penyebaran tradisi budaya daerah agar kebudayaan nasional tidak terpecah belah
-- **D.** Penyamarataan hak ekonomi dan status sosial secara seragam tanpa memperhatikan latar belakang kontribusi individu
-- **E.** Pembentukan federasi antardaerah di mana masing-masing wilayah memiliki kedaulatan mutlak
+- **A.** Negara melarang seluruh keterlibatan swasta dan koperasi dalam pengelolaan sumber daya alam.
+- **B.** Seluruh aset tambang dan perkebunan otomatis menjadi milik pribadi pejabat pengelola negara.
+- **C.** Negara berwenang membuat kebijakan, mengatur, mengelola, dan mengawasi sumber daya alam demi kesejahteraan rakyat.
+- **D.** Pemerintah daerah berhak menjual kepemilikan sumber daya alam strategis secara bebas kepada pihak asing.
+- **E.** Masyarakat di sekitar wilayah tambang tidak berhak memperoleh manfaat ekonomi dari pengelolaan negara.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** C
 
-**Pembahasan:**
-Makna filosofis *Bhinneka Tunggal Ika* (*Berbeda-beda tetapi tetap satu*) dalam konteks Indonesia modern diperluas dari konteks keagamaan masa Majapahit menjadi kesadaran multikulturalisme menyeluruh: mencakup suku, bahasa, adat istiadat, agama, dan wilayah, yang bersama-sama membentuk satu tubuh kebangsaan yang utuh (NKRI) tanpa menghilangkan keunikan identitas masing-masing (opsi B). Opsi A adalah sinkretisme paksa; Opsi C penyeragaman destruktif; Opsi D adalah komunisme sosial; Opsi E bertentangan dengan bentuk negara kesatuan.
-**Jawaban: B**
+Berdasarkan tafsir Mahkamah Konstitusi terhadap Pasal 33 ayat (3) UUD NRI Tahun 1945, hak menguasai negara mencakup lima fungsi: merumuskan kebijakan (beleid), mengatur (regelendaad), mengurus (bestuursdaad), mengelola (beheersdaad), dan mengawasi (toezichthoudensdaad) untuk sebesar-besar kemakmuran rakyat (opsi C).
+
+**Jawaban: C**
 
 </details>
 
 ---
 
 ### Soal 25 (Tes Wawasan Kebangsaan #25)
-Bacalah kalimat majemuk bertingkat berikut dengan saksama:  
-*"Meskipun pemerintah telah meluncurkan berbagai program subsidi bantuan permodalan dan pelatihan digitalisasi pemasaran, sebagian besar pelaku usaha mikro di kawasan tertinggal masih mengalami kesulitan dalam mengakses pembiayaan perbankan karena ketidakmampuan mereka menyusun laporan arus kas yang sesuai standar akuntansi baku."*
-
-Inti kalimat dari kalimat majemuk bertingkat di atas adalah .... (Bahasa Indonesia)
+Wawasan Nusantara memandang wilayah Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, serta pertahanan dan keamanan. Contoh implementasi Wawasan Nusantara di bidang ekonomi yang paling tepat adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Pemerintah meluncurkan program subsidi bantuan permodalan
-- **B.** Pelaku usaha mikro mengalami kesulitan mengakses pembiayaan
-- **C.** Pelaku usaha mikro tidak mampu menyusun laporan arus kas
-- **D.** Pelatihan digitalisasi pemasaran membantu akses pembiayaan perbankan
-- **E.** Standar akuntansi baku membatasi akses permodalan perbankan
+- **A.** Memberikan kewenangan penuh kepada setiap provinsi untuk menetapkan mata uang lokal sendiri.
+- **B.** Menetapkan tarif masuk barang antarprovinsi agar produk daerah tertentu terlindungi dari daerah lain.
+- **C.** Memusatkan seluruh pembangunan infrastruktur pelabuhan hanya di pulau dengan penduduk terpadat.
+- **D.** Membangun konektivitas tol laut dan distribusi logistik nasional agar disparitas harga antarwilayah berkurang.
+- **E.** Membiarkan mekanisme pasar menentukan harga bahan pokok di wilayah terpencil tanpa intervensi negara.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** D
 
-**Pembahasan:**
-Inti kalimat diperoleh dari unsur inti pada **Klausa Utama (Induk Kalimat)**.
-Klausa anak diawali oleh konjungsi subordinatif *"Meskipun..."* (klausa konsesif) dan *"karena..."* (klausa kausal).
-Klausa induknya adalah:
-- Subjek (S): *sebagian besar pelaku usaha mikro di kawasan tertinggal* $\rightarrow$ inti S: *pelaku usaha mikro*
-- Predikat (P): *masih mengalami kesulitan* $\rightarrow$ inti P: *mengalami kesulitan*
-- Objek/Pelengkap (O/Pel): *dalam mengakses pembiayaan perbankan* $\rightarrow$ inti: *mengakses pembiayaan*
-Maka inti kalimat dasarnya adalah: **Pelaku usaha mikro mengalami kesulitan mengakses pembiayaan** (opsi B). Opsi A dan C adalah anak kalimat; Opsi D dan E tidak sesuai relasi struktural kalimat.
-**Jawaban: B**
+Wawasan Nusantara di bidang ekonomi memandang seluruh wilayah nusantara sebagai satu kesatuan ekonomi yang serasi dan seimbang. Konektivitas tol laut untuk menekan kesenjangan harga antarwilayah (opsi D) merupakan wujud nyata integrasi ekonomi nasional.
+
+**Jawaban: D**
 
 </details>
 
 ---
 
 ### Soal 26 (Tes Wawasan Kebangsaan #26)
-Bacalah paragraf berikut dengan cermat:  
-*Transformasi digital di sektor layanan publik tidak sekadar berfokus pada pengadaan gawai canggih atau peluncuran aplikasi berbasis web. Inti sejati dari modernisasi birokrasi justru terletak pada kesiapan perubahan pola pikir (mindset) aparatur dan kemudahan warga dalam mengakses hak-hak administratifnya secara transparan. Jika aplikasi dirancang rumit dan aparatur belum meninggalkan budaya kerja lambat serta berbelit-belit, kehadiran teknologi mutakhir hanya akan memindahkan kerumitan birokrasi manual ke ruang digital tanpa menyelesaikan akar masalah inefisiensi.*
-
-Gagasan utama (ide pokok) paragraf tersebut adalah .... (Bahasa Indonesia)
+Bacalah paragraf berikut dengan saksama!  
+  
+Transformasi digital dalam layanan administrasi kependudukan terbukti memangkas waktu tunggu pemohon hingga lebih dari separuh dibandingkan prosedur manual. Namun, di sejumlah wilayah dengan keterbatasan jaringan internet dan rendahnya literasi digital, sebagian warga lanjut usia justru kesulitan mengakses layanan daring tersebut. Oleh karena itu, pemerintah daerah perlu mempertahankan loket pendampingan tatap muka secara paralel agar percepatan teknologi tidak menimbulkan ketimpangan akses pelayanan publik.  
+  
+Gagasan utama paragraf tersebut adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Pengadaan gawai canggih menjadi syarat mutlak keberhasilan transformasi birokrasi modern
-- **B.** Kunci keberhasilan transformasi digital layanan publik terletak pada kesiapan pola pikir aparatur dan kemudahan akses masyarakat
-- **C.** Aplikasi layanan publik yang rumit menyebabkan warga enggan mengurus dokumen administratif
-- **D.** Budaya kerja lambat dan berbelit-belit telah berhasil dihilangkan melalui pemanfaatan ruang digital
-- **E.** Teknologi mutakhir merupakan satu-satunya solusi mengatasi masalah inefisiensi birokrasi
+- **A.** Layanan administrasi kependudukan manual lebih efektif dibandingkan layanan daring.
+- **B.** Warga lanjut usia di seluruh Indonesia tidak mampu menggunakan perangkat digital.
+- **C.** Jaringan internet di daerah tertinggal tidak memungkinkan penerapan sistem digital.
+- **D.** Transformasi digital kependudukan hanya berhasil menurunkan waktu tunggu di kota besar.
+- **E.** Perlunya pendampingan tatap muka secara paralel dalam transformasi digital layanan kependudukan agar tidak menimbulkan ketimpangan akses.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** E
 
-**Pembahasan:**
-Paragraf ini menggunakan pola pengembangan deduktif-induktif (campuran). Kalimat pertama dan kedua mengemukakan pernyataan utama bahwa transformasi digital bukan sekadar alat, melainkan perubahan *mindset* aparatur dan orientasi kemudahan bagi warga. Kalimat ketiga mempertegas dampak negatif jika esensi tersebut diabaikan. Oleh sebab itu, ide pokok paragraf tersebut terangkum secara tepat pada opsi B. Opsi A dan E bertentangan dengan isi teks; Opsi C hanya rincian pendukung; Opsi D bertolak belakang dengan fakta bacaan.
-**Jawaban: B**
+Paragraf tersebut berpola induktif: kalimat pertama memaparkan manfaat digitalisasi, kalimat kedua mengemukakan kendala di lapangan, dan kalimat ketiga (dengan penanda simpulan "Oleh karena itu") memuat gagasan utama tentang perlunya loket pendampingan tatap muka paralel agar layanan tetap inklusif (opsi E).
+
+**Jawaban: E**
 
 </details>
 
 ---
 
 ### Soal 27 (Tes Wawasan Kebangsaan #27)
-Perhatikan kalimat di bawah ini:  
-*"Kementrian terkait telah menghimbau agar para kepala dinas segera merubah metode pertanggung-jawaban keuangan dinas guna mengantisipasi terjadinya kebocoran anggaran."*
-
-Kesalahan ejaan dan pilihan kata baku dalam kalimat di atas yang tepat diperbaiki adalah .... (Bahasa Indonesia)
+Manakah di antara kalimat berikut yang merupakan kalimat efektif sesuai kaidah bahasa Indonesia baku?
 
 **Pilihan Jawaban:**
-- **A.** Kementrian (seharusnya Kementrian), menghimbau (seharusnya menghimbau)
-- **B.** Kementrian (seharusnya Kementerian), merubah (seharusnya mengubah), menghimbau (seharusnya mengimbau)
-- **C.** Merubah (seharusnya memrubah), pertanggung-jawaban (seharusnya pertanggungan)
-- **D.** Menghimbau (seharusnya menghimbaukan), keuangan (seharusnya peruangan)
-- **E.** Metode (seharusnya metoda), mengantisipasi (seharusnya mengantisipir)
-
-<details>
-<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
-
-**Kunci Jawaban:** B
-
-**Pembahasan:**
-Berdasarkan Pedoman Umum Ejaan Bahasa Indonesia (PUEBI/EYD) dan Kamus Besar Bahasa Indonesia (KBBI):
-1. Kata dasar *menteri* diberi imbuhan *ke-...-an* menjadi **Kementerian** (bukan *kementrian*).
-2. Kata dasar *imbau* diberi awalan *me-* menjadi **mengimbau** (bukan *menghimbau* karena tidak berfonem awal /h/).
-3. Kata dasar *ubah* diberi awalan *me-* menjadi **mengubah** (bukan *merubah*, karena *merubah* berarti menjadi seperti rubah/hewan).
-4. Penulisan gabungan kata yang mendapat awalan dan akhiran sekaligus ditulis serangkai: *pertanggungjawaban* (tanpa tanda hubung).
-Dengan demikian, perbaikan yang paling lengkap dan tepat terdapat pada opsi B.
-**Jawaban: B**
-
-</details>
-
----
-
-### Soal 28 (Tes Wawasan Kebangsaan #28)
-Bacalah kutipan paragraf berikut:  
-*Penerapan prinsip tata kelola pemerintahan yang baik (good governance) sangat bergantung pada tiga pilar utama, yaitu pemerintah, sektor swasta, dan masyarakat madani. Pemerintah bertindak menciptakan lingkungan politik dan hukum yang kondusif. Sektor swasta berperan menciptakan lapangan kerja dan menumbuhkan perekonomian. Sementara itu, masyarakat madani berperan memfasilitasi interaksi sosial dan politik dengan mengawasi jalannya kekuasaan. Ketiga pilar tersebut harus berada dalam relasi yang seimbang dan saling melengkapi.*
-
-Kalimat utama paragraf di atas terletak pada .... (Bahasa Indonesia)
-
-**Pilihan Jawaban:**
-- **A.** Kalimat pertama
-- **B.** Kalimat kedua
-- **C.** Kalimat ketiga
-- **D.** Kalimat keempat
-- **E.** Kalimat kedua dan keempat
+- **A.** Para peserta rapat menyepakati perubahan jadwal pelaksanaan kegiatan evaluasi triwulan.
+- **B.** Bagi seluruh pegawai yang belum mengumpulkan laporan kinerja harap segera menyerahkannya hari ini.
+- **C.** Dalam rapat koordinasi tersebut membahas strategi percepatan penyerapan anggaran daerah.
+- **D.** Agar supaya pelayanan berjalan tertib, pemohon dimohon untuk antre dengan teratur.
+- **E.** Banyak pegawai-pegawai baru yang mengikuti orientasi tugas di aula lantai dua.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** A
 
-**Pembahasan:**
-Paragraf tersebut merupakan paragraf **deduktif**, di mana kalimat utama berada pada **kalimat pertama**: *"Penerapan prinsip tata kelola pemerintahan yang baik (good governance) sangat bergantung pada tiga pilar utama, yaitu pemerintah, sektor swasta, dan masyarakat madani."* Kalimat-kalimat selanjutnya (kalimat 2, 3, 4, dan 5) berfungsi sebagai kalimat penjelas yang menguraikan fungsi masing-masing pilar secara spesifik. Oleh karena itu, jawabannya adalah A.
+Kalimat A lengkap struktur S-P-O, hemat, dan logis. Kalimat B dan C kehilangan subjek karena diawali preposisi ("Bagi...", "Dalam..."). Kalimat D tidak hemat/pleonastis ("Agar supaya"). Kalimat E mengandung bentuk jamak ganda ("Banyak pegawai-pegawai").
+
 **Jawaban: A**
 
 </details>
 
 ---
 
-### Soal 29 (Tes Wawasan Kebangsaan #29)
-Di antara kalimat-kalimat berikut, manakah kalimat yang memenuhi syarat sebagai **kalimat efektif** sesuai kaidah bahasa Indonesia baku? (Bahasa Indonesia)
+### Soal 28 (Tes Wawasan Kebangsaan #28)
+Cermati penulisan kata baku dalam kalimat-kalimat berikut!  
+1) Dinas kesehatan melakukan analisa kualitas air bersih secara berkala.  
+2) Pelaksanaan proyek infrastruktur tersebut harus mengikuti jadwal yang telah disepakati.  
+3) Setiap pemohon wajib melampirkan fotokopi kartu identitas yang masih berlaku.  
+4) Petugas memberikan nasehat teknis kepada pelaku usaha sebelum izin diterbitkan.  
+5) Pimpinan mengapresiasi praktek kerja sama lintas unit yang berjalan efektif.  
+  
+Kalimat yang menggunakan kata baku secara tepat ditunjukkan oleh nomor ...
 
 **Pilihan Jawaban:**
-- **A.** Bagi para peserta seminar diharapkan untuk segera memasuki ke ruangan pertemuan tepat pada waktunya.
-- **B.** Pimpinan unit kerja menginstruksikan agar seluruh pegawai menyelesaikan laporan evaluasi kinerja sebelum batas akhir pekan ini.
-- **C.** Dalam rapat pimpinan kemarin membicarakan tentang strategi peningkatan kualitas pelayanan terpadu satu pintu.
-- **D.** Karena berkas administrasinya tidak lengkap, sehingga pengajuan izin operasional lembaga tersebut terpaksa ditolak.
-- **E.** Rumah sakit umum daerah itu merawat daripada pasien demam berdarah yang mana jumlahnya terus bertambah.
+- **A.** 1) dan 2)
+- **B.** 2) dan 3)
+- **C.** 2) dan 4)
+- **D.** 3) dan 5)
+- **E.** 4) dan 5)
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
 **Kunci Jawaban:** B
 
-**Pembahasan:**
-Analisis keefektifan kalimat:
-- **Opsi B (BENAR / EFEKTIF):** Memiliki struktur sintaksis yang jelas: S (*Pimpinan unit kerja*), P (*menginstruksikan*), O/Klausa perluasan (*agar seluruh pegawai menyelesaikan laporan...*), hemat kata, dan logis.
-- Opsi A salah: Subjek kabur karena diawali preposisi *"Bagi"*, pemborosan frasa *"ke ruangan"* dan *"para peserta"*.
-- Opsi C salah: Kehilangan subjek karena predikat diawali keterangan *"Dalam rapat pimpinan..."*, serta pemborosan kata *"tentang"*.
-- Opsi D salah: Kerancuan konjungsi ganda (*"Karena..., sehingga..."*), anak kalimat tanpa induk kalimat.
-- Opsi E salah: Penggunaan kata *"daripada"* yang salah fungsi dan struktur *"yang mana"* yang tidak baku (terjemahan harfiah *which*).
+Sesuai KBBI, bentuk baku yang benar adalah "jadwal" (kalimat 2) dan "fotokopi" (kalimat 3). Bentuk tidak baku terdapat pada kalimat 1 ("analisa" seharusnya "analisis"), kalimat 4 ("nasehat" seharusnya "nasihat"), dan kalimat 5 ("praktek" seharusnya "praktik").
+
 **Jawaban: B**
 
 </details>
 
 ---
 
-### Soal 30 (Tes Wawasan Kebangsaan #30)
-Bacalah teks berikut dengan saksama:  
-*Banjir bandang yang menerjang sejumlah kawasan hilir sungai di daerah X tidak hanya disebabkan oleh curah hujan ekstrem dalam sepekan terakhir. Penyelidikan tim geologi independen mengungkap bahwa alih fungsi hutan lindung di kawasan hulu menjadi perkebunan monokultur dan permukiman vila ilegal telah menurunkan kapasitas resapan tanah hingga 60 persen. Akibatnya, air limpasan permukaan meluncur deras tanpa hambatan alami menuju permukiman padat warga di hilir.*
-
-Simpulan yang paling logis dan menyeluruh dari teks di atas adalah .... (Bahasa Indonesia)
+### Soal 29 (Tes Wawasan Kebangsaan #29)
+Bacalah kalimat majemuk berikut!  
+  
+Meskipun curah hujan pada awal tahun ini meningkat cukup tajam dibandingkan tahun sebelumnya, produksi padi di kabupaten pesisir tersebut tetap stabil karena saluran irigasi primer telah dinormalisasi sejak akhir tahun lalu.  
+  
+Inti kalimat di atas adalah ...
 
 **Pilihan Jawaban:**
-- **A.** Curah hujan ekstrem merupakan satu-satunya faktor pemicu utama terjadinya banjir bandang di daerah X
-- **B.** Penurunan kapasitas resapan air akibat degradasi hutan hulu menjadi faktor determinan yang memperparah dampak banjir bandang
-- **C.** Warga di kawasan hilir sungai harus segera direlokasi ke kawasan perkebunan monokultur di hulu
-- **D.** Penyelidikan tim geologi tidak relevan dengan upaya penanggulangan banjir di masa mendatang
-- **E.** Pembangunan vila ilegal di daerah hulu dapat dilanjutkan asalkan drainase di daerah hilir diperbesar
+- **A.** Curah hujan meningkat tajam dibandingkan tahun sebelumnya.
+- **B.** Saluran irigasi primer telah dinormalisasi sejak akhir tahun lalu.
+- **C.** Produksi padi tetap stabil.
+- **D.** Kabupaten pesisir mengalami peningkatan curah hujan.
+- **E.** Normalisasi irigasi mencegah penurunan curah hujan.
 
 <details>
 <summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
 
-**Kunci Jawaban:** B
+**Kunci Jawaban:** C
 
-**Pembahasan:**
-Simpulan bacaan harus mencakup seluruh premis utama teks secara proporsional. Teks menjelaskan bahwa banjir bukan hanya soal hujan ekstrem, melainkan diperparah secara signifikan oleh degradasi lingkungan di kawasan hulu (alih fungsi hutan lindung) yang melenyapkan 60% resapan air. Simpulan pada opsi B secara akurat merangkum hubungan kausalitas tersebut. Opsi A bertentangan dengan kalimat pertama; Opsi C, D, dan E tidak logis dan tidak didukung oleh teks.
-**Jawaban: B**
+Inti kalimat majemuk bertingkat terletak pada unsur inti (S dan P) dari induk kalimat, bukan pada anak kalimat yang didahului konjungsi subordinatif ("Meskipun...", "karena..."). Induk kalimatnya adalah "produksi padi di kabupaten pesisir tersebut tetap stabil", sehingga inti kalimatnya adalah "Produksi padi tetap stabil" (opsi C).
+
+**Jawaban: C**
 
 </details>
+
+---
+
+### Soal 30 (Tes Wawasan Kebangsaan #30)
+Penggunaan tanda baca koma yang sesuai dengan kaidah Ejaan Bahasa Indonesia yang Disempurnakan (EYD V) terdapat pada kalimat ...
+
+**Pilihan Jawaban:**
+- **A.** Kepala dinas menegaskan, bahwa transparansi anggaran menjadi prioritas utama tahun ini.
+- **B.** Pegawai itu tidak menghadiri rapat koordinasi, karena sedang mengikuti pelatihan teknis.
+- **C.** Meskipun menghadapi keterbatasan anggaran; tim tetap berhasil menyelesaikan audit tepat waktu.
+- **D.** Oleh karena itu, setiap unit kerja wajib menyusun peta risiko sebelum program dijalankan.
+- **E.** Rapat evaluasi dihadiri oleh sekretaris dinas, kepala bidang dan seluruh ketua tim kerja.
+
+<details>
+<summary><b>💡 Kunci & Pembahasan (Klik untuk melihat)</b></summary>
+
+**Kunci Jawaban:** D
+
+Konjungsi antarkalimat seperti "Oleh karena itu" wajib diikuti tanda koma (opsi D). Opsi A salah karena tanda koma tidak digunakan sebelum kata "bahwa". Opsi B salah karena anak kalimat di belakang induk kalimat tidak didahului koma sebelum "karena". Opsi C salah memakai titik koma setelah anak kalimat. Opsi E kurang tanda koma sebelum konjungsi "dan" dalam perincian lebih dari dua unsur.
+
+**Jawaban: D**
+
+</details>
+
+---

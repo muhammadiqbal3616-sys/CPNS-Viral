@@ -30,26 +30,26 @@ Hafalkan konversi dasar berikut di luar kepala untuk menghemat waktu:
 
 ---
 
-### B. Rumus Bentuk Aljabar Istimewa
-Soal CASN sering menguji bentuk aljabar yang tampak rumit, namun sebenarnya memiliki pola pemfaktoran:
+### B. Trik Estimasi & Operasi Campuran Pecahan-Desimal
+Berdasarkan audit bank soal SKD CPNS terbaru (*verified*), soal berhitung cepat **tidak lagi berfokus pada bentuk perpangkatan atau akar**, melainkan pada ketepatan operasi campuran pecahan-desimal-persen dan **estimasi cepat**:
 
-1. **Selisih Dua Kuadrat:**
-   $$a^2 - b^2 = (a + b)(a - b)$$
-   *Contoh:* $78^2 - 22^2 = (78 + 22)(78 - 22) = 100 \times 56 = \mathbf{5.600}$.
-
-2. **Kuadrat Sempurna:**
-   $$(a + b)^2 = a^2 + 2ab + b^2$$
-   $$(a - b)^2 = a^2 - 2ab + b^2$$
-
-3. **Sifat Distributif:**
+1. **Sifat Distributif (Faktorisasi Cepat):**
    $$(a \times c) + (b \times c) = (a + b) \times c$$
    *Contoh:* $(17 \times 43) + (83 \times 43) = (17 + 83) \times 43 = 100 \times 43 = \mathbf{4.300}$.
 
+2. **Trik Pembulatan Estimasi Pembagian Besar:**
+   Jika diminta mencari *estimasi terdekat* dari $\frac{806 \times 68}{31}$:
+   - Bulatkan ke angka yang mudah dicoret: $\frac{806}{31} \approx \frac{806}{31} = 26$, lalu $26 \times 68 \approx 26 \times 70 - 52 = \mathbf{1.768}$.
+
+3. **Urutan Operasi Campuran (Kabataku):**
+   - Kerjakan operasi di dalam tanda kurung terlebih dahulu, lalu perkalian/pembagian dari kiri ke kanan, terakhir penjumlahan/pengurangan.
+   - Ubah pecahan campuran, desimal, dan persen ke satu bentuk yang paling mudah disederhanakan (umumnya pecahan biasa atau desimal).
+
 ---
 
-## 2. Deret Angka & Huruf
+## 2. Deret Angka
 
-Kunci utama deret angka adalah **mencari pola langkah (selisih atau rasio)**:
+Kunci utama deret angka adalah **mencari pola langkah (selisih atau rasio)**. Pada ujian resmi, soal deret disajikan langsung berupa barisan angka (bisa memiliki titik-titik di akhir, tengah, maupun awal, serta melibatkan bilangan negatif atau pecahan):
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,7 @@ flowchart TD
     B -- Tidak teratur / naik-turun --> D{"Coba Pola Selang-Seling (Lompat)"}
     D -- Lompat 1 --> E["Pola Larik Ganjil & Genap"]
     D -- Lompat 2 --> F["Pola 3 Deret Terpisah"]
-    B -- Selisih makin membesar --> G["Deret Bertingkat / Fibonacci / Kuadrat"]
+    B -- Selisih makin membesar --> G["Deret Bertingkat / Fibonacci / Kombinasi Operasi"]
 ```
 
 ### Tipe Pola Sering Muncul:
@@ -68,8 +68,9 @@ flowchart TD
    - Pola 2 (posisi genap): $10 \xrightarrow{+2} 12 \xrightarrow{+2} 14 \xrightarrow{+2} \mathbf{16}$
 2. **Deret Fibonacci (Jumlah 2 suku sebelumnya):**
    - $2, 3, 5, 8, 13, 21, \dots \to (13 + 21 = \mathbf{34})$
-3. **Deret Huruf:**
-   - Ubah huruf ke angka urutan abjad ($A=1, B=2, \dots, Z=26$) agar lebih mudah melihat operasinya.
+3. **Pola Kombinasi Operasi (Kali & Kurang/Tambah):**
+   - $9, 36, 26, 104, 84, 336, \dots$
+   - Pola: $\times 4, -10, \times 4, -20, \times 4, -30 \to 336 - 30 = \mathbf{306}$.
 
 ---
 

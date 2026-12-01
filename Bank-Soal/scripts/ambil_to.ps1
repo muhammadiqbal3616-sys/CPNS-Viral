@@ -11,7 +11,8 @@ param (
     [string]$AbsensiID = "",
     [string]$TryoutKuID = "",
     [string]$NamaOutput = "",
-    [string]$Token = "m3fO45miu9CuIe93j2I2-aV0njen4GzkZWEFqeGw-ksS38M9WE-ZhFTDldZyRNoSAq0MP09gleSbD4EEwAQvsEc88CS8mr7fh8r6I1KAKAIGCHs8eLcFrpjIrCOlT0oU-hxE393hiKrsghoOMxEIoA3PpJOug75SHkf4oLa6zAqng-BuR1xJrGYZpl8oKTiLVEMp0MLo5y8hE_DLTgYxI7QYjmWJER73aoT6PCD2odn4ap3u_gOKg48P7qus9tUI546iUx4yicM-7ElgKjO3PZxxhlAj8DBiRnlNjxwl9psBY0paBevmNqEGRrUNxbA-6_6QMqWfCANU-PHAsyQh90h35FmkElrUmZ8YdGe3H0Gp-UXafzPxvGrUn4jB4Vn2Nv52vr8utuU35YQuFp1UoQi000rgcTgK8rJp6QecrsYs37412PG2hw9QrWGw5D6AkRRRNqZtkHAuQVgM-4re0AnPaN7fJBo43sHv2gWxCBjirOdeKkqfmV2TRrExWDD8ezKjPXp0HSBA7oP5Y22Zn5KAf_eIAPAGn9t2uTiyfHs"
+    [string]$Token = "emwbP9v4ozauz6D0R17thECvG-VKF3rzOT_Cj7eo6_s0EtY3EMorJntCUM1yYFIdbFg9hojNv1mDEIa72j63aTo1_HSvVxFWi9XJA8FMqgdIY5mV3tp9THPztvVGVMVtYBnM6pq7ugFnHuRMjON0GTsUdIZHzEjZvCchn_gE4Gl6TPKpmf6WDEDCcFeYGm_98MhfNcsJhBX_79oSYClCkmuVqk_UCey1rlMf5bjmu66hGBJQ8VL0tH7TUZfA41KZhQs1Yc11g5LnplE7vRPbe2xflOBCGgH9a14HPQt9t6RH9qUaUQHjpn4eaMT_GjlD5IMje46-iozwW-yrao6XWW03mM1siqQk3owFJXPH46d10gM7oWHCULJceskCPzB4sQeYBDcmM01TlyWWc2YmMl1IUMAevtRXefqI4rGto0_pZTDr5IXQe8V5pMij5TlaYu4pZU2ovbrXtbbqQCjBbC7ZVLdS6SmX5qS4MOUJLhcXo6bVrDQOe5PJcJaK1L2keJkIAh5thKlXC4MoosgfAg",
+    [string]$ApiHost = "service90.tryoutsiswa.com"
 )
 
 # Parse URL jika diberikan
@@ -30,7 +31,7 @@ if ([string]::IsNullOrWhiteSpace($JadwalUjianID) -or [string]::IsNullOrWhiteSpac
     exit 1
 }
 
-$apiUrl = "https://service26.tryoutsiswa.com/api/ujian/pembahasan/${JadwalUjianID}?jadwalUjianAbsensiID=${AbsensiID}&tryoutKuID=${TryoutKuID}"
+$apiUrl = "https://${ApiHost}/api/ujian/pembahasan/${JadwalUjianID}?jadwalUjianAbsensiID=${AbsensiID}&tryoutKuID=${TryoutKuID}"
 Write-Host "Mengambil data via WebClient: $apiUrl" -ForegroundColor Cyan
 
 $wc = New-Object System.Net.WebClient

@@ -1,0 +1,2565 @@
+/**
+ * grup.js - Logika Manajemen Grup Belajar, Absensi Harian, Saku Power-Up,
+ * Boss Harian (Titan SKD) dengan 3-Round Battle, Streak Bonus, Weekend Enraged,
+ * Overkill Mode, Leaderboard Antar Grup, Papan Pengumuman, Diskusi Komunitas,
+ * Prestasi (Achievements), Sematan Gelar Grup (Equipped Titles),
+ * Ganti Nama Grup, Tata Kelola Otoritas (Kepsek vs Wakepsek), & Transfer Kepemilikan.
+ */
+
+// ==========================================
+// 1. KONFIGURASI ROLE SEKOLAH & POWER-UP
+// ==========================================
+const SCHOOL_ROLES = {
+  kepsek: {
+    id: "kepsek",
+    label: "Kepala Sekolah",
+    icon: "👑",
+    badgeClass: "badge-kepsek",
+    desc: "Pemilik grup (Owner). Memiliki otoritas tertinggi: ganti nama grup, sematkan gelar grup, kelola role wakil & anggota, kick, dan transfer kepemilikan.",
+    hasAuthority: true,
+    isOwner: true
+  },
+  wakepsek: {
+    id: "wakepsek",
+    label: "Wakil Kepala Sekolah",
+    icon: "⭐",
+    badgeClass: "badge-wakepsek",
+    desc: "Pendamping pemilik. Membantu moderasi grup: dapat mengedit pengumuman, membina murid biasa, dan menertibkan anggota tanpa bisa mengusik Kepala Sekolah.",
+    hasAuthority: true,
+    isOwner: false
+  },
+  ketua_kelas: {
+    id: "ketua_kelas",
+    label: "Ketua Kelas",
+    icon: "🎖️",
+    badgeClass: "badge-ketua",
+    desc: "Komandan regu belajar. Memimpin semangat absensi dan menggerakkan raid boss harian.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  tentor: {
+    id: "tentor",
+    label: "Tentor Ahli",
+    icon: "🧑‍🏫",
+    badgeClass: "badge-tentor",
+    desc: "Pakar materi SKD. Bertugas menjawab pertanyaan rumit dan membedah trik soal.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  bendahara: {
+    id: "bendahara",
+    label: "Bendahara Kas",
+    icon: "💰",
+    badgeClass: "badge-bendahara",
+    desc: "Pengawal motivasi. Mengingatkan anggota yang belum absen dan mencatat kontribusi EXP.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  sekretaris: {
+    id: "sekretaris",
+    label: "Sekretaris Rajin",
+    icon: "📝",
+    badgeClass: "badge-sekretaris",
+    desc: "Pencatat notula dan rangkuman pembahasan materi di feed grup.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  tukang_foto: {
+    id: "tukang_foto",
+    label: "Tukang Dokumentasi",
+    icon: "📸",
+    badgeClass: "badge-tukang-foto",
+    desc: "Tukang tangkap layar (screenshot) rekor skor tryout dan momen seru raid boss.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  seksi_keamanan: {
+    id: "seksi_keamanan",
+    label: "Seksi Ketertiban",
+    icon: "🛡️",
+    badgeClass: "badge-keamanan",
+    desc: "Penjaga kedamaian grup. Memastikan diskusi tetap fokus, kondusif, dan bebas spam.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  kutu_buku: {
+    id: "kutu_buku",
+    label: "Kutu Buku Ambis",
+    icon: "📖",
+    badgeClass: "badge-kutu-buku",
+    desc: "Top drill learner. Tak pernah absen melibas ribuan bank soal TIU/TWK/TKP.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  maskot: {
+    id: "maskot",
+    label: "Maskot Penyemangat",
+    icon: "🦄",
+    badgeClass: "badge-maskot",
+    desc: "Pemberi dorongan moral dengan meme, pantun, dan kata-kata motivasi harian.",
+    hasAuthority: false,
+    isOwner: false
+  },
+  siswa: {
+    id: "siswa",
+    label: "Siswa Berjuang",
+    icon: "🎓",
+    badgeClass: "badge-siswa",
+    desc: "Pejuang NIP CPNS yang tekun, pantang menyerah, dan siap lulus tahun ini.",
+    hasAuthority: false,
+    isOwner: false
+  }
+};
+
+function getRoleMeta(roleKey) {
+  return SCHOOL_ROLES[roleKey] || SCHOOL_ROLES.siswa;
+}
+
+// ==========================================
+// 2. MASTER ACHIEVEMENTS & TITLE GRUP
+// ==========================================
+const GROUP_ACHIEVEMENTS = [
+  {
+    id: "ach_members_5",
+    name: "Langkah Pertama",
+    desc: "Kumpulkan minimal 5 pejuang aktif di dalam kelompok belajar.",
+    icon: "👥",
+    target: 5,
+    unit: "Anggota",
+    rewardTitle: "🛡️ Benteng Pejuang",
+    check: (g) => (g.members ? g.members.length : 0)
+  },
+  {
+    id: "ach_streak_7",
+    name: "Kobaran Ambis",
+    desc: "Pertahankan streak belajar kelompok selama 7 hari berturut-turut.",
+    icon: "🔥",
+    target: 7,
+    unit: "Hari",
+    rewardTitle: "🔥 Skuad Pantang Rehat",
+    check: (g) => (g.streakDays || 0)
+  },
+  {
+    id: "ach_streak_14",
+    name: "Disiplin Baja Subuh",
+    desc: "Pertahankan streak belajar kelompok selama 14 hari berturut-turut.",
+    icon: "⚡",
+    target: 14,
+    unit: "Hari",
+    rewardTitle: "⚡ Pemburu NIP Kilat",
+    check: (g) => (g.streakDays || 0)
+  },
+  {
+    id: "ach_damage_30k",
+    name: "Hujan Meteor Titan",
+    desc: "Hasilkan akumulasi total 30.000 damage ke Boss Harian.",
+    icon: "💥",
+    target: 30000,
+    unit: "DMG",
+    rewardTitle: "💣 Meriam Penghancur Soal",
+    check: (g) => (g.members || []).reduce((acc, m) => acc + (m.damageContributed || 0), 0)
+  },
+  {
+    id: "ach_level_5",
+    name: "Sekolah Unggulan Elit",
+    desc: "Tingkatkan kelompok belajar hingga mencapai Guild Level 5.",
+    icon: "🏰",
+    target: 5,
+    unit: "Level",
+    rewardTitle: "👑 Akademi Para Juara",
+    check: (g) => (g.level || 1)
+  },
+  {
+    id: "ach_avg_score",
+    name: "Pasukan Nilai Tinggi",
+    desc: "Capai rata-rata skor tryout CAT anggota minimal 450 poin.",
+    icon: "🎯",
+    target: 450,
+    unit: "Skor",
+    rewardTitle: "🌟 Laskar Garuda Emas",
+    check: (g) => {
+      const m = g.members || [];
+      if (m.length === 0) return 0;
+      return Math.round(m.reduce((acc, x) => acc + (x.avgScore || 0), 0) / m.length);
+    }
+  },
+  {
+    id: "ach_members_30",
+    name: "Batalyon Lengkap Penuh",
+    desc: "Penuhi kuota kelas hingga batas maksimal 30 pejuang aktif.",
+    icon: "🏛️",
+    target: 30,
+    unit: "Anggota",
+    rewardTitle: "🏛️ Batalyon Penuh NIP",
+    check: (g) => (g.members ? g.members.length : 0)
+  }
+];
+
+// Master Definisi Power-Up
+const POWER_UPS = {
+  crit: {
+    id: "crit",
+    name: "Serangan Kritikal",
+    icon: "💥",
+    desc: "Meningkatkan damage jawaban benar sebesar 200% (2x DMG)."
+  },
+  shield: {
+    id: "shield",
+    name: "Kesempatan Kedua",
+    icon: "🛡️",
+    desc: "Jika jawaban pertama salah, kamu diberikan 1x kesempatan memilih kembali!"
+  },
+  fifty: {
+    id: "fifty",
+    name: "50:50 Hack",
+    icon: "🔍",
+    desc: "Mengeliminasi 2 opsi jawaban yang salah secara otomatis."
+  },
+  tkp_boost: {
+    id: "tkp_boost",
+    name: "Aura Pelayanan",
+    icon: "💖",
+    desc: "Menjamin skor maksimal 5 (+150 DMG) khusus saat menghadapi soal TKP!"
+  },
+  chain: {
+    id: "chain",
+    name: "Petir Berantai",
+    icon: "⚡",
+    desc: "Menghasilkan tambahan +50 splash damage saat jawabanmu tepat."
+  },
+  exp_potion: {
+    id: "exp_potion",
+    name: "Ramuan EXP",
+    icon: "🧪",
+    desc: "Menyumbang bonus instan +100 EXP untuk percepatan level grup."
+  }
+};
+
+// ==========================================
+// 3. STATE APLIKASI
+// ==========================================
+let currentUser = null;
+let currentGroup = null;
+let currentFeedFilter = "all";
+let currentLeaderboardMetric = "exp";
+let battleSession = null;
+
+// LocalStorage Keys
+const KEY_CURRENT_USER = "cpns_current_user";
+const KEY_STUDY_GROUPS = "cpns_study_groups_store";
+const KEY_GROUP_POSTS = "cpns_group_posts_store";
+const KEY_USER_POWERUPS = "cpns_user_powerups_store";
+const KEY_DAILY_ABSEN = "cpns_daily_absen_store";
+const KEY_BOSS_BATTLE = "cpns_boss_battle_store";
+
+// ==========================================
+// 4. INISIALISASI APLIKASI
+// ==========================================
+document.addEventListener("DOMContentLoaded", async () => {
+  // Pastikan seluruh modal tertutup secara default saat halaman dimuat
+  document.querySelectorAll(".modal-overlay").forEach(m => {
+    m.classList.remove("active");
+    m.style.display = "none";
+  });
+
+  initCurrentUser();
+  initSeedGroups();
+  renderApp();
+  syncGroupsWithCloud();
+  setupEventListeners();
+  checkUrlParamsForSharedPosts();
+});
+
+function initCurrentUser() {
+  try {
+    const raw = localStorage.getItem(KEY_CURRENT_USER);
+    if (raw) {
+      currentUser = JSON.parse(raw);
+    }
+  } catch (e) {
+    currentUser = null;
+  }
+
+  if (!currentUser) {
+    currentUser = {
+      username: "pejuang_nip",
+      name: "Pejuang NIP (Tamu)",
+      studyGroup: null,
+      role: "user"
+    };
+  }
+}
+
+function initSeedGroups() {
+  // Database dinormalisasi murni: Tidak ada seed grup atau postingan dummy.
+  // Seluruh grup belajar hanya dapat terbentuk dari akun pengguna yang terdaftar secara sah.
+  let groups = getStoredGroups();
+  if (Array.isArray(groups) && groups.length > 0) {
+    const DUMMY_IDS = ['grp_garuda', 'grp_bintang', 'grp_integritas', 'group_viral_cpns'];
+    const clean = groups.filter(g => !DUMMY_IDS.includes(g.id));
+    if (clean.length !== groups.length) {
+      saveStoredGroups(clean);
+    }
+  }
+
+  // Bersihkan postingan dummy
+  let posts = getStoredPosts();
+  if (Array.isArray(posts) && posts.length > 0) {
+    const cleanPosts = posts.filter(p => p.id !== 'post_1' && p.id !== 'post_2');
+    if (cleanPosts.length !== posts.length) {
+      saveStoredPosts(cleanPosts);
+    }
+  }
+}
+
+// Storage Helpers
+function showModal(idOrEl) {
+  const el = typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
+  if (!el) return;
+  el.classList.remove("hidden");
+  el.classList.add("active");
+  el.style.display = "flex";
+}
+
+function hideModal(idOrEl) {
+  const el = typeof idOrEl === "string" ? document.getElementById(idOrEl) : idOrEl;
+  if (!el) return;
+  el.classList.add("hidden");
+  el.classList.remove("active");
+  el.style.display = "none";
+}
+
+function isGroupBanned(identifier) {
+  if (!identifier) return false;
+  const key = String(identifier).toLowerCase();
+  try {
+    const banned = JSON.parse(localStorage.getItem('cpns_banned_groups') || '[]');
+    if (Array.isArray(banned) && banned.some(b => String(b).toLowerCase() === key)) return true;
+  } catch (e) {}
+  return false;
+}
+
+function getStoredGroups() {
+  try {
+    const rawStore = localStorage.getItem(KEY_STUDY_GROUPS);
+    const rawCustom = localStorage.getItem("cpns_custom_study_groups");
+    const store = rawStore ? JSON.parse(rawStore) : [];
+    const custom = rawCustom ? JSON.parse(rawCustom) : [];
+
+    const merged = [];
+    [...store, ...custom].forEach(g => {
+      if (!g || !g.id) return;
+      if (!merged.some(item => item.id === g.id || (item.code && g.code && item.code === g.code))) {
+        merged.push(g);
+      }
+    });
+    return merged;
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveStoredGroups(groups) {
+  try {
+    localStorage.setItem(KEY_STUDY_GROUPS, JSON.stringify(groups));
+    localStorage.setItem("cpns_custom_study_groups", JSON.stringify(groups));
+  } catch (e) {}
+}
+
+async function syncGroupsWithCloud() {
+  if (typeof getSupabase !== 'function') return;
+  const sb = getSupabase();
+  if (!sb) return;
+
+  try {
+    const { data, error } = await sb.from('study_groups').select('*');
+    if (!error && Array.isArray(data)) {
+      const local = getStoredGroups();
+      const updated = [...local];
+
+      data.forEach(cloudG => {
+        const existingIdx = updated.findIndex(g => (cloudG.id && g.id === cloudG.id) || (cloudG.code && g.code && g.code === cloudG.code));
+        if (existingIdx === -1) {
+          updated.push({
+            id: cloudG.id,
+            code: cloudG.code,
+            name: cloudG.name,
+            motto: cloudG.description || 'Bersama tembus NIP!',
+            equippedTitle: null,
+            ownerUsername: cloudG.owner_username,
+            ownerName: cloudG.owner_name || cloudG.owner_username,
+            level: cloudG.level || 1,
+            exp: cloudG.current_exp || 0,
+            streakDays: cloudG.streak_days || 1,
+            maxMembers: cloudG.max_members || 30,
+            announcement: cloudG.announcement || "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
+            status: cloudG.status || 'Aktif',
+            members: [
+              {
+                username: cloudG.owner_username,
+                name: cloudG.owner_name || cloudG.owner_username,
+                role: 'kepsek',
+                joinedAt: cloudG.created_at || new Date().toISOString(),
+                damageContributed: 0,
+                avgScore: 0
+              }
+            ]
+          });
+        } else {
+          updated[existingIdx].name = cloudG.name || updated[existingIdx].name;
+          updated[existingIdx].motto = cloudG.description || updated[existingIdx].motto;
+          updated[existingIdx].status = cloudG.status || updated[existingIdx].status || 'Aktif';
+        }
+      });
+
+      saveStoredGroups(updated);
+      renderApp();
+    }
+  } catch (err) {
+    console.warn('Sync groups with cloud notice:', err);
+  }
+}
+
+function getStoredPosts() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_GROUP_POSTS)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveStoredPosts(posts) {
+  localStorage.setItem(KEY_GROUP_POSTS, JSON.stringify(posts));
+}
+
+function getUserPowerups(username) {
+  try {
+    const store = JSON.parse(localStorage.getItem(KEY_USER_POWERUPS)) || {};
+    return store[username] || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveUserPowerups(username, powerups) {
+  try {
+    const store = JSON.parse(localStorage.getItem(KEY_USER_POWERUPS)) || {};
+    store[username] = powerups;
+    localStorage.setItem(KEY_USER_POWERUPS, JSON.stringify(store));
+  } catch (e) {
+    console.error("Gagal simpan powerups:", e);
+  }
+}
+
+function getTodayDateString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function isWeekendToday() {
+  const day = new Date().getDay(); // 0 = Minggu, 5 = Jumat, 6 = Sabtu
+  return day === 0 || day === 5 || day === 6;
+}
+
+// ==========================================
+// 5. RENDER UTAMA
+// ==========================================
+function renderApp() {
+  const groups = getStoredGroups();
+  let userGroup = null;
+
+  if (currentUser && currentUser.username) {
+    const uName = currentUser.username.toLowerCase();
+    const gVal = String(currentUser.studyGroup || currentUser.study_group || '').trim().toLowerCase();
+    const gId = String(currentUser.studyGroupId || '').trim().toLowerCase();
+    const gCode = String(currentUser.studyGroupCode || '').trim().toLowerCase();
+
+    // 1. Cek berdasarkan anggota nyata di grup atau pemilik grup
+    userGroup = groups.find(g => {
+      const hasMember = Array.isArray(g.members) && g.members.some(m => m.username && m.username.toLowerCase() === uName);
+      const isOwner = g.ownerUsername && g.ownerUsername.toLowerCase() === uName;
+      if (hasMember || isOwner) {
+        if (gId && g.id && g.id.toLowerCase() === gId) return true;
+        if (gCode && g.code && g.code.toLowerCase() === gCode) return true;
+        if (gVal && ((g.id && g.id.toLowerCase() === gVal) || (g.code && g.code.toLowerCase() === gVal))) return true;
+        return true;
+      }
+      return false;
+    });
+
+    // 2. Fallback cek kode / id / nama jika belum terindeks di array members
+    if (!userGroup && gVal) {
+      userGroup = groups.find(g => 
+        (g.id && g.id.toLowerCase() === gVal) ||
+        (g.code && g.code.toLowerCase() === gVal) ||
+        (g.name && g.name.toLowerCase() === gVal)
+      );
+    }
+  }
+
+  // Handle kedua varian selector (viewNoGroup & noGroupSection) agar kompatibel dengan template
+  const viewNoGroup = document.getElementById("viewNoGroup") || document.getElementById("noGroupSection");
+  const viewGroupHub = document.getElementById("viewGroupHub") || document.getElementById("groupHubSection");
+
+  // Jika akun ini BELUM memiliki grup belajar (baik akun baru maupun akun lama)
+  if (!userGroup) {
+    currentGroup = null;
+    if (viewNoGroup) {
+      viewNoGroup.style.display = "block";
+      viewNoGroup.classList.remove("hidden");
+    }
+    if (viewGroupHub) {
+      viewGroupHub.style.display = "none";
+      viewGroupHub.classList.add("hidden");
+    }
+    renderExploreGroups();
+  } else {
+    currentGroup = userGroup;
+    if (viewNoGroup) {
+      viewNoGroup.style.display = "none";
+      viewNoGroup.classList.add("hidden");
+    }
+    if (viewGroupHub) {
+      viewGroupHub.style.display = "block";
+      viewGroupHub.classList.remove("hidden");
+    }
+    renderGroupHub(userGroup);
+  }
+}
+
+// ==========================================
+// 6. RENDER ONBOARDING / EXPLORE
+// ==========================================
+function renderExploreGroups() {
+  const groups = getStoredGroups();
+  const listEl = document.getElementById("publicGroupsList") || document.getElementById("exploreGroupsList");
+  if (!listEl) return;
+
+  if (groups.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">Belum ada grup belajar publik yang aktif. Buat kelompok pertamamu sekarang!</div>`;
+    return;
+  }
+
+  listEl.innerHTML = groups.map(g => {
+    const memberCount = g.members ? g.members.length : 0;
+    const isFull = memberCount >= (g.maxMembers || 30);
+    return `
+      <div class="explore-group-card">
+        <div class="explore-group-header">
+          <div>
+            <span class="explore-badge">Level ${g.level || 1}</span>
+            <h3 style="margin: 0.35rem 0 0.15rem 0; font-size: 1.15rem; color: var(--text-main);">${escapeHtml(g.name)}</h3>
+            ${g.equippedTitle ? `<span class="group-equipped-title-badge" style="font-size: 0.72rem; padding: 0.15rem 0.5rem; margin-bottom: 0.35rem; display: inline-flex;"><i class="fa-solid fa-award"></i> ${escapeHtml(g.equippedTitle)}</span>` : ""}
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(g.motto || "Grup Belajar Mandiri CPNS")}</p>
+          </div>
+          <div class="explore-streak">
+            🔥 ${g.streakDays || 0} Hari
+          </div>
+        </div>
+        <div class="explore-group-meta">
+          <span>👥 ${memberCount}/${g.maxMembers || 30} Anggota</span>
+          <span>⚡ ${g.exp || 0} EXP</span>
+          <span>🔑 Kode: <strong>${g.code}</strong></span>
+        </div>
+        <div style="margin-top: 1rem;">
+          <button class="btn-onboard ${isFull ? 'secondary' : 'primary'}" style="width: 100%; justify-content: center;" ${isFull ? 'disabled' : ''} onclick="joinGroupByCode('${g.code}')">
+            ${isFull ? 'Grup Penuh (Maks 30)' : 'Gabung Grup Ini'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==========================================
+// 7. RENDER GROUP HUB (MARKAS KELAS)
+// ==========================================
+function renderGroupHub(g) {
+  // 0. Banned Alert Banner
+  const isBanned = (g.status === 'Banned' || isGroupBanned(g.id) || isGroupBanned(g.code) || isGroupBanned(g.name));
+  const bannedBanner = document.getElementById("groupBannedAlertBanner");
+  if (bannedBanner) {
+    bannedBanner.style.display = isBanned ? "block" : "none";
+  }
+
+  // 1. Banner Info
+  const titleEl = document.getElementById("groupTitleDisplay") || document.getElementById("groupNameHeader");
+  const descEl = document.getElementById("groupDescDisplay") || document.getElementById("groupMottoHeader");
+  const codeEl = document.getElementById("groupCodeDisplay");
+  const lvlBadge = document.getElementById("badgeGroupLevel") || document.getElementById("groupLevelBadge");
+  const streakBadge = document.getElementById("badgeGroupStreak") || document.getElementById("groupStreakBadge");
+  const slotsBadge = document.getElementById("badgeGroupSlots") || document.getElementById("groupMemberCount");
+
+  if (titleEl) titleEl.textContent = g.name;
+  if (descEl) descEl.textContent = g.motto || "Semangat belajar dan sukses NIP bersama!";
+  if (codeEl) codeEl.textContent = g.code;
+  if (lvlBadge) lvlBadge.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Level ${g.level || 1}`;
+  if (streakBadge) streakBadge.innerHTML = `<i class="fa-solid fa-fire"></i> ${g.streakDays || 0} Hari Streak`;
+  if (slotsBadge) slotsBadge.innerHTML = `<i class="fa-solid fa-users"></i> ${g.members ? g.members.length : 0}/${g.maxMembers || 30} Anggota`;
+
+  // 2. Equipped Title Grup
+  const titleBadge = document.getElementById("groupEquippedTitleBadge");
+  const titleText = document.getElementById("groupEquippedTitleText");
+  if (titleBadge && titleText) {
+    if (g.equippedTitle) {
+      titleBadge.style.display = "inline-flex";
+      titleText.textContent = g.equippedTitle;
+    } else {
+      titleBadge.style.display = "none";
+    }
+  }
+
+  // 3. User Role & Otoritas
+  const userMember = g.members ? g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase()) : null;
+  const userRoleKey = userMember ? userMember.role : "siswa";
+  const userRoleMeta = getRoleMeta(userRoleKey);
+  const isKepsek = userRoleMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  const isWakepsek = userRoleKey === "wakepsek";
+  const hasAuthority = isKepsek || isWakepsek;
+
+  const roleEl = document.getElementById("userRoleBadgeInGroup") || document.getElementById("currentUserGroupRole");
+  if (roleEl) {
+    roleEl.innerHTML = `<span class="user-role-chip ${userRoleMeta.badgeClass}">${userRoleMeta.icon} ${userRoleMeta.label}</span>`;
+  }
+
+  // Tombol Edit Pengumuman (Kepsek & Wakepsek)
+  const editNoticeBtn = document.getElementById("btnEditNotice") || document.getElementById("btnEditAnnouncement");
+  if (editNoticeBtn) {
+    editNoticeBtn.style.display = hasAuthority ? "inline-flex" : "none";
+  }
+
+  // Render Papan Pengumuman
+  const noticeBody = document.getElementById("noticeBodyText") || document.getElementById("announcementContent");
+  if (noticeBody) {
+    noticeBody.innerHTML = g.announcement 
+      ? `<p>${escapeHtml(g.announcement).replace(/\n/g, "<br>")}</p>` 
+      : `<p>Belum ada pengumuman resmi dari Kepala Sekolah / Wakil Kepala Sekolah.</p>`;
+  }
+
+  // EXP Bar
+  const expVal = document.getElementById("groupExpValue");
+  const expFill = document.getElementById("groupExpFill");
+  if (expVal && expFill) {
+    const curExp = g.exp || 0;
+    const tgtExp = g.expTarget || 5000;
+    const pct = Math.min(100, Math.round((curExp / tgtExp) * 100));
+    expVal.textContent = `${curExp.toLocaleString()} / ${tgtExp.toLocaleString()} EXP`;
+    expFill.style.width = `${pct}%`;
+  }
+
+  // Render Sub-Modul
+  renderDailyCheckinUI(g);
+  renderDailyBossUI(g);
+  renderGroupMembers(g);
+  renderGroupFeed(g);
+  renderLeaderboard();
+}
+
+// ==========================================
+// 8. ABSENSI HARIAN & SAKU POWER-UP
+// ==========================================
+function renderDailyCheckinUI(g) {
+  const today = getTodayDateString();
+  const absenStore = JSON.parse(localStorage.getItem(KEY_DAILY_ABSEN)) || {};
+  const userAbsenKey = `${currentUser.username}_${today}`;
+  const hasCheckedIn = Boolean(absenStore[userAbsenKey]);
+
+  const btnAbsen = document.getElementById("btnDoCheckin") || document.getElementById("btnDailyCheckin");
+  const streakText = document.getElementById("userStreakDaysText") || document.getElementById("checkinStreakText");
+
+  if (streakText) {
+    streakText.textContent = `${g.streakDays || 0} Hari`;
+  }
+
+  if (btnAbsen) {
+    if (hasCheckedIn) {
+      btnAbsen.disabled = true;
+      btnAbsen.innerHTML = `<i class="fa-solid fa-check"></i> Absen Hari Ini Selesai (+2 Power-Up)`;
+      btnAbsen.classList.add("disabled");
+    } else {
+      btnAbsen.disabled = false;
+      btnAbsen.innerHTML = `<i class="fa-solid fa-hand-fist"></i> Hadir & Ambil 2 Power-Up`;
+      btnAbsen.classList.remove("disabled");
+    }
+  }
+
+  renderPowerupsInventory();
+}
+
+function handleDailyCheckin() {
+  const today = getTodayDateString();
+  const absenStore = JSON.parse(localStorage.getItem(KEY_DAILY_ABSEN)) || {};
+  const userAbsenKey = `${currentUser.username}_${today}`;
+
+  if (absenStore[userAbsenKey]) {
+    alert("Kamu sudah melakukan absen untuk hari ini!");
+    return;
+  }
+
+  // 1. Simpan tanda absen
+  absenStore[userAbsenKey] = {
+    username: currentUser.username,
+    date: today,
+    timestamp: new Date().toISOString()
+  };
+  localStorage.setItem(KEY_DAILY_ABSEN, JSON.stringify(absenStore));
+
+  // 2. Acak 2 kartu Power-Up
+  const powerupKeys = Object.keys(POWER_UPS);
+  const picked1 = powerupKeys[Math.floor(Math.random() * powerupKeys.length)];
+  let picked2 = powerupKeys[Math.floor(Math.random() * powerupKeys.length)];
+  if (picked1 === picked2) {
+    const remaining = powerupKeys.filter(k => k !== picked1);
+    picked2 = remaining[Math.floor(Math.random() * remaining.length)] || picked1;
+  }
+
+  const currentPowerups = getUserPowerups(currentUser.username);
+  currentPowerups.push(picked1, picked2);
+  saveUserPowerups(currentUser.username, currentPowerups);
+
+  // 3. Tambah EXP grup
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(g => g.id === currentGroup.id);
+  if (gIdx !== -1) {
+    groups[gIdx].exp = (groups[gIdx].exp || 0) + 50;
+    checkGroupLevelUp(groups[gIdx]);
+    saveStoredGroups(groups);
+    currentGroup = groups[gIdx];
+  }
+
+  // Tampilkan Modal Visual Reward Seru (Bukan alert bawaan browser!)
+  showPowerUpRewardModal(picked1, picked2);
+
+  renderApp();
+}
+
+function showPowerUpRewardModal(p1Key, p2Key) {
+  const modal = document.getElementById("modalClaimPowerupReward");
+  const grid = document.getElementById("claimedPowerupCardsGrid");
+  if (!modal || !grid) return;
+
+  const p1 = POWER_UPS[p1Key] || { name: p1Key, icon: '⚡', type: 'Buff', desc: 'Kartu Kekuatan Squad' };
+  const p2 = POWER_UPS[p2Key] || { name: p2Key, icon: '🛡️', type: 'Buff', desc: 'Kartu Pertahanan Squad' };
+
+  const renderCard = (p) => `
+    <div style="background: #FFF7ED; border: 1.8px solid #FDBA74; border-radius: 18px; padding: 1.15rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.08); transition: transform 0.2s;">
+      <div style="width: 52px; height: 52px; border-radius: 16px; background: white; border: 1.5px solid #FED7AA; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        ${p.icon}
+      </div>
+      <div>
+        <div style="font-size: 0.95rem; font-weight: 800; color: #9A3412; margin-bottom: 0.2rem;">${escapeHtml(p.name)}</div>
+        <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: #FFEDD5; color: #C2410C; padding: 0.15rem 0.55rem; border-radius: 9999px;">${escapeHtml(p.type)}</span>
+      </div>
+      <p style="font-size: 0.78rem; color: #7C2D12; line-height: 1.4; margin: 0;">${escapeHtml(p.desc)}</p>
+    </div>
+  `;
+
+  grid.innerHTML = renderCard(p1) + renderCard(p2);
+  modal.style.display = "flex";
+  modal.classList.add("active");
+}
+window.showPowerUpRewardModal = showPowerUpRewardModal;
+
+function closePowerupRewardModal() {
+  const modal = document.getElementById("modalClaimPowerupReward");
+  if (modal) {
+    modal.style.display = "none";
+    modal.classList.remove("active");
+  }
+}
+window.closePowerupRewardModal = closePowerupRewardModal;
+
+function renderPowerupsInventory() {
+  const container = document.getElementById("powerupInventoryList") || document.getElementById("userPowerupInventory");
+  if (!container) return;
+
+  const myPowerups = getUserPowerups(currentUser.username);
+  if (!myPowerups || myPowerups.length === 0) {
+    container.innerHTML = `<span class="empty-powerup-text" style="font-size: 0.8rem; color: var(--text-muted);">Saku kosong. Lakukan absensi harian untuk mendapatkan 2 kartu power-up!</span>`;
+    return;
+  }
+
+  const counts = {};
+  myPowerups.forEach(p => {
+    counts[p] = (counts[p] || 0) + 1;
+  });
+
+  container.innerHTML = Object.keys(counts).map(k => {
+    const pMeta = POWER_UPS[k] || { icon: "✨", name: k, desc: "" };
+    return `
+      <div class="powerup-inventory-badge" title="${escapeHtml(pMeta.desc)}">
+        <span class="powerup-icon">${pMeta.icon}</span>
+        <span class="powerup-label">${escapeHtml(pMeta.name)}</span>
+        <span class="powerup-count">x${counts[k]}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==========================================
+// 9. BOSS HARIAN (TITAN SKD) & RAID ENGINE
+// ==========================================
+function getBossDailyConfig(group) {
+  const memberCount = Math.max(group.members ? group.members.length : 1, 4);
+  const totalQuestions = 3 * memberCount;
+  const isWeekend = isWeekendToday();
+  const hpRatio = isWeekend ? 0.65 : 0.50; // 50% weekdays, 65% weekends (disesuaikan agar seimbang)
+  const maxHP = Math.round(totalQuestions * 100 * hpRatio);
+
+  return {
+    memberCount,
+    totalQuestions,
+    isWeekend,
+    hpRatio,
+    maxHP
+  };
+}
+
+function getTodayBossState(groupId) {
+  const today = getTodayDateString();
+  const store = JSON.parse(localStorage.getItem(KEY_BOSS_BATTLE)) || {};
+  const bossKey = `${groupId}_${today}`;
+
+  if (!store[bossKey]) {
+    store[bossKey] = {
+      date: today,
+      groupId: groupId,
+      currentDamage: 0,
+      overkillDamage: 0,
+      defeated: false,
+      defeatedAt: null,
+      contributions: {}
+    };
+    localStorage.setItem(KEY_BOSS_BATTLE, JSON.stringify(store));
+  }
+
+  return store[bossKey];
+}
+
+function saveTodayBossState(groupId, bossState) {
+  const today = getTodayDateString();
+  const store = JSON.parse(localStorage.getItem(KEY_BOSS_BATTLE)) || {};
+  const bossKey = `${groupId}_${today}`;
+  store[bossKey] = bossState;
+  localStorage.setItem(KEY_BOSS_BATTLE, JSON.stringify(store));
+}
+
+function renderDailyBossUI(g) {
+  const bossConfig = getBossDailyConfig(g);
+  const bossState = getTodayBossState(g.id);
+
+  // Badge Weekend Enraged
+  const weekendBadge = document.getElementById("weekendEnragedBadge") || document.getElementById("bossWeekendEnragedBadge");
+  if (weekendBadge) {
+    weekendBadge.style.display = bossConfig.isWeekend ? "inline-flex" : "none";
+  }
+
+  // Sisa HP
+  const totalDamage = bossState.currentDamage || 0;
+  const isDefeated = totalDamage >= bossConfig.maxHP;
+  const remainingHP = Math.max(0, bossConfig.maxHP - totalDamage);
+  const overkillAmount = isDefeated ? (totalDamage - bossConfig.maxHP) : 0;
+  const hpPercent = Math.min(100, Math.round((remainingHP / bossConfig.maxHP) * 100));
+
+  const hpFill = document.getElementById("bossHpFill") || document.getElementById("bossHpProgressFill");
+  if (hpFill) {
+    hpFill.style.width = `${hpPercent}%`;
+  }
+
+  const hpNumber = document.getElementById("bossHpNumber") || document.getElementById("bossHpTextDisplay");
+  if (hpNumber) {
+    if (isDefeated) {
+      hpNumber.innerHTML = `<span style="color: #36B37E; font-weight: 800;">TERKALAHKAN! (+${overkillAmount.toLocaleString()} Overkill DMG)</span>`;
+    } else {
+      hpNumber.textContent = `${remainingHP.toLocaleString()} / ${bossConfig.maxHP.toLocaleString()} HP (${hpPercent}%)`;
+    }
+  }
+
+  // Overkill Banner
+  const defAlert = document.getElementById("bossDefeatedAlert") || document.getElementById("bossOverkillAlert");
+  if (defAlert) {
+    defAlert.style.display = isDefeated ? "flex" : "none";
+  }
+
+  // Quota Info
+  const userContrib = bossState.contributions[currentUser.username];
+  const userAttemptsLeft = userContrib ? Math.max(0, 3 - userContrib.questionsAnswered) : 3;
+
+  const quotaDisplay = document.getElementById("userDailyQuotaDisplay") || document.getElementById("bossUserDailyQuotaText");
+  if (quotaDisplay) {
+    quotaDisplay.textContent = `${userAttemptsLeft}/3 Kesempatan`;
+  }
+
+  const btnBattle = document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
+  if (btnBattle) {
+    if (userAttemptsLeft === 0) {
+      btnBattle.disabled = true;
+      btnBattle.innerHTML = `<i class="fa-solid fa-check"></i> Jatah 3 Soal Hari Ini Selesai (+${userContrib.damageDone} DMG)`;
+      btnBattle.classList.add("disabled");
+    } else {
+      btnBattle.disabled = false;
+      btnBattle.classList.remove("disabled");
+      btnBattle.innerHTML = isDefeated
+        ? `<i class="fa-solid fa-bolt"></i> Serang Overkill (${userAttemptsLeft} Soal Tersisa)`
+        : `<i class="fa-solid fa-wand-magic-sparkles"></i> Serang Boss Sekarang (${userAttemptsLeft} Soal Tersisa)`;
+    }
+  }
+}
+
+// ==========================================
+// 10. ARENA PERTEMPURAN 3 RONDE & POWER-UP
+// ==========================================
+function getQuestionCorrectLetter(q) {
+  if (!q) return 'A';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  if (typeof q.kunci === 'number') {
+    return letters[q.kunci - 1] || 'A';
+  }
+  if (typeof q.kunci === 'string') {
+    const s = q.kunci.trim().toUpperCase();
+    if (letters.includes(s)) return s;
+    const n = parseInt(s, 10);
+    if (!isNaN(n) && n >= 1 && n <= 5) return letters[n - 1];
+  }
+  return 'A';
+}
+
+function getQuestionNormalizedOptions(q) {
+  if (!q) return [];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  if (Array.isArray(q.pilihan)) {
+    return q.pilihan.map((item, idx) => ({
+      key: letters[idx] || String.fromCharCode(65 + idx),
+      html: item
+    }));
+  } else if (q.pilihan && typeof q.pilihan === 'object') {
+    return Object.entries(q.pilihan).map(([k, v], idx) => {
+      const upper = k.trim().toUpperCase();
+      const validKey = letters.includes(upper) ? upper : (letters[idx] || upper);
+      return {
+        key: validKey,
+        html: v
+      };
+    });
+  }
+  return [];
+}
+
+function openDailyBossBattle() {
+  const g = currentGroup;
+  if (!g) return;
+
+  const bossState = getTodayBossState(g.id);
+  const userContrib = bossState.contributions[currentUser.username];
+  const userAttemptsLeft = userContrib ? Math.max(0, 3 - userContrib.questionsAnswered) : 3;
+
+  if (userAttemptsLeft === 0) {
+    if (typeof showInAppAlert === "function") {
+      showInAppAlert({
+        title: "Kuota Harian Selesai",
+        message: "Kamu sudah menyelesaikan kuota 3 soal harianmu hari ini! Sampai jumpa di pertarungan besok subuh!",
+        icon: "fa-solid fa-circle-check",
+        type: "success"
+      });
+    } else {
+      alert("Kamu sudah menyelesaikan kuota 3 soal harianmu hari ini! Sampai jumpa di pertarungan besok subuh!");
+    }
+    return;
+  }
+
+  // 1. Ambil 3 soal acak (1 TWK, 1 TIU, 1 TKP)
+  const pool = getCombinedQuestionPool();
+  const twkPool = pool.filter(q => (q.kategori || "").toUpperCase() === "TWK");
+  const tiuPool = pool.filter(q => (q.kategori || "").toUpperCase() === "TIU");
+  const tkpPool = pool.filter(q => (q.kategori || "").toUpperCase() === "TKP");
+
+  const qTWK = getRandomItem(twkPool) || getFallbackQuestion("TWK");
+  const qTIU = getRandomItem(tiuPool) || getFallbackQuestion("TIU");
+  const qTKP = getRandomItem(tkpPool) || getFallbackQuestion("TKP");
+
+  // Acak urutan ronde (TKP, TWK, atau TIU duluan)
+  const battleQuestions = shuffleArray([qTWK, qTIU, qTKP]);
+
+  // 2. Pasang Power-Up yang dimiliki user (maksimal 2 otomatis atau dipilih)
+  const myPowerups = getUserPowerups(currentUser.username);
+  const equippedPowerups = myPowerups.slice(0, 2);
+
+  // Kurangi power-up yang dibawa dari saku
+  if (equippedPowerups.length > 0) {
+    let updatedPocket = [...myPowerups];
+    equippedPowerups.forEach(p => {
+      const idx = updatedPocket.indexOf(p);
+      if (idx !== -1) updatedPocket.splice(idx, 1);
+    });
+    saveUserPowerups(currentUser.username, updatedPocket);
+  }
+
+  // Inisialisasi session
+  battleSession = {
+    roundIndex: 0,
+    questions: battleQuestions,
+    equippedPowerups: equippedPowerups,
+    activePowerupState: {
+      usedShield: false,
+      usedFifty: false
+    },
+    results: [],
+    currentStreak: 0,
+    maxStreak: 0,
+    totalDamageGenerated: 0
+  };
+
+  // Update Header Meta Boss di Modal
+  const bossConfig = getBossDailyConfig(g);
+  const currentDamage = bossState.currentDamage || 0;
+  const remainingHP = Math.max(0, bossConfig.maxHP - currentDamage);
+  const hpPct = Math.min(100, Math.max(0, Math.round((remainingHP / bossConfig.maxHP) * 100)));
+
+  const titleEl = document.getElementById("battleBossTitle");
+  if (titleEl) titleEl.textContent = bossConfig.name;
+
+  const iconEl = document.getElementById("battleBossIcon");
+  if (iconEl) iconEl.textContent = bossConfig.icon;
+
+  const hpNumEl = document.getElementById("battleHpNumber");
+  if (hpNumEl) hpNumEl.textContent = `${formatNumber(remainingHP)} / ${formatNumber(bossConfig.maxHP)} HP (${hpPct}%)`;
+
+  const hpFillEl = document.getElementById("battleHpFill");
+  if (hpFillEl) hpFillEl.style.width = `${hpPct}%`;
+
+  showModal("modalDailyBossBattle");
+
+  // Render ronde pertama
+  renderBattleRoundQuestion();
+}
+
+function getCombinedQuestionPool() {
+  let pool = [];
+  if (typeof ALL_DRILL_QUESTIONS !== "undefined" && Array.isArray(ALL_DRILL_QUESTIONS)) {
+    pool = pool.concat(ALL_DRILL_QUESTIONS);
+  }
+  if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== "undefined" && Array.isArray(ALL_UNVERIFIED_DRILL_QUESTIONS)) {
+    pool = pool.concat(ALL_UNVERIFIED_DRILL_QUESTIONS);
+  }
+  return pool;
+}
+
+function getRandomItem(arr) {
+  if (!arr || arr.length === 0) return null;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getFallbackQuestion(kategori) {
+  if (kategori === "TWK") {
+    return {
+      kategori: "TWK",
+      soal: "Berdasarkan Pembukaan UUD 1945 alinea keempat, tujuan nasional bangsa Indonesia yang berkaitan dengan kecerdasan kehidupan bangsa mencerminkan komitmen terhadap...",
+      pilihan: [
+        "Peningkatan anggaran pertahanan militer",
+        "Pendidikan yang merata, berkualitas, dan berkarakter luhur",
+        "Pengutamaan tenaga kerja asing di sektor strategis",
+        "Penyeragaman kurikulum tanpa memperhatikan kearifan lokal",
+        "Pembatasan kebebasan berpendapat di ranah akademik"
+      ],
+      kunci: 2,
+      pembahasan: "Mencerdaskan kehidupan bangsa adalah amanat Pembukaan UUD 1945 yang diwujudkan melalui sistem pendidikan nasional berkualitas dan bermartabat."
+    };
+  } else if (kategori === "TIU") {
+    return {
+      kategori: "TIU",
+      soal: "Jika x = 25% dari 120 dan y = 30% dari 100, maka hubungan x dan y yang benar adalah...",
+      pilihan: [
+        "x > y",
+        "x < y",
+        "x = y",
+        "2x = 3y",
+        "Hubungan x dan y tidak dapat ditentukan"
+      ],
+      kunci: 3,
+      pembahasan: "x = 0.25 * 120 = 30. y = 0.30 * 100 = 30. Jadi x = y."
+    };
+  } else {
+    return {
+      kategori: "TKP",
+      soal: "Saat Anda sedang melayani antrean warga yang cukup padat di loket pelayanan terpadu, sistem komputer mendadak offline. Sikap Anda adalah...",
+      pilihan: [
+        "Meminta seluruh warga pulang dan kembali esok hari ketika sistem normal",
+        "Menginformasikan kendala dengan santun, mencatat permohonan secara manual terlebih dahulu, dan segera berkoordinasi dengan tim IT",
+        "Diam saja menunggu rekan kerja lain yang berinisiatif mengambil tindakan",
+        "Menyalahkan pihak penyedia internet di depan umum agar warga memaklumi",
+        "Menutup loket dan beristirahat sejenak di ruang staf"
+      ],
+      kunci: 2,
+      skor_tkp: { A: 2, B: 5, C: 3, D: 1, E: 2 },
+      pembahasan: "Dalam situasi krisis pelayanan, ASN wajib bersikap proaktif, ramah, dan mencari solusi alternatif (manual) demi kelancaran kebutuhan publik."
+    };
+  }
+}
+
+function renderBattleRoundQuestion() {
+  if (!battleSession) return;
+  const currentQ = battleSession.questions[battleSession.roundIndex];
+  if (!currentQ) {
+    finishDailyBattle();
+    return;
+  }
+
+  const roundNum = battleSession.roundIndex + 1;
+  const kategori = (currentQ.kategori || "SKD").toUpperCase();
+  const correctKey = getQuestionCorrectLetter(currentQ);
+
+  // Tampilkan ronde badge
+  const roundBadge = document.getElementById("battleRoundBadge");
+  if (roundBadge) {
+    roundBadge.textContent = `Ronde ${roundNum}/3 • Soal ${kategori}`;
+  }
+
+  // Tampilkan active powerups
+  const pList = document.getElementById("battleActivePowerupsList");
+  if (pList) {
+    if (battleSession.equippedPowerups.length === 0) {
+      pList.innerHTML = `<span class="no-powerup-hint">Tidak ada kartu power-up yang dibawa.</span>`;
+    } else {
+      pList.innerHTML = battleSession.equippedPowerups.map(pid => {
+        const pMeta = POWER_UPS[pid] || { name: pid, icon: "⚡", desc: "Buff Squad" };
+        return `
+          <div class="active-buff-chip" title="${escapeHtml(pMeta.desc || '')}">
+            <span>${pMeta.icon}</span> <strong>${escapeHtml(pMeta.name)}</strong>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  // Header Soal & Combo
+  const pilarTag = document.getElementById("battleQPilarTag");
+  if (pilarTag) {
+    const sub = currentQ.subKategoriNama || currentQ.subKategori || "Soal Harian";
+    pilarTag.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${kategori} • ${escapeHtml(sub)}`;
+  }
+
+  const comboTracker = document.getElementById("battleComboTracker");
+  if (comboTracker) {
+    comboTracker.innerHTML = `<i class="fa-solid fa-fire"></i> Combo: <strong>${battleSession.currentStreak}</strong> Streak`;
+  }
+
+  // Teks Soal
+  const qText = document.getElementById("battleQText");
+  if (qText) {
+    qText.innerHTML = currentQ.pertanyaan || currentQ.soal || "Butir soal tidak tersedia.";
+  }
+
+  // Opsi Pilihan
+  const optList = document.getElementById("battleOptionsList");
+  if (optList) {
+    optList.innerHTML = "";
+    const options = getQuestionNormalizedOptions(currentQ);
+
+    // Cek Power-Up 50:50 Hack
+    let disabledKeys = new Set();
+    if (battleSession.equippedPowerups.includes("fifty") && options.length >= 4) {
+      const wrongKeys = options.map(o => o.key).filter(k => k !== correctKey);
+      shuffleArray(wrongKeys);
+      wrongKeys.slice(0, 2).forEach(k => disabledKeys.add(k));
+    }
+
+    options.forEach(opt => {
+      const is5050Disabled = disabledKeys.has(opt.key);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `battle-option-btn ${is5050Disabled ? "disabled-5050" : ""}`;
+      btn.id = `btn_battle_opt_${opt.key}`;
+      if (is5050Disabled) {
+        btn.disabled = true;
+      } else {
+        btn.onclick = () => handleSelectBattleOption(opt.key);
+      }
+
+      btn.innerHTML = `
+        <div class="battle-option-badge">${opt.key}</div>
+        <div class="battle-option-text">${opt.html}</div>
+      `;
+
+      optList.appendChild(btn);
+    });
+  }
+
+  // KaTeX rendering jika ada
+  if (typeof renderMathInElement === "function") {
+    try {
+      renderMathInElement(document.getElementById("battleQuestionContainer"), {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn("Math KaTeX render error in battle:", e);
+    }
+  }
+
+  // Sembunyikan alert perisai
+  const shieldAlert = document.getElementById("battleShieldAlert");
+  if (shieldAlert) shieldAlert.style.display = "none";
+
+  // Pastikan form summary tersembunyi
+  const summaryBox = document.getElementById("battleSummaryContainer");
+  const qContainer = document.getElementById("battleQuestionContainer");
+  if (summaryBox) summaryBox.style.display = "none";
+  if (qContainer) qContainer.style.display = "block";
+}
+
+function handleSelectBattleOption(selectedKey) {
+  if (!battleSession) return;
+  const currentQ = battleSession.questions[battleSession.roundIndex];
+  if (!currentQ) return;
+  const kategori = (currentQ.kategori || "SKD").toUpperCase();
+  const correctKey = getQuestionCorrectLetter(currentQ);
+  const letters = ["A", "B", "C", "D", "E"];
+
+  let isCorrect = false;
+  let baseDamage = 0;
+
+  if (kategori === "TKP") {
+    let pts = 3;
+    if (battleSession.equippedPowerups.includes("tkp_boost")) {
+      pts = 5; // Aura Pelayanan Maksimal
+    } else if (currentQ.skor_tkp && typeof currentQ.skor_tkp === "object") {
+      pts = currentQ.skor_tkp[selectedKey] || currentQ.skor_tkp[letters.indexOf(selectedKey) + 1] || 3;
+    } else {
+      const selIdx = letters.indexOf(selectedKey);
+      const corIdx = letters.indexOf(correctKey);
+      const diff = Math.abs(selIdx - corIdx);
+      pts = Math.max(1, 5 - diff);
+    }
+    isCorrect = (pts >= 4);
+    baseDamage = pts * 20; // 5 -> 100 DMG, 4 -> 80 DMG
+  } else {
+    isCorrect = (selectedKey.toUpperCase() === correctKey);
+    baseDamage = isCorrect ? 100 : 0;
+  }
+
+  // Cek Kesempatan Kedua (Shield)
+  if (!isCorrect && battleSession.equippedPowerups.includes("shield") && !battleSession.activePowerupState.usedShield) {
+    battleSession.activePowerupState.usedShield = true;
+    const btnClicked = document.getElementById(`btn_battle_opt_${selectedKey}`);
+    if (btnClicked) {
+      btnClicked.disabled = true;
+      btnClicked.classList.add("wrong");
+      btnClicked.style.opacity = "0.45";
+    }
+    const shieldAlert = document.getElementById("battleShieldAlert");
+    if (shieldAlert) {
+      shieldAlert.style.display = "flex";
+      shieldAlert.innerHTML = `
+        <i class="fa-solid fa-shield-halved" style="font-size: 1.25rem;"></i>
+        <span><strong>KESEMPATAN KEDUA AKTIF!</strong> Pilihan (${selectedKey}) belum tepat, perisaimu menahan damage. Silakan pilih 1 opsi lainnya!</span>
+      `;
+    }
+    return;
+  }
+
+  // Kunci semua tombol opsi agar tidak terjadi multiple click
+  document.querySelectorAll(".battle-option-btn").forEach(b => b.disabled = true);
+
+  let finalDamage = baseDamage;
+  let bonusCrit = 0;
+  let bonusCombo = 0;
+
+  if (isCorrect) {
+    battleSession.currentStreak += 1;
+    if (battleSession.currentStreak > battleSession.maxStreak) {
+      battleSession.maxStreak = battleSession.currentStreak;
+    }
+
+    if (battleSession.equippedPowerups.includes("crit")) {
+      bonusCrit = baseDamage;
+      finalDamage += bonusCrit;
+    }
+
+    if (battleSession.equippedPowerups.includes("chain")) {
+      finalDamage += 50;
+    }
+
+    if (battleSession.currentStreak === 2) {
+      bonusCombo = 50;
+      finalDamage += bonusCombo;
+    } else if (battleSession.currentStreak === 3) {
+      bonusCombo = 150; // Perfect Combo Strike!
+      finalDamage += bonusCombo;
+    }
+  } else {
+    battleSession.currentStreak = 0;
+  }
+
+  battleSession.totalDamageGenerated += finalDamage;
+  battleSession.results.push({
+    round: battleSession.roundIndex + 1,
+    kategori,
+    selectedKey,
+    correctKey,
+    isCorrect,
+    finalDamage
+  });
+
+  // Highlight pilihan
+  const selBtn = document.getElementById(`btn_battle_opt_${selectedKey}`);
+  if (selBtn) {
+    selBtn.classList.add(isCorrect ? "correct" : "wrong");
+  }
+
+  // Tunjukkan juga opsi yang benar jika salah (khusus TWK/TIU)
+  if (!isCorrect && kategori !== "TKP") {
+    const corBtn = document.getElementById(`btn_battle_opt_${correctKey}`);
+    if (corBtn) {
+      corBtn.classList.add("correct");
+    }
+  }
+
+  // Update realtime bar HP boss di header modal
+  const g = currentGroup;
+  if (g) {
+    const bossConfig = getBossDailyConfig(g);
+    const bossState = getTodayBossState(g.id);
+    const currTotalDmg = (bossState.currentDamage || 0) + battleSession.totalDamageGenerated;
+    const remainingHP = Math.max(0, bossConfig.maxHP - currTotalDmg);
+    const hpPct = Math.min(100, Math.max(0, Math.round((remainingHP / bossConfig.maxHP) * 100)));
+
+    const hpNumEl = document.getElementById("battleHpNumber");
+    if (hpNumEl) hpNumEl.textContent = `${formatNumber(remainingHP)} / ${formatNumber(bossConfig.maxHP)} HP (${hpPct}%)`;
+    const hpFillEl = document.getElementById("battleHpFill");
+    if (hpFillEl) hpFillEl.style.width = `${hpPct}%`;
+  }
+
+  setTimeout(() => {
+    battleSession.roundIndex += 1;
+    if (battleSession.roundIndex < 3) {
+      renderBattleRoundQuestion();
+    } else {
+      finishDailyBattle();
+    }
+  }, 1100);
+}
+
+function finishDailyBattle() {
+  const g = currentGroup;
+  const totalDmg = battleSession.totalDamageGenerated;
+  const correctCount = battleSession.results.filter(r => r.isCorrect).length;
+
+  // 1. Simpan Kontribusi Boss Harian
+  const bossState = getTodayBossState(g.id);
+  const bossConfig = getBossDailyConfig(g);
+
+  bossState.currentDamage = (bossState.currentDamage || 0) + totalDmg;
+  if (!bossState.defeated && bossState.currentDamage >= bossConfig.maxHP) {
+    bossState.defeated = true;
+    bossState.defeatedAt = new Date().toISOString();
+  }
+
+  if (!bossState.contributions[currentUser.username]) {
+    bossState.contributions[currentUser.username] = {
+      questionsAnswered: 0,
+      damageDone: 0,
+      completedAt: null
+    };
+  }
+  bossState.contributions[currentUser.username].questionsAnswered += 3;
+  bossState.contributions[currentUser.username].damageDone += totalDmg;
+  bossState.contributions[currentUser.username].completedAt = new Date().toISOString();
+
+  saveTodayBossState(g.id, bossState);
+
+  // 2. EXP Reward
+  let expReward = Math.round(totalDmg * 0.5) + (correctCount === 3 ? 100 : 25);
+  if (battleSession.equippedPowerups.includes("exp_potion")) {
+    expReward += 100;
+  }
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx !== -1) {
+    groups[gIdx].exp = (groups[gIdx].exp || 0) + expReward;
+    const mIdx = groups[gIdx].members.findIndex(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+    if (mIdx !== -1) {
+      groups[gIdx].members[mIdx].damageContributed = (groups[gIdx].members[mIdx].damageContributed || 0) + totalDmg;
+    }
+    checkGroupLevelUp(groups[gIdx]);
+    saveStoredGroups(groups);
+    currentGroup = groups[gIdx];
+  }
+
+  // Tampilkan Layar Summary
+  const qContainer = document.getElementById("battleQuestionContainer");
+  const summaryBox = document.getElementById("battleSummaryContainer");
+  if (qContainer) qContainer.style.display = "none";
+  if (summaryBox) {
+    summaryBox.style.display = "block";
+    document.getElementById("summaryCorrectCount").textContent = `${correctCount} / 3 Soal`;
+    document.getElementById("summaryBaseDmg").textContent = `+${correctCount * 100} DMG`;
+    document.getElementById("summaryTotalDmg").textContent = `${totalDmg} DMG`;
+  }
+}
+
+// ==========================================
+// 11. MANAJEMEN PRESTASI (ACHIEVEMENTS) & TITLE GRUP
+// ==========================================
+function openAchievementsModal() {
+  const g = currentGroup;
+  if (!g) return;
+
+  const container = document.getElementById("groupAchievementsList");
+  if (!container) return;
+
+  const isKepsek = (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+
+  container.innerHTML = GROUP_ACHIEVEMENTS.map(ach => {
+    const curVal = ach.check(g);
+    const isUnlocked = curVal >= ach.target;
+    const pct = Math.min(100, Math.round((curVal / ach.target) * 100));
+    const isEquipped = g.equippedTitle === ach.rewardTitle;
+
+    return `
+      <div class="achievement-card ${isUnlocked ? 'unlocked' : 'locked'}">
+        <div class="achievement-icon-box">${ach.icon}</div>
+        <div class="achievement-info">
+          <div class="achievement-title-row">
+            <span class="achievement-name">${escapeHtml(ach.name)}</span>
+            <span class="achievement-status-badge ${isUnlocked ? 'unlocked' : 'locked'}">
+              ${isUnlocked ? '✓ Terbuka' : 'Terkunci'}
+            </span>
+          </div>
+          <div class="achievement-desc">${escapeHtml(ach.desc)}</div>
+          <div class="achievement-progress-wrap">
+            <div class="achievement-progress-bar">
+              <div class="achievement-progress-fill" style="width: ${pct}%;"></div>
+            </div>
+            <span class="achievement-progress-text">${curVal.toLocaleString()} / ${ach.target.toLocaleString()} ${ach.unit}</span>
+          </div>
+          <div class="achievement-reward-row">
+            <div class="achievement-reward-title">
+              <i class="fa-solid fa-crown"></i> Gelar: <strong>${escapeHtml(ach.rewardTitle)}</strong>
+            </div>
+            ${isUnlocked ? `
+              ${isKepsek ? `
+                <button type="button" class="btn-equip-title-action ${isEquipped ? 'active-equipped' : ''}" onclick="equipGroupTitle('${escapeHtml(ach.rewardTitle)}')">
+                  ${isEquipped ? '✓ Disematkan' : 'Sematkan Gelar'}
+                </button>
+              ` : `
+                <span style="font-size: 0.72rem; color: #873800; font-weight: 700;">${isEquipped ? '✓ Gelar Aktif' : 'Terbuka'}</span>
+              `}
+            ` : `
+              <span style="font-size: 0.72rem; color: #8C827A;">Belum Terbuka</span>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  showModal("modalGroupAchievements");
+}
+
+function equipGroupTitle(titleToEquip) {
+  const g = currentGroup;
+  if (!g) return;
+
+  const isKepsek = (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  if (!isKepsek) {
+    alert("Hanya Kepala Sekolah yang memiliki wewenang untuk menyematkan gelar grup!");
+    return;
+  }
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx !== -1) {
+    groups[gIdx].equippedTitle = titleToEquip;
+    saveStoredGroups(groups);
+    currentGroup = groups[gIdx];
+  }
+
+  alert(`Gelar "${titleToEquip}" berhasil disematkan di profil dan klasemen grup!`);
+  openAchievementsModal();
+  renderApp();
+}
+
+// ==========================================
+// 12. PENGATURAN GRUP, GANTI NAMA, & TRANSFER OTORITAS
+// ==========================================
+function openGroupSettingsModal() {
+  const g = currentGroup;
+  if (!g) return;
+
+  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const roleKey = userMember ? userMember.role : "siswa";
+  const isKepsek = roleKey === "kepsek" || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+
+  // Bagian Pengaturan Khusus Kepala Sekolah
+  const ownerSection = document.getElementById("ownerOnlySettingsSection");
+  if (ownerSection) {
+    ownerSection.style.display = isKepsek ? "block" : "none";
+  }
+
+  if (isKepsek) {
+    const inputName = document.getElementById("inputEditGroupName");
+    const inputMotto = document.getElementById("inputEditGroupMotto");
+    const selectTitle = document.getElementById("selectEquippedTitle");
+
+    if (inputName) inputName.value = g.name;
+    if (inputMotto) inputMotto.value = g.motto || "";
+
+    // Isi opsi title yang sudah terbuka
+    if (selectTitle) {
+      const unlockedTitles = GROUP_ACHIEVEMENTS.filter(a => a.check(g) >= a.target).map(a => a.rewardTitle);
+      selectTitle.innerHTML = `
+        <option value="">-- Tanpa Gelar Sematan --</option>
+        ${unlockedTitles.map(t => `<option value="${t}" ${g.equippedTitle === t ? 'selected' : ''}>${t}</option>`).join("")}
+      `;
+    }
+  }
+
+  showModal("modalGroupSettings");
+}
+
+function handleUpdateGroupInfo(newName, newMotto, newTitle) {
+  const g = currentGroup;
+  if (!g) return;
+
+  const isKepsek = (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  if (!isKepsek) {
+    alert("Hanya Kepala Sekolah yang memiliki hak untuk mengubah identitas kelompok belajar!");
+    return;
+  }
+
+  const cleanName = newName.trim();
+  if (!cleanName) {
+    alert("Nama grup tidak boleh kosong!");
+    return;
+  }
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx !== -1) {
+    groups[gIdx].name = cleanName;
+    groups[gIdx].motto = newMotto ? newMotto.trim() : "";
+    groups[gIdx].equippedTitle = newTitle || null;
+
+    saveStoredGroups(groups);
+    currentGroup = groups[gIdx];
+
+    // Simpan referensi grup di profil
+    currentUser.studyGroup = groups[gIdx].code;
+    currentUser.studyGroupId = groups[gIdx].id;
+    currentUser.studyGroupCode = groups[gIdx].code;
+    localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+
+    if (typeof getSupabase === 'function') {
+      const sb = getSupabase();
+      if (sb) {
+        sb.from('study_groups').update({
+          name: cleanName,
+          description: groups[gIdx].motto
+        }).eq('id', g.id).then(() => {}).catch(e => console.warn(e));
+      }
+    }
+  }
+
+  hideModal("modalGroupSettings");
+
+  alert("Identitas kelompok belajar berhasil diperbarui!");
+  renderApp();
+}
+
+function openTransferOwnerModal() {
+  const g = currentGroup;
+  if (!g) return;
+
+  const isKepsek = (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  if (!isKepsek) {
+    alert("Hanya Kepala Sekolah yang dapat melakukan transfer kepemilikan!");
+    return;
+  }
+
+  const selectEl = document.getElementById("selectNewOwner");
+  if (!selectEl) return;
+
+  // Pilih anggota selain Kepala Sekolah saat ini
+  const eligible = (g.members || []).filter(m => m.username.toLowerCase() !== currentUser.username.toLowerCase());
+  if (eligible.length === 0) {
+    alert("Tidak ada anggota lain di grup ini untuk menerima transfer jabatan!");
+    return;
+  }
+
+  selectEl.innerHTML = `
+    <option value="">-- Pilih Calon Kepala Sekolah --</option>
+    ${eligible.map(m => {
+      const rMeta = getRoleMeta(m.role);
+      return `<option value="${m.username}">${m.name} (@${m.username}) - ${rMeta.label}</option>`;
+    }).join("")}
+  `;
+
+  showModal("modalTransferOwnership");
+}
+
+function handleTransferOwnership(newOwnerUsername) {
+  if (!newOwnerUsername) {
+    alert("Pilih salah satu anggota terlebih dahulu!");
+    return;
+  }
+
+  const g = currentGroup;
+  if (!g) return;
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx !== -1) return;
+
+  const currentMembers = groups[gIdx].members || [];
+  const targetIdx = currentMembers.findIndex(m => m.username.toLowerCase() === newOwnerUsername.toLowerCase());
+  const selfIdx = currentMembers.findIndex(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+
+  if (targetIdx === -1) return;
+
+  const newOwnerName = currentMembers[targetIdx].name;
+
+  if (!confirm(`Apakah Anda yakin ingin menyerahkan otoritas Kepala Sekolah kepada ${newOwnerName} (@${newOwnerUsername})?\n\nAnda akan otomatis menjadi Wakil Kepala Sekolah.`)) {
+    return;
+  }
+
+  // 1. Ubah role target menjadi Kepsek
+  currentMembers[targetIdx].role = "kepsek";
+  groups[gIdx].ownerUsername = newOwnerUsername;
+
+  // 2. Ubah mantan kepsek menjadi Wakepsek
+  if (selfIdx !== -1) {
+    currentMembers[selfIdx].role = "wakepsek";
+  }
+
+  saveStoredGroups(groups);
+  currentGroup = groups[gIdx];
+
+  hideModal("modalTransferOwnership");
+  hideModal("modalGroupSettings");
+
+  alert(`Selamat! Otoritas Kepala Sekolah telah resmi diserahkan kepada ${newOwnerName}! Anda kini bertugas sebagai Wakil Kepala Sekolah.`);
+  renderApp();
+}
+
+// ==========================================
+// 13. KELOLA ROLE ANGGOTA & ATURAN OTORITAS
+// ==========================================
+function renderGroupMembers(g) {
+  const container = document.getElementById("groupLeaderboardBody") || document.getElementById("membersGridList");
+  if (!container) return;
+
+  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const userRoleKey = userMember ? userMember.role : "siswa";
+  const userRoleMeta = getRoleMeta(userRoleKey);
+  const isKepsek = userRoleMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  const isWakepsek = userRoleKey === "wakepsek";
+  const hasAuthority = isKepsek || isWakepsek;
+
+  container.innerHTML = g.members.map((m, idx) => {
+    const rMeta = getRoleMeta(m.role);
+    const isSelf = m.username.toLowerCase() === currentUser.username.toLowerCase();
+    const isTargetKepsek = rMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === m.username.toLowerCase());
+
+    // Opsi Kelola:
+    // - Kepala Sekolah bisa mengelola siapapun kecuali dirinya sendiri
+    // - Wakil Kepala Sekolah HANYA BISA mengelola murid biasa (TIDAK BISA MENGELOLA KEPALA SEKOLAH)
+    let canManage = false;
+    if (isKepsek && !isSelf) canManage = true;
+    if (isWakepsek && !isSelf && !isTargetKepsek) canManage = true;
+
+    return `
+      <tr>
+        <td class="text-center"><strong>#${idx + 1}</strong></td>
+        <td>
+          <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(m.name)} ${isSelf ? '<span class="you-badge">(Anda)</span>' : ''}</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">@${escapeHtml(m.username)}</div>
+        </td>
+        <td>
+          <span class="role-chip ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
+        </td>
+        <td class="text-center">💥 ${m.damageContributed || 0} DMG</td>
+        <td class="text-right">
+          ${canManage ? `
+            <button type="button" class="btn-role-mini-chip" onclick="openManageMemberModal('${m.username}')" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+              <i class="fa-solid fa-user-gear"></i> Kelola
+            </button>
+          ` : `
+            <span style="font-size: 0.75rem; color: var(--text-muted);">-</span>
+          `}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function openManageMemberModal(targetUsername) {
+  const g = currentGroup;
+  if (!g) return;
+
+  const member = g.members.find(m => m.username.toLowerCase() === targetUsername.toLowerCase());
+  if (!member) return;
+
+  const targetRoleMeta = getRoleMeta(member.role);
+  const isTargetKepsek = targetRoleMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === targetUsername.toLowerCase());
+
+  // Validasi hak akses pengelola
+  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const myRole = userMember ? userMember.role : "siswa";
+  const amIKepsek = myRole === "kepsek" || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  const amIWakepsek = myRole === "wakepsek";
+
+  // WAKIL KEPALA SEKOLAH DILARANG KERAS MENGELOLA / MENENDANG KEPALA SEKOLAH!
+  if (amIWakepsek && isTargetKepsek) {
+    alert("Wakil Kepala Sekolah tidak memiliki otoritas untuk mengubah jabatan ataupun mengeluarkan Kepala Sekolah!");
+    return;
+  }
+
+  document.getElementById("manageMemberTargetUsername").value = targetUsername;
+  document.getElementById("manageMemberTargetName").textContent = `${member.name} (@${member.username})`;
+
+  // Pasang event listener tombol role chips
+  document.querySelectorAll(".btn-role-opt-card, .btn-role-mini-chip").forEach(btn => {
+    btn.onclick = () => {
+      const selectedRole = btn.dataset.role;
+      if (!selectedRole) return;
+      assignMemberRole(targetUsername, selectedRole);
+    };
+  });
+
+  // Tombol Kick
+  const kickBtn = document.getElementById("btnConfirmKickMember");
+  if (kickBtn) {
+    kickBtn.onclick = () => kickMember(targetUsername);
+  }
+
+  showModal("modalManageMember");
+}
+
+function assignMemberRole(targetUsername, newRole) {
+  const g = currentGroup;
+  if (!g) return;
+
+  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const myRole = userMember ? userMember.role : "siswa";
+  const amIKepsek = myRole === "kepsek" || (g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase());
+  const amIWakepsek = myRole === "wakepsek";
+
+  // Proteksi Otoritas:
+  if (newRole === "kepsek") {
+    alert("Role Kepala Sekolah hanya bisa dialihkan melalui fitur 'Transfer Otoritas Kepala Sekolah' di menu Pengaturan!");
+    return;
+  }
+
+  // Wakil Kepala Sekolah tidak bisa mengangkat / mencopot Wakil Kepala Sekolah lain jika bukan Kepala Sekolah
+  if (amIWakepsek && newRole === "wakepsek") {
+    alert("Hanya Kepala Sekolah yang dapat mengangkat Wakil Kepala Sekolah!");
+    return;
+  }
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx === -1) return;
+
+  const mIdx = groups[gIdx].members.findIndex(m => m.username.toLowerCase() === targetUsername.toLowerCase());
+  if (mIdx === -1) return;
+
+  groups[gIdx].members[mIdx].role = newRole;
+  saveStoredGroups(groups);
+  currentGroup = groups[gIdx];
+
+  hideModal("modalManageMember");
+
+  alert(`Jabatan murid ${groups[gIdx].members[mIdx].name} berhasil diubah menjadi ${SCHOOL_ROLES[newRole].label}!`);
+  renderApp();
+}
+
+function kickMember(targetUsername) {
+  const g = currentGroup;
+  if (!g) return;
+
+  const member = g.members.find(m => m.username.toLowerCase() === targetUsername.toLowerCase());
+  if (!member) return;
+
+  const isTargetKepsek = (g.ownerUsername && g.ownerUsername.toLowerCase() === targetUsername.toLowerCase());
+  if (isTargetKepsek) {
+    alert("Kepala Sekolah tidak dapat dikeluarkan dari kelompok belajar!");
+    return;
+  }
+
+  // Cek apakah yang melakukan kick adalah Wakepsek yang mencoba meng-kick Wakepsek lain
+  const userMember = g.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const amIWakepsek = userMember && userMember.role === "wakepsek";
+  if (amIWakepsek && member.role === "wakepsek") {
+    alert("Wakil Kepala Sekolah tidak dapat mengeluarkan sesama Wakil Kepala Sekolah!");
+    return;
+  }
+
+  if (!confirm(`Apakah Anda yakin ingin mengeluarkan ${member.name} (@${member.username}) dari sekolah ini?`)) {
+    return;
+  }
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx === -1) return;
+
+  groups[gIdx].members = groups[gIdx].members.filter(m => m.username.toLowerCase() !== targetUsername.toLowerCase());
+  saveStoredGroups(groups);
+  currentGroup = groups[gIdx];
+
+  hideModal("modalManageMember");
+
+  alert(`${member.name} telah dikeluarkan dari kelompok belajar.`);
+  renderApp();
+}
+
+// ==========================================
+// 14. FITUR KELUAR DARI GRUP (LEAVE GROUP)
+// ==========================================
+function handleLeaveGroup() {
+  const g = currentGroup;
+  if (!g) return;
+
+  const isOwner = g.ownerUsername && g.ownerUsername.toLowerCase() === currentUser.username.toLowerCase();
+  const otherMembersCount = (g.members || []).filter(m => m.username.toLowerCase() !== currentUser.username.toLowerCase()).length;
+
+  // Jika Kepala Sekolah ingin keluar tapi masih ada anggota lain:
+  if (isOwner && otherMembersCount > 0) {
+    alert("Sebagai Kepala Sekolah, Anda TIDAK DAPAT langsung keluar dari grup selama masih ada anggota lain!\n\nSilakan serahkan kepemimpinan melalui menu 'Transfer Otoritas Kepala Sekolah' terlebih dahulu.");
+    return;
+  }
+
+  const confirmMsg = (isOwner && otherMembersCount === 0)
+    ? `Anda adalah anggota terakhir di "${g.name}". Jika Anda keluar, kelompok belajar ini akan dibubarkan secara permanen. Lanjutkan?`
+    : `Apakah Anda yakin ingin keluar dari kelompok belajar "${g.name}"?`;
+
+  if (!confirm(confirmMsg)) return;
+
+  const groups = getStoredGroups();
+  const gIdx = groups.findIndex(x => x.id === g.id);
+  if (gIdx !== -1) {
+    if (isOwner && otherMembersCount === 0) {
+      // Hapus grup permanen
+      groups.splice(gIdx, 1);
+    } else {
+      // Hapus membership user
+      groups[gIdx].members = groups[gIdx].members.filter(m => m.username.toLowerCase() !== currentUser.username.toLowerCase());
+    }
+    saveStoredGroups(groups);
+  }
+
+  currentUser.studyGroup = null;
+  currentUser.studyGroupId = null;
+  currentUser.studyGroupCode = null;
+  currentUser.groupRole = null;
+  localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+
+  try {
+    const pKey = `cpns_profile_${currentUser.username}`;
+    const pRaw = localStorage.getItem(pKey);
+    const pObj = pRaw ? JSON.parse(pRaw) : {};
+    pObj.studyGroup = null;
+    pObj.study_group = null;
+    pObj.groupRole = null;
+    localStorage.setItem(pKey, JSON.stringify(pObj));
+  } catch (e) {}
+
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      if (isOwner && otherMembersCount === 0) {
+        sb.from('study_groups').delete().eq('id', g.id).then(() => {});
+      } else {
+        sb.from('study_groups').update({ member_count: Math.max(otherMembersCount, 1) }).eq('id', g.id).then(() => {});
+      }
+      sb.from('profiles').update({ study_group: null, group_role: null }).eq('username', currentUser.username).then(() => {});
+    }
+  }
+
+  hideModal("modalGroupSettings");
+
+  alert("Anda telah resmi keluar dari kelompok belajar.");
+  renderApp();
+}
+
+// ==========================================
+// 15. LEADERBOARD ANTAR GRUP & FEED DISKUSI
+// ==========================================
+function renderLeaderboard() {
+  const groups = getStoredGroups();
+  const podiumContainer = document.getElementById("groupPodiumWrap") || document.getElementById("leaderboardPodiumContainer");
+  const tableBody = document.getElementById("interGroupLeaderboardBody") || document.getElementById("leaderboardTableBody");
+  if (!tableBody) return;
+
+  const sorted = [...groups].sort((a, b) => {
+    if (currentLeaderboardMetric === "streak") return (b.streakDays || 0) - (a.streakDays || 0);
+    if (currentLeaderboardMetric === "damage") {
+      const dmgA = (a.members || []).reduce((acc, m) => acc + (m.damageContributed || 0), 0);
+      const dmgB = (b.members || []).reduce((acc, m) => acc + (m.damageContributed || 0), 0);
+      return dmgB - dmgA;
+    }
+    return (b.exp || 0) - (a.exp || 0);
+  });
+
+  // Render Podium Top 3
+  if (podiumContainer) {
+    const top1 = sorted[0];
+    const top2 = sorted[1];
+    const top3 = sorted[2];
+
+    podiumContainer.innerHTML = `
+      ${top2 ? `
+        <div class="podium-step podium-silver">
+          <div class="podium-crown">🥈</div>
+          <div class="podium-group-name">${escapeHtml(top2.name)}</div>
+          ${top2.equippedTitle ? `<div style="font-size: 0.72rem; color: #873800; font-weight: 700;">${escapeHtml(top2.equippedTitle)}</div>` : ""}
+          <div class="podium-meta">Lvl ${top2.level || 1} • ${(top2.exp || 0).toLocaleString()} EXP</div>
+          <div class="podium-block">2</div>
+        </div>
+      ` : ""}
+
+      ${top1 ? `
+        <div class="podium-step podium-gold">
+          <div class="podium-crown">👑 🥇</div>
+          <div class="podium-group-name">${escapeHtml(top1.name)}</div>
+          ${top1.equippedTitle ? `<div style="font-size: 0.75rem; color: #873800; font-weight: 800;">${escapeHtml(top1.equippedTitle)}</div>` : ""}
+          <div class="podium-meta">Lvl ${top1.level || 1} • ${(top1.exp || 0).toLocaleString()} EXP</div>
+          <div class="podium-block">1</div>
+        </div>
+      ` : ""}
+
+      ${top3 ? `
+        <div class="podium-step podium-bronze">
+          <div class="podium-crown">🥉</div>
+          <div class="podium-group-name">${escapeHtml(top3.name)}</div>
+          ${top3.equippedTitle ? `<div style="font-size: 0.72rem; color: #873800; font-weight: 700;">${escapeHtml(top3.equippedTitle)}</div>` : ""}
+          <div class="podium-meta">Lvl ${top3.level || 1} • ${(top3.exp || 0).toLocaleString()} EXP</div>
+          <div class="podium-block">3</div>
+        </div>
+      ` : ""}
+    `;
+  }
+
+  // Render Tabel
+  tableBody.innerHTML = sorted.map((g, idx) => {
+    const isCurrent = currentGroup && g.id === currentGroup.id;
+    const rankBadge = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+    const ownerMember = (g.members || []).find(m => m.username.toLowerCase() === (g.ownerUsername || "").toLowerCase());
+    const ownerName = ownerMember ? ownerMember.name : (g.ownerUsername || "Kepala Sekolah");
+
+    return `
+      <tr class="${isCurrent ? 'current-group-row' : ''}">
+        <td class="text-center"><strong>${rankBadge}</strong></td>
+        <td>
+          <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(g.name)} ${isCurrent ? '<span class="you-badge">(Grup Anda)</span>' : ''}</div>
+          ${g.equippedTitle ? `<span class="group-equipped-title-badge" style="font-size: 0.7rem; padding: 0.1rem 0.45rem; margin-top: 0.2rem; display: inline-flex;"><i class="fa-solid fa-award"></i> ${escapeHtml(g.equippedTitle)}</span>` : ""}
+        </td>
+        <td>${escapeHtml(ownerName)}</td>
+        <td class="text-center">${g.members ? g.members.length : 0}/30</td>
+        <td class="text-center">Lvl ${g.level || 1}</td>
+        <td class="text-center">🔥 ${g.streakDays || 0} Hari</td>
+        <td class="text-right"><strong>${(g.exp || 0).toLocaleString()} EXP</strong></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderGroupFeed(g) {
+  const container = document.getElementById("feedPostsList");
+  if (!container) return;
+
+  let posts = getStoredPosts().filter(p => p.groupId === g.id);
+  posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  if (posts.length === 0) {
+    container.innerHTML = `<div class="empty-state">Belum ada postingan diskusi. Jadilah yang pertama memulai!</div>`;
+    return;
+  }
+
+  container.innerHTML = posts.map(p => {
+    const rMeta = getRoleMeta(p.authorRole || "siswa");
+    const isLiked = p.likes && p.likes.includes(currentUser.username);
+    return `
+      <div class="post-card" id="post_${p.id}">
+        <div class="post-header">
+          <div class="post-author-info">
+            <span class="author-avatar">${getInitials(p.authorName)}</span>
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                <strong>${escapeHtml(p.authorName)}</strong>
+                <span class="role-chip-mini ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
+              </div>
+              <span class="post-time">${formatDate(p.createdAt)}</span>
+            </div>
+          </div>
+          <span class="post-type-badge">${p.type === 'question' ? '❓ Tanya Soal' : p.type === 'quiz_share' ? '🎮 Room Quiz' : '📖 Diskusi'}</span>
+        </div>
+        <h3 class="post-title">${escapeHtml(p.title)}</h3>
+        <div class="post-content">${escapeHtml(p.content).replace(/\n/g, "<br>")}</div>
+        ${p.spoiler ? `
+          <div class="post-spoiler-box">
+            <details>
+              <summary>💡 Buka Pembahasan / Spoiler</summary>
+              <div class="spoiler-inner">${escapeHtml(p.spoiler).replace(/\n/g, "<br>")}</div>
+            </details>
+          </div>
+        ` : ""}
+        ${p.quizRoomCode ? `
+          <div class="quiz-room-invite-box">
+            <div style="font-weight: 700;">🎮 Undangan Room Quiz: ${escapeHtml(p.quizRoomCode)}</div>
+            <a href="quiz.html?join=${encodeURIComponent(p.quizRoomCode)}" class="btn-onboard primary" style="display: inline-flex; margin-top: 0.5rem; text-decoration: none;">
+              🚀 Masuk ke Room Quiz
+            </a>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+// Cek URL params untuk shared posts
+function checkUrlParamsForSharedPosts() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const action = urlParams.get("action");
+
+  if (action === "share_quiz" && currentGroup) {
+    const roomCode = urlParams.get("room");
+    if (roomCode) {
+      createNewPost(
+        "quiz_share",
+        `Undangan Room Quiz: ${roomCode}`,
+        `Ayo teman-teman, aku baru saja membuka room simulasi "${roomCode}". Mari masuk dan uji kecepatan bersama!`,
+        null,
+        roomCode
+      );
+      window.history.replaceState({}, document.title, window.location.pathname);
+      alert(`Undangan Room Quiz "${roomCode}" berhasil diposting ke feed grup!`);
+    }
+  }
+}
+
+function createNewPost(type, title, content, spoiler, quizRoomCode) {
+  if (!currentGroup) return;
+
+  const isBanned = (currentGroup.status === 'Banned' || isGroupBanned(currentGroup.id) || isGroupBanned(currentGroup.code) || isGroupBanned(currentGroup.name));
+  if (isBanned) {
+    alert("⛔ KELOMPOK DIBEKUKAN: Kelompok belajar ini sedang di-banned oleh Administrator. Tidak dapat membuat postingan baru.");
+    return;
+  }
+
+  const userMember = currentGroup.members.find(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
+  const role = userMember ? userMember.role : "siswa";
+
+  const newPost = {
+    id: `post_${Date.now()}`,
+    groupId: currentGroup.id,
+    authorUsername: currentUser.username,
+    authorName: currentUser.name || currentUser.username,
+    authorRole: role,
+    type: type || "discussion",
+    title: title.trim(),
+    content: content.trim(),
+    spoiler: spoiler ? spoiler.trim() : null,
+    quizRoomCode: quizRoomCode ? quizRoomCode.trim() : null,
+    createdAt: new Date().toISOString(),
+    likes: [],
+    comments: []
+  };
+
+  const posts = getStoredPosts();
+  posts.unshift(newPost);
+  saveStoredPosts(posts);
+
+  renderGroupFeed(currentGroup);
+}
+
+// ==========================================
+// 16. OPERASI BUAT & GABUNG GRUP
+// ==========================================
+function joinGroupByCode(code) {
+  if (!code) return;
+  const groups = getStoredGroups();
+  const target = groups.find(g => g.code && g.code.toUpperCase() === code.trim().toUpperCase());
+
+  if (!target) {
+    alert("Kode grup tidak ditemukan! Silakan periksa kembali huruf dan angkanya.");
+    return;
+  }
+
+  const isBanned = (target.status === 'Banned' || isGroupBanned(target.id) || isGroupBanned(target.code));
+  if (isBanned) {
+    alert("⛔ KELOMPOK DIBEKUKAN: Kelompok belajar ini sedang di-banned oleh Administrator dan tidak dapat menerima anggota baru.");
+    return;
+  }
+
+  if (target.members && target.members.some(m => m.username.toLowerCase() === currentUser.username.toLowerCase())) {
+    currentUser.studyGroupId = target.id;
+    currentUser.studyGroupCode = target.code;
+    currentUser.studyGroup = target.code;
+    localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+    alert(`Kamu sudah menjadi anggota dari "${target.name}". Membuka markas belajar...`);
+    renderApp();
+    return;
+  }
+
+  if (target.members && target.members.length >= (target.maxMembers || 30)) {
+    alert("Maaf, kelompok belajar ini sudah penuh (maksimal 30 anggota)!");
+    return;
+  }
+
+  if (!target.members) target.members = [];
+
+  target.members.push({
+    username: currentUser.username,
+    name: currentUser.displayName || currentUser.name || currentUser.username,
+    role: "siswa",
+    joinedAt: new Date().toISOString(),
+    damageContributed: 0,
+    avgScore: 0
+  });
+
+  saveStoredGroups(groups);
+  currentUser.studyGroupId = target.id;
+  currentUser.studyGroupCode = target.code;
+  currentUser.studyGroup = target.code;
+  currentUser.groupRole = "siswa";
+  localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+
+  try {
+    const pKey = `cpns_profile_${currentUser.username}`;
+    const pRaw = localStorage.getItem(pKey);
+    const pObj = pRaw ? JSON.parse(pRaw) : {};
+    pObj.studyGroup = target.code;
+    pObj.study_group = target.code;
+    pObj.groupRole = "siswa";
+    localStorage.setItem(pKey, JSON.stringify(pObj));
+  } catch (e) {}
+
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      sb.from('study_groups').update({ member_count: target.members.length }).eq('id', target.id).then(() => {});
+      sb.from('profiles').update({ study_group: target.code, group_role: 'siswa' }).eq('username', currentUser.username).then(() => {});
+    }
+  }
+
+  alert(`Selamat datang di "${target.name}"! Kamu bergabung sebagai Siswa Berjuang.`);
+  renderApp();
+}
+
+function createNewGroup(name, motto) {
+  if (!name || !name.trim()) {
+    alert("Nama grup belajar tidak boleh kosong!");
+    return;
+  }
+
+  // Nama grup TIDAK unik: grup memiliki ID unik dan Kode Akses unik tersendiri
+  const groups = getStoredGroups();
+  const newCode = generateGroupCode(name.trim(), groups);
+  const newId = `grp_${Date.now()}_${Math.floor(100 + Math.random() * 900)}`;
+
+  const newGroup = {
+    id: newId,
+    code: newCode,
+    name: name.trim(),
+    motto: motto ? motto.trim() : "Bersama tembus NIP!",
+    equippedTitle: null,
+    ownerUsername: currentUser.username,
+    level: 1,
+    exp: 100,
+    expTarget: 2000,
+    streakDays: 1,
+    maxMembers: 30,
+    announcement: "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
+    announcementUpdatedBy: currentUser.username,
+    announcementUpdatedAt: new Date().toISOString(),
+    status: "Aktif",
+    members: [
+      {
+        username: currentUser.username,
+        name: currentUser.displayName || currentUser.name || currentUser.username,
+        role: "kepsek", // Pembuat otomatis jadi Kepala Sekolah
+        joinedAt: new Date().toISOString(),
+        damageContributed: 0,
+        avgScore: 0
+      }
+    ]
+  };
+
+  groups.push(newGroup);
+  saveStoredGroups(groups);
+
+  currentUser.studyGroupId = newGroup.id;
+  currentUser.studyGroupCode = newGroup.code;
+  currentUser.studyGroup = newGroup.code;
+  currentUser.groupRole = "kepsek";
+  localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+
+  try {
+    const pKey = `cpns_profile_${currentUser.username}`;
+    const pRaw = localStorage.getItem(pKey);
+    const pObj = pRaw ? JSON.parse(pRaw) : {};
+    pObj.studyGroup = newGroup.code;
+    pObj.study_group = newGroup.code;
+    pObj.groupRole = "kepsek";
+    localStorage.setItem(pKey, JSON.stringify(pObj));
+  } catch (e) {}
+
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      sb.from('study_groups').insert([{
+        id: newGroup.id,
+        name: newGroup.name,
+        code: newGroup.code,
+        owner_username: currentUser.username,
+        owner_name: currentUser.displayName || currentUser.name || currentUser.username,
+        description: newGroup.motto,
+        member_count: 1,
+        max_members: 30,
+        level: 1,
+        current_exp: 100,
+        streak_days: 1,
+        announcement: newGroup.announcement,
+        status: 'Aktif'
+      }]).then(() => {
+        sb.from('profiles').update({
+          study_group: newGroup.code,
+          group_role: 'kepsek'
+        }).eq('username', currentUser.username).then(() => {});
+      }).catch(err => console.warn('Supabase create group sync notice:', err));
+    }
+  }
+
+  alert(`Kelompok belajar "${newGroup.name}" berhasil dibuat!\nKode Undangan: ${newCode}\nPeranmu: Kepala Sekolah (Owner)`);
+  renderApp();
+}
+
+function generateGroupCode(name, existingGroups) {
+  const clean = name.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+  const prefix = clean.substring(0, 4) || "SKD";
+  const groups = existingGroups || getStoredGroups();
+  let code = "";
+  let isUnique = false;
+  let attempts = 0;
+
+  while (!isUnique && attempts < 100) {
+    const rand = Math.floor(1000 + Math.random() * 9000);
+    code = `${prefix}${rand}`;
+    if (!groups.some(g => g.code && g.code.toUpperCase() === code)) {
+      isUnique = true;
+    }
+    attempts++;
+  }
+  return code || `CPNS${Date.now().toString().slice(-4)}`;
+}
+
+function checkGroupLevelUp(group) {
+  let target = group.expTarget || 2000;
+  if (group.exp >= target) {
+    group.level = (group.level || 1) + 1;
+    group.exp = group.exp - target;
+    group.expTarget = Math.round(target * 1.5);
+    alert(`🎉 SELAMAT! Kelompok belajar "${group.name}" NAIK KE LEVEL ${group.level}!`);
+  }
+}
+
+// ==========================================
+// 17. EVENT LISTENERS & MODAL BINDINGS
+// ==========================================
+function setupEventListeners() {
+  // Modal Buat Grup
+  const btnOpenCreate = document.getElementById("btnOpenCreateGroupModal");
+  const modalCreate = document.getElementById("modalCreateGroup");
+  const btnCloseCreate = document.getElementById("btnCloseCreateGroupModal");
+  const btnCancelCreate = document.getElementById("btnCancelCreateGroup");
+  const formCreate = document.getElementById("formCreateGroup");
+
+  if (btnOpenCreate && modalCreate) {
+    btnOpenCreate.addEventListener("click", () => showModal(modalCreate));
+  }
+  if (btnCloseCreate && modalCreate) {
+    btnCloseCreate.addEventListener("click", () => hideModal(modalCreate));
+  }
+  if (btnCancelCreate && modalCreate) {
+    btnCancelCreate.addEventListener("click", () => hideModal(modalCreate));
+  }
+  if (formCreate) {
+    formCreate.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (document.getElementById("inputGroupName") || document.getElementById("inputNewGroupName")).value;
+      const motto = (document.getElementById("inputGroupDesc") || document.getElementById("inputNewGroupMotto")).value;
+      createNewGroup(name, motto);
+      hideModal(modalCreate);
+    });
+  }
+
+  // Modal Gabung Grup via Kode
+  const btnOpenJoin = document.getElementById("btnOpenJoinGroupModal");
+  const modalJoin = document.getElementById("modalJoinGroup");
+  const btnCloseJoin = document.getElementById("btnCloseJoinGroupModal");
+  const btnCancelJoin = document.getElementById("btnCancelJoinGroup");
+  const formJoin = document.getElementById("formJoinGroup");
+
+  if (btnOpenJoin && modalJoin) {
+    btnOpenJoin.addEventListener("click", () => showModal(modalJoin));
+  }
+  if (btnCloseJoin && modalJoin) {
+    btnCloseJoin.addEventListener("click", () => hideModal(modalJoin));
+  }
+  if (btnCancelJoin && modalJoin) {
+    btnCancelJoin.addEventListener("click", () => hideModal(modalJoin));
+  }
+  if (formJoin) {
+    formJoin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = (document.getElementById("inputJoinCode") || document.getElementById("inputJoinGroupCode")).value;
+      joinGroupByCode(code);
+      hideModal(modalJoin);
+    });
+  }
+
+  // Salin Kode Grup
+  const btnCopy = document.getElementById("btnCopyInviteCode") || document.getElementById("btnCopyGroupCode");
+  if (btnCopy) {
+    btnCopy.addEventListener("click", () => {
+      if (currentGroup && currentGroup.code) {
+        navigator.clipboard.writeText(currentGroup.code).then(() => {
+          alert(`Kode kelompok "${currentGroup.code}" berhasil disalin!`);
+        });
+      }
+    });
+  }
+
+  // Pengaturan Grup (Ganti Nama, Equipped Title, Leave)
+  const btnGroupSettings = document.getElementById("btnGroupSettings");
+  const modalGroupSettings = document.getElementById("modalGroupSettings");
+  const btnCloseGroupSettings = document.getElementById("btnCloseGroupSettingsModal");
+  const formUpdateInfo = document.getElementById("formUpdateGroupInfo");
+
+  if (btnGroupSettings) {
+    btnGroupSettings.addEventListener("click", openGroupSettingsModal);
+  }
+  if (btnCloseGroupSettings && modalGroupSettings) {
+    btnCloseGroupSettings.addEventListener("click", () => hideModal(modalGroupSettings));
+  }
+  if (formUpdateInfo) {
+    formUpdateInfo.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newName = document.getElementById("inputEditGroupName").value;
+      const newMotto = document.getElementById("inputEditGroupMotto").value;
+      const newTitle = document.getElementById("selectEquippedTitle").value;
+      handleUpdateGroupInfo(newName, newMotto, newTitle);
+    });
+  }
+
+  // Lemari Prestasi & Gelar Grup
+  const btnOpenAch = document.getElementById("btnOpenAchievementsModal");
+  const modalAch = document.getElementById("modalGroupAchievements");
+  const btnCloseAch = document.getElementById("btnCloseAchievementsModal");
+
+  if (btnOpenAch) {
+    btnOpenAch.addEventListener("click", openAchievementsModal);
+  }
+  if (btnCloseAch && modalAch) {
+    btnCloseAch.addEventListener("click", () => hideModal(modalAch));
+  }
+
+  // Transfer Otoritas Kepala Sekolah
+  const btnOpenTransfer = document.getElementById("btnOpenTransferOwnerModal");
+  const modalTransfer = document.getElementById("modalTransferOwnership");
+  const btnCloseTransfer = document.getElementById("btnCloseTransferModal");
+  const btnCancelTransfer = document.getElementById("btnCancelTransferOwner");
+  const formTransfer = document.getElementById("formTransferOwnership");
+
+  if (btnOpenTransfer) {
+    btnOpenTransfer.addEventListener("click", openTransferOwnerModal);
+  }
+  if (btnCloseTransfer && modalTransfer) {
+    btnCloseTransfer.addEventListener("click", () => hideModal(modalTransfer));
+  }
+  if (btnCancelTransfer && modalTransfer) {
+    btnCancelTransfer.addEventListener("click", () => hideModal(modalTransfer));
+  }
+  if (formTransfer) {
+    formTransfer.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const targetUser = document.getElementById("selectNewOwner").value;
+      handleTransferOwnership(targetUser);
+    });
+  }
+
+  // Keluar dari Grup
+  const btnLeave = document.getElementById("btnLeaveGroupAction") || document.getElementById("btnLeaveGroup");
+  if (btnLeave) {
+    btnLeave.addEventListener("click", handleLeaveGroup);
+  }
+
+  // Modal Edit Pengumuman (Kepsek & Wakepsek)
+  const btnEditNotice = document.getElementById("btnEditNotice") || document.getElementById("btnEditAnnouncement");
+  const modalNotice = document.getElementById("modalEditNotice") || document.getElementById("modalEditAnnouncement");
+  const btnCloseNotice = document.getElementById("btnCloseEditNoticeModal");
+  const btnCancelNotice = document.getElementById("btnCancelEditNotice");
+  const formNotice = document.getElementById("formEditNotice") || document.getElementById("formEditAnnouncement");
+
+  if (btnEditNotice && modalNotice) {
+    btnEditNotice.addEventListener("click", () => {
+      if (!currentGroup) return;
+      const inp = document.getElementById("inputNoticeText") || document.getElementById("inputAnnouncementText");
+      if (inp) inp.value = currentGroup.announcement || "";
+      showModal(modalNotice);
+    });
+  }
+  if (btnCloseNotice && modalNotice) {
+    btnCloseNotice.addEventListener("click", () => hideModal(modalNotice));
+  }
+  if (btnCancelNotice && modalNotice) {
+    btnCancelNotice.addEventListener("click", () => hideModal(modalNotice));
+  }
+  if (formNotice) {
+    formNotice.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("inputNoticeText") || document.getElementById("inputAnnouncementText");
+      const text = inp ? inp.value.trim() : "";
+      if (!text) return;
+
+      const groups = getStoredGroups();
+      const gIdx = groups.findIndex(g => g.id === currentGroup.id);
+      if (gIdx !== -1) {
+        groups[gIdx].announcement = text;
+        groups[gIdx].announcementUpdatedBy = currentUser.username;
+        groups[gIdx].announcementUpdatedAt = new Date().toISOString();
+        saveStoredGroups(groups);
+        currentGroup = groups[gIdx];
+      }
+
+      hideModal(modalNotice);
+      renderGroupHub(currentGroup);
+    });
+  }
+
+  // Close Manage Member Modal
+  const btnCloseManage = document.getElementById("btnCloseManageMemberModal");
+  const modalManage = document.getElementById("modalManageMember");
+  if (btnCloseManage && modalManage) {
+    btnCloseManage.addEventListener("click", () => hideModal(modalManage));
+  }
+
+  // Tutup Modal Otomatis saat Klik Area Luar (Backdrop Overlay)
+  document.querySelectorAll(".modal-overlay").forEach(modal => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        hideModal(modal);
+      }
+    });
+  });
+
+  // Absensi Button
+  const btnCheckin = document.getElementById("btnDoCheckin") || document.getElementById("btnDailyCheckin");
+  if (btnCheckin) {
+    btnCheckin.addEventListener("click", handleDailyCheckin);
+  }
+
+  // Battle Boss Button
+  const btnBattle = document.getElementById("btnOpenDailyBossBattle") || document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
+  if (btnBattle) {
+    btnBattle.addEventListener("click", openDailyBossBattle);
+  }
+  window.openDailyBossBattle = openDailyBossBattle;
+
+  // Finish Battle Button
+  const btnFinishBattle = document.getElementById("btnFinishBattle");
+  if (btnFinishBattle) {
+    btnFinishBattle.addEventListener("click", () => {
+      hideModal("modalDailyBossBattle");
+      battleSession = null;
+      renderApp();
+    });
+  }
+
+  // Close Battle Modal
+  const btnCloseBattle = document.getElementById("btnCloseBattleModal");
+  if (btnCloseBattle) {
+    btnCloseBattle.addEventListener("click", () => {
+      hideModal("modalDailyBossBattle");
+      battleSession = null;
+    });
+  }
+
+  // Leaderboard Metric Filters
+  document.querySelectorAll(".m-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".m-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentLeaderboardMetric = chip.dataset.metric || "exp";
+      renderLeaderboard();
+    });
+  });
+
+  // Switcher Scope Leaderboard
+  const btnScopeInter = document.getElementById("btnScopeInterGroup");
+  const btnScopeInternal = document.getElementById("btnScopeInternal");
+  const secInter = document.getElementById("sectionInterGroupLeague");
+  const secInternal = document.getElementById("sectionInternalMembers");
+
+  if (btnScopeInter && btnScopeInternal && secInter && secInternal) {
+    btnScopeInter.addEventListener("click", () => {
+      btnScopeInter.classList.add("active");
+      btnScopeInternal.classList.remove("active");
+      secInter.style.display = "block";
+      secInternal.style.display = "none";
+    });
+    btnScopeInternal.addEventListener("click", () => {
+      btnScopeInternal.classList.add("active");
+      btnScopeInter.classList.remove("active");
+      secInter.style.display = "none";
+      secInternal.style.display = "block";
+    });
+  }
+}
+
+// ==========================================
+// 18. FORMATTING UTILITIES
+// ==========================================
+function escapeHtml(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function getInitials(name) {
+  if (!name) return "P";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function formatDate(isoStr) {
+  if (!isoStr) return "";
+  const d = new Date(isoStr);
+  const now = new Date();
+  const diffSec = Math.floor((now - d) / 1000);
+
+  if (diffSec < 60) return "Baru saja";
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)} mnt lalu`;
+  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} jam lalu`;
+  return `${d.getDate()} ${["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][d.getMonth()]}`;
+}

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Beranda (Task Harian) - VIRAL CPNS SQUAD</title>
+
+  <!-- Strict Immediate Auth Guard Check (Zero Flash & Immediate Blocking) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="mobile-overrides.css">
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK
+       Desktop: Mengambang di kiri layar (Vertical Dock)
+       Mobile: Mengambang di bawah layar (Horizontal Dock) -->
+  <nav class="floating-dock" id="floatingDock">
+    <!-- 1. Beranda (Task Harian) -->
+    <a href="index.html" class="dock-item active" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+
+    <!-- 2. Simulasi CAT -->
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+
+    <!-- 3. Latihan (3 Mode) -->
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+
+    <!-- 4. Quiz Interaktif (Multiplayer) -->
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+
+    <!-- 5. Grup Belajar & Komunitas -->
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+
+    <!-- 6. Lingkaran Teman & Kolega -->
+    <a href="teman.html" class="dock-item" title="Lingkaran Teman & Kolega">
+      <i class="fa-solid fa-user-group"></i>
+      <span class="dock-label">Teman</span>
+    </a>
+
+    <!-- 7. Profil & Statistik -->
+    <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+  </nav>
+
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
+        </div>
+      </a>
+
+      <!-- User Status & Quick Badges -->
+      <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">I</div>
+          <span class="user-name-label" id="userNameLabel">Iqbal</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Greeting & Mascot Banner -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="badge-welcome">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>TASK HARIAN SQUAD</span>
+        </div>
+        <h2 id="greetingTitle">Halo, Pejuang! ✨</h2>
+        <p>Konsistensi kecil setiap hari mengalahkan bakat yang malas. Tuntaskan target misi harian di bawah ini untuk mengumpulkan EXP dan naik pangkat!</p>
+      </div>
+
+      <div class="hero-mascot-box">
+        <div class="mascot-avatar-hero" id="heroMascot" onclick="mascotCheer()">
+          <!-- Mascot SVG -->
+          <svg viewBox="0 0 120 100" style="width: 100%; height: 100%; overflow: visible;">
+            <defs>
+              <linearGradient id="cloudGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="60%" stop-color="#FFF2E8" />
+                <stop offset="100%" stop-color="#F2D5FD" />
+              </linearGradient>
+              <linearGradient id="blushGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF9E79" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#FF7A45" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path d="M 30,70 A 20,20 0 0,1 25,40 A 24,24 0 0,1 55,25 A 28,28 0 0,1 92,35 A 22,22 0 0,1 95,70 Z" fill="url(#cloudGradHero)" filter="drop-shadow(0px 8px 16px rgba(255, 138, 80, 0.2))" />
+            
+            <g transform="translate(56, 14) rotate(-10) scale(0.7)">
+              <polygon points="0,15 20,5 40,15 20,25" fill="#4A3E3D" />
+              <rect x="12" y="20" width="16" height="8" rx="3" fill="#362B2A" />
+              <circle cx="20" cy="15" r="2.5" fill="#FFB238" />
+              <path d="M 20,15 Q 32,20 34,28" stroke="#FFB238" stroke-width="2" fill="none" />
+              <circle cx="34" cy="28" r="2.5" fill="#FFB238" />
+            </g>
+
+            <circle cx="48" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="72" cy="50" r="3.5" fill="#3D3130" />
+            <circle cx="49.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="73.5" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <circle cx="40" cy="58" r="6" fill="url(#blushGradHero)" />
+            <circle cx="80" cy="58" r="6" fill="url(#blushGradHero)" />
+            <path id="heroMascotMouth" d="M 54,54 Q 60,66 66,54" stroke="#3D3130" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="hero-speech" id="heroSpeech">
+          <span>Hari ini ada 4 misi belajar yuk! 🎯</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Arena Feature Banner -->
+    <section class="quiz-arena-callout" style="background: linear-gradient(135deg, #FFF0E8 0%, #F5EBFF 100%); border: 1.5px solid rgba(255, 122, 69, 0.35); border-radius: 24px; padding: 1.25rem 1.75rem; margin-top: 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: 0 12px 30px -8px rgba(255, 122, 69, 0.15); flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 1.25rem;">
+        <div style="width: 52px; height: 52px; border-radius: 18px; background: linear-gradient(135deg, #FF7A45 0%, #9B8BE8 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 20px rgba(255, 122, 69, 0.35); flex-shrink: 0;">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <div>
+          <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #FF5A28; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 9999px; margin-bottom: 0.35rem;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF;"></span>
+            <span>FITUR BARU MULTIPLAYER</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: #2D2424; margin: 0 0 0.2rem;">Squad Battle Arena (Quiz Interaktif)</h3>
+          <p style="font-size: 0.85rem; color: #7A6F6E; margin: 0;">Buat room kuis, adu cepat live bareng squad, sistem nyawa eliminasi, dan tembakkan Power-Up selayar penuh!</p>
+        </div>
+      </div>
+      <a href="quiz.html" style="background: linear-gradient(135deg, #FF7A45 0%, #FF5A28 100%); color: #FFFFFF; text-decoration: none; padding: 0.75rem 1.35rem; border-radius: 14px; font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 18px rgba(255, 122, 69, 0.35); transition: transform 0.2s ease;">
+        <span>Masuk Arena Kuis</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </section>
+
+    <!-- Task Harian Section (The Streak Igniter) -->
+    <main class="task-section">
+      
+      <!-- Card Utama Soal Harian & Maskot Slime Reaktif -->
+      <div class="streak-igniter-card" id="streakIgniterCard">
+        
+        <!-- Header: Maskot Slime + Countdown + Status Streak -->
+        <div class="igniter-header">
+          <div class="igniter-mascot-box">
+            <div class="slime-mascot-container slime-chill" id="slimeMascotContainer">
+              <!-- Reaktif Slime SVG -->
+              <svg class="slime-svg" id="slimeSvg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Slime Body -->
+                <path id="slimeBody" d="M 50 18 C 76 18 90 42 88 68 C 86 86 74 92 50 92 C 26 92 14 86 12 68 C 10 42 24 18 50 18 Z" fill="#34D399" />
+                <path id="slimeHighlight" d="M 32 26 C 42 22 58 22 68 26 C 60 23 40 23 32 26 Z" fill="white" opacity="0.45" />
+                <!-- Slime Eyes -->
+                <g id="slimeEyes">
+                  <ellipse id="slimeEyeL" cx="38" cy="52" rx="4" ry="5" fill="#1F2937" />
+                  <ellipse id="slimeEyeR" cx="62" cy="52" rx="4" ry="5" fill="#1F2937" />
+                  <circle cx="39" cy="50" r="1.5" fill="white" />
+                  <circle cx="63" cy="50" r="1.5" fill="white" />
+                </g>
+                <!-- Slime Cheeks -->
+                <g id="slimeCheeks">
+                  <circle id="slimeCheekL" cx="30" cy="58" r="4" fill="#F43F5E" opacity="0.4" />
+                  <circle id="slimeCheekR" cx="70" cy="58" r="4" fill="#F43F5E" opacity="0.4" />
+                </g>
+                <!-- Slime Mouth -->
+                <path id="slimeMouth" d="M 44 60 Q 50 66 56 60" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                <!-- Accessories (Crown/Horns dynamically toggled) -->
+                <g id="slimeAccessory" style="display: none;"></g>
+              </svg>
+            </div>
+            
+            <div class="igniter-info-text">
+              <h3>
+                <span id="igniterTitleText">Task Harian (Streak Igniter)</span>
+                <span id="igniterMoodBadge" class="cat-tiu" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">Santai</span>
+              </h3>
+              <div class="igniter-speech-bubble" id="slimeSpeechText">
+                "Hari masih panjang! Selesaikan 9 soal harianmu untuk menyalakan api streak 🔥"
+              </div>
+              <div class="igniter-countdown-pill" id="igniterCountdownPill">
+                <i class="fa-solid fa-clock"></i>
+                <span id="countdownTimerLabel">-- Jam -- Menit lagi menuju reset</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="igniter-right-badges">
+            <div class="igniter-streak-tag inactive" id="igniterStreakTag">
+              <i class="fa-solid fa-fire"></i>
+              <span id="igniterStreakText">Streak Hari Ini: Belum Menyala</span>
+            </div>
+            <div class="igniter-exp-cap-tag" id="igniterExpCapTag">
+              <span>🎁 Reward: <b>+200 EXP</b> • Kuota Harian: <b id="dailyCapDisplay">0 / 400 EXP</b></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 Butir Bullets Navigation -->
+        <div class="daily-bullets-nav" id="dailyBulletsNav">
+          <!-- 1-3 TWK, 4-6 TIU, 7-9 TKP -->
+          <button class="bullet-btn active" onclick="switchDailyQuestion(0)" id="bulletBtn0">1<span class="bullet-subtest-tag tag-twk">TWK</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(1)" id="bulletBtn1">2<span class="bullet-subtest-tag tag-twk">TWK</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(2)" id="bulletBtn2">3<span class="bullet-subtest-tag tag-twk">TWK</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(3)" id="bulletBtn3">4<span class="bullet-subtest-tag tag-tiu">TIU</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(4)" id="bulletBtn4">5<span class="bullet-subtest-tag tag-tiu">TIU</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(5)" id="bulletBtn5">6<span class="bullet-subtest-tag tag-tiu">TIU</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(6)" id="bulletBtn6">7<span class="bullet-subtest-tag tag-tkp">TKP</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(7)" id="bulletBtn7">8<span class="bullet-subtest-tag tag-tkp">TKP</span></button>
+          <button class="bullet-btn" onclick="switchDailyQuestion(8)" id="bulletBtn8">9<span class="bullet-subtest-tag tag-tkp">TKP</span></button>
+        </div>
+
+        <!-- Question Content Card -->
+        <div class="daily-question-card" id="dailyQuestionCard">
+          <div class="daily-q-header">
+            <div class="daily-q-category tag-twk" id="dailyQCategoryBadge">
+              <i class="fa-solid fa-layer-group"></i>
+              <span id="dailyQCategoryText">SOAL 1 DARI 9 • TWK NASIONALISME</span>
+            </div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);" id="dailyQLockStatus">
+              <i class="fa-regular fa-circle-question"></i> Belum Dikunci
+            </div>
+          </div>
+
+          <div class="daily-q-text" id="dailyQText">
+            Memuat butir soal harian langsung dari server database...
+          </div>
+
+          <!-- Options List (A - E) -->
+          <div class="daily-options-list" id="dailyOptionsList">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <!-- Action Controls -->
+          <div class="daily-action-bar">
+            <button class="btn-daily-nav" id="btnPrevDailyQ" onclick="navigateDailyQuestion(-1)" disabled>
+              <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+            </button>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <button class="btn-daily-confirm" id="btnConfirmDailyQ" onclick="confirmDailyAnswer()">
+                <i class="fa-solid fa-check"></i> Kunci Jawaban (OK)
+              </button>
+              
+              <button class="btn-daily-submit-all" id="btnSubmitDailyTask" onclick="submitDailyTaskAll()" style="display: none;">
+                <i class="fa-solid fa-fire"></i> Tuntaskan & Nyalakan Streak 🔥 (+200 EXP)
+              </button>
+            </div>
+
+            <button class="btn-daily-nav" id="btnNextDailyQ" onclick="navigateDailyQuestion(1)">
+              Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Review & Pembahasan Box (Muncul setelah selesai 9 soal) -->
+          <div class="daily-review-box" id="dailyReviewBox" style="display: none;">
+            <div class="daily-review-header">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Kunci Jawaban & Pembahasan Mendalam</span>
+            </div>
+            <div class="daily-review-content" id="dailyReviewContent">
+              <!-- Pembahasan -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Dashboard Footer -->
+    <footer class="dashboard-footer">
+      <p><i class="fa-solid fa-shield-halved"></i> VIRAL CPNS SQUAD • Platform Belajar Mandiri & Kelompok Menuju NIP 2026</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal Dialog Info (Next Step Notice) -->
+  <div class="modal-info-overlay" id="infoModal">
+    <div class="modal-info-card">
+      <div id="modalIcon" style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
+      <h3 id="modalTitle">Modul Siap Dikonstruksi</h3>
+      <p id="modalDesc">Menu ini adalah tahap pengerjaan berikutnya sesuai alur step-by-step kita.</p>
+      <button class="btn-close-modal" onclick="closeModal()">Kembali ke Task Harian</button>
+    </div>
+  </div>
+
+  <!-- Script Dashboard & Task Harian (Streak Igniter Engine) -->
+  <script src="drill_bank.js"></script>
+  <script src="topbar.js"></script>
+  <script>
+    // State Task Harian
+    let activeUser = null;
+    let dailyQuestions = [];
+    let currentQuestionIdx = 0;
+    let selectedOptionIdx = null;
+    let userLockedAnswers = {}; // { questionIdx: answerIdx }
+    let isTaskCompletedToday = false;
+    let dailyExpEarned = 0;
+    const DAILY_EXP_CAP = 400;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const rawAuth = localStorage.getItem('cpns_auth_user');
+        if (rawAuth) {
+          activeUser = JSON.parse(rawAuth);
+
+          // Render User Info Header
+          const nameLabel = document.getElementById('userNameLabel');
+          const avatarCircle = document.getElementById('userAvatarCircle');
+          const greetingTitle = document.getElementById('greetingTitle');
+          const heroSpeech = document.getElementById('heroSpeech');
+
+          if (nameLabel && activeUser.displayName) nameLabel.innerText = activeUser.displayName;
+          if (greetingTitle && activeUser.displayName) greetingTitle.innerText = `Halo, ${activeUser.displayName}! ✨`;
+          if (avatarCircle && activeUser.displayName) {
+            avatarCircle.innerText = activeUser.displayName.charAt(0).toUpperCase();
+            if (activeUser.avatarColor) avatarCircle.style.background = activeUser.avatarColor;
+          }
+
+          // Tampilkan shortcut Admin jika Super Admin
+          if (activeUser.isAdmin || activeUser.username === 'admin') {
+            const adminPill = document.getElementById('adminShortcutPill');
+            if (adminPill) adminPill.style.display = 'inline-flex';
+          }
+
+          // Load profile stats
+          const profileKey = `cpns_profile_${activeUser.username}`;
+          const rawProfile = localStorage.getItem(profileKey);
+          if (rawProfile) {
+            const profile = JSON.parse(rawProfile);
+            const levelLabel = document.getElementById('levelLabel');
+            const streakCount = document.getElementById('streakCount');
+            if (levelLabel && profile.level) levelLabel.innerText = `Lv. ${profile.level} Pejuang`;
+            if (streakCount) streakCount.innerText = `${profile.streakDays !== undefined ? profile.streakDays : 0}`;
+          }
+
+          // Inisialisasi Task Harian dari Server Database / Local Fallback
+          initDailyTaskEngine();
+
+          // Mulai Countdown Timer ke Tengah Malam
+          startCountdownTicker();
+        }
+
+        // Logout listener
+        const btnLogout = document.getElementById('btnLogout');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', () => {
+            if (confirm('Keluar dari sesi belajar dan ganti akun?')) {
+              localStorage.removeItem('cpns_auth_user');
+              window.location.href = 'login.html';
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Error init:', e);
+      }
+    });
+
+    // =========================================================================
+    // 1. ENGINE TASK HARIAN (STREAK IGNITER - 0ms INSTANT LOAD)
+    // =========================================================================
+    function getQuestionsBank() {
+      if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
+        return ALL_DRILL_QUESTIONS;
+      }
+      if (typeof window !== 'undefined' && window.ALL_DRILL_QUESTIONS && Array.isArray(window.ALL_DRILL_QUESTIONS)) {
+        return window.ALL_DRILL_QUESTIONS;
+      }
+      return [];
+    }
+
+    async function initDailyTaskEngine() {
+      if (!activeUser) return;
+      const username = activeUser.username;
+
+      // 1. Muat secara instan dari bank soal lokal (0 detik delay)
+      ensureDailyQuestionsLoaded(username);
+
+      // 2. Cek apakah ada backend REST API aktif di latar belakang (server lokal)
+      try {
+        const res = await fetch(`/api/daily-task?username=${encodeURIComponent(username)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.questions) && data.questions.length === 9) {
+            dailyQuestions = data.questions;
+          }
+          if (data.savedAnswers) userLockedAnswers = data.savedAnswers;
+          if (data.taskCompleted !== undefined) isTaskCompletedToday = !!data.taskCompleted;
+          if (data.expEarnedToday !== undefined) dailyExpEarned = data.expEarnedToday;
+
+          if (data.streakDays !== undefined) {
+            const streakCount = document.getElementById('streakCount');
+            if (streakCount) streakCount.innerText = `${data.streakDays}`;
+          }
+
+          updateStreakHeaderUI();
+          renderQuestion(currentQuestionIdx);
+          updateAllBulletsUI();
+        }
+      } catch (err) {
+        // Berjalan murni di Vercel / serverless static
+      }
+    }
+
+    function ensureDailyQuestionsLoaded(username) {
+      const bank = getQuestionsBank();
+      if (bank.length > 0) {
+        initLocalDailyTaskFallback(username, bank);
+      } else {
+        setTimeout(() => {
+          const retryBank = getQuestionsBank();
+          if (retryBank.length > 0) {
+            initLocalDailyTaskFallback(username, retryBank);
+          } else {
+            initEmergencyFallback(username);
+          }
+        }, 150);
+      }
+    }
+
+    function initLocalDailyTaskFallback(username, allQ) {
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (!allQ || allQ.length === 0) allQ = getQuestionsBank();
+      if (allQ.length === 0) return;
+
+      // Seeded selection 3 TWK, 3 TIU, 3 TKP (Deterministik: 100% sama untuk semua akun)
+      let seed = 0;
+      for (let i = 0; i < todayStr.length; i++) seed += todayStr.charCodeAt(i);
+      const seeded = (offset) => Math.abs(Math.sin(seed + offset) * 10000) % 1;
+
+      const twk = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TWK');
+      const tiu = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TIU');
+      const tkp = allQ.filter(q => (q.kategori || '').toUpperCase() === 'TKP');
+
+      const pick = (list, count, offset) => {
+        const res = [];
+        const used = new Set();
+        let idx = 0;
+        while (res.length < count && res.length < list.length) {
+          const pIdx = Math.floor(seeded(offset + idx) * list.length);
+          if (!used.has(pIdx)) { used.add(pIdx); res.push(list[pIdx]); }
+          idx++;
+        }
+        return res;
+      };
+
+      dailyQuestions = [
+        ...pick(twk, 3, 101),
+        ...pick(tiu, 3, 203),
+        ...pick(tkp, 3, 307)
+      ];
+
+      // Muat jawaban tersimpan
+      const savedKey = `cpns_daily_task_${username}_${todayStr}`;
+      try {
+        const raw = localStorage.getItem(savedKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          userLockedAnswers = parsed.answers || {};
+          isTaskCompletedToday = !!parsed.completed;
+          dailyExpEarned = parsed.expEarnedToday || (isTaskCompletedToday ? 200 : 0);
+        }
+      } catch (e) {}
+
+      updateStreakHeaderUI();
+      renderQuestion(0);
+      updateAllBulletsUI();
+    }
+
+    function initEmergencyFallback(username) {
+      dailyQuestions = [
+        {
+          id: 1, kategori: 'TWK', subKategoriNama: 'Pilar Negara',
+          pertanyaan: '<p>Pancasila sebagai dasar negara dan pandangan hidup bangsa memiliki kedudukan tertinggi. Nilai yang menekankan penghormatan terhadap martabat kemanusiaan dan keadilan sosial termaktub dalam sila ke...</p>',
+          pilihan: ['Sila Pertama', 'Sila Kedua', 'Sila Ketiga', 'Sila Keempat', 'Sila Kelima'],
+          kunci: 2,
+          pembahasan: '<p>Sila Kedua "Kemanusiaan yang adil dan beradab" secara eksplisit menekankan penghormatan terhadap harkat dan martabat kemanusiaan.</p>'
+        },
+        {
+          id: 2, kategori: 'TWK', subKategoriNama: 'UUD 1945',
+          pertanyaan: '<p>Berdasarkan Pasal 1 Ayat 3 UUD 1945 hasil amandemen, dinyatakan bahwa Negara Indonesia adalah negara...</p>',
+          pilihan: ['Kepulauan', 'Agraris', 'Hukum', 'Demokrasi Pancasila', 'Kesatuan'],
+          kunci: 3,
+          pembahasan: '<p>Pasal 1 Ayat (3) UUD 1945 menegaskan: "Negara Indonesia adalah negara hukum".</p>'
+        },
+        {
+          id: 3, kategori: 'TWK', subKategoriNama: 'Integritas',
+          pertanyaan: '<p>Seorang pegawai ASN menolak gratifikasi tiket perjalanan dari rekanan tender pengadaan barang. Tindakan ini mencerminkan integritas nilai...</p>',
+          pilihan: ['Jujur dan Mandiri', 'Transparan dan Terbuka', 'Anti Korupsi dan Profesional', 'Disiplin dan Tanggung Jawab', 'Berani dan Sederhana'],
+          kunci: 3,
+          pembahasan: '<p>Penolakan gratifikasi merupakan bentuk nyata penegakan nilai integritas anti korupsi dan kepatuhan kode etik ASN.</p>'
+        },
+        {
+          id: 4, kategori: 'TIU', subKategoriNama: 'Analogi Kata',
+          pertanyaan: '<p>GELAS : PECAH = BESI : ...</p>',
+          pilihan: ['Keras', 'Berkarat', 'Bengkok', 'Padat', 'Logam'],
+          kunci: 2,
+          pembahasan: '<p>Gelas yang mengalami kerusakan atau perubahan wujud dapat PECAH, sebagaimana Besi yang mengalami kerusakan wujud dapat BERKARAT.</p>'
+        },
+        {
+          id: 5, kategori: 'TIU', subKategoriNama: 'Silogisme',
+          pertanyaan: '<p>Semua ASN memiliki Nomor Induk Pegawai (NIP). Sebagian pejuang ujian CPNS resmi diangkat menjadi ASN. Kesimpulan yang tepat adalah...</p>',
+          pilihan: ['Semua pejuang ujian memiliki NIP', 'Sebagian pejuang ujian memiliki NIP', 'Tidak ada pejuang ujian yang memiliki NIP', 'Semua ASN belum tentu pejuang ujian', 'NIP hanya dimiliki oleh pelamar umum'],
+          kunci: 2,
+          pembahasan: '<p>Premis 1: Semua ASN memiliki NIP. Premis 2: Sebagian pejuang ujian diangkat jadi ASN. Maka sebagian pejuang ujian memiliki NIP.</p>'
+        },
+        {
+          id: 6, kategori: 'TIU', subKategoriNama: 'Berhitung Cepat',
+          pertanyaan: '<p>Berapakah hasil dari 25% dari 240 ditambah 15?</p>',
+          pilihan: ['60', '70', '75', '80', '85'],
+          kunci: 3,
+          pembahasan: '<p>25% dari 240 = 1/4 * 240 = 60. Kemudian 60 + 15 = 75.</p>'
+        },
+        {
+          id: 7, kategori: 'TKP', subKategoriNama: 'Pelayanan Publik',
+          pertanyaan: '<p>Ketika loket pelayanan publik ramai, seorang warga lansia kesulitan mengisi formulir digital. Sikap Anda sebagai petugas adalah...</p>',
+          pilihan: ['Meminta warga lain membantu beliau', 'Membimbing dan mendampingi beliau mengisi formulir hingga tuntas', 'Menyuruh beliau membawa pulang formulir', 'Meminta beliau antre ulang di jalur khusus', 'Melanjutkan melayani antrean berikutnya'],
+          kunci: 2,
+          pembahasan: '<p>Mendampingi warga rentan/lansia merupakan prioritas pelayanan prima berorientasi publik (Skor 5).</p>'
+        },
+        {
+          id: 8, kategori: 'TKP', subKategoriNama: 'Jejaring Kerja',
+          pertanyaan: '<p>Dalam tim kerja lintas divisi yang baru dibentuk, rekan kerja Anda pasif dalam diskusi kelompok. Tindakan Anda adalah...</p>',
+          pilihan: ['Melaporkan rekan tersebut ke pimpinan proyek', 'Mengambil alih seluruh tugas rekan tersebut', 'Mengajak rekan berdiskusi santai dan membagi peran yang sesuai keahliannya', 'Membiarkannya hingga ia sadar sendiri', 'Menegurnya di depan anggota tim lain'],
+          kunci: 3,
+          pembahasan: '<p>Membangun kolaborasi dan merangkul rekan secara proaktif merupakan nilai jejaring kerja tertinggi (Skor 5).</p>'
+        },
+        {
+          id: 9, kategori: 'TKP', subKategoriNama: 'TIK & Profesionalisme',
+          pertanyaan: '<p>Instansi tempat Anda bekerja meluncurkan aplikasi arsip digital baru. Anda belum terbiasa menggunakannya. Sikap Anda...</p>',
+          pilihan: ['Tetap memakai sistem arsip kertas manual', 'Mempelajari panduan dan antusias mencoba sistem digital baru', 'Menunggu pegawai lain mahir terlebih dahulu', 'Mengusulkan kembali ke sistem lama', 'Menolak perubahan sistem'],
+          kunci: 2,
+          pembahasan: '<p>Kemampuan adaptasi teknologi informasi dan kemauan belajar tinggi adalah ciri profesionalisme ASN era modern (Skor 5).</p>'
+        }
+      ];
+
+      updateStreakHeaderUI();
+      renderQuestion(0);
+      updateAllBulletsUI();
+    }
+
+    // =========================================================================
+    // 2. RENDER BUTIR SOAL & PILIHAN
+    // =========================================================================
+    function switchDailyQuestion(idx) {
+      if (idx < 0 || idx >= dailyQuestions.length) return;
+      renderQuestion(idx);
+    }
+
+    function navigateDailyQuestion(delta) {
+      const nextIdx = currentQuestionIdx + delta;
+      if (nextIdx >= 0 && nextIdx < dailyQuestions.length) {
+        renderQuestion(nextIdx);
+      }
+    }
+
+    function renderQuestion(idx) {
+      currentQuestionIdx = idx;
+      selectedOptionIdx = userLockedAnswers[idx] !== undefined ? userLockedAnswers[idx] : null;
+
+      const q = dailyQuestions[idx];
+      if (!q) return;
+
+      // Update Header Subkategori
+      const catBadge = document.getElementById('dailyQCategoryBadge');
+      const catText = document.getElementById('dailyQCategoryText');
+      const lockStatus = document.getElementById('dailyQLockStatus');
+
+      let subtestClass = 'tag-twk';
+      if (q.kategori === 'TIU') subtestClass = 'tag-tiu';
+      if (q.kategori === 'TKP') subtestClass = 'tag-tkp';
+
+      if (catBadge) {
+        catBadge.className = `daily-q-category ${subtestClass}`;
+      }
+      if (catText) {
+        catText.innerText = `SOAL ${idx + 1} DARI 9 • ${q.kategori} ${q.subKategoriNama ? '(' + q.subKategoriNama + ')' : ''}`;
+      }
+
+      const isLocked = (userLockedAnswers[idx] !== undefined);
+      if (lockStatus) {
+        lockStatus.innerHTML = isLocked
+          ? `<i class="fa-solid fa-lock" style="color: #10B981;"></i> Jawaban Terkunci (Pilihan ${String.fromCharCode(65 + userLockedAnswers[idx])})`
+          : `<i class="fa-regular fa-circle-question"></i> Belum Dikunci`;
+      }
+
+      // Update Pertanyaan
+      const qText = document.getElementById('dailyQText');
+      if (qText) {
+        qText.innerHTML = q.pertanyaan || 'Tidak ada teks pertanyaan.';
+      }
+
+      // Update Pilihan (A - E)
+      const optionsContainer = document.getElementById('dailyOptionsList');
+      if (optionsContainer && Array.isArray(q.pilihan)) {
+        optionsContainer.innerHTML = q.pilihan.map((p, pIdx) => {
+          const letter = String.fromCharCode(65 + pIdx);
+          const isSelected = (selectedOptionIdx === pIdx);
+          const isChoiceLocked = (userLockedAnswers[idx] === pIdx);
+
+          return `
+            <div class="daily-option-item ${isSelected ? 'selected' : ''} ${isChoiceLocked ? 'locked-choice' : ''}" onclick="selectOption(${pIdx})">
+              <div class="daily-option-letter">${letter}</div>
+              <div class="daily-option-text">${p}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Update Tombol Navigasi
+      const btnPrev = document.getElementById('btnPrevDailyQ');
+      const btnNext = document.getElementById('btnNextDailyQ');
+      if (btnPrev) btnPrev.disabled = (idx === 0);
+      if (btnNext) btnNext.disabled = (idx === dailyQuestions.length - 1);
+
+      // Update Tombol Submit All
+      checkCompletionEligibility();
+
+      // Update Review Pembahasan jika sudah selesai
+      const reviewBox = document.getElementById('dailyReviewBox');
+      const reviewContent = document.getElementById('dailyReviewContent');
+      if (reviewBox && reviewContent) {
+        if (isTaskCompletedToday && q.pembahasan) {
+          reviewBox.style.display = 'block';
+          reviewContent.innerHTML = q.pembahasan;
+        } else {
+          reviewBox.style.display = 'none';
+        }
+      }
+
+      updateAllBulletsUI();
+    }
+
+    function selectOption(pIdx) {
+      if (isTaskCompletedToday) return; // sudah tuntas hari ini
+      selectedOptionIdx = pIdx;
+
+      // Re-render highlight opsi
+      const optionItems = document.querySelectorAll('.daily-option-item');
+      optionItems.forEach((item, idx) => {
+        item.classList.toggle('selected', idx === pIdx);
+      });
+    }
+
+    // =========================================================================
+    // 3. KONFIRMASI JAWABAN (KUNCI JAWABAN OK)
+    // =========================================================================
+    async function confirmDailyAnswer() {
+      if (selectedOptionIdx === null) {
+        alert('Silakan pilih salah satu opsi jawaban (A, B, C, D, atau E) terlebih dahulu!');
+        return;
+      }
+
+      userLockedAnswers[currentQuestionIdx] = selectedOptionIdx;
+
+      // Simpan ke server database secara instan
+      if (activeUser) {
+        try {
+          await fetch('/api/save-daily-answer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: activeUser.username,
+              questionIndex: currentQuestionIdx,
+              answerIndex: selectedOptionIdx
+            })
+          });
+        } catch (e) {
+          // Local fallback
+          const todayStr = new Date().toISOString().split('T')[0];
+          const savedKey = `cpns_daily_task_${activeUser.username}_${todayStr}`;
+          localStorage.setItem(savedKey, JSON.stringify({ answers: userLockedAnswers, completed: isTaskCompletedToday }));
+        }
+      }
+
+      // Re-render tampilan soal saat ini
+      renderQuestion(currentQuestionIdx);
+
+      // Jika belum di nomor terakhir, otomatis lanjut ke nomor berikutnya
+      if (currentQuestionIdx < dailyQuestions.length - 1) {
+        setTimeout(() => {
+          navigateDailyQuestion(1);
+        }, 300);
+      }
+    }
+
+    function updateAllBulletsUI() {
+      for (let i = 0; i < 9; i++) {
+        const btn = document.getElementById(`bulletBtn${i}`);
+        if (!btn) continue;
+
+        btn.classList.toggle('active', i === currentQuestionIdx);
+        const isLocked = (userLockedAnswers[i] !== undefined);
+        btn.classList.toggle('locked', isLocked);
+      }
+    }
+
+    function checkCompletionEligibility() {
+      const answeredCount = Object.keys(userLockedAnswers).length;
+      const btnSubmit = document.getElementById('btnSubmitDailyTask');
+      const btnConfirm = document.getElementById('btnConfirmDailyQ');
+
+      if (isTaskCompletedToday) {
+        if (btnSubmit) btnSubmit.style.display = 'none';
+        if (btnConfirm) btnConfirm.style.display = 'none';
+        return;
+      }
+
+      // Tombol Submit All muncul jika 9 soal sudah terkunci
+      if (answeredCount >= 9) {
+        if (btnSubmit) btnSubmit.style.display = 'inline-flex';
+      } else {
+        if (btnSubmit) btnSubmit.style.display = 'none';
+      }
+    }
+
+    // =========================================================================
+    // 4. TUNTASKAN TASK HARIAN & NYALAKAN STREAK (+200 EXP)
+    // =========================================================================
+    async function submitDailyTaskAll() {
+      if (!activeUser) return;
+      const username = activeUser.username;
+
+      let awardedExp = 200;
+      let newLevel = 1;
+      let newStreak = 1;
+
+      try {
+        const res = await fetch('/api/submit-daily-task', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username })
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          awardedExp = result.awardedExp || 200;
+          newLevel = result.level || 1;
+          newStreak = result.streakDays || 1;
+          dailyExpEarned = result.expEarnedToday || 200;
+
+          // Perbarui data soal dengan kunci & pembahasan
+          if (Array.isArray(result.questionsWithReview)) {
+            dailyQuestions = result.questionsWithReview;
+          }
+        }
+      } catch (err) {
+        console.warn('⚠️ [Submit Daily Task API] Fallback ke lokal:', err);
+        // Fallback lokal
+        const todayStr = new Date().toISOString().split('T')[0];
+        const savedKey = `cpns_daily_task_${username}_${todayStr}`;
+        localStorage.setItem(savedKey, JSON.stringify({ answers: userLockedAnswers, completed: true }));
+
+        const profileKey = `cpns_profile_${username}`;
+        const rawP = localStorage.getItem(profileKey);
+        if (rawP) {
+          const p = JSON.parse(rawP);
+          p.streakDays = (p.streakDays || 1) + 1;
+          p.currentExp = (p.currentExp || 0) + 200;
+          newStreak = p.streakDays;
+          localStorage.setItem(profileKey, JSON.stringify(p));
+        }
+      }
+
+      isTaskCompletedToday = true;
+
+      // Update Visual Header & Mascot
+      updateStreakHeaderUI();
+      renderQuestion(currentQuestionIdx);
+
+      // Update Nav Streak Count & Level
+      const streakCount = document.getElementById('streakCount');
+      if (streakCount) streakCount.innerText = `${newStreak}`;
+
+      // Trigger Celebration Slime
+      setSlimeMood('celebration');
+
+      // Alert Sukses
+      alert(`🎉 LUAR BIASA! 9 Soal Task Harian Tuntas!\n\n🔥 Api Streak Menyala Berkobar: ${newStreak} Hari Beruntun!\n⚡ EXP Didapat: +${awardedExp} EXP tersimpan permanen di database.`);
+    }
+
+    function updateStreakHeaderUI() {
+      const streakTag = document.getElementById('igniterStreakTag');
+      const streakText = document.getElementById('igniterStreakText');
+      const dailyCapDisplay = document.getElementById('dailyCapDisplay');
+
+      if (isTaskCompletedToday) {
+        if (streakTag) {
+          streakTag.className = 'igniter-streak-tag active';
+        }
+        if (streakText) {
+          streakText.innerHTML = '<i class="fa-solid fa-fire"></i> Streak Hari Ini: Menyala Berkobar 🔥';
+        }
+      } else {
+        if (streakTag) {
+          streakTag.className = 'igniter-streak-tag inactive';
+        }
+        if (streakText) {
+          streakText.innerHTML = '<i class="fa-solid fa-fire"></i> Streak Hari Ini: Belum Menyala';
+        }
+      }
+
+      if (dailyCapDisplay) {
+        dailyCapDisplay.innerText = `${dailyExpEarned} / ${DAILY_EXP_CAP} EXP`;
+      }
+    }
+
+    // =========================================================================
+    // 5. MASKOT SLIME REAKTIF & COUNTDOWN WAKTU TENGAH MALAM (00:00)
+    // =========================================================================
+    function startCountdownTicker() {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      // Waktu tengah malam hari ini (24:00 / besok 00:00)
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+
+      const diffMs = midnight - now;
+      if (diffMs <= 0) {
+        // Pergantian hari: reload task
+        window.location.reload();
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const countdownLabel = document.getElementById('countdownTimerLabel');
+      if (countdownLabel) {
+        countdownLabel.innerText = `${hours} Jam ${minutes} Menit ${seconds} Detik lagi menuju reset`;
+      }
+
+      // Reaksi Maskot Slime jika belum selesai 9 soal
+      if (!isTaskCompletedToday) {
+        if (hours >= 12) {
+          setSlimeMood('chill');
+        } else if (hours >= 6) {
+          setSlimeMood('alert');
+        } else if (hours >= 3) {
+          setSlimeMood('grumpy');
+        } else {
+          setSlimeMood('rage');
+        }
+      } else {
+        setSlimeMood('celebration');
+      }
+    }
+
+    function setSlimeMood(mood) {
+      const container = document.getElementById('slimeMascotContainer');
+      const body = document.getElementById('slimeBody');
+      const mouth = document.getElementById('slimeMouth');
+      const accessory = document.getElementById('slimeAccessory');
+      const speech = document.getElementById('slimeSpeechText');
+      const moodBadge = document.getElementById('igniterMoodBadge');
+
+      if (!container || !body || !mouth) return;
+
+      container.className = `slime-mascot-container slime-${mood}`;
+
+      if (mood === 'chill') {
+        body.setAttribute('fill', '#34D399'); // Emerald pastel
+        mouth.setAttribute('d', 'M 44 60 Q 50 66 56 60'); // Smile
+        if (accessory) accessory.style.display = 'none';
+        if (moodBadge) { moodBadge.innerText = 'Santai'; moodBadge.className = 'cat-tiu'; }
+        if (speech) speech.innerText = '"Hari masih panjang! Santai sejenak lalu kerjakan 9 soal harianmu ya~"';
+      } else if (mood === 'alert') {
+        body.setAttribute('fill', '#FBBF24'); // Kuning alert
+        mouth.setAttribute('d', 'M 44 62 Q 50 62 56 62'); // Straight
+        if (accessory) accessory.style.display = 'none';
+        if (moodBadge) { moodBadge.innerText = 'Siaga'; moodBadge.className = 'cat-twk'; }
+        if (speech) speech.innerText = '"Matahari sudah condong! Yuk mulai cicil soal harian sebelum malam tiba."';
+      } else if (mood === 'grumpy') {
+        body.setAttribute('fill', '#FB923C'); // Oranye cemberut
+        mouth.setAttribute('d', 'M 44 64 Q 50 58 56 64'); // Frown
+        if (accessory) accessory.style.display = 'none';
+        if (moodBadge) { moodBadge.innerText = 'Cemas'; moodBadge.className = 'cat-drill'; }
+        if (speech) speech.innerText = '"Hei! Waktu terus berjalan! Streak-mu terancam padam jika menunda-nunda!"';
+      } else if (mood === 'rage') {
+        body.setAttribute('fill', '#EF4444'); // Merah membara
+        mouth.setAttribute('d', 'M 42 66 Q 50 56 58 66'); // Angry roar
+        if (accessory) {
+          accessory.style.display = 'block';
+          accessory.innerHTML = `
+            <!-- Tanduk Api Rage -->
+            <polygon points="34,22 30,8 40,16" fill="#F97316" />
+            <polygon points="66,22 70,8 60,16" fill="#F97316" />
+          `;
+        }
+        if (moodBadge) { moodBadge.innerText = 'SUPER RAGE'; moodBadge.className = 'cat-drill'; moodBadge.style.background = '#FEE2E2'; moodBadge.style.color = '#DC2626'; }
+        if (speech) speech.innerText = '"DARURAT!! Kurang dari 3 jam lagi streak-mu hangus! KERJAKAN SEKARANG!!"';
+      } else if (mood === 'celebration') {
+        body.setAttribute('fill', '#F59E0B'); // Emas juara
+        mouth.setAttribute('d', 'M 42 58 Q 50 72 58 58'); // Big Joyful Smile
+        if (accessory) {
+          accessory.style.display = 'block';
+          accessory.innerHTML = `
+            <!-- Mahkota Emas Juara -->
+            <polygon points="36,18 42,6 50,14 58,6 64,18" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+          `;
+        }
+        if (moodBadge) { moodBadge.innerText = 'Tuntas 🔥'; moodBadge.className = 'cat-tkp'; }
+        if (speech) speech.innerText = '"Luar biasa! 9 Soal tuntas, streak menyala berkobar! 🔥 (+200 EXP)"';
+      }
+    }
+
+    // Modal dialog notice
+    function openModuleNotice(moduleKey) {
+      const modal = document.getElementById('infoModal');
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const icon = document.getElementById('modalIcon');
+
+      if (moduleKey === 'simulasi') {
+        icon.innerHTML = '⏱️';
+        title.innerText = 'Simulasi CAT SKD';
+        desc.innerText = 'Tryout resmi 110 Soal / 100 Menit dengan passing grade BKN siap kita bangun!';
+      } else if (moduleKey === 'latihan') {
+        icon.innerHTML = '🎯';
+        title.innerText = 'Latihan Soal Adaptif';
+        desc.innerText = 'Latihan Sub-Materi Terarah dan Survival Mode siap menemani belajarmu!';
+      } else if (moduleKey === 'profil') {
+        icon.innerHTML = '📊';
+        title.innerText = 'Profil & Statistik Detail';
+        desc.innerText = 'Laporan analitik mendalam dari berbagai sektor pengguna!';
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+  </script>
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js"></script>
+  <script src="mobile-bridge.js"></script>
+</body>
+</html>

@@ -70,10 +70,10 @@ Fokus: **Kecepatan (< 50 detik/soal), Trik Cepat, dan Pola Logika**.
    - **Silogisme**: Hubungan "Semua", "Sebagian/Beberapa", "Tidak ada", serta soal memperkuat/memperlemah argumen teks.
    - **Analitis**: Menentukan posisi duduk, urutan jadwal, dan perbandingan kondisi bersyarat.
 2. **Kemampuan Numerik**:
-   - **Berhitung Cepat**: Pecahan, desimal, persentase, bentuk kuadrat/akar, aljabar praktis.
-   - **Deret Angka & Huruf**: Pola bertingkat, larik Fibonacci, pola selang-seling/lompat.
+   - **Berhitung Cepat**: Operasi campuran pecahan biasa/campuran, desimal, persentase, serta estimasi hasil perhitungan besar (tanpa perpangkatan/akar, sesuai standar soal verified).
+   - **Deret Angka**: Pola bertingkat, larik Fibonacci, pola selang-seling/lompat, kombinasi operasi, serta bilangan negatif/pecahan (langsung barisan angka, tanpa deret huruf).
    - **Tabel & Pola Kotak**: Hubungan matematis antar angka dalam baris/kolom.
-   - **Perbandingan Kuantitatif**: Hubungan $X$ dan $Y$, perbandingan senilai dan berbalik nilai.
+   - **Perbandingan Kuantitatif & Kecukupan Data**: Hubungan $X$ dan $Y$ (atau $A$ dan $B$), kecukupan pernyataan (1) dan (2), perbandingan senilai dan berbalik nilai.
    - **Soal Cerita Aritmatika**: Untung/rugi, diskon bertingkat, kecepatan-jarak-waktu (papasan & susul), pekerja bersama, usia, dan diagram Venn.
 3. **Kemampuan Figural**:
    - Analogi gambar, ketidaksamaan gambar (*odd one out*), serial perputaran rotasi & lipatan.

@@ -175,15 +175,21 @@ function renderPackageSelection() {
         ? `<span class="pkg-verified-badge"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>`
         : `<span class="pkg-unverified-badge"><i class="fa-solid fa-flask-vial"></i> Unverified / Draft</span>`);
 
+    const hotsBadge = (pkg.isHots === true || pkg.level === 'HOTS')
+      ? `<span class="pkg-hots-badge" style="background: linear-gradient(135deg, #EF4444, #DC2626); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.25rem;"><i class="fa-solid fa-fire"></i> HOTS</span>`
+      : '';
+
     const descText = cleanMode
       ? 'Simulasi Try Out SKD CAT BKN lengkap (30 TWK, 35 TIU, 45 TKP) dengan penilaian ambang batas resmi.'
       : (isVerified
-        ? 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.'
+        ? (pkg.isHots
+          ? 'Simulasi resmi standar CAT BKN kategori HOTS (Higher Order Thinking Skills) dengan tingkat penalaran tinggi.'
+          : 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.')
         : 'Paket pengayaan soal baru hasil generate AI / input Admin yang sedang ditinjau.');
 
     const numberTag = cleanMode
       ? `PART ${idx + 1}`
-      : (isVerified ? `PAKET 0${idx + 1}` : `DRAFT 0${idx + 1}`);
+      : (isVerified ? `PAKET ${String(idx + 1).padStart(2, '0')}` : `DRAFT ${String(idx + 1).padStart(2, '0')}`);
 
     const iconStyle = (!cleanMode && !isVerified) ? 'background: rgba(245, 158, 11, 0.15); color: #D97706;' : '';
     const iconClass = (!cleanMode && !isVerified) ? 'fa-flask' : 'fa-file-signature';
@@ -195,8 +201,9 @@ function renderPackageSelection() {
           <div class="package-icon" style="${iconStyle}">
             <i class="fa-solid ${iconClass}"></i>
           </div>
-          <div style="display: flex; gap: 0.4rem; align-items: center;">
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
             ${typeBadge}
+            ${hotsBadge}
             <span class="package-number-badge">${numberTag}</span>
           </div>
         </div>

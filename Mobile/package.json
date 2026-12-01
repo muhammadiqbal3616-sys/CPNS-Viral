@@ -1,0 +1,35 @@
+{
+  "name": "cpns-squad-mobile",
+  "version": "1.0.0",
+  "description": "Aplikasi Mobile Persiapan CPNS (SKD & SKB) - Squad Learning Hub",
+  "main": "index.js",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.js",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "build:mobile": "node scripts/sync-assets.js && npx cap sync"
+  },
+  "keywords": [
+    "cpns",
+    "skd",
+    "mobile",
+    "capacitor",
+    "cat-bkn"
+  ],
+  "author": "Iqbal & Squad",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

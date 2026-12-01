@@ -1,0 +1,1911 @@
+/**
+ * VIRAL CPNS SQUAD - Simulasi CAT SKD Engine
+ * Standard BKN PermenPAN-RB (Pilih Paket -> Ujian Fullscreen Distraction-Free)
+ */
+
+// 1. Aturan Passing Grade BKN
+const PASSING_GRADE = {
+  TWK: 65,
+  TIU: 80,
+  TKP: 166
+};
+const TOTAL_EXAM_TIME_SECONDS = 100 * 60; // 100 Menit (6000 detik)
+
+// 2. Global State
+let activeUser = null;
+let currentPackage = null;
+let questions = [];
+let currentIndex = 0;
+let userAnswers = {}; // { index: choiceNum } (1=A, 2=B, 3=C, 4=D, 5=E)
+let doubtStatus = {}; // { index: boolean }
+let questionTimes = {}; // { index: secondsSpent } (Deteksi waktu pengerjaan per soal)
+let questionStartTime = null;
+let timeRemaining = TOTAL_EXAM_TIME_SECONDS;
+let timerInterval = null;
+let isExamSubmitted = false;
+let isReviewMode = false;
+let activeGridFilter = 'ALL';
+let fontSizeLevel = 0;
+const EXAM_SESSION_STORAGE_KEY = 'cpns_active_exam_session';
+let isExamRunning = false;
+
+// 3. Inisialisasi Saat Halaman Dimuat
+document.addEventListener('DOMContentLoaded', () => {
+  // Load Auth User
+  const rawAuth = localStorage.getItem('cpns_auth_user');
+  if (rawAuth) {
+    activeUser = JSON.parse(rawAuth);
+
+    // Update avatar & name di Pilih Paket
+    const pkgName = document.getElementById('pkgUserNameLabel');
+    const pkgAvatar = document.getElementById('pkgAvatarCircle');
+    const examName = document.getElementById('examUserName');
+    const examAvatar = document.getElementById('examUserAvatar');
+
+    if (pkgName && activeUser.displayName) pkgName.innerText = activeUser.displayName;
+    if (examName && activeUser.displayName) examName.innerText = activeUser.displayName;
+
+    if (pkgAvatar && activeUser.displayName) {
+      pkgAvatar.innerText = activeUser.displayName.charAt(0).toUpperCase();
+      if (activeUser.avatarColor) pkgAvatar.style.background = activeUser.avatarColor;
+    }
+    if (examAvatar && activeUser.displayName) {
+      examAvatar.innerText = activeUser.displayName.charAt(0).toUpperCase();
+      if (activeUser.avatarColor) examAvatar.style.background = activeUser.avatarColor;
+    }
+  }
+
+  // Inisialisasi Mini Scratchpad
+  initMiniScratchpad();
+
+  // Cek apakah ada parameter Review dari Riwayat
+  const urlParams = new URLSearchParams(window.location.search);
+  const reviewHistoryId = urlParams.get('reviewHistoryId');
+  const reviewPackageId = urlParams.get('packageId');
+  const isReviewParam = urlParams.get('review');
+
+  if (reviewHistoryId || (reviewPackageId && (isReviewParam === '1' || isReviewParam === 'true'))) {
+    loadReviewFromHistory(reviewHistoryId, reviewPackageId);
+  } else {
+    // Render Daftar Paket Tryout
+    renderPackageSelection();
+    // Cek Pemulihan Sesi Ujian Aktif (Crash / Laptop Mati / Refresh)
+    checkActiveExamRecovery();
+  }
+});
+
+// 4. Render Layar Pilih Paket (Group By: Verified vs Unverified)
+let currentPackageFilter = 'ALL';
+
+function switchPackageFilter(tabKey) {
+  currentPackageFilter = tabKey;
+  
+  const tabAll = document.getElementById('pkgTabAll');
+  const tabVer = document.getElementById('pkgTabVerified');
+  const tabUnver = document.getElementById('pkgTabUnverified');
+
+  if (tabAll) tabAll.classList.toggle('active', tabKey === 'ALL');
+  if (tabVer) tabVer.classList.toggle('active', tabKey === 'VERIFIED');
+  if (tabUnver) tabUnver.classList.toggle('active', tabKey === 'UNVERIFIED');
+
+  renderPackageSelection();
+}
+
+function renderPackageSelection() {
+  // Render Banner Resume jika ada sesi tryout tersimpan
+  renderActiveSessionBanner();
+
+  const container = document.getElementById('packagesGrid');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (typeof TRYOUT_PACKAGES === 'undefined' || !Array.isArray(TRYOUT_PACKAGES)) {
+    container.innerHTML = '<p>Katalog paket soal tidak ditemukan.</p>';
+    return;
+  }
+
+  // Pisahkan paket Verified dan Unverified
+  const verifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified !== false);
+  const unverifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified === false);
+
+  // Update Badge Counts di Tab Filter
+  const elAll = document.getElementById('pkgCountAll');
+  const elVer = document.getElementById('pkgCountVerified');
+  const elUnver = document.getElementById('pkgCountUnverified');
+  if (elAll) elAll.innerText = TRYOUT_PACKAGES.length;
+  if (elVer) elVer.innerText = verifiedList.length;
+  if (elUnver) elUnver.innerText = unverifiedList.length;
+
+  // Ambil data riwayat pengerjaan user aktif
+  const recordsKey = activeUser ? `cpns_tryout_records_${activeUser.username}` : 'cpns_tryout_records';
+  let userRecords = {};
+  try {
+    const rawRec = localStorage.getItem(recordsKey);
+    if (rawRec) userRecords = JSON.parse(rawRec);
+  } catch (e) {}
+
+  // Helper render kartu paket
+  const renderCard = (pkg, idx, isVerified) => {
+    const card = document.createElement('div');
+    card.className = `package-card ${isVerified ? 'verified-card' : 'unverified-card'}`;
+
+    const record = userRecords[pkg.id];
+    let recordBadge = '<span>Status: <b>Belum Dikerjakan</b></span>';
+    if (record) {
+      const passTag = record.isPass ? '<b style="color: #2EC4B6;">Lulus PG 🏆</b>' : '<b style="color: #EF4444;">Belum Lulus</b>';
+      recordBadge = `<span>Skor: <b>${record.totalScore}</b> (${passTag})</span>`;
+    }
+
+    const typeBadge = isVerified 
+      ? `<span class="pkg-verified-badge"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>`
+      : `<span class="pkg-unverified-badge"><i class="fa-solid fa-flask-vial"></i> Unverified / Draft</span>`;
+
+    const descText = isVerified
+      ? 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.'
+      : 'Paket pengayaan soal baru hasil generate AI / input Admin yang sedang ditinjau.';
+
+    const numberTag = isVerified ? `PAKET 0${idx + 1}` : `DRAFT 0${idx + 1}`;
+
+    card.innerHTML = `
+      <div>
+        <div class="package-card-header">
+          <div class="package-icon" style="${isVerified ? '' : 'background: rgba(245, 158, 11, 0.15); color: #D97706;'}">
+            <i class="fa-solid ${isVerified ? 'fa-file-signature' : 'fa-flask'}"></i>
+          </div>
+          <div style="display: flex; gap: 0.4rem; align-items: center;">
+            ${typeBadge}
+            <span class="package-number-badge">${numberTag}</span>
+          </div>
+        </div>
+        <h3>${pkg.title}</h3>
+        <p>${descText}</p>
+        
+        <div class="package-specs">
+          <span class="pkg-spec-tag"><i class="fa-solid fa-list-check"></i> ${pkg.totalSoal} Butir</span>
+          <span class="pkg-spec-tag"><i class="fa-regular fa-clock"></i> ${pkg.durationMinutes} Menit</span>
+          <span class="pkg-spec-tag"><i class="fa-solid fa-shield-halved"></i> TWK, TIU, TKP</span>
+        </div>
+
+        <div class="package-history-status">
+          ${recordBadge}
+          <small><i class="fa-solid fa-bolt" style="color: #FFB347;"></i> +200 EXP</small>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start-pkg" style="${isVerified ? '' : 'background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);'}" onclick="openStartModal('${pkg.id}')">
+        <span>Mulai Tryout</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    `;
+    return card;
+  };
+
+  // Logika Render berdasarkan Tab Aktif
+  if (currentPackageFilter === 'ALL') {
+    // 1. Group Header Verified
+    if (verifiedList.length > 0) {
+      const gVer = document.createElement('div');
+      gVer.className = 'pkg-group-header verified';
+      gVer.innerHTML = `
+        <span class="pkg-group-title">
+          <i class="fa-solid fa-shield-halved"></i> Paket Resmi Terverifikasi (BKN Scrapped)
+        </span>
+        <span class="pkg-group-badge-count" style="color: #065F46;">${verifiedList.length} Paket Siap Ujian</span>
+      `;
+      container.appendChild(gVer);
+      verifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, true)));
+    }
+
+    // 2. Group Header Unverified
+    if (unverifiedList.length > 0) {
+      const gUnver = document.createElement('div');
+      gUnver.className = 'pkg-group-header unverified';
+      gUnver.innerHTML = `
+        <span class="pkg-group-title">
+          <i class="fa-solid fa-flask-vial"></i> Paket Pengayaan & Latihan (Unverified / AI Draft)
+        </span>
+        <span class="pkg-group-badge-count" style="color: #92400E;">${unverifiedList.length} Paket Draft</span>
+      `;
+      container.appendChild(gUnver);
+      unverifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, false)));
+    }
+  } else if (currentPackageFilter === 'VERIFIED') {
+    const gVer = document.createElement('div');
+    gVer.className = 'pkg-group-header verified';
+    gVer.innerHTML = `
+      <span class="pkg-group-title"><i class="fa-solid fa-shield-halved"></i> Paket Resmi Terverifikasi BKN</span>
+      <span class="pkg-group-badge-count" style="color: #065F46;">${verifiedList.length} Paket</span>
+    `;
+    container.appendChild(gVer);
+    verifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, true)));
+  } else if (currentPackageFilter === 'UNVERIFIED') {
+    const gUnver = document.createElement('div');
+    gUnver.className = 'pkg-group-header unverified';
+    gUnver.innerHTML = `
+      <span class="pkg-group-title"><i class="fa-solid fa-flask-vial"></i> Paket Latihan Unverified (Draft)</span>
+      <span class="pkg-group-badge-count" style="color: #92400E;">${unverifiedList.length} Paket</span>
+    `;
+    container.appendChild(gUnver);
+    if (unverifiedList.length === 0) {
+      const emptyNote = document.createElement('div');
+      emptyNote.style.gridColumn = '1 / -1';
+      emptyNote.style.padding = '2rem';
+      emptyNote.style.textAlign = 'center';
+      emptyNote.style.background = '#FFFBEB';
+      emptyNote.style.borderRadius = '12px';
+      emptyNote.style.color = '#92400E';
+      emptyNote.innerHTML = '<i class="fa-solid fa-circle-info" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i><p>Belum ada paket soal unverified. Paket baru yang di-generate via Q-Gen atau Admin akan otomatis tampil di sini.</p>';
+      container.appendChild(emptyNote);
+    } else {
+      unverifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, false)));
+    }
+  }
+}
+
+// 5. Modal Konfirmasi Mulai Tryout & Pemilihan Mode Pilar
+let pendingPkgId = null;
+let selectedPillarMode = 'FULL'; // 'FULL', 'TWK', 'TIU', 'TKP'
+let currentExamTotalSeconds = 100 * 60;
+
+function selectPillarMode(mode) {
+  selectedPillarMode = mode;
+  ['FULL', 'TWK', 'TIU', 'TKP'].forEach(m => {
+    const el = document.getElementById(`modeCard_${m}`);
+    if (el) {
+      el.classList.toggle('active', m === mode);
+      const radio = el.querySelector('.pmo-radio i');
+      if (radio) {
+        radio.className = (m === mode) ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+      }
+    }
+  });
+
+  refreshSimulasiExpModal();
+}
+
+async function refreshSimulasiExpModal() {
+  const rewardLabel = document.getElementById('simulasiRewardExpLabel');
+  const capLabel = document.getElementById('simulasiDailyCapLabel');
+  const modeTag = document.getElementById('simulasiModeBelajarTag');
+
+  const baseReward = (selectedPillarMode === 'FULL') ? 140 : 50;
+  if (rewardLabel) rewardLabel.innerText = `+${baseReward} EXP`;
+
+  if (!activeUser) return;
+  try {
+    const res = await fetch(`/api/daily-status?username=${encodeURIComponent(activeUser.username)}`);
+    if (res.ok) {
+      const data = await res.json();
+      const remaining = data.remainingExpCap !== undefined ? data.remainingExpCap : 400;
+      if (capLabel) {
+        capLabel.innerText = `Sisa Kuota Harian: ${remaining} / ${data.dailyCap || 400} EXP Hari Ini`;
+      }
+      if (modeTag) {
+        if (remaining <= 0) {
+          modeTag.innerText = 'Mode Murni Belajar';
+          modeTag.style.background = '#F3F4F6';
+          modeTag.style.color = '#4B5563';
+        } else {
+          modeTag.innerText = `Dapat +${Math.min(baseReward, remaining)} EXP`;
+          modeTag.style.background = '#FFEDD5';
+          modeTag.style.color = '#C2410C';
+        }
+      }
+    }
+  } catch (e) {
+    if (capLabel) capLabel.innerText = 'Tersinkronisasi ke server database';
+  }
+}
+
+function openStartModal(pkgId) {
+  pendingPkgId = pkgId;
+  const pkg = TRYOUT_PACKAGES.find(p => p.id === pkgId);
+  if (!pkg) return;
+
+  document.getElementById('modalStartPkgTitle').innerText = `Mulai ${pkg.title}?`;
+  selectPillarMode('FULL');
+  document.getElementById('confirmStartModal').style.display = 'flex';
+  refreshSimulasiExpModal();
+}
+
+function closeStartModal() {
+  document.getElementById('confirmStartModal').style.display = 'none';
+  pendingPkgId = null;
+}
+
+// 6. Eksekusi Mulai Tryout (Mendukung Simulasi Penuh & Fokus 1 Pilar)
+async function executeStartExam() {
+  if (!pendingPkgId) return;
+  const pkg = TRYOUT_PACKAGES.find(p => p.id === pendingPkgId);
+  if (!pkg) return;
+
+  currentPackage = pkg;
+  closeStartModal();
+
+  // Tampilkan loading sebentar
+  document.getElementById('simulasiBody').className = 'mode-exam-running';
+  document.getElementById('activeExamTitle').innerText = pkg.title;
+
+  try {
+    const res = await fetch(pkg.file);
+    if (!res.ok) throw new Error('Gagal memuat file paket soal');
+    questions = await res.json();
+  } catch (err) {
+    console.warn('Fetch fallback to TRYOUT_QUESTIONS:', err);
+    if (typeof TRYOUT_QUESTIONS !== 'undefined') {
+      questions = TRYOUT_QUESTIONS;
+    } else {
+      alert('Maaf, gagal memuat butir soal paket ini.');
+      backToPackageSelection();
+      return;
+    }
+  }
+
+  // =========================================================================
+  // ALOKASI WAKTU IDEAL & FILTER SOAL SESUAI PILAR:
+  // - FULL: 110 Butir (100 Menit)
+  // - TWK:  30 Butir (25 Menit ~ 50 detik/soal)
+  // - TIU:  35 Butir (35 Menit ~ 60 detik/soal - butuh waktu hitung/cakaran)
+  // - TKP:  45 Butir (40 Menit ~ 53 detik/soal - soal cerita panjang)
+  // =========================================================================
+  if (selectedPillarMode === 'TWK') {
+    questions = questions.filter(q => q.kategori === 'TWK');
+    currentExamTotalSeconds = 25 * 60; // 25 Menit (1500 detik)
+  } else if (selectedPillarMode === 'TIU') {
+    questions = questions.filter(q => q.kategori === 'TIU');
+    currentExamTotalSeconds = 35 * 60; // 35 Menit (2100 detik)
+  } else if (selectedPillarMode === 'TKP') {
+    questions = questions.filter(q => q.kategori === 'TKP');
+    currentExamTotalSeconds = 40 * 60; // 40 Menit (2400 detik)
+  } else {
+    currentExamTotalSeconds = 100 * 60; // 100 Menit (6000 detik)
+  }
+
+  // Update Judul & Subtitle Ujian dengan Label Mode
+  const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL • ${Math.round(currentExamTotalSeconds/60)}M)`;
+  document.getElementById('activeExamTitle').innerText = `${pkg.title}${pillarTag}`;
+
+  const subTitleEl = document.getElementById('activeExamSubtitle');
+  if (subTitleEl) {
+    subTitleEl.innerText = selectedPillarMode === 'FULL'
+      ? 'Standar PermenPAN-RB • 110 Butir • 100 Menit'
+      : `Drill Fokus ${selectedPillarMode} • ${questions.length} Butir • ${Math.round(currentExamTotalSeconds / 60)} Menit`;
+  }
+
+  // Set tampilan timer awal secara instan (Bebas Flicker)
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) {
+    const initH = Math.floor(currentExamTotalSeconds / 3600);
+    const initM = Math.floor((currentExamTotalSeconds % 3600) / 60);
+    const initS = currentExamTotalSeconds % 60;
+    timerCountdown.innerText = `${String(initH).padStart(2, '0')}:${String(initM).padStart(2, '0')}:${String(initS).padStart(2, '0')}`;
+  }
+
+  // Update Total Soal di Header Lembar Soal
+  const totalDisplay = document.getElementById('currentQuestionTotal');
+  if (totalDisplay) totalDisplay.innerText = `/ ${questions.length}`;
+
+  // Perbarui Filter Kategori di Sidebar Navigasi
+  updateSidebarCategoryTabs();
+
+  // Reset State Ujian
+  currentIndex = 0;
+  userAnswers = {};
+  doubtStatus = {};
+  questionTimes = {};
+  questionStartTime = Date.now();
+  timeRemaining = currentExamTotalSeconds;
+  isExamSubmitted = false;
+  isReviewMode = false;
+
+  // Render Grid Navigasi Soal
+  renderNumbersGrid();
+
+  // Load Soal Pertama (No. 1)
+  loadQuestion(0);
+
+  // Mulai Countdown Timer
+  startTimer();
+
+  // Aktifkan Status Ujian Berjalan & Auto-Save
+  isExamRunning = true;
+  saveActiveExamSession();
+  pushExamHistoryState();
+}
+
+function updateSidebarCategoryTabs() {
+  const tabsContainer = document.querySelector('.category-filter-tabs');
+  if (!tabsContainer) return;
+
+  if (selectedPillarMode === 'FULL') {
+    tabsContainer.innerHTML = `
+      <button type="button" class="cat-tab active" onclick="filterGrid('ALL')" id="tabAll">Semua (${questions.length})</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TWK')" id="tabTWK">TWK (1-30)</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TIU')" id="tabTIU">TIU (31-65)</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('TKP')" id="tabTKP">TKP (66-110)</button>
+    `;
+  } else {
+    tabsContainer.innerHTML = `
+      <button type="button" class="cat-tab active" onclick="filterGrid('ALL')" id="tabAll">Semua (${questions.length})</button>
+      <button type="button" class="cat-tab" onclick="filterGrid('${selectedPillarMode}')" id="tab${selectedPillarMode}">${selectedPillarMode} (1-${questions.length})</button>
+    `;
+  }
+}
+
+// 7. Kembali ke Layar Pilih Paket (Navigasi Muncul Kembali)
+function backToPackageSelection() {
+  clearInterval(timerInterval);
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('simulasiBody').className = 'mode-select-pkg';
+  renderPackageSelection();
+}
+
+// 8. Countdown Timer Engine (100 Menit)
+function startTimer() {
+  clearInterval(timerInterval);
+  const timerCountdown = document.getElementById('timerCountdown');
+  const timerBox = document.getElementById('timerBox');
+  timerBox.classList.remove('warning');
+
+  timerInterval = setInterval(() => {
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerCountdown.innerText = '00:00:00';
+      alert('Waktu ujian 100 menit telah habis! Jawaban Anda akan dikumpulkan otomatis.');
+      submitExamNow();
+      return;
+    }
+
+    timeRemaining--;
+
+    // Auto-save progres ujian setiap 5 detik ke localStorage
+    if (timeRemaining % 5 === 0) {
+      saveActiveExamSession();
+    }
+
+    const h = Math.floor(timeRemaining / 3600);
+    const m = Math.floor((timeRemaining % 3600) / 60);
+    const s = timeRemaining % 60;
+
+    timerCountdown.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+    if (timeRemaining <= 600) {
+      timerBox.classList.add('warning');
+    }
+  }, 1000);
+}
+
+// Rekam waktu pengerjaan butir soal sebelumnya
+function recordCurrentQuestionTime() {
+  if (questionStartTime && !isExamSubmitted) {
+    const elapsed = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+    questionTimes[currentIndex] = (questionTimes[currentIndex] || 0) + elapsed;
+  }
+  questionStartTime = Date.now();
+}
+
+// 9. Load & Render Soal Aktif
+function loadQuestion(index) {
+  if (index < 0 || index >= questions.length) return;
+  if (!isExamSubmitted) {
+    recordCurrentQuestionTime();
+  }
+  currentIndex = index;
+
+  const q = questions[index];
+  const qNum = index + 1;
+
+  document.getElementById('currentQuestionNumber').innerText = qNum;
+  const catPill = document.getElementById('currentCategoryPill');
+  const catName = document.getElementById('currentCategoryName');
+  const scoringRule = document.getElementById('currentScoringRule');
+
+  catPill.innerText = q.kategori;
+  catPill.className = `category-pill ${q.kategori.toLowerCase()}`;
+  catName.innerText = q.namaKategori;
+
+  if (q.kategori === 'TKP') {
+    scoringRule.innerText = 'Skala 1 s.d. 5 (Tidak ada nilai salah)';
+  } else {
+    scoringRule.innerText = 'Benar +5 • Salah / Kosong 0';
+  }
+
+  // Tampilkan waktu pengerjaan per soal di mode review
+  const timeBadge = document.getElementById('questionTimeSpentBadge');
+  if (timeBadge) {
+    const secs = (questionTimes && questionTimes[index] !== undefined) ? questionTimes[index] : null;
+    if (isReviewMode && secs !== null && secs > 0) {
+      const mins = Math.floor(secs / 60);
+      const remSecs = secs % 60;
+      const formatted = mins > 0 ? `${mins}m ${remSecs}s` : `${secs} detik`;
+      timeBadge.style.display = 'inline-flex';
+      timeBadge.innerHTML = `<i class="fa-regular fa-clock"></i> <span>Waktu: <b>${formatted}</b></span>`;
+    } else {
+      timeBadge.style.display = 'none';
+    }
+  }
+
+  // Tampilkan Indikator Status Jawaban (BENAR / SALAH) di Header Soal
+  const resultBadge = document.getElementById('questionResultBadge');
+  if (resultBadge) {
+    if (isReviewMode) {
+      resultBadge.style.display = 'inline-flex';
+      const ans = userAnswers[index];
+      if (q.kategori === 'TWK' || q.kategori === 'TIU') {
+        if (ans !== undefined && ans === q.kunci) {
+          resultBadge.style.background = '#ECFDF5';
+          resultBadge.style.color = '#065F46';
+          resultBadge.style.border = '1px solid #10B981';
+          resultBadge.innerHTML = `<i class="fa-solid fa-check"></i> <span>JAWABAN BENAR (+5)</span>`;
+        } else if (ans === undefined) {
+          resultBadge.style.background = '#F1F5F9';
+          resultBadge.style.color = '#475569';
+          resultBadge.style.border = '1px solid #94A3B8';
+          resultBadge.innerHTML = `<i class="fa-solid fa-minus"></i> <span>TIDAK DIJAWAB (0)</span>`;
+        } else {
+          resultBadge.style.background = '#FEF2F2';
+          resultBadge.style.color = '#991B1B';
+          resultBadge.style.border = '1px solid #EF4444';
+          resultBadge.innerHTML = `<i class="fa-solid fa-xmark"></i> <span>JAWABAN SALAH (0)</span>`;
+        }
+      } else if (q.kategori === 'TKP') {
+        if (ans === undefined) {
+          resultBadge.style.background = '#F1F5F9';
+          resultBadge.style.color = '#475569';
+          resultBadge.style.border = '1px solid #94A3B8';
+          resultBadge.innerHTML = `<i class="fa-solid fa-minus"></i> <span>TIDAK DIJAWAB (0)</span>`;
+        } else if (ans === q.kunci) {
+          resultBadge.style.background = '#ECFDF5';
+          resultBadge.style.color = '#065F46';
+          resultBadge.style.border = '1px solid #10B981';
+          resultBadge.innerHTML = `<i class="fa-solid fa-star"></i> <span>SEMPURNA (+5)</span>`;
+        } else {
+          const dist = Math.abs(ans - q.kunci);
+          const pts = Math.max(1, 5 - dist);
+          resultBadge.style.background = pts >= 4 ? '#FFFBEB' : '#FEF2F2';
+          resultBadge.style.color = pts >= 4 ? '#92400E' : '#991B1B';
+          resultBadge.style.border = `1px solid ${pts >= 4 ? '#F59E0B' : '#EF4444'}`;
+          resultBadge.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>SKOR TKP: +${pts}/5</span>`;
+        }
+      }
+    } else {
+      resultBadge.style.display = 'none';
+    }
+  }
+
+  document.getElementById('questionText').innerHTML = q.pertanyaan;
+
+  // Options A, B, C, D, E
+  const optionsContainer = document.getElementById('optionsContainer');
+  optionsContainer.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const currentSelectedChoice = userAnswers[index];
+  const isDoubt = !!doubtStatus[index];
+
+  q.pilihan.forEach((choiceHtml, i) => {
+    const choiceNum = i + 1;
+    const card = document.createElement('div');
+    card.className = 'option-card';
+    card.dataset.choice = choiceNum;
+
+    let tagHtml = '';
+
+    // Highlighting di mode Review (Kontras Tinggi & Badge Penjelas)
+    if (isReviewMode) {
+      if (choiceNum === q.kunci) {
+        card.classList.add('correct-answer');
+        if (currentSelectedChoice === choiceNum) {
+          tagHtml = `<span class="review-choice-tag correct"><i class="fa-solid fa-check-double"></i> Pilihan Anda (Benar)</span>`;
+        } else {
+          tagHtml = `<span class="review-choice-tag correct"><i class="fa-solid fa-check"></i> Kunci Benar</span>`;
+        }
+      } else if (currentSelectedChoice === choiceNum) {
+        card.classList.add('wrong-answer');
+        tagHtml = `<span class="review-choice-tag wrong"><i class="fa-solid fa-xmark"></i> Pilihan Anda (Salah)</span>`;
+      }
+    } else {
+      if (currentSelectedChoice === choiceNum) {
+        card.classList.add('selected');
+        if (isDoubt) card.classList.add('doubt-selected');
+      }
+    }
+
+    card.innerHTML = `
+      <div class="option-letter-badge">${letters[i]}</div>
+      <div class="option-text">${choiceHtml} ${tagHtml}</div>
+    `;
+
+    if (!isExamSubmitted) {
+      card.addEventListener('click', () => selectChoice(choiceNum));
+    }
+
+    optionsContainer.appendChild(card);
+  });
+
+  // Checkbox Ragu-ragu
+  const doubtCheckbox = document.getElementById('doubtCheckbox');
+  const doubtToggleLabel = document.getElementById('doubtToggleLabel');
+  doubtCheckbox.checked = isDoubt;
+  doubtToggleLabel.classList.toggle('active', isDoubt);
+
+  // Prev & Next Buttons
+  document.getElementById('btnPrev').disabled = (index === 0);
+  const btnNext = document.getElementById('btnNext');
+  if (index === questions.length - 1) {
+    btnNext.innerHTML = `<span>Selesai Ujian</span> <i class="fa-solid fa-flag-checkered"></i>`;
+  } else {
+    btnNext.innerHTML = `<span>Simpan & Lanjutkan</span> <i class="fa-solid fa-chevron-right"></i>`;
+  }
+
+  // Pembahasan di Mode Review
+  const pembahasanBox = document.getElementById('pembahasanBox');
+  const pembahasanContent = document.getElementById('pembahasanContent');
+  if (isReviewMode && q.pembahasan) {
+    pembahasanBox.style.display = 'block';
+    pembahasanContent.innerHTML = q.pembahasan;
+  } else {
+    pembahasanBox.style.display = 'none';
+  }
+
+  // Render Rumus Matematika & Pecahan
+  renderMathFormulas(document.getElementById('questionBodyContainer'));
+
+  updateGridActiveState();
+  if (!isExamSubmitted && !isReviewMode) {
+    saveActiveExamSession();
+  }
+}
+
+// 10. Handler Opsi Jawaban
+function selectChoice(choiceNum) {
+  if (isExamSubmitted) return;
+
+  if (userAnswers[currentIndex] === choiceNum) {
+    delete userAnswers[currentIndex];
+  } else {
+    userAnswers[currentIndex] = choiceNum;
+  }
+
+  loadQuestion(currentIndex);
+  updateGridStats();
+  saveActiveExamSession();
+}
+
+// 11. Handler Ragu-ragu
+function toggleDoubt() {
+  if (isExamSubmitted) return;
+  const isChecked = document.getElementById('doubtCheckbox').checked;
+  doubtStatus[currentIndex] = isChecked;
+
+  const doubtToggleLabel = document.getElementById('doubtToggleLabel');
+  doubtToggleLabel.classList.toggle('active', isChecked);
+
+  loadQuestion(currentIndex);
+  updateGridStats();
+  saveActiveExamSession();
+}
+
+// 12. Navigasi Soal
+function navNext() {
+  if (currentIndex < questions.length - 1) {
+    loadQuestion(currentIndex + 1);
+  } else {
+    confirmFinishExam();
+  }
+}
+
+function navPrev() {
+  if (currentIndex > 0) {
+    loadQuestion(currentIndex - 1);
+  }
+}
+
+// 13. Grid Nomor Soal (1 s.d. 110)
+function renderNumbersGrid() {
+  const gridContainer = document.getElementById('questionNumbersGrid');
+  gridContainer.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'grid-num-btn empty';
+    btn.id = `gridBtn_${i}`;
+    btn.innerText = i + 1;
+    btn.dataset.index = i;
+    btn.dataset.category = q.kategori;
+
+    btn.addEventListener('click', () => {
+      loadQuestion(i);
+      const sidebar = document.getElementById('sidebarGridPane');
+      sidebar.classList.remove('mobile-open');
+    });
+
+    gridContainer.appendChild(btn);
+  });
+
+  updateGridStats();
+}
+
+function updateGridStats() {
+  let countAnswered = 0;
+  let countDoubt = 0;
+  let countEmpty = 0;
+
+  let countReviewCorrect = 0;
+  let countReviewWrong = 0;
+  let countReviewEmpty = 0;
+
+  questions.forEach((q, i) => {
+    const btn = document.getElementById(`gridBtn_${i}`);
+    if (!btn) return;
+
+    const hasAnswer = (userAnswers[i] !== undefined);
+    const ans = userAnswers[i];
+    const isDoubt = !!doubtStatus[i];
+
+    btn.className = 'grid-num-btn';
+
+    if (isReviewMode) {
+      // ===================================================================
+      // MODE PEMBAHASAN: TANDAI WARNA BERBEDA UNTUK SOAL SALAH & BENAR
+      // ===================================================================
+      let isCorrect = false;
+
+      if (q.kategori === 'TWK' || q.kategori === 'TIU') {
+        if (ans !== undefined && ans === q.kunci) {
+          isCorrect = true;
+        }
+      } else if (q.kategori === 'TKP') {
+        // Pada TKP, opsi dengan skor maksimal 5 adalah q.kunci
+        if (ans !== undefined && ans === q.kunci) {
+          isCorrect = true;
+        }
+      }
+
+      if (isCorrect) {
+        btn.classList.add('review-correct');
+        btn.title = `No. ${i + 1} (${q.kategori}): BENAR`;
+        countReviewCorrect++;
+      } else if (ans === undefined) {
+        btn.classList.add('review-empty');
+        btn.title = `No. ${i + 1} (${q.kategori}): KOSONG (Belum Dijawab)`;
+        countReviewEmpty++;
+      } else {
+        // Jawaban SALAH (Merah Nyata)
+        btn.classList.add('review-wrong');
+        btn.title = `No. ${i + 1} (${q.kategori}): SALAH (Jawaban Anda: Opsi ${ans}, Kunci: Opsi ${q.kunci})`;
+        countReviewWrong++;
+      }
+    } else {
+      // MODE SIMULASI PENGERJAAN
+      if (isDoubt) {
+        btn.classList.add('doubt');
+        countDoubt++;
+      } else if (hasAnswer) {
+        btn.classList.add('answered');
+        countAnswered++;
+      } else {
+        btn.classList.add('empty');
+        countEmpty++;
+      }
+    }
+
+    if (i === currentIndex) {
+      btn.classList.add('active-view');
+    }
+  });
+
+  // Perbarui Elemen Legenda di Atas Navigasi Soal
+  const box1 = document.getElementById('legendBox1');
+  const box2 = document.getElementById('legendBox2');
+  const box3 = document.getElementById('legendBox3');
+  const label1 = document.getElementById('legendLabel1');
+  const label2 = document.getElementById('legendLabel2');
+  const label3 = document.getElementById('legendLabel3');
+
+  if (isReviewMode) {
+    if (box1) box1.className = 'legend-box review-correct';
+    if (box2) box2.className = 'legend-box review-wrong';
+    if (box3) box3.className = 'legend-box review-empty';
+
+    if (label1) label1.innerHTML = `Benar (<b id="countAnswered">${countReviewCorrect}</b>)`;
+    if (label2) label2.innerHTML = `Salah (<b id="countDoubt">${countReviewWrong}</b>)`;
+    if (label3) label3.innerHTML = `Kosong (<b id="countEmpty">${countReviewEmpty}</b>)`;
+
+    const mobileBadge = document.getElementById('mobileAnsweredBadge');
+    if (mobileBadge) mobileBadge.innerText = `${countReviewCorrect} Benar • ${countReviewWrong} Salah`;
+  } else {
+    if (box1) box1.className = 'legend-box answered';
+    if (box2) box2.className = 'legend-box doubt';
+    if (box3) box3.className = 'legend-box empty';
+
+    if (label1) label1.innerHTML = `Dijawab (<b id="countAnswered">${countAnswered}</b>)`;
+    if (label2) label2.innerHTML = `Ragu (<b id="countDoubt">${countDoubt}</b>)`;
+    if (label3) label3.innerHTML = `Belum (<b id="countEmpty">${countEmpty}</b>)`;
+
+    const mobileBadge = document.getElementById('mobileAnsweredBadge');
+    if (mobileBadge) mobileBadge.innerText = `${countAnswered}/${questions.length}`;
+  }
+}
+
+function updateGridActiveState() {
+  document.querySelectorAll('.grid-num-btn').forEach((btn, i) => {
+    btn.classList.toggle('active-view', i === currentIndex);
+  });
+}
+
+function filterGrid(category) {
+  activeGridFilter = category;
+
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  if (category === 'ALL') document.getElementById('tabAll').classList.add('active');
+  if (category === 'TWK') document.getElementById('tabTWK').classList.add('active');
+  if (category === 'TIU') document.getElementById('tabTIU').classList.add('active');
+  if (category === 'TKP') document.getElementById('tabTKP').classList.add('active');
+
+  document.querySelectorAll('.grid-num-btn').forEach(btn => {
+    const btnCat = btn.dataset.category;
+    if (category === 'ALL' || btnCat === category) {
+      btn.style.display = 'flex';
+    } else {
+      btn.style.display = 'none';
+    }
+  });
+}
+
+function toggleMobileGrid() {
+  const sidebar = document.getElementById('sidebarGridPane');
+  sidebar.classList.toggle('mobile-open');
+}
+
+// 14. Konfirmasi Selesai Ujian
+function confirmFinishExam() {
+  if (isExamSubmitted) return;
+
+  const countAnswered = Object.keys(userAnswers).length;
+  const countDoubt = Object.values(doubtStatus).filter(Boolean).length;
+  const countEmpty = questions.length - countAnswered;
+
+  document.getElementById('modalAnsCount').innerText = countAnswered;
+  document.getElementById('modalDoubtCount').innerText = countDoubt;
+  document.getElementById('modalEmptyCount').innerText = countEmpty;
+
+  document.getElementById('confirmFinishModal').style.display = 'flex';
+}
+
+function closeFinishModal() {
+  document.getElementById('confirmFinishModal').style.display = 'none';
+}
+
+// 15. Hitung Statistik Waktu Pengerjaan Soal (Rata-rata, pilar terlama, top soal terlama)
+function calculateTimeAnalytics(qTimes, qList) {
+  let totalSecs = 0;
+  let twkSecs = 0, twkCount = 0;
+  let tiuSecs = 0, tiuCount = 0;
+  let tkpSecs = 0, tkpCount = 0;
+  const breakdown = [];
+
+  qList.forEach((q, idx) => {
+    const t = qTimes[idx] || 0;
+    totalSecs += t;
+
+    if (q.kategori === 'TWK') {
+      twkSecs += t;
+      twkCount++;
+    } else if (q.kategori === 'TIU') {
+      tiuSecs += t;
+      tiuCount++;
+    } else if (q.kategori === 'TKP') {
+      tkpSecs += t;
+      tkpCount++;
+    }
+
+    if (t > 0) {
+      breakdown.push({
+        index: idx,
+        number: idx + 1,
+        kategori: q.kategori,
+        seconds: t
+      });
+    }
+  });
+
+  const avgPace = qList.length > 0 ? Math.round(totalSecs / qList.length) : 0;
+  const avgTwk = twkCount > 0 ? Math.round(twkSecs / twkCount) : 0;
+  const avgTiu = tiuCount > 0 ? Math.round(tiuSecs / tiuCount) : 0;
+  const avgTkp = tkpCount > 0 ? Math.round(tkpSecs / tkpCount) : 0;
+
+  let slowestPillar = 'TIU';
+  let slowestPillarAvg = avgTiu;
+  if (avgTwk > slowestPillarAvg) {
+    slowestPillar = 'TWK';
+    slowestPillarAvg = avgTwk;
+  }
+  if (avgTkp > slowestPillarAvg) {
+    slowestPillar = 'TKP';
+    slowestPillarAvg = avgTkp;
+  }
+
+  const topSlowest = [...breakdown].sort((a, b) => b.seconds - a.seconds).slice(0, 3);
+
+  return {
+    totalSeconds: totalSecs,
+    avgSecondsPerQuestion: avgPace,
+    twk: { totalSeconds: twkSecs, avgSeconds: avgTwk, count: twkCount },
+    tiu: { totalSeconds: tiuSecs, avgSeconds: avgTiu, count: tiuCount },
+    tkp: { totalSeconds: tkpSecs, avgSeconds: avgTkp, count: tkpCount },
+    slowestPillar: slowestPillar,
+    slowestPillarAvg: slowestPillarAvg,
+    topSlowestQuestions: topSlowest
+  };
+}
+
+// 16. Submit Ujian & Evaluasi Passing Grade BKN
+function submitExamNow() {
+  closeFinishModal();
+  isExamSubmitted = true;
+  isExamRunning = false;
+  clearActiveExamSession();
+  clearInterval(timerInterval);
+  recordCurrentQuestionTime();
+  questionStartTime = null;
+
+  let twkScore = 0, tiuScore = 0, tkpScore = 0;
+  let twkCorrect = 0, twkWrong = 0;
+  let tiuCorrect = 0, tiuWrong = 0;
+  let tkpPerfectFives = 0;
+
+  questions.forEach((q, i) => {
+    const ans = userAnswers[i];
+
+    if (q.kategori === 'TWK') {
+      if (ans === q.kunci) {
+        twkScore += 5;
+        twkCorrect++;
+      } else {
+        twkWrong++;
+      }
+    } else if (q.kategori === 'TIU') {
+      if (ans === q.kunci) {
+        tiuScore += 5;
+        tiuCorrect++;
+      } else {
+        tiuWrong++;
+      }
+    } else if (q.kategori === 'TKP') {
+      if (ans !== undefined) {
+        if (ans === q.kunci) {
+          tkpScore += 5;
+          tkpPerfectFives++;
+        } else {
+          const dist = Math.abs(ans - q.kunci);
+          const points = Math.max(1, 5 - dist);
+          tkpScore += points;
+        }
+      }
+    }
+  });
+
+  const totalScore = twkScore + tiuScore + tkpScore;
+
+  // Passing Grade Check Sesuai Mode (Full vs Single Pillar)
+  const isTwkPass = twkScore >= PASSING_GRADE.TWK;
+  const isTiuPass = tiuScore >= PASSING_GRADE.TIU;
+  const isTkpPass = tkpScore >= PASSING_GRADE.TKP;
+
+  let isAllPass = false;
+  if (selectedPillarMode === 'TWK') {
+    isAllPass = isTwkPass;
+  } else if (selectedPillarMode === 'TIU') {
+    isAllPass = isTiuPass;
+  } else if (selectedPillarMode === 'TKP') {
+    isAllPass = isTkpPass;
+  } else {
+    isAllPass = isTwkPass && isTiuPass && isTkpPass;
+  }
+
+  // Render Scorecard
+  document.getElementById('scoreTWK').innerText = twkScore;
+  document.getElementById('statsTWK').innerText = `Benar: ${twkCorrect} • Salah: ${twkWrong}`;
+  const tagTWK = document.getElementById('tagPassTWK');
+  tagTWK.innerText = isTwkPass ? 'LULUS' : 'GAGAL';
+  tagTWK.className = `pass-tag ${isTwkPass ? 'pass' : 'fail'}`;
+
+  document.getElementById('scoreTIU').innerText = tiuScore;
+  document.getElementById('statsTIU').innerText = `Benar: ${tiuCorrect} • Salah: ${tiuWrong}`;
+  const tagTIU = document.getElementById('tagPassTIU');
+  tagTIU.innerText = isTiuPass ? 'LULUS' : 'GAGAL';
+  tagTIU.className = `pass-tag ${isTiuPass ? 'pass' : 'fail'}`;
+
+  document.getElementById('scoreTKP').innerText = tkpScore;
+  const tkpCountTotal = questions.filter(q => q.kategori === 'TKP').length || 45;
+  const tkpAvg = (tkpScore / tkpCountTotal).toFixed(2);
+  document.getElementById('statsTKP').innerText = `Rata-rata: ${tkpAvg}/5.0 • Skor 5: ${tkpPerfectFives}`;
+  const tagTKP = document.getElementById('tagPassTKP');
+  tagTKP.innerText = isTkpPass ? 'LULUS' : 'GAGAL';
+  tagTKP.className = `pass-tag ${isTkpPass ? 'pass' : 'fail'}`;
+
+  // Grand Total Score Display
+  document.getElementById('grandTotalScore').innerText = (selectedPillarMode === 'FULL')
+    ? totalScore
+    : (selectedPillarMode === 'TWK' ? twkScore : (selectedPillarMode === 'TIU' ? tiuScore : tkpScore));
+
+  // Status Banner & Dynamic Text
+  const statusBanner = document.getElementById('statusBanner');
+  const passStatusTitle = document.getElementById('passStatusTitle');
+  const passStatusDesc = document.getElementById('passStatusDesc');
+
+  if (selectedPillarMode !== 'FULL') {
+    document.getElementById('resultTitle').innerText = `HASIL DRILL FOKUS ${selectedPillarMode}`;
+    document.getElementById('resultSubtitle').innerText = `Simulasi khusus bagian ${selectedPillarMode} (${questions.length} Butir • Alokasi Waktu ${Math.round(currentExamTotalSeconds/60)} Menit)`;
+
+    const myScore = selectedPillarMode === 'TWK' ? twkScore : (selectedPillarMode === 'TIU' ? tiuScore : tkpScore);
+    const pgTarget = PASSING_GRADE[selectedPillarMode];
+
+    if (isAllPass) {
+      statusBanner.className = 'status-banner pass';
+      passStatusTitle.innerText = `LULUS PASSING GRADE ${selectedPillarMode} 🏆`;
+      passStatusDesc.innerText = `Luar biasa! Nilai Anda (${myScore} Poin) melampaui Passing Grade BKN (Minimal ${pgTarget} Poin).`;
+    } else {
+      statusBanner.className = 'status-banner fail';
+      passStatusTitle.innerText = `BELUM MEMENUHI AMBANG BATAS ${selectedPillarMode} ⚠️`;
+      passStatusDesc.innerText = `Nilai Anda (${myScore} Poin) belum mencapai ambang batas resmi BKN (Minimal ${pgTarget} Poin). Terus tingkatkan latihan pada pilar ini!`;
+    }
+  } else {
+    document.getElementById('resultTitle').innerText = 'HASIL SIMULASI CAT SKD';
+    document.getElementById('resultSubtitle').innerText = 'Evaluasi kelulusan resmi sesuai regulasi PermenPAN-RB';
+
+    if (isAllPass) {
+      statusBanner.className = 'status-banner pass';
+      passStatusTitle.innerText = 'MEMENUHI AMBANG BATAS (LULUS PG) 🏆';
+      passStatusDesc.innerText = `Selamat! Anda berhasil melampaui seluruh nilai passing grade resmi PermenPAN-RB dengan Total Nilai ${totalScore} Poin!`;
+    } else {
+      statusBanner.className = 'status-banner fail';
+      passStatusTitle.innerText = 'BELUM MEMENUHI AMBANG BATAS ⚠️';
+      const failedSectors = [];
+      if (!isTwkPass) failedSectors.push('TWK');
+      if (!isTiuPass) failedSectors.push('TIU');
+      if (!isTkpPass) failedSectors.push('TKP');
+      passStatusDesc.innerText = `Anda belum memenuhi passing grade pada sektor: ${failedSectors.join(', ')}. Terus drill kelemahan ini untuk meraih tiket perankingan!`;
+    }
+  }
+
+  // Simpan record & riwayat tryout lengkap ke localStorage
+  saveTryoutRecord(totalScore, twkScore, tiuScore, tkpScore, isAllPass, twkCorrect, twkWrong, tiuCorrect, tiuWrong, tkpPerfectFives);
+
+  // Tampilkan layar hasil
+  document.getElementById('resultScreen').style.display = 'flex';
+}
+
+// 16. Simpan Record & Riwayat Lengkap Tryout
+function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, tiuCorrect, tiuWrong, tkpPerfectFives) {
+  if (!activeUser || !currentPackage) return;
+
+  const username = activeUser.username;
+  const durationUsed = Math.max(0, currentExamTotalSeconds - timeRemaining);
+
+  const titleWithPillar = selectedPillarMode === 'FULL'
+    ? currentPackage.title
+    : `${currentPackage.title} (Fokus ${selectedPillarMode})`;
+
+  // 1. Simpan ke cpns_tryout_records_${username} (Kompatibilitas kartu pilih paket)
+  const recordsKey = `cpns_tryout_records_${username}`;
+  let userRecords = {};
+  try {
+    const raw = localStorage.getItem(recordsKey);
+    if (raw) userRecords = JSON.parse(raw);
+  } catch (e) {}
+
+  userRecords[currentPackage.id] = {
+    packageId: currentPackage.id,
+    packageTitle: titleWithPillar,
+    pillarMode: selectedPillarMode,
+    date: new Date().toISOString(),
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
+    twkScore: twk,
+    tiuScore: tiu,
+    tkpScore: tkp,
+    isPass: isPass,
+    durationSeconds: durationUsed
+  };
+
+  localStorage.setItem(recordsKey, JSON.stringify(userRecords));
+
+  // 2. Simpan ke Riwayat Terperinci cpns_tryout_history_${username}
+  const historyKey = `cpns_tryout_history_${username}`;
+  let historyList = [];
+  try {
+    const rawH = localStorage.getItem(historyKey);
+    if (rawH) historyList = JSON.parse(rawH);
+  } catch (e) {}
+
+  const timeAnalytics = calculateTimeAnalytics(questionTimes, questions);
+
+  const historyItem = {
+    id: 'to_' + Date.now(),
+    packageId: currentPackage.id,
+    packageTitle: titleWithPillar,
+    packageFile: currentPackage.file,
+    pillarMode: selectedPillarMode,
+    date: new Date().toISOString(),
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
+    twkScore: twk,
+    tiuScore: tiu,
+    tkpScore: tkp,
+    twkCorrect: twkCorrect || 0,
+    twkWrong: twkWrong || 0,
+    tiuCorrect: tiuCorrect || 0,
+    tiuWrong: tiuWrong || 0,
+    tkpPerfectFives: tkpPerfectFives || 0,
+    totalQuestions: questions.length,
+    totalAnswered: Object.keys(userAnswers).length,
+    isPass: isPass,
+    durationSeconds: durationUsed,
+    questionTimes: { ...questionTimes },
+    timeAnalytics: timeAnalytics,
+    userAnswers: { ...userAnswers },
+    doubtStatus: { ...doubtStatus }
+  };
+
+  historyList.unshift(historyItem);
+  localStorage.setItem(historyKey, JSON.stringify(historyList));
+
+  // 3. Update Profil Pengguna (Membaca aktivitas Try Out!)
+  const profileKey = `cpns_profile_${username}`;
+  let profile = localStorage.getItem(profileKey);
+  let pData = profile ? JSON.parse(profile) : {
+    username: username,
+    displayName: activeUser.displayName,
+    level: 1,
+    currentExp: 0,
+    nextLevelExp: 150,
+    streakDays: 1,
+    totalQuestionsSolved: 0,
+    totalCorrect: 0
+  };
+
+  // Tambahkan soal selesai dan benar ke akumulasi profil
+  const solvedCount = Object.keys(userAnswers).length || questions.length;
+  pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + solvedCount;
+  const correctCount = (twkCorrect || 0) + (tiuCorrect || 0) + (tkpPerfectFives || 0);
+  pData.totalCorrect = (pData.totalCorrect || 0) + correctCount;
+
+  // Catat tryout terakhir ke profil
+  pData.lastTryout = {
+    packageId: currentPackage.id,
+    packageTitle: titleWithPillar,
+    date: new Date().toISOString(),
+    totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
+    twkScore: twk,
+    tiuScore: tiu,
+    tkpScore: tkp,
+    isPass: isPass
+  };
+
+  // Berikan EXP (+200 EXP untuk Full, +80 EXP untuk single pillar)
+  const baseExp = (selectedPillarMode === 'FULL') ? 200 : 80;
+  const bonusExp = isPass ? ((selectedPillarMode === 'FULL') ? 100 : 50) : 0;
+  pData.currentExp = (pData.currentExp || 0) + baseExp + bonusExp;
+
+  while (pData.currentExp >= (pData.nextLevelExp || 150)) {
+    pData.level = (pData.level || 1) + 1;
+    pData.nextLevelExp = pData.level * 150;
+  }
+  pData.lastActiveDate = new Date().toISOString().split('T')[0];
+
+  localStorage.setItem(profileKey, JSON.stringify(pData));
+
+  // Simpan reward EXP via Server Database API (Validasi Daily Cap 400 EXP)
+  if (activeUser) {
+    const actType = (selectedPillarMode === 'FULL') ? 'TO_FULL' : 'TO_PARTIAL';
+    try {
+      fetch('/api/award-exp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: activeUser.username,
+          activityType: actType
+        })
+      }).then(res => res.json()).then(result => {
+        if (result && result.success) {
+          if (result.awardedExp > 0) {
+            console.log(`⚡ [Database Server] +${result.awardedExp} EXP diberikan! (Total: ${result.totalExp} EXP, Lv. ${result.level})`);
+          } else if (result.modeBelajarMurni) {
+            console.log(`ℹ️ [Database Server] Batas Daily Cap (400 EXP) hari ini telah tercapai. Masuk Mode Murni Belajar.`);
+          }
+        }
+      }).catch(err => console.warn('EXP award exception:', err));
+    } catch (e) {}
+  }
+
+  // Sinkronkan ke Supabase Cloud Database (Profil & Hasil Tryout)
+  if (typeof syncProfileToSupabase === 'function') {
+    syncProfileToSupabase(pData);
+  }
+
+  if (typeof recordTryoutToSupabase === 'function') {
+    recordTryoutToSupabase({
+      username: activeUser.username,
+      packageId: currentPackage.id,
+      packageTitle: titleWithPillar,
+      twkScore: twk,
+      tiuScore: tiu,
+      tkpScore: tkp,
+      totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
+      isPass: isPass,
+      durationSeconds: durationUsed,
+      questionTimes: questionTimes,
+      timeAnalytics: timeAnalytics,
+      userAnswers: userAnswers,
+      doubtStatus: doubtStatus,
+      twkCorrect: twkCorrect,
+      tiuCorrect: tiuCorrect,
+      tkpPerfectFives: tkpPerfectFives,
+      totalQuestions: questions.length,
+      totalAnswered: Object.keys(userAnswers).length
+    });
+  }
+
+  // Serang Raid Boss Mingguan Grup dari Hasil Tryout
+  if (typeof attackGroupBoss === 'function' && activeUser) {
+    const bossDmg = Math.round((total || 0) / 4);
+    attackGroupBoss(null, activeUser.username, activeUser.displayName, bossDmg, `Simulasi CAT (${titleWithPillar})`);
+  }
+}
+
+// 17. Review Mode & Akses Pembahasan dari Riwayat
+async function loadReviewFromHistory(historyId, packageId) {
+  if (!activeUser) {
+    const rawAuth = localStorage.getItem('cpns_auth_user');
+    if (rawAuth) activeUser = JSON.parse(rawAuth);
+  }
+  const username = activeUser ? activeUser.username : 'pejuang';
+
+  const historyKey = `cpns_tryout_history_${username}`;
+  let historyList = [];
+  try {
+    const raw = localStorage.getItem(historyKey);
+    if (raw) historyList = JSON.parse(raw);
+  } catch (e) {}
+
+  let item = null;
+  if (historyId) {
+    item = historyList.find(h => h.id === historyId);
+  }
+  if (!item && packageId) {
+    item = historyList.find(h => h.packageId === packageId);
+  }
+
+  // Fallback ke cpns_tryout_records jika belum di history
+  if (!item && packageId) {
+    const recKey = `cpns_tryout_records_${username}`;
+    try {
+      const recs = JSON.parse(localStorage.getItem(recKey) || '{}');
+      if (recs && recs[packageId]) item = recs[packageId];
+    } catch (e) {}
+  }
+
+  // Tentukan package
+  const targetPkgId = (item && item.packageId) ? item.packageId : (packageId || 'TO_SKD_CASN_2027_PART_29');
+  let pkg = null;
+  if (typeof TRYOUT_PACKAGES !== 'undefined') {
+    pkg = TRYOUT_PACKAGES.find(p => p.id === targetPkgId);
+  }
+  if (!pkg) {
+    pkg = {
+      id: targetPkgId,
+      title: (item && item.packageTitle) ? item.packageTitle : 'TRY OUT SKD CASN 2027 - PART 29',
+      file: `data/${targetPkgId}.json`
+    };
+  }
+
+  currentPackage = pkg;
+
+  // Ubah UI ke tampilan exam
+  document.getElementById('simulasiBody').className = 'mode-exam-running';
+  const examTitle = document.getElementById('activeExamTitle');
+  if (examTitle) {
+    examTitle.innerHTML = `${pkg.title} <span style="background: #2EC4B6; color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-left: 8px;">PEMBAHASAN RESMI</span>`;
+  }
+
+  // Ubah tombol "Selesai Ujian" jadi "Kembali ke Riwayat"
+  const btnFinish = document.getElementById('btnFinishExam');
+  if (btnFinish) {
+    btnFinish.innerHTML = `<i class="fa-solid fa-arrow-left"></i> <span>Kembali ke Riwayat</span>`;
+    btnFinish.onclick = () => { window.location.href = 'profil.html#riwayatSection'; };
+  }
+
+  // Countdown diubah jadi mode label
+  clearInterval(timerInterval);
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) timerCountdown.innerText = 'MODE PEMBAHASAN';
+
+  // Load file soal
+  try {
+    const res = await fetch(pkg.file);
+    if (!res.ok) throw new Error('Fetch failed');
+    questions = await res.json();
+  } catch (err) {
+    if (typeof TRYOUT_QUESTIONS !== 'undefined') {
+      questions = TRYOUT_QUESTIONS;
+    } else {
+      alert('Maaf, tidak dapat memuat file butir soal untuk pembahasan.');
+      backToPackageSelection();
+      return;
+    }
+  }
+
+  // Restore user answers, doubt & question times
+  userAnswers = (item && item.userAnswers) ? item.userAnswers : {};
+  doubtStatus = (item && item.doubtStatus) ? item.doubtStatus : {};
+  questionTimes = (item && item.questionTimes) ? item.questionTimes : {};
+  isExamSubmitted = true;
+  isReviewMode = true;
+
+  // Render navigasi soal & buka nomor 1
+  renderNumbersGrid();
+  loadQuestion(0);
+}
+
+function enterReviewMode() {
+  isReviewMode = true;
+  isExamSubmitted = true;
+  document.getElementById('resultScreen').style.display = 'none';
+
+  // Bersihkan interval & set label timer ke Mode Pembahasan
+  clearInterval(timerInterval);
+  const timerCountdown = document.getElementById('timerCountdown');
+  if (timerCountdown) timerCountdown.innerText = 'MODE PEMBAHASAN';
+  const timerBox = document.getElementById('timerBox');
+  if (timerBox) timerBox.classList.remove('warning');
+
+  const btnFinish = document.getElementById('btnFinishExam');
+  if (btnFinish) {
+    btnFinish.innerHTML = `<i class="fa-solid fa-list-check"></i> <span>Daftar Paket</span>`;
+    btnFinish.onclick = () => backToPackageSelection();
+  }
+
+  updateGridStats();
+  loadQuestion(0);
+}
+
+// 18. Adjust Font Size
+function adjustFontSize(delta) {
+  fontSizeLevel = Math.max(-1, Math.min(2, fontSizeLevel + delta));
+  const sizes = ['0.92rem', '1.05rem', '1.2rem', '1.35rem'];
+  const textEl = document.getElementById('questionText');
+  if (textEl) {
+    textEl.style.fontSize = sizes[fontSizeLevel + 1];
+  }
+}
+
+// 19. Mini Scratchpad
+let miniCtx = null;
+let isDrawingScratch = false;
+
+function initMiniScratchpad() {
+  const canvas = document.getElementById('miniScratchCanvas');
+  if (!canvas) return;
+  miniCtx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+    miniCtx.strokeStyle = '#2D2424';
+    miniCtx.lineWidth = 2.5;
+    miniCtx.lineCap = 'round';
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  setTimeout(resizeCanvas, 300);
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function startDraw(e) {
+    isDrawingScratch = true;
+    const pos = getPos(e);
+    miniCtx.beginPath();
+    miniCtx.moveTo(pos.x, pos.y);
+  }
+
+  function draw(e) {
+    if (!isDrawingScratch) return;
+    const pos = getPos(e);
+    miniCtx.lineTo(pos.x, pos.y);
+    miniCtx.stroke();
+  }
+
+  function stopDraw() {
+    isDrawingScratch = false;
+  }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  window.addEventListener('mouseup', stopDraw);
+
+  canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); }, { passive: false });
+  canvas.addEventListener('touchend', stopDraw);
+
+  document.getElementById('btnClearMiniScratch').addEventListener('click', () => {
+    miniCtx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+
+  document.getElementById('btnOpenMiniScratch').addEventListener('click', toggleMiniScratch);
+}
+
+function toggleMiniScratch() {
+  const overlay = document.getElementById('miniScratchOverlay');
+  const isHidden = overlay.style.display === 'none';
+  overlay.style.display = isHidden ? 'flex' : 'none';
+
+  if (isHidden) {
+    const canvas = document.getElementById('miniScratchCanvas');
+    if (canvas) {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+      miniCtx.strokeStyle = '#2D2424';
+      miniCtx.lineWidth = 2.5;
+      miniCtx.lineCap = 'round';
+    }
+  }
+}
+
+// 20. Formatter Rumus Matematika & Pecahan (KaTeX Direct & Fallback)
+function renderMathFormulas(container) {
+  if (!container) return;
+
+  // 1. Eksekusi langsung ke semua tag span.math-tex
+  const mathSpans = container.querySelectorAll('.math-tex');
+  mathSpans.forEach(span => {
+    let raw = (span.textContent || span.innerText || '').trim();
+    if (!raw) return;
+
+    // Bersihkan delimiter LaTeX jika ada (\( \), \[ \], $$, $)
+    if (raw.startsWith('\\(') && raw.endsWith('\\)')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('\\[') && raw.endsWith('\\]')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$$') && raw.endsWith('$$')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$') && raw.endsWith('$')) {
+      raw = raw.slice(1, -1).trim();
+    }
+
+    // Render menggunakan KaTeX jika tersedia
+    if (typeof katex !== 'undefined') {
+      try {
+        // Ganti \frac dengan \dfrac agar pecahan tampil bertumpuk atas-bawah (display style)
+        // dan hilangkan titik dua (:) pembagian menjadi simbol pecahan / \div
+        let formattedLatex = raw
+          .replace(/\\frac/g, '\\dfrac')
+          .replace(/:\s*\\dfrac/g, ' \\div \\dfrac')
+          .replace(/:\s*\\frac/g, ' \\div \\dfrac');
+
+        span.innerHTML = katex.renderToString(formattedLatex, {
+          throwOnError: false,
+          displayMode: false
+        });
+        span.classList.add('katex-rendered');
+        return;
+      } catch (err) {
+        console.warn('KaTeX render error on span:', raw, err);
+      }
+    }
+
+    // Fallback format jika KaTeX tidak aktif
+    span.innerHTML = formatMathStringFallback(raw);
+    span.classList.add('html-math-rendered');
+  });
+
+  // 2. Scan teks sisa di luar math-tex yang mengandung delimiter math
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(container, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '$', right: '$', display: false }
+        ],
+        ignoredClasses: ['katex-rendered', 'html-fraction', 'html-math-rendered'],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn('KaTeX auto-render error:', e);
+    }
+  }
+
+  // 3. Fallback traversal untuk teks sisa yang masih memiliki rumus raw
+  fallbackMathParser(container);
+}
+
+function formatMathStringFallback(text) {
+  return text
+    .replace(/\\neq/g, '≠')
+    .replace(/\\times/g, '×')
+    .replace(/\\div/g, '÷')
+    .replace(/\\pm/g, '±')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\left\(/g, '(')
+    .replace(/\\right\)/g, ')')
+    .replace(/\\(?:d)?frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\b(\d+)\s*\/\s*(\d+)\b/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\\\(/g, '')
+    .replace(/\\\)/g, '')
+    .replace(/\\ /g, ' ');
+}
+
+function fallbackMathParser(container) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    textNodes.push(walker.currentNode);
+  }
+
+  textNodes.forEach(node => {
+    let text = node.nodeValue;
+    if (text && (text.includes('\\frac') || text.includes('\\dfrac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\(') || /\b\d+\/\d+\b/.test(text))) {
+      const span = document.createElement('span');
+      span.innerHTML = formatMathStringFallback(text);
+      if (node.parentNode) {
+        node.parentNode.replaceChild(span, node);
+      }
+    }
+  });
+}
+
+// =========================================================================
+// 21. ENGINE AUTO-SAVE REAL-TIME & PEMULIHAN SESI (ANTI CRASH / LAPTOP MATI)
+// =========================================================================
+
+function saveActiveExamSession() {
+  if (!currentPackage || isExamSubmitted || isReviewMode || questions.length === 0) return;
+
+  // Akumulasikan waktu soal aktif saat ini
+  let currentElapsed = 0;
+  if (questionStartTime) {
+    currentElapsed = Math.max(0, Math.round((Date.now() - questionStartTime) / 1000));
+  }
+  const updatedQuestionTimes = { ...questionTimes };
+  if (currentElapsed > 0) {
+    updatedQuestionTimes[currentIndex] = (updatedQuestionTimes[currentIndex] || 0) + currentElapsed;
+  }
+
+  const sessionData = {
+    packageId: currentPackage.id,
+    packageTitle: currentPackage.title,
+    packageFile: currentPackage.file,
+    selectedPillarMode: selectedPillarMode,
+    currentExamTotalSeconds: currentExamTotalSeconds,
+    timeRemaining: timeRemaining,
+    currentIndex: currentIndex,
+    userAnswers: userAnswers,
+    doubtStatus: doubtStatus,
+    questionTimes: updatedQuestionTimes,
+    questions: questions,
+    lastSavedTimestamp: Date.now()
+  };
+
+  try {
+    localStorage.setItem(EXAM_SESSION_STORAGE_KEY, JSON.stringify(sessionData));
+    flashAutosaveIndicator();
+  } catch (e) {
+    console.warn('Gagal menyimpan sesi tryout ke localStorage:', e);
+  }
+}
+
+function clearActiveExamSession() {
+  try {
+    localStorage.removeItem(EXAM_SESSION_STORAGE_KEY);
+    renderActiveSessionBanner();
+  } catch (e) {}
+}
+
+let autosaveTimeout = null;
+function flashAutosaveIndicator() {
+  const pill = document.getElementById('autosaveIndicator');
+  const label = document.getElementById('autosaveLabel');
+  if (!pill) return;
+
+  pill.classList.add('saving');
+  if (label) label.innerText = 'Menyimpan...';
+
+  clearTimeout(autosaveTimeout);
+  autosaveTimeout = setTimeout(() => {
+    pill.classList.remove('saving');
+    if (label) label.innerText = 'Tersimpan';
+  }, 600);
+}
+
+// Cek dan tampilkan modal pemulihan sesi jika ada data pengerjaan yang belum selesai
+function checkActiveExamRecovery() {
+  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!raw) return;
+
+  try {
+    const session = JSON.parse(raw);
+    if (!session || !session.questions || session.questions.length === 0) {
+      clearActiveExamSession();
+      return;
+    }
+
+    const pkgTitleEl = document.getElementById('recovPkgTitle');
+    const modeEl = document.getElementById('recovPillarMode');
+    const progEl = document.getElementById('recovProgressText');
+    const timeEl = document.getElementById('recovTimeLeftText');
+    const savedEl = document.getElementById('recovSavedTimeText');
+
+    if (pkgTitleEl) pkgTitleEl.innerText = session.packageTitle || 'Simulasi SKD';
+    if (modeEl) {
+      modeEl.innerText = session.selectedPillarMode === 'FULL'
+        ? 'Simulasi Standar (110 Soal)'
+        : `Drill Fokus ${session.selectedPillarMode}`;
+    }
+
+    const answeredCount = Object.keys(session.userAnswers || {}).length;
+    if (progEl) progEl.innerText = `${answeredCount} dari ${session.questions.length} Soal Terjawab`;
+
+    const tRem = session.timeRemaining || 0;
+    const h = Math.floor(tRem / 3600);
+    const m = Math.floor((tRem % 3600) / 60);
+    const s = tRem % 60;
+    if (timeEl) {
+      timeEl.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    if (savedEl && session.lastSavedTimestamp) {
+      const diffSecs = Math.floor((Date.now() - session.lastSavedTimestamp) / 1000);
+      if (diffSecs < 60) {
+        savedEl.innerText = 'Baru saja';
+      } else if (diffSecs < 3600) {
+        savedEl.innerText = `${Math.floor(diffSecs / 60)} menit yang lalu`;
+      } else {
+        const d = new Date(session.lastSavedTimestamp);
+        savedEl.innerText = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} WIB`;
+      }
+    }
+
+    const modal = document.getElementById('sessionRecoveryModal');
+    if (modal) modal.style.display = 'flex';
+  } catch (err) {
+    console.warn('Gagal membaca sesi tryout tersimpan:', err);
+    clearActiveExamSession();
+  }
+}
+
+function closeRecoveryModal() {
+  const modal = document.getElementById('sessionRecoveryModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function resumeActiveExamSession() {
+  const rawSession = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!rawSession) {
+    closeRecoveryModal();
+    return;
+  }
+
+  try {
+    const session = JSON.parse(rawSession);
+
+    currentPackage = {
+      id: session.packageId,
+      title: session.packageTitle,
+      file: session.packageFile
+    };
+    selectedPillarMode = session.selectedPillarMode || 'FULL';
+    questions = session.questions || [];
+    currentExamTotalSeconds = session.currentExamTotalSeconds || (100 * 60);
+
+    currentIndex = session.currentIndex || 0;
+    userAnswers = session.userAnswers || {};
+    doubtStatus = session.doubtStatus || {};
+    questionTimes = session.questionTimes || {};
+    questionStartTime = Date.now();
+    isExamSubmitted = false;
+    isReviewMode = false;
+    isExamRunning = true;
+
+    timeRemaining = session.timeRemaining || currentExamTotalSeconds;
+
+    closeRecoveryModal();
+
+    // Masuk ke mode fullscreen ujian
+    document.getElementById('simulasiBody').className = 'mode-exam-running';
+
+    const pillarTag = selectedPillarMode === 'FULL' ? '' : ` • FOKUS ${selectedPillarMode} (${questions.length} SOAL • ${Math.round(currentExamTotalSeconds / 60)}M)`;
+    document.getElementById('activeExamTitle').innerText = `${currentPackage.title}${pillarTag}`;
+
+    const subTitleEl = document.getElementById('activeExamSubtitle');
+    if (subTitleEl) {
+      subTitleEl.innerText = selectedPillarMode === 'FULL'
+        ? 'Standar PermenPAN-RB • 110 Butir • 100 Menit (Sesi Dipulihkan)'
+        : `Drill Fokus ${selectedPillarMode} • ${questions.length} Butir • ${Math.round(currentExamTotalSeconds / 60)} Menit (Sesi Dipulihkan)`;
+    }
+
+    const totalDisplay = document.getElementById('currentQuestionTotal');
+    if (totalDisplay) totalDisplay.innerText = `/ ${questions.length}`;
+
+    updateSidebarCategoryTabs();
+    renderNumbersGrid();
+    loadQuestion(currentIndex);
+    startTimer();
+    pushExamHistoryState();
+
+    saveActiveExamSession();
+  } catch (err) {
+    console.error('Gagal memulihkan sesi ujian:', err);
+    alert('Maaf, file sesi tryout rusak. Sesi akan direset.');
+    clearActiveExamSession();
+    closeRecoveryModal();
+    renderPackageSelection();
+  }
+}
+
+function promptDiscardSession() {
+  const modal = document.getElementById('confirmDiscardModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeDiscardModal() {
+  const modal = document.getElementById('confirmDiscardModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function confirmDiscardSession() {
+  clearActiveExamSession();
+  closeDiscardModal();
+  closeRecoveryModal();
+  renderPackageSelection();
+}
+
+function renderActiveSessionBanner() {
+  const container = document.getElementById('activeSessionBannerContainer');
+  if (!container) return;
+
+  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  if (!raw) {
+    container.innerHTML = '';
+    return;
+  }
+
+  try {
+    const session = JSON.parse(raw);
+    if (!session || !session.questions || session.questions.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const answeredCount = Object.keys(session.userAnswers || {}).length;
+    const tRem = session.timeRemaining || 0;
+    const m = Math.floor(tRem / 60);
+    const s = tRem % 60;
+
+    container.innerHTML = `
+      <div class="active-session-banner">
+        <div class="active-session-info">
+          <div class="active-session-icon">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div class="active-session-text">
+            <h4>Simulasi Sedang Berjalan: ${session.packageTitle}</h4>
+            <div class="active-session-meta">
+              <span><i class="fa-solid fa-circle-check" style="color: #34D399;"></i> Terjawab: <b>${answeredCount}/${session.questions.length}</b></span>
+              <span><i class="fa-solid fa-stopwatch" style="color: #FBBF24;"></i> Sisa Waktu: <b>${m}m ${s}s</b></span>
+              <span><i class="fa-solid fa-shield-halved" style="color: #60A5FA;"></i> Progres Tersimpan Aman</span>
+            </div>
+          </div>
+        </div>
+        <div class="active-session-actions">
+          <button type="button" class="btn-resume-session" onclick="resumeActiveExamSession()">
+            <i class="fa-solid fa-play"></i> Lanjutkan Ujian →
+          </button>
+          <button type="button" class="btn-discard-session-mini" onclick="promptDiscardSession()" title="Hapus sesi ini">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    container.innerHTML = '';
+  }
+}
+
+// =========================================================================
+// 22. PROTEKSI TOMBOL BACK, MISS-KLIK & UNLOAD BROWSER
+// =========================================================================
+
+function pushExamHistoryState() {
+  try {
+    window.history.pushState({ cpnsExamRunning: true }, '', window.location.href);
+  } catch (e) {}
+}
+
+function promptExitExam() {
+  if (isExamSubmitted || isReviewMode) {
+    backToPackageSelection();
+    return;
+  }
+
+  saveActiveExamSession();
+
+  const countAnswered = Object.keys(userAnswers).length;
+  const countDoubt = Object.values(doubtStatus).filter(Boolean).length;
+
+  const elAns = document.getElementById('exitAnsCount');
+  const elDoubt = document.getElementById('exitDoubtCount');
+  const elTime = document.getElementById('exitTimeLeft');
+
+  if (elAns) elAns.innerText = countAnswered;
+  if (elDoubt) elDoubt.innerText = countDoubt;
+  if (elTime) {
+    const m = Math.floor(timeRemaining / 60);
+    const s = timeRemaining % 60;
+    elTime.innerText = `${m}m ${s}s`;
+  }
+
+  document.getElementById('confirmExitModal').style.display = 'flex';
+}
+
+function closeExitModal() {
+  document.getElementById('confirmExitModal').style.display = 'none';
+}
+
+function exitExamToMenu() {
+  saveActiveExamSession();
+  closeExitModal();
+  clearInterval(timerInterval);
+  isExamRunning = false;
+  document.getElementById('simulasiBody').className = 'mode-select-pkg';
+  renderPackageSelection();
+}
+
+// Tangkap tombol Back di Browser atau Gesture Swipe Back di Mobile
+window.addEventListener('popstate', (e) => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+
+  if (isRunning) {
+    // Segera dorong kembali state history agar pengguna tetap di halaman ini
+    try {
+      window.history.pushState({ cpnsExamRunning: true }, '', window.location.href);
+    } catch (err) {}
+
+    // Buka modal konfirmasi keluar dengan opsi simpan
+    promptExitExam();
+  }
+});
+
+// Peringatan saat browser di-refresh atau tab ditutup
+window.addEventListener('beforeunload', (e) => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+
+  if (isRunning) {
+    saveActiveExamSession();
+    e.preventDefault();
+    e.returnValue = 'Simulasi tryout sedang berlangsung! Seluruh progres Anda otomatis tersimpan.';
+    return e.returnValue;
+  }
+});
+
+// Cadangan simpan saat tab berganti / disembunyikan
+window.addEventListener('pagehide', () => {
+  const isRunning = document.getElementById('simulasiBody') &&
+                    document.getElementById('simulasiBody').classList.contains('mode-exam-running') &&
+                    !isExamSubmitted && !isReviewMode;
+  if (isRunning) {
+    saveActiveExamSession();
+  }
+});
+

@@ -20,9 +20,9 @@ flowchart TD
         L1_3 --> L1_4["7. Konversi Bentuk Satuan<br>(Pecahan ↔ Desimal ↔ Persen)"]
     end
 
-    subgraph Level_2 ["LEVEL 2: ALJABAR DASAR & PERSAMAAN"]
+    subgraph Level_2 ["LEVEL 2: ALJABAR DASAR & ESTIMASI"]
         L1_4 --> L2_1["8. Aturan Pindah Ruas Aljabar<br>(Mencari Nilai x Sederhana)"]
-        L2_1 --> L2_2["9. Pangkat & Akar Dasar<br>(Kuadrat 1-30)"]
+        L2_1 --> L2_2["9. Estimasi & Operasi Campuran<br>(Pecahan, Desimal, Persen)"]
     end
 
     subgraph Level_3 ["LEVEL 3: MATEMATIKA TERAPAN TIU"]
@@ -49,9 +49,9 @@ flowchart TD
 | :---: | :--- | :--- | :--- |
 | **Level 0** | **Operasi Bilangan Dasar**<br>- Tambah/Kurang Bilangan Negatif<br>- Perkalian Susun<br>- Pembagian Bersusun (Porogapit) | Pondasi dari semua matematika. Tanpa ini, menghitung pecahan atau soal cerita akan macet total. | [00_Matematika_Dasar_Operasi_Hitung.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/00_Matematika_Dasar_Operasi_Hitung.md) |
 | **Level 1** | **Pecahan, Desimal & Persen**<br>- Penjumlahan/Pengurangan Pecahan (KPK)<br>- Perkalian & Pembagian Pecahan<br>- Operasi Desimal & Aturan Koma<br>- Hubungan Pecahan ke Persen | Soal TIU 70% melibatkan angka desimal atau persentase. Tidak bisa lanjut ke perbandingan dan diskon jika belum paham pecahan. | [00_Matematika_Dasar_Operasi_Hitung.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/00_Matematika_Dasar_Operasi_Hitung.md) |
-| **Level 2** | **Aljabar Dasar & Pindah Ruas**<br>- Persamaan linear sederhana ($2x + 5 = 15$)<br>- Pangkat 2 dan akar kuadrat dasar | Hampir semua rumus soal cerita (umur, kecepatan, untung rugi) diselesaikan dengan membentuk variabel $x$. | [01_Kemampuan_Numerik_Trik_Cepat.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/01_Kemampuan_Numerik_Trik_Cepat.md) |
+| **Level 2** | **Aljabar Dasar & Estimasi Hitung**<br>- Persamaan linear sederhana ($2x + 5 = 15$)<br>- Estimasi cepat perkalian & pembagian besar | Hampir semua rumus soal cerita (umur, kecepatan, untung rugi) diselesaikan dengan membentuk variabel $x$ dan pembulatan cepat. | [01_Kemampuan_Numerik_Trik_Cepat.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/01_Kemampuan_Numerik_Trik_Cepat.md) |
 | **Level 3** | **Matematika Terapan (Soal Cerita)**<br>- Perbandingan Senilai & Berbalik Nilai<br>- Kecepatan, Jarak, Waktu<br>- Aritmatika Sosial (Diskon, Laba/Rugi)<br>- Pekerja Bersama | Merupakan tipe soal cerita dengan bobot tertinggi di SKD TIU (minimal 5–8 soal per ujian). | [01_Kemampuan_Numerik_Trik_Cepat.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/01_Kemampuan_Numerik_Trik_Cepat.md) |
-| **Level 4** | **Pola Angka & Trik Cepat CPNS**<br>- Deret Angka & Huruf<br>- Pola Gambar/Tabel Angka<br>- Kecukupan Data (Pernyataan 1 & 2) | Tahap pemantapan kecepatan pengerjaan target $\le 45$ detik per butir soal. | [01_Kemampuan_Numerik_Trik_Cepat.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/01_Kemampuan_Numerik_Trik_Cepat.md) |
+| **Level 4** | **Pola Angka & Trik Cepat CPNS**<br>- Deret Angka (1 larik, selang-seling, kombinasi)<br>- Pola Gambar/Tabel Angka<br>- Kecukupan Data (Pernyataan 1 & 2) | Tahap pemantapan kecepatan pengerjaan target $\le 45$ detik per butir soal. | [01_Kemampuan_Numerik_Trik_Cepat.md](file:///c:/Users/iqbalandimuh/Documents/AI%20Space/10-Persiapan-CPNS/Belajar/Materi-Pembelajaran/TIU/01_Kemampuan_Numerik_Trik_Cepat.md) |
 
 ---
 

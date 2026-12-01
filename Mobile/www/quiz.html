@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quiz Interaktif Multiplayer — VIRAL CPNS SQUAD</title>
+
+  <!-- Strict Immediate Auth Guard Check (Zero Flash & Immediate Blocking) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&family=Bungee&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="quiz.css?v=8">
+  <link rel="stylesheet" href="mobile-overrides.css">
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh" id="bgMesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay" id="grainOverlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK
+       (Hanya tampil di menu awal & lobby, OTOMATIS HILANG saat kuis dimulai) -->
+  <nav class="floating-dock" id="floatingDock">
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+    <a href="quiz.html" class="dock-item active" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+    <a href="teman.html" class="dock-item" title="Lingkaran Teman & Kolega">
+      <i class="fa-solid fa-user-group"></i>
+      <span class="dock-label">Teman</span>
+    </a>
+    <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+  </nav>
+
+  <!-- =========================================================================
+       VIEW 1: QUIZ HUB (PILIH BUAT ROOM ATAU GABUNG ROOM)
+       ========================================================================= -->
+  <main class="quiz-container" id="viewHub">
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Private Learning Hub</span>
+        </div>
+      </a>
+
+      <!-- User Status & Quick Badges -->
+      <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">I</div>
+          <span class="user-name-label" id="userNameLabel">Iqbal</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Card Banner -->
+    <section class="quiz-hero-card">
+      <div class="quiz-hero-content">
+        <div class="badge-live-tag">
+          <span class="live-dot"></span>
+          <span>MULTIPLAYER REAL-TIME CPNS</span>
+        </div>
+        <h2>Adu Cepat & Tangkas Bareng Squad</h2>
+        <p>Mainkan kuis live bareng teman-teman! Soal muncul serentak di semua layar, hadapi sistem eliminasi nyawa, raih skor kecepatan tertinggi, dan manfaatkan <b>Power-Up Sabotase Selayar</b> untuk membalikkan posisi!</p>
+        
+        <div class="hero-actions">
+          <button type="button" class="btn-quiz-primary" id="btnOpenCreateModal">
+            <i class="fa-solid fa-plus-circle"></i>
+            <span>Buat Room Baru</span>
+          </button>
+          <button type="button" class="btn-quiz-secondary" id="btnOpenJoinModal">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Gabung dengan Kode</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-hero-visual">
+        <div class="arena-badge-display">
+          <div class="versus-icon">VS</div>
+          <div class="floating-powerup-icon icon-ice" title="Ice Freeze"><i class="fa-solid fa-snowflake"></i></div>
+          <div class="floating-powerup-icon icon-ink" title="Ink Splash"><i class="fa-solid fa-droplet"></i></div>
+          <div class="floating-powerup-icon icon-mirror" title="Reverse Text"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <div class="floating-powerup-icon icon-shield" title="Shield"><i class="fa-solid fa-shield"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Info Cards -->
+    <section class="modes-preview-grid">
+      <div class="mode-preview-card">
+        <div class="mode-icon-box bg-peach">
+          <i class="fa-solid fa-heart-crack"></i>
+        </div>
+        <div class="mode-info">
+          <h3>Battle Royale (Survival)</h3>
+          <p>Tiap pemain punya 1–3 nyawa. Salah jawab atau waktu habis mengurangi nyawa. Bertahanlah sebagai <i>Last Man Standing</i>!</p>
+        </div>
+      </div>
+
+      <div class="mode-preview-card">
+        <div class="mode-icon-box bg-lavender">
+          <i class="fa-solid fa-bolt-lightning"></i>
+        </div>
+        <div class="mode-info">
+          <h3>Speed Rush (Poin Kecepatan)</h3>
+          <p>Siapa tercepat dan tepat menjawab mendapat poin tertinggi. Papan peringkat bergeser dramatis di tiap nomor soal!</p>
+        </div>
+      </div>
+
+      <div class="mode-preview-card">
+        <div class="mode-icon-box bg-teal">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="mode-info">
+          <h3>Power-Up Sabotase Selayar</h3>
+          <p>Pemain terbawah dapat membekukan layar lawan, mencipratkan tinta hitam, atau membalikkan teks soal lawan!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MODAL: BUAT ROOM (HOST SETTINGS)
+       ========================================================================= -->
+  <div class="quiz-modal-overlay" id="modalCreateRoom">
+    <div class="quiz-modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Pengaturan Room Kuis Baru</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btnCloseCreateModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="formCreateRoom" class="modal-body-form">
+        <!-- Room Mode -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-trophy"></i> Mode Permainan:</label>
+          <div class="choice-pills-grid">
+            <label class="pill-choice">
+              <input type="radio" name="gameMode" value="survival" checked>
+              <div class="pill-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div class="pill-texts">
+                  <strong>Battle Royale (Nyawa)</strong>
+                  <span>Eliminasi jika nyawa habis</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="pill-choice">
+              <input type="radio" name="gameMode" value="speed">
+              <div class="pill-card">
+                <i class="fa-solid fa-stopwatch-20"></i>
+                <div class="pill-texts">
+                  <strong>Speed Rush (Poin)</strong>
+                  <span>Balapan poin & akurasi</span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Setting Nyawa (Hanya jika mode Survival) -->
+        <div class="form-group" id="livesSettingGroup">
+          <label class="form-label"><i class="fa-solid fa-heart"></i> Jumlah Nyawa per Pemain:</label>
+          <div class="segmented-control">
+            <label><input type="radio" name="initialLives" value="1"> <span>1 Nyawa (Hardcore)</span></label>
+            <label><input type="radio" name="initialLives" value="2"> <span>2 Nyawa</span></label>
+            <label><input type="radio" name="initialLives" value="3" checked> <span>3 Nyawa (Standar)</span></label>
+          </div>
+        </div>
+
+        <!-- Kategori Soal -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-book-open"></i> Kategori Materi:</label>
+          <select id="selectKategori" class="quiz-select">
+            <option value="CAMPURAN" selected>Campuran SKD (TWK, TIU, TKP Acak)</option>
+            <option value="TIU">TIU — Tes Inteligensia Umum (Hitung & Logika)</option>
+            <option value="TWK">TWK — Tes Wawasan Kebangsaan (Pilar & Sejarah)</option>
+            <option value="TKP">TKP — Karakteristik Pribadi (Penalaran ASN)</option>
+            <option value="DASAR">Matematika Dasar (Operasi Cepat Bersusun)</option>
+          </select>
+        </div>
+
+        <!-- Subkategori Spesifik -->
+        <div class="form-group" id="subKategoriGroup">
+          <label class="form-label"><i class="fa-solid fa-tags"></i> Sub-Materi Spesifik (Opsional):</label>
+          <select id="selectSubKategori" class="quiz-select">
+            <option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>
+          </select>
+        </div>
+
+        <!-- Jumlah & Durasi Soal -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-list-ol"></i> Jumlah Soal:</label>
+            <select id="selectQuestionCount" class="quiz-select">
+              <option value="5">5 Soal (Kilat)</option>
+              <option value="10" selected>10 Soal (Standar)</option>
+              <option value="15">15 Soal (Seru)</option>
+              <option value="20">20 Soal (Maraton)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-clock"></i> Durasi per Soal:</label>
+            <select id="selectDuration" class="quiz-select">
+              <option value="15">15 Detik (Super Cepat)</option>
+              <option value="20">20 Detik (Cepat)</option>
+              <option value="30" selected>30 Detik (Ideal)</option>
+              <option value="45">45 Detik (Santai/Hitungan)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Power Up Toggle -->
+        <div class="form-group switch-group">
+          <div class="switch-info">
+            <label class="form-label m-0"><i class="fa-solid fa-wand-magic-sparkles"></i> Power-Up Sabotase Selayar:</label>
+            <span class="switch-desc">Pemain terbawah mendapat kartu jebakan (Bekukan layar, Tinta hitam, Teks terbalik)</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="checkPowerUps" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Penalti Salah Toggle -->
+        <div class="form-group switch-group" style="margin-top: 0.75rem;">
+          <div class="switch-info">
+            <label class="form-label m-0"><i class="fa-solid fa-circle-minus"></i> Penalti Jawaban Salah (Kurangi Poin):</label>
+            <span class="switch-desc">Jika diaktifkan, jawaban salah atau kehabisan waktu akan mengurangi poin (-200 Poin)</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="checkPenaltyWrong">
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Pilihan Batas Skor Minus (Muncul jika Penalti Aktif) -->
+        <div class="penalty-sub-group" id="penaltySubOptionsGroup" style="display: none; background: #FFF5F5; border: 1.5px solid #FED7D7; padding: 0.85rem 1rem; border-radius: var(--radius-md); margin-top: 0.65rem;">
+          <label class="form-label" style="font-size: 0.82rem; margin-bottom: 0.5rem; color: #C53030;">
+            <i class="fa-solid fa-gauge-high"></i> Apakah Skor Akhir Bisa Minus di Bawah 0?
+          </label>
+          <div class="segmented-control">
+            <label>
+              <input type="radio" name="penaltyFloor" value="zero" checked>
+              <span>Mentok di 0 (Aman)</span>
+            </label>
+            <label>
+              <input type="radio" name="penaltyFloor" value="allow_negative">
+              <span>Bisa Minus Murni (Hardcore 🔥)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-create">
+          <i class="fa-solid fa-rocket"></i>
+          <span>Buat Room & Buka Lobby</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: UBAH PENGATURAN ROOM (LIVE DI LOBBY)
+       ========================================================================= -->
+  <div class="quiz-modal-overlay" id="modalEditRoomSettings">
+    <div class="quiz-modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Ubah Pengaturan Room Kuis</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btnCloseEditSettingsModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="formEditRoomSettings" class="modal-body-form">
+        <!-- Room Mode -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-trophy"></i> Mode Permainan:</label>
+          <div class="choice-pills-grid">
+            <label class="pill-choice">
+              <input type="radio" name="editGameMode" value="survival" checked>
+              <div class="pill-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div class="pill-texts">
+                  <strong>Battle Royale (Nyawa)</strong>
+                  <span>Eliminasi jika nyawa habis</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="pill-choice">
+              <input type="radio" name="editGameMode" value="speed">
+              <div class="pill-card">
+                <i class="fa-solid fa-stopwatch-20"></i>
+                <div class="pill-texts">
+                  <strong>Speed Rush (Poin)</strong>
+                  <span>Balapan poin & akurasi</span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Setting Nyawa -->
+        <div class="form-group" id="editLivesSettingGroup">
+          <label class="form-label"><i class="fa-solid fa-heart"></i> Jumlah Nyawa per Pemain:</label>
+          <div class="segmented-control">
+            <label><input type="radio" name="editInitialLives" value="1"> <span>1 Nyawa (Hardcore)</span></label>
+            <label><input type="radio" name="editInitialLives" value="2"> <span>2 Nyawa</span></label>
+            <label><input type="radio" name="editInitialLives" value="3" checked> <span>3 Nyawa (Standar)</span></label>
+          </div>
+        </div>
+
+        <!-- Kategori Soal -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-book-open"></i> Kategori Materi:</label>
+          <select id="editSelectKategori" class="quiz-select">
+            <option value="CAMPURAN">Campuran SKD (TWK, TIU, TKP Acak)</option>
+            <option value="TIU">TIU — Tes Inteligensia Umum (Hitung & Logika)</option>
+            <option value="TWK">TWK — Tes Wawasan Kebangsaan (Pilar & Sejarah)</option>
+            <option value="TKP">TKP — Karakteristik Pribadi (Penalaran ASN)</option>
+            <option value="DASAR">Matematika Dasar (Operasi Cepat Bersusun)</option>
+          </select>
+        </div>
+
+        <!-- Subkategori Spesifik -->
+        <div class="form-group" id="editSubKategoriGroup">
+          <label class="form-label"><i class="fa-solid fa-tags"></i> Sub-Materi Spesifik (Opsional):</label>
+          <select id="editSelectSubKategori" class="quiz-select">
+            <option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>
+          </select>
+        </div>
+
+        <!-- Jumlah & Durasi Soal -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-list-ol"></i> Jumlah Soal:</label>
+            <select id="editSelectQuestionCount" class="quiz-select">
+              <option value="5">5 Soal (Kilat)</option>
+              <option value="10" selected>10 Soal (Standar)</option>
+              <option value="15">15 Soal (Seru)</option>
+              <option value="20">20 Soal (Maraton)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-clock"></i> Durasi per Soal:</label>
+            <select id="editSelectDuration" class="quiz-select">
+              <option value="15">15 Detik (Super Cepat)</option>
+              <option value="20">20 Detik (Cepat)</option>
+              <option value="30" selected>30 Detik (Ideal)</option>
+              <option value="45">45 Detik (Santai/Hitungan)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Power Up Toggle -->
+        <div class="form-group switch-group">
+          <div class="switch-info">
+            <label class="form-label m-0"><i class="fa-solid fa-wand-magic-sparkles"></i> Power-Up Sabotase Selayar:</label>
+            <span class="switch-desc">Pemain terbawah mendapat kartu jebakan (Bekukan layar, Tinta hitam, Teks terbalik)</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="editCheckPowerUps" checked>
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Penalti Salah Toggle -->
+        <div class="form-group switch-group" style="margin-top: 0.75rem;">
+          <div class="switch-info">
+            <label class="form-label m-0"><i class="fa-solid fa-circle-minus"></i> Penalti Jawaban Salah (Kurangi Poin):</label>
+            <span class="switch-desc">Jika diaktifkan, jawaban salah atau kehabisan waktu akan mengurangi poin (-200 Poin)</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="editCheckPenaltyWrong">
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Pilihan Batas Skor Minus (Muncul jika Penalti Aktif) -->
+        <div class="penalty-sub-group" id="editPenaltySubOptionsGroup" style="display: none; background: #FFF5F5; border: 1.5px solid #FED7D7; padding: 0.85rem 1rem; border-radius: var(--radius-md); margin-top: 0.65rem;">
+          <label class="form-label" style="font-size: 0.82rem; margin-bottom: 0.5rem; color: #C53030;">
+            <i class="fa-solid fa-gauge-high"></i> Apakah Skor Akhir Bisa Minus di Bawah 0?
+          </label>
+          <div class="segmented-control">
+            <label>
+              <input type="radio" name="editPenaltyFloor" value="zero" checked>
+              <span>Mentok di 0 (Aman)</span>
+            </label>
+            <label>
+              <input type="radio" name="editPenaltyFloor" value="allow_negative">
+              <span>Bisa Minus Murni (Hardcore 🔥)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-create" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+          <i class="fa-solid fa-check"></i>
+          <span>Simpan & Sinkronkan Perubahan</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: GABUNG DENGAN KODE ROOM
+       ========================================================================= -->
+  <div class="quiz-modal-overlay" id="modalJoinRoom">
+    <div class="quiz-modal-content modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <h3>Gabung Room Kuis</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btnCloseJoinModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="formJoinRoom" class="modal-body-form">
+        <div class="join-user-preview">
+          <div class="user-avatar-circle" id="joinAvatarCircle">I</div>
+          <div>
+            <div class="join-as-label">Bergabung sebagai:</div>
+            <strong id="joinUserName" class="join-name-display">Iqbal</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label text-center"><i class="fa-solid fa-key"></i> Masukkan 6 Digit Kode Room:</label>
+          <input type="text" id="inputRoomCode" class="input-room-code" placeholder="CONTOH: 7X89AB" maxlength="8" autocomplete="off" required>
+        </div>
+
+        <div class="modal-alert-error" id="joinErrorMsg" style="display: none;"></div>
+
+        <button type="submit" class="btn-submit-create" id="btnSubmitJoin">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Masuk ke Waiting Room</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: LOBBY / WAITING ROOM (SEBELUM KUIS DIMULAI)
+       ========================================================================= -->
+  <main class="quiz-container" id="viewLobby" style="display: none;">
+    <div class="lobby-card">
+      <div class="lobby-header-bar">
+        <button type="button" class="btn-leave-room" id="btnLeaveLobby" title="Keluar dari Room">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Keluar Room</span>
+        </button>
+        <div class="room-status-badge">
+          <span class="live-pulse-dot"></span>
+          <span>MENUNGGU PEMAIN</span>
+        </div>
+      </div>
+
+      <!-- Kode Room Raksasa -->
+      <div class="room-code-banner">
+        <span class="code-title">KODE ROOM KUIS:</span>
+        <div class="code-display-box" id="displayRoomCode">
+          <span id="roomCodeText">------</span>
+          <button type="button" class="btn-copy-code" id="btnCopyCode" title="Salin Kode Room">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+        <button type="button" class="btn-share-group-room" id="btnShareRoomToGroup" style="margin-top: 0.65rem; background: linear-gradient(135deg, #FF7A45, #9B8BE8); color: #FFF; border: none; padding: 0.55rem 1.15rem; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 0 4px 12px rgba(255,122,69,0.3);">
+          <i class="fa-solid fa-users-rectangle"></i> Bagikan ke Grup Belajar
+        </button>
+        <p class="code-subtitle">Bagikan kode di atas ke teman kelompok belajarmu untuk bergabung!</p>
+      </div>
+
+      <!-- Detail Konfigurasi Permainan -->
+      <div class="lobby-rules-wrapper">
+        <div class="lobby-rules-summary">
+          <div class="rule-chip" id="lobbyRuleMode"><i class="fa-solid fa-heart-pulse"></i> <span>Battle Royale (3 Nyawa)</span></div>
+          <div class="rule-chip" id="lobbyRuleCategory"><i class="fa-solid fa-book"></i> <span>Campuran SKD</span></div>
+          <div class="rule-chip" id="lobbyRuleQuestions"><i class="fa-solid fa-list-ol"></i> <span>10 Soal</span></div>
+          <div class="rule-chip" id="lobbyRuleTimer"><i class="fa-solid fa-clock"></i> <span>30 Detik/Soal</span></div>
+          <div class="rule-chip" id="lobbyRulePowerUps"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Power-Up Aktif</span></div>
+          <div class="rule-chip" id="lobbyRulePenalty"><i class="fa-solid fa-circle-minus"></i> <span>Penalti: Nonaktif</span></div>
+        </div>
+
+        <!-- Tombol Ubah Pengaturan Khusus Host -->
+        <div class="host-edit-settings-box" id="hostEditSettingsBox" style="display: none;">
+          <button type="button" class="btn-edit-room-settings" id="btnOpenEditSettings">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Ubah Pengaturan Room</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar Pemain yang Sudah Join -->
+      <div class="roster-section">
+        <div class="roster-header">
+          <h3><i class="fa-solid fa-users"></i> Pemain di Lobby (<span id="playerCount">1</span>)</h3>
+          <span class="roster-hint" id="hostHintBadge">👑 Kamu adalah Host</span>
+        </div>
+
+        <div class="roster-grid" id="rosterList">
+          <!-- Roster Cards Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Host & Info Peserta -->
+      <div class="lobby-footer">
+        <div id="hostControls" class="host-controls-box">
+          <button type="button" class="btn-start-game pulse-action" id="btnStartGame">
+            <i class="fa-solid fa-play"></i>
+            <span>MULAI PERTANDINGAN (FULL SCREEN)</span>
+          </button>
+          <span class="host-note">Seluruh layar peserta akan otomatis masuk mode serentak saat kamu menekan tombol ini.</span>
+        </div>
+
+        <div id="participantWaitingBox" class="participant-waiting-box" style="display: none;">
+          <div class="waiting-spinner"></div>
+          <p>Menunggu Host (<strong id="hostNameDisplay">Host</strong>) memulai pertandingan...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VIEW 3: COUNTDOWN SERENTAK 3.. 2.. 1.. (FULLSCREEN OVERLAY)
+       ========================================================================= -->
+  <div class="fullscreen-countdown-overlay" id="viewCountdown" style="display: none;">
+    <div class="countdown-card">
+      <div class="countdown-label">PERTANDINGAN DIMULAI DALAM</div>
+      <div class="countdown-digit" id="countdownDigit">3</div>
+      <div class="countdown-sub">Bersiap di posisi masing-masing! 🔥</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 4: LIVE BATTLE ARENA (IMMERSIVE FULLSCREEN QUIZ)
+       ========================================================================= -->
+  <main class="quiz-arena-fullscreen" id="viewArena" style="display: none;">
+    
+    <!-- Top HUD Bar -->
+    <header class="arena-hud">
+      <div class="hud-left">
+        <div class="hud-question-number">
+          <span>SOAL</span>
+          <strong id="arenaQuestionNumber">1 / 10</strong>
+        </div>
+        <div class="hud-category-badge" id="arenaCategoryBadge">TWK</div>
+      </div>
+
+      <div class="hud-center">
+        <!-- Circular Timer Ring or Bar -->
+        <div class="arena-timer-container">
+          <div class="timer-number-display" id="arenaTimerDisplay">30</div>
+          <div class="timer-bar-track">
+            <div class="timer-bar-fill" id="arenaTimerBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <!-- Score & Lives -->
+        <div class="hud-stat-box" id="hudLivesBox">
+          <span class="hud-label">NYAWA</span>
+          <div class="hud-lives-icons" id="arenaLivesIcons">
+            <i class="fa-solid fa-heart active"></i>
+            <i class="fa-solid fa-heart active"></i>
+            <i class="fa-solid fa-heart active"></i>
+          </div>
+        </div>
+
+        <div class="hud-stat-box">
+          <span class="hud-label">SKOR</span>
+          <strong class="hud-score-number" id="arenaScoreDisplay">0</strong>
+        </div>
+
+        <!-- Tombol Toggle Fullscreen Darurat jika diperlukan -->
+        <button type="button" class="btn-arena-fs-toggle" id="btnToggleFs" title="Toggle Layar Penuh">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Indikator Siapa yang Sudah Jawab (Live Counter) -->
+    <div class="live-submission-bar">
+      <div class="submission-text">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Sudah Menjawab: <b id="submittedCount">0</b> / <b id="totalActiveCount">1</b> Pemain</span>
+      </div>
+      <div class="live-player-dots" id="livePlayerDots">
+        <!-- Dot status tiap pemain -->
+      </div>
+    </div>
+
+    <!-- Main Question Box (Bisa terpengaruh efek Reverse / Mirror Text) -->
+    <section class="arena-question-container" id="arenaQuestionWrapper">
+      <div class="arena-question-card" id="arenaQuestionCard">
+        <div class="question-stem" id="arenaQuestionStem">
+          <!-- Teks Soal -->
+        </div>
+      </div>
+
+      <!-- Opsi Pilihan Jawaban A, B, C, D, E -->
+      <div class="arena-options-grid" id="arenaOptionsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- Feedback Banner saat Menjawab -->
+    <div class="arena-feedback-toast" id="arenaFeedbackToast" style="display: none;">
+      <i class="fa-solid fa-check-circle"></i>
+      <span id="arenaFeedbackText">Jawaban Terkirim! Menunggu pemain lain...</span>
+    </div>
+
+    <!-- Status Spectator / Gugur -->
+    <div class="spectator-banner-top" id="spectatorBanner" style="display: none;">
+      <i class="fa-solid fa-skull"></i>
+      <span>Kamu telah gugur (Nyawa habis). Sekarang dalam <b>Mode Penonton</b>.</span>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VIEW 5: ROUND RECAP & LIVE LEADERBOARD (ANTAR SOAL)
+       ========================================================================= -->
+  <main class="quiz-container" id="viewRoundRecap" style="display: none;">
+    <div class="round-recap-card">
+      <div class="recap-header">
+        <div class="recap-badge">HASIL RONDE <span id="recapRoundNum">1</span></div>
+        <h2 id="recapTitle">Kunci & Pembahasan Soal</h2>
+      </div>
+
+      <!-- Jawaban Benar & Pembahasan Singkat -->
+      <div class="recap-solution-box">
+        <div class="correct-option-banner">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Kunci Jawaban: <strong id="recapCorrectKey">A</strong></span>
+        </div>
+        <div class="recap-explanation-text" id="recapExplanation">
+          <!-- Pembahasan Soal -->
+        </div>
+      </div>
+
+      <!-- Live Leaderboard Papan Peringkat -->
+      <div class="recap-leaderboard-section">
+        <div class="recap-lb-header">
+          <h3><i class="fa-solid fa-ranking-star"></i> Klasemen Peringkat Sementara</h3>
+          <span class="recap-next-timer">Lanjut dalam: <b id="recapTimerCount">7s</b></span>
+        </div>
+
+        <div class="recap-leaderboard-list" id="recapLeaderboardList">
+          <!-- Leaderboard Rows -->
+        </div>
+      </div>
+
+      <!-- FASE POWER-UP KHUSUS PEMAIN TERBAWAH (UNDERDOG COMEBACK) -->
+      <div class="powerup-trigger-card" id="powerupTriggerSection" style="display: none;">
+        <div class="powerup-card-header">
+          <div class="powerup-badge">⚡ UNDERDOG COMEBACK</div>
+          <h4>Kamu Sedang di Posisi Bawah! Gunakan Power-Up untuk Menjegal Lawan!</h4>
+        </div>
+        <p class="powerup-instruction">Pilih 1 Power-Up dan pilih siapa lawan yang ingin kamu sabotase di soal berikutnya:</p>
+        
+        <div class="powerup-selection-grid">
+          <button type="button" class="btn-powerup-choice active" data-power="freeze">
+            <i class="fa-solid fa-snowflake"></i>
+            <strong>Ice Freeze</strong>
+            <span>Bekukan layar lawan 5 detik</span>
+          </button>
+
+          <button type="button" class="btn-powerup-choice" data-power="ink">
+            <i class="fa-solid fa-droplet"></i>
+            <strong>Ink Splash</strong>
+            <span>Cipratkan tinta menutupi layar</span>
+          </button>
+
+          <button type="button" class="btn-powerup-choice" data-power="mirror">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <strong>Mirror Text</strong>
+            <span>Balikkan teks soal lawan</span>
+          </button>
+
+          <button type="button" class="btn-powerup-choice" data-power="shield">
+            <i class="fa-solid fa-shield"></i>
+            <strong>Golden Shield</strong>
+            <span>Lindungi diri dari sabotase</span>
+          </button>
+        </div>
+
+        <div class="powerup-target-section">
+          <label>Pilih Target Pemain Lawan:</label>
+          <div class="target-players-pills" id="targetPlayersList">
+            <!-- Target Pills -->
+          </div>
+        </div>
+
+        <button type="button" class="btn-apply-powerup" id="btnApplyPowerUp">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>TEMBAKKAN POWER-UP!</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VIEW 6: PODIUM SELEBRASI AKHIR & REWARD EXP (GAME OVER)
+       ========================================================================= -->
+  <main class="quiz-container" id="viewPodium" style="display: none;">
+    <div class="podium-card">
+      <div class="podium-header">
+        <div class="podium-crown-icon">👑</div>
+        <h2>PERTANDINGAN SELESAI!</h2>
+        <p id="podiumSubtitle">Pertarungan sengit telah usai. Inilah para pejuang terbaik!</p>
+      </div>
+
+      <!-- 3D Podium Display (Juara 1, 2, 3) -->
+      <div class="podium-3d-stage" id="podiumStage">
+        <!-- 2nd Place -->
+        <div class="podium-pillar rank-2">
+          <div class="player-avatar-circle" id="podiumAvatar2">2</div>
+          <div class="player-name" id="podiumName2">Juara 2</div>
+          <div class="player-score" id="podiumScore2">0 Pts</div>
+          <div class="pillar-block block-silver">
+            <div class="pillar-number">2</div>
+          </div>
+        </div>
+
+        <!-- 1st Place -->
+        <div class="podium-pillar rank-1">
+          <div class="crown-sparkle">✨</div>
+          <div class="player-avatar-circle" id="podiumAvatar1">1</div>
+          <div class="player-name" id="podiumName1">Juara 1</div>
+          <div class="player-score" id="podiumScore1">0 Pts</div>
+          <div class="pillar-block block-gold">
+            <div class="pillar-number">1</div>
+          </div>
+        </div>
+
+        <!-- 3rd Place -->
+        <div class="podium-pillar rank-3">
+          <div class="player-avatar-circle" id="podiumAvatar3">3</div>
+          <div class="player-name" id="podiumName3">Juara 3</div>
+          <div class="player-score" id="podiumScore3">0 Pts</div>
+          <div class="pillar-block block-bronze">
+            <div class="pillar-number">3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Peringkat Lengkap & Bonus EXP -->
+      <div class="final-rank-table-box">
+        <h3><i class="fa-solid fa-medal"></i> Hasil Akhir & Perolehan EXP RPG</h3>
+        <div class="final-table-list" id="finalTableList">
+          <!-- Rows -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="podium-actions">
+        <button type="button" class="btn-quiz-primary" id="btnPlayAgain">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Main Lagi di Room Ini</span>
+        </button>
+        <a href="index.html" class="btn-quiz-secondary" style="text-decoration: none;">
+          <i class="fa-solid fa-house"></i>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       ANIMASI POWER-UP SELAYAR PENUH (FULLSCREEN OVERLAYS)
+       ========================================================================= -->
+
+  <!-- 1. FULLSCREEN ICE FREEZE OVERLAY -->
+  <div class="fullscreen-powerup-fx fx-ice-freeze" id="overlayIceFreeze" style="display: none;">
+    <div class="ice-frost-vignette"></div>
+    <div class="ice-cracks-container"></div>
+    <div class="ice-freeze-card">
+      <div class="ice-lock-icon"><i class="fa-solid fa-lock"></i></div>
+      <h2>LAYAR MEMBEKU! 🥶</h2>
+      <p id="freezeSenderText">Kamu dibekukan oleh seseorang!</p>
+      <div class="freeze-countdown">
+        <span>Mencair dalam:</span>
+        <strong id="freezeCountdownSec">5</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FULLSCREEN INK SPLASH OVERLAY (INTERAKTIF: KLIK NODA UNTUK BERSIHKAN) -->
+  <div class="fullscreen-powerup-fx fx-ink-splash" id="overlayInkSplash" style="display: none;">
+    <div class="ink-instruction-banner">
+      <i class="fa-solid fa-hand-pointer"></i>
+      <span>LAYARMU TERKENA CIPRATAN TINTA! Klik / tap semua bercak tinta untuk membersihkan!</span>
+      <span class="ink-remaining-badge">Sisa noda: <b id="inkRemainingCount">5</b></span>
+    </div>
+    <div class="ink-splats-layer" id="inkSplatsLayer">
+      <!-- Splats rendered via JS -->
+    </div>
+  </div>
+
+  <!-- 3. FULLSCREEN REVERSE / GLITCH MATRIX OVERLAY -->
+  <div class="fullscreen-powerup-fx fx-mirror-glitch" id="overlayMirrorGlitch" style="display: none;">
+    <div class="glitch-banner">
+      <i class="fa-solid fa-arrows-rotate fa-spin"></i>
+      <span>TEKS SOAL TERBALIK (MIRROR ILLUSION)! 🔀</span>
+    </div>
+  </div>
+
+  <!-- 4. FULLSCREEN SHIELD OVERLAY -->
+  <div class="fullscreen-powerup-fx fx-shield-glow" id="overlayShield" style="display: none;">
+    <div class="shield-dome"></div>
+    <div class="shield-banner">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>PERISAI EMAS AKTIF! Sabotase musuh berhasil dipantulkan! 🛡️</span>
+    </div>
+  </div>
+
+  <!-- Audio Synthesizer Element -->
+  <div id="audioHost" style="display: none;"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <!-- Bank Soal Scripts -->
+  <script src="dasar_bank.js"></script>
+  <script src="drill_bank.js"></script>
+
+  <!-- Supabase CDN & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js"></script>
+  <script src="topbar.js"></script>
+
+  <!-- Main Quiz Multiplayer Script -->
+  <script src="quiz.js?v=8"></script>
+  <script src="mobile-bridge.js"></script>
+</body>
+</html>

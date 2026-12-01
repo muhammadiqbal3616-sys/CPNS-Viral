@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bgGrad19" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </radialGradient>
+  </defs>
+  <!-- Circle BG -->
+  <circle cx="200" cy="200" r="185" fill="url(#bgGrad19)" stroke="#22C55E" stroke-width="4"/>
+  <!-- Zen Lotus Petals Bottom -->
+  <path d="M 90 350 C 130 310 180 320 200 350 C 220 320 270 310 310 350 Z" fill="#F472B6" opacity="0.8"/>
+  <path d="M 130 350 C 160 325 185 330 200 350 C 215 330 240 325 270 350 Z" fill="#FBCFE8"/>
+  <!-- Capybara Body -->
+  <ellipse cx="200" cy="270" rx="95" ry="80" fill="#92400E"/>
+  <!-- Zen Mala Beads Necklace -->
+  <path d="M 140 260 C 140 320 260 320 260 260" stroke="#78350F" stroke-width="10" stroke-dasharray="14 16" fill="none" stroke-linecap="round"/>
+  <!-- Capybara Head -->
+  <rect x="135" y="145" width="130" height="115" rx="45" fill="#B45309"/>
+  <!-- Ears -->
+  <ellipse cx="130" cy="155" rx="14" ry="10" fill="#78350F"/>
+  <ellipse cx="270" cy="155" rx="14" ry="10" fill="#78350F"/>
+  <!-- Calm Zen Closed Eyes -->
+  <path d="M 150 185 Q 165 195 180 185" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M 220 185 Q 235 195 250 185" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <!-- Capybara Snout -->
+  <rect x="160" y="200" width="80" height="50" rx="20" fill="#78350F"/>
+  <!-- Nostrils -->
+  <ellipse cx="185" cy="220" rx="4" ry="7" fill="#451A03"/>
+  <ellipse cx="215" cy="220" rx="4" ry="7" fill="#451A03"/>
+  <!-- Subtle Zen Smile -->
+  <path d="M 190 235 Q 200 242 210 235" stroke="#451A03" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Tangerine / Yuzu Orange on Head -->
+  <circle cx="200" cy="125" r="24" fill="#F97316"/>
+  <ellipse cx="200" cy="103" rx="10" ry="5" fill="#15803D" transform="rotate(-15 200 103)"/>
+  <rect x="198" y="103" width="4" height="6" fill="#78350F"/>
+  <!-- Steam / Zen Clouds -->
+  <path d="M 90 200 Q 100 180 90 160" stroke="#86EFAC" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M 310 200 Q 300 180 310 160" stroke="#86EFAC" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+</svg>
