@@ -1174,37 +1174,64 @@ function leaveCurrentRoom() {
 }
 
 // 8. Question Selection Engine
+function shuffleQuestionArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function prepareGameQuestions() {
-  let pool = [];
-  const { kategori, subKategori, questionCount } = roomConfig;
+  const { kategori, subKategori } = roomConfig;
+  const targetCount = Math.max(1, parseInt(roomConfig.questionCount, 10) || 10);
 
   const qSource = isQuizSpecialUser() ? (roomConfig.questionSource || 'UNVERIFIED') : 'UNVERIFIED';
-  pool = getQuizQuestionPool(kategori, qSource);
+  const fullCategoryPool = getQuizQuestionPool(kategori, qSource);
 
-  // Filter subkategori jika bukan SEMUA
-  if (subKategori && subKategori !== 'SEMUA') {
-    const subFiltered = pool.filter(q => q.subKategori === subKategori);
-    if (subFiltered.length >= 3) {
-      pool = subFiltered;
+  const picked = [];
+  const usedKeys = new Set();
+
+  const addFromPool = (candidatePool) => {
+    const shuffled = shuffleQuestionArray(candidatePool);
+    for (const q of shuffled) {
+      if (picked.length >= targetCount) break;
+      const key = q.id !== undefined ? String(q.id) : q.pertanyaan;
+      if (!usedKeys.has(key)) {
+        usedKeys.add(key);
+        picked.push(q);
+      }
     }
+  };
+
+  // 1. Prioritaskan soal dari sub-materi yang dipilih
+  if (subKategori && subKategori !== 'SEMUA') {
+    const subFiltered = fullCategoryPool.filter(q => q.subKategori === subKategori);
+    addFromPool(subFiltered);
   }
 
-  // Shuffle pool
-  pool.sort(() => Math.random() - 0.5);
+  // 2. Jika jumlah soal sub-materi kurang dari targetCount (misal hanya 3 padahal minta 5),
+  // lengkapi otomatis dari kategori yang sama agar jumlah soal SELALU sesuai pilihan
+  if (picked.length < targetCount) {
+    addFromPool(fullCategoryPool);
+  }
 
-  const selected = pool.slice(0, questionCount).map((q, idx) => {
-    return {
-      index: idx,
-      id: q.id,
-      kategori: q.kategori,
-      pertanyaan: q.pertanyaan,
-      pilihan: q.pilihan,
-      kunci: q.kunci,
-      pembahasan: q.pembahasan
-    };
-  });
+  // 3. Fallback terakhir jika kategori tersebut punya soal lebih sedikit dari targetCount
+  if (picked.length < targetCount) {
+    const fallbackPool = getQuizQuestionPool('CAMPURAN', qSource);
+    addFromPool(fallbackPool);
+  }
 
-  return selected;
+  return picked.slice(0, targetCount).map((q, idx) => ({
+    index: idx,
+    id: q.id,
+    kategori: q.kategori,
+    pertanyaan: q.pertanyaan,
+    pilihan: q.pilihan,
+    kunci: q.kunci,
+    pembahasan: q.pembahasan
+  }));
 }
 
 // 9. Start Game & Immersive Fullscreen Entry
