@@ -31,6 +31,10 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS survival_best_streak INTEGER DEFAU
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS password TEXT DEFAULT 'lulus';
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS study_group TEXT DEFAULT NULL;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS group_role TEXT DEFAULT NULL;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS powerups JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS daily_absen_date DATE DEFAULT NULL;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS target_config JSONB DEFAULT NULL;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT FALSE;
 
 -- 1.1 TABEL DAFTAR GRUP BELAJAR (STUDY GROUPS & RPG GUILD)
 -- Catatan: Nama grup TIDAK unik (grup memiliki id unik dan code unik tersendiri)
@@ -65,6 +69,8 @@ ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS announcement TEXT;
 ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS banner_color TEXT DEFAULT 'gradient-orange';
 ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS boss_data JSONB DEFAULT NULL;
 ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS quests_data JSONB DEFAULT NULL;
+ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS daily_boss_state JSONB DEFAULT NULL;
+ALTER TABLE study_groups ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT FALSE;
 
 -- 1.2 TABEL ANGGOTA GRUP BELAJAR (MEMBERS & ROLES)
 CREATE TABLE IF NOT EXISTS group_members (
@@ -139,6 +145,61 @@ ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS tiu_correct INTEGER DEFAULT 
 ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS tkp_perfect_fives INTEGER DEFAULT 0;
 ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_questions INTEGER DEFAULT 110;
 ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS total_answered INTEGER DEFAULT 0;
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS pillar_mode TEXT DEFAULT 'FULL';
+ALTER TABLE tryout_results ADD COLUMN IF NOT EXISTS receipt_code TEXT DEFAULT NULL;
+
+-- 2.1 TABEL STRUK RIWAYAT TASK HARIAN (PERMANEN LINTAS PERANGKAT)
+CREATE TABLE IF NOT EXISTS daily_task_history (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  username TEXT NOT NULL,
+  task_date DATE NOT NULL,
+  questions JSONB DEFAULT '[]'::jsonb,
+  user_answers JSONB DEFAULT '{}'::jsonb,
+  completed BOOLEAN DEFAULT FALSE,
+  exp_earned INTEGER DEFAULT 0,
+  streak_after INTEGER DEFAULT 1,
+  completed_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()),
+  UNIQUE(username, task_date)
+);
+
+-- 2.2 TABEL STRUK RIWAYAT LATIHAN DRILL, KUIS & TIME ATTACK
+CREATE TABLE IF NOT EXISTS practice_history (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  username TEXT NOT NULL,
+  mode TEXT NOT NULL, -- 'DRILL', 'QUIZ', 'TIME_ATTACK', 'SURVIVAL'
+  title TEXT NOT NULL,
+  category TEXT DEFAULT 'MIX',
+  score INTEGER DEFAULT 0,
+  correct_count INTEGER DEFAULT 0,
+  total_questions INTEGER DEFAULT 0,
+  accuracy INTEGER DEFAULT 0,
+  duration_seconds INTEGER DEFAULT 0,
+  user_answers JSONB DEFAULT '{}'::jsonb,
+  question_times JSONB DEFAULT '{}'::jsonb,
+  meta JSONB DEFAULT '{}'::jsonb,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 2.3 TABEL LINGKARAN TEMAN & FEED AKTIVITAS SOSIAL (PERMANEN)
+CREATE TABLE IF NOT EXISTS friendships (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  requester TEXT NOT NULL,
+  addressee TEXT NOT NULL,
+  status TEXT DEFAULT 'pending', -- 'pending', 'accepted'
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+  UNIQUE(requester, addressee)
+);
+
+CREATE TABLE IF NOT EXISTS social_activity_feed (
+  id TEXT PRIMARY KEY,
+  username TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  action_type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  meta JSONB DEFAULT '{}'::jsonb,
+  reactions JSONB DEFAULT '{}'::jsonb,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
 
 -- 3. TABEL BANK SOAL (VERIFIED & UNVERIFIED)
 CREATE TABLE IF NOT EXISTS bank_soal (
@@ -172,6 +233,10 @@ ALTER TABLE IF EXISTS study_groups DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS group_members DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS group_posts DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS group_comments DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS daily_task_history DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS practice_history DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS friendships DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS social_activity_feed DISABLE ROW LEVEL SECURITY;
 
 -- 5. AKUN UTAMA ADMINISTRATOR SISTEM (Satu-Satunya Akun Bawaan)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)

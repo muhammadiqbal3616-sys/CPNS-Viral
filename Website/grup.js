@@ -446,6 +446,9 @@ function saveUserPowerups(username, powerups) {
     const store = JSON.parse(localStorage.getItem(KEY_USER_POWERUPS)) || {};
     store[username] = powerups;
     localStorage.setItem(KEY_USER_POWERUPS, JSON.stringify(store));
+    if (typeof syncUserPowerupsAndAbsenToSupabase === 'function') {
+      syncUserPowerupsAndAbsenToSupabase(username, powerups, undefined);
+    }
   } catch (e) {
     console.error("Gagal simpan powerups:", e);
   }
@@ -716,6 +719,9 @@ function handleDailyCheckin() {
   const currentPowerups = getUserPowerups(currentUser.username);
   currentPowerups.push(picked1, picked2);
   saveUserPowerups(currentUser.username, currentPowerups);
+  if (typeof syncUserPowerupsAndAbsenToSupabase === 'function') {
+    syncUserPowerupsAndAbsenToSupabase(currentUser.username, currentPowerups, today);
+  }
 
   // 3. Tambah EXP grup
   const groups = getStoredGroups();
@@ -842,6 +848,9 @@ function saveTodayBossState(groupId, bossState) {
   const bossKey = `${groupId}_${today}`;
   store[bossKey] = bossState;
   localStorage.setItem(KEY_BOSS_BATTLE, JSON.stringify(store));
+  if (typeof syncGroupBossStateToSupabase === 'function') {
+    syncGroupBossStateToSupabase(groupId, { date: today, state: bossState });
+  }
 }
 
 function renderDailyBossUI(g) {
@@ -1878,7 +1887,9 @@ function handleLeaveGroup() {
     localStorage.setItem(pKey, JSON.stringify(pObj));
   } catch (e) {}
 
-  if (typeof getSupabase === 'function') {
+  if (typeof leaveStudyGroupInSupabase === 'function') {
+    leaveStudyGroupInSupabase(currentUser.username, g.id, null, isOwner && otherMembersCount === 0);
+  } else if (typeof getSupabase === 'function') {
     const sb = getSupabase();
     if (sb) {
       if (isOwner && otherMembersCount === 0) {
@@ -1962,10 +1973,13 @@ function renderLeaderboard() {
     const ownerName = ownerMember ? ownerMember.name : (g.ownerUsername || "Kepala Sekolah");
 
     return `
-      <tr class="${isCurrent ? 'current-group-row' : ''}">
+      <tr class="${isCurrent ? 'current-group-row' : ''}" onclick="openInspectGroupModal('${g.id}')" style="cursor: pointer;" title="Klik untuk melihat detail grup & profil anggotanya">
         <td class="text-center"><strong>${rankBadge}</strong></td>
         <td>
-          <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(g.name)} ${isCurrent ? '<span class="you-badge">(Grup Anda)</span>' : ''}</div>
+          <div style="font-weight: 700; color: var(--text-main); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span>${escapeHtml(g.name)}</span>
+            ${isCurrent ? '<span class="you-badge">(Grup Anda)</span>' : '<span style="font-size:0.7rem;color:#EA580C;background:#FFF4EE;border:1px solid #FFD6C4;padding:1px 6px;border-radius:6px;font-weight:700;">🔍 Inspect</span>'}
+          </div>
           ${g.equippedTitle ? `<span class="group-equipped-title-badge" style="font-size: 0.7rem; padding: 0.1rem 0.45rem; margin-top: 0.2rem; display: inline-flex;"><i class="fa-solid fa-award"></i> ${escapeHtml(g.equippedTitle)}</span>` : ""}
         </td>
         <td>${escapeHtml(ownerName)}</td>
@@ -1976,6 +1990,142 @@ function renderLeaderboard() {
       </tr>
     `;
   }).join("");
+}
+
+// ==========================================
+// 15.1 INSPECT CLAN & PROFIL STATISTIK ANGGOTA (ALA COC)
+// ==========================================
+async function openInspectGroupModal(groupId) {
+  const groups = getStoredGroups();
+  let g = groups.find(x => x.id === groupId);
+  if (!g) return;
+
+  const titleEl = document.getElementById('inspectClanName');
+  const subEl = document.getElementById('inspectClanSub');
+  const bodyEl = document.getElementById('inspectClanBody');
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.innerText = g.name;
+  if (subEl) subEl.innerText = `Level ${g.level || 1} • ${(g.exp || 0).toLocaleString()} EXP • 🔥 ${g.streakDays || 1} Hari Streak`;
+
+  const isMyGroup = currentGroup && currentGroup.id === g.id;
+  const members = Array.isArray(g.members) ? g.members : [];
+
+  const membersHtml = members.length === 0
+    ? '<p style="color:#7A6F6E; text-align:center; padding:1rem;">Belum ada data anggota.</p>'
+    : members.map((m, i) => {
+        const rm = getRoleMeta(m.role || 'siswa');
+        const mName = m.name || m.displayName || m.username;
+        const safeUser = escapeHtml(m.username);
+        const safeName = escapeHtml(mName);
+        return `
+          <div onclick="openMemberProfileStatsModal('${safeUser}', '${safeName}', '${escapeHtml(rm.label)}')"
+               style="display:flex; align-items:center; justify-content:space-between; padding:0.7rem 0.9rem; background:#FAF8F5; border:1px solid #EDE7E1; border-radius:12px; cursor:pointer; transition:all 0.2s;"
+               onmouseover="this.style.borderColor='#FF7A45'; this.style.background='#FFF4EE';"
+               onmouseout="this.style.borderColor='#EDE7E1'; this.style.background='#FAF8F5';">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div style="width:36px; height:36px; border-radius:50%; background:#FFE8DF; color:#EA580C; font-weight:800; display:flex; align-items:center; justify-content:center;">
+                ${safeName.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <div style="font-weight:800; font-size:0.9rem; color:#2D2424;">${safeName}</div>
+                <div style="font-size:0.75rem; color:#7A6F6E;">@${safeUser} • <span style="font-weight:700; color:${rm.color || '#EA580C'};">${rm.icon || ''} ${escapeHtml(rm.label)}</span></div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem; font-weight:800; color:#EA580C;">${(m.contributionExp || m.damageContributed || 0).toLocaleString()} PTS</div>
+              <div style="font-size:0.7rem; color:#8A7B7A;">Lihat Profil ➔</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  bodyEl.innerHTML = `
+    <div style="background:#FFFDF9; border:1.5px solid #FFE4D6; border-radius:14px; padding:0.9rem 1rem; margin-bottom:1rem;">
+      <div style="font-size:0.84rem; color:#5C4E4E; line-height:1.5; margin-bottom:0.6rem;">
+        ${escapeHtml(g.description || g.motto || 'Kelompok belajar aktif pejuang NIP CPNS.')}
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; font-size:0.78rem; font-weight:700; color:#7A6F6E;">
+        <span>👥 ${members.length} / 30 Anggota</span>
+        <span>👑 Kepala Sekolah: ${escapeHtml(g.ownerUsername || '-')}</span>
+        <span>🔑 Kode: <code>${escapeHtml(g.code || '-')}</code></span>
+      </div>
+      ${!isMyGroup && currentGroup ? `
+        <div style="margin-top:0.75rem; padding:0.5rem 0.75rem; background:#F1F5F9; border-radius:10px; font-size:0.76rem; color:#475569; font-weight:600;">
+          <i class="fa-solid fa-lock"></i> Sistem 1 Pelajar = 1 Grup (Clan). Keluar dari grup Anda saat ini jika ingin bergabung ke grup ini.
+        </div>
+      ` : ''}
+    </div>
+    <h4 style="margin:0 0 0.65rem; font-size:0.88rem; color:#2D2424;">
+      <i class="fa-solid fa-users" style="color:#FF7A45;"></i> Daftar Anggota (${members.length}) — Klik anggota untuk lihat statistik
+    </h4>
+    <div style="display:flex; flex-direction:column; gap:0.55rem;">
+      ${membersHtml}
+    </div>
+  `;
+
+  showModal('modalInspectClan');
+}
+
+async function openMemberProfileStatsModal(username, displayName, roleLabel) {
+  const nameEl = document.getElementById('memberPubName');
+  const subEl = document.getElementById('memberPubSub');
+  const bodyEl = document.getElementById('memberPubBody');
+  if (!bodyEl) return;
+
+  if (nameEl) nameEl.innerText = displayName || username;
+  if (subEl) subEl.innerText = `@${username} • ${roleLabel || 'Pelajar'}`;
+  bodyEl.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#7A6F6E;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat statistik pelajar...</div>`;
+  showModal('modalMemberPublicProfile');
+
+  let stats = null;
+  if (typeof fetchMemberPublicStatsFromSupabase === 'function') {
+    stats = await fetchMemberPublicStatsFromSupabase(username);
+  }
+
+  const level = (stats && stats.level) || 1;
+  const exp = (stats && stats.currentExp) || 0;
+  const streak = (stats && stats.streakDays) || 0;
+  const solved = (stats && stats.totalQuestionsSolved) || 0;
+  const correct = (stats && stats.totalCorrect) || 0;
+  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+  const bestTo = stats && stats.bestTryout;
+  const lastTo = stats && stats.lastTryout;
+
+  bodyEl.innerHTML = `
+    <div style="display:flex; align-items:center; gap:0.9rem; margin-bottom:1rem; padding:0.85rem; background:#FAF8F5; border:1px solid #EDE7E1; border-radius:14px;">
+      <div style="width:54px; height:54px; border-radius:50%; background:${(stats && stats.avatarBg) || '#FFE8DF'}; color:${(stats && stats.avatarColor) || '#EA580C'}; font-size:1.35rem; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        ${(displayName || username).charAt(0).toUpperCase()}
+      </div>
+      <div>
+        <div style="font-size:1.05rem; font-weight:800; color:#2D2424;">${escapeHtml(displayName || username)}</div>
+        <div style="font-size:0.8rem; color:#7A6F6E; font-weight:600;">Level ${level} • ${exp.toLocaleString()} EXP • 🔥 ${streak} Hari Streak</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.65rem; margin-bottom:1rem;">
+      <div style="background:#FFFDF9; border:1px solid #FFE4D6; border-radius:12px; padding:0.7rem;">
+        <div style="font-size:0.7rem; font-weight:800; color:#8A7B7A; text-transform:uppercase;">Soal Selesai</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#2D2424;">${solved.toLocaleString()} Butir</div>
+      </div>
+      <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:0.7rem;">
+        <div style="font-size:0.7rem; font-weight:800; color:#047857; text-transform:uppercase;">Tingkat Akurasi</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#065F46;">${acc}%</div>
+      </div>
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:0.7rem;">
+        <div style="font-size:0.7rem; font-weight:800; color:#1D4ED8; text-transform:uppercase;">Skor TO Terbaik</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#1E40AF;">${bestTo ? `${bestTo.total_score} Poin` : '-'}</div>
+      </div>
+      <div style="background:#F5F3FF; border:1px solid #DDD6FE; border-radius:12px; padding:0.7rem;">
+        <div style="font-size:0.7rem; font-weight:800; color:#6D28D9; text-transform:uppercase;">TO Terakhir</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#5B21B6;">${lastTo ? `${lastTo.totalScore} Poin` : '-'}</div>
+      </div>
+    </div>
+
+    <div style="text-align:right;">
+      <button type="button" class="btn-modal-cancel" onclick="hideModal('modalMemberPublicProfile')">Tutup</button>
+    </div>
+  `;
 }
 
 function renderGroupFeed(g) {
@@ -2092,6 +2242,10 @@ function createNewPost(type, title, content, spoiler, quizRoomCode) {
 // ==========================================
 function joinGroupByCode(code) {
   if (!code) return;
+  if (currentGroup && currentGroup.code && currentGroup.code.toUpperCase() !== code.trim().toUpperCase()) {
+    alert(`Sistem 1 Pelajar = 1 Grup (Clan): Anda masih tergabung di "${currentGroup.name}". Silakan keluar dari grup Anda terlebih dahulu untuk bergabung ke grup lain.`);
+    return;
+  }
   const groups = getStoredGroups();
   const target = groups.find(g => g.code && g.code.toUpperCase() === code.trim().toUpperCase());
 
@@ -2162,6 +2316,10 @@ function joinGroupByCode(code) {
 }
 
 function createNewGroup(name, motto) {
+  if (currentGroup) {
+    alert(`Sistem 1 Pelajar = 1 Grup (Clan): Anda sudah tergabung di "${currentGroup.name}". Silakan keluar dari grup Anda terlebih dahulu untuk membuat grup baru.`);
+    return;
+  }
   if (!name || !name.trim()) {
     alert("Nama grup belajar tidak boleh kosong!");
     return;

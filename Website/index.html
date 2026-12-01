@@ -306,13 +306,17 @@
               <i class="fa-solid fa-arrow-left"></i> Sebelumnya
             </button>
 
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
               <button class="btn-daily-confirm" id="btnConfirmDailyQ" onclick="confirmDailyAnswer()">
                 <i class="fa-solid fa-check"></i> Kunci Jawaban (OK)
               </button>
               
               <button class="btn-daily-submit-all" id="btnSubmitDailyTask" onclick="submitDailyTaskAll()" style="display: none;">
                 <i class="fa-solid fa-fire"></i> Tuntaskan & Nyalakan Streak 🔥 (+200 EXP)
+              </button>
+
+              <button class="btn-daily-pdf" id="btnDownloadDailyPdf" onclick="exportDailyTaskToPDF()" style="display: none;">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF Pembahasan
               </button>
             </div>
 
@@ -342,6 +346,29 @@
     <footer class="dashboard-footer">
       <p><i class="fa-solid fa-shield-halved"></i> VIRAL CPNS SQUAD • Platform Belajar Mandiri & Kelompok Menuju NIP 2026</p>
     </footer>
+
+    <!-- FULL-SCREEN FIRE STREAK IGNITION ANIMATION OVERLAY -->
+    <div class="streak-fire-overlay" id="streakFireFullscreenOverlay" role="dialog" aria-modal="true">
+      <div class="streak-fire-sparks" id="streakFireSparks"></div>
+      <div class="streak-fire-stage">
+        <div class="streak-flame-core">
+          <div class="streak-flame-glow"></div>
+          <i class="fa-solid fa-fire-flame-curved streak-flame-icon"></i>
+        </div>
+        <div class="streak-fire-number" id="streakFireOverlayNum">1</div>
+        <div class="streak-fire-label" id="streakFireOverlayLabel">HARI STREAK MENYALA!</div>
+        <div class="streak-fire-exp-pill" id="streakFireOverlayExp">
+          <i class="fa-solid fa-bolt"></i> +200 EXP Tersimpan Permanen
+        </div>
+        <p class="streak-fire-sub">
+          Luar biasa! 9 soal Task Harian hari ini tuntas.<br>
+          Riwayat jawaban & pembahasan sudah tersimpan permanen di akunmu.
+        </p>
+        <button type="button" class="btn-close-streak-fire" onclick="closeStreakFireAnimation()">
+          <i class="fa-solid fa-book-open"></i> Lihat Pembahasan & Lanjutkan
+        </button>
+      </div>
+    </div>
 
   </div>
 
@@ -443,11 +470,45 @@
     async function initDailyTaskEngine() {
       if (!activeUser) return;
       const username = activeUser.username;
+      const todayStr = new Date().toISOString().split('T')[0];
 
-      // 1. Muat secara instan dari bank soal lokal (0 detik delay)
+      // 1. Muat secara instan dari bank soal lokal & cache localStorage (0 detik delay)
       ensureDailyQuestionsLoaded(username);
 
-      // 2. Cek apakah ada backend REST API aktif di latar belakang (server lokal)
+      // 2. Tarik status & riwayat Task Harian permanen dari Supabase Cloud (Lintas Perangkat & Tahan Refresh!)
+      if (typeof fetchDailyTaskFromSupabase === 'function') {
+        try {
+          const cloudTask = await fetchDailyTaskFromSupabase(username, todayStr);
+          if (cloudTask) {
+            if (Array.isArray(cloudTask.questions) && cloudTask.questions.length === 9) {
+              dailyQuestions = cloudTask.questions;
+            }
+            if (cloudTask.answers && Object.keys(cloudTask.answers).length > 0) {
+              userLockedAnswers = Object.assign({}, userLockedAnswers, cloudTask.answers);
+            }
+            if (cloudTask.completed) {
+              isTaskCompletedToday = true;
+              dailyExpEarned = cloudTask.expEarnedToday || 200;
+              // Sinkronkan juga ke cache lokal agar refresh selanjutnya instan
+              const savedKey = `cpns_daily_task_${username}_${todayStr}`;
+              localStorage.setItem(savedKey, JSON.stringify({
+                answers: userLockedAnswers,
+                completed: true,
+                expEarnedToday: dailyExpEarned,
+                questions: dailyQuestions
+              }));
+            }
+            updateStreakHeaderUI();
+            renderQuestion(currentQuestionIdx);
+            updateAllBulletsUI();
+            checkCompletionEligibility();
+          }
+        } catch (e) {
+          console.warn('[Supabase Daily Task Load]:', e);
+        }
+      }
+
+      // 3. Cek backend REST API jika berjalan di server lokal
       try {
         const res = await fetch(`/api/daily-task?username=${encodeURIComponent(username)}`);
         if (res.ok) {
@@ -455,10 +516,13 @@
           if (Array.isArray(data.questions) && data.questions.length === 9) {
             dailyQuestions = data.questions;
           }
-          if (data.savedAnswers) userLockedAnswers = data.savedAnswers;
-          if (data.taskCompleted !== undefined) isTaskCompletedToday = !!data.taskCompleted;
-          if (data.expEarnedToday !== undefined) dailyExpEarned = data.expEarnedToday;
-
+          if (data.savedAnswers && Object.keys(data.savedAnswers).length > Object.keys(userLockedAnswers).length) {
+            userLockedAnswers = data.savedAnswers;
+          }
+          if (data.taskCompleted) isTaskCompletedToday = true;
+          if (data.expEarnedToday !== undefined && data.expEarnedToday > dailyExpEarned) {
+            dailyExpEarned = data.expEarnedToday;
+          }
           if (data.streakDays !== undefined) {
             const streakCount = document.getElementById('streakCount');
             if (streakCount) streakCount.innerText = `${data.streakDays}`;
@@ -467,9 +531,10 @@
           updateStreakHeaderUI();
           renderQuestion(currentQuestionIdx);
           updateAllBulletsUI();
+          checkCompletionEligibility();
         }
       } catch (err) {
-        // Berjalan murni di Vercel / serverless static
+        // Berjalan murni di Vercel / serverless static (Supabase handles persistence)
       }
     }
 
@@ -782,20 +847,41 @@
     }
 
     // =========================================================================
-    // 3. KONFIRMASI JAWABAN (KUNCI JAWABAN OK)
+    // 3. KONFIRMASI JAWABAN (KUNCI JAWABAN OK) & AUTO-IGNITE STREAK!
     // =========================================================================
     async function confirmDailyAnswer() {
+      if (isTaskCompletedToday) return;
       if (selectedOptionIdx === null) {
         alert('Silakan pilih salah satu opsi jawaban (A, B, C, D, atau E) terlebih dahulu!');
         return;
       }
 
       userLockedAnswers[currentQuestionIdx] = selectedOptionIdx;
+      const todayStr = new Date().toISOString().split('T')[0];
 
-      // Simpan ke server database secara instan
+      // 1. SELALU simpan ke localStorage secara instan (tahan refresh 100%)
       if (activeUser) {
+        const savedKey = `cpns_daily_task_${activeUser.username}_${todayStr}`;
+        localStorage.setItem(savedKey, JSON.stringify({
+          answers: userLockedAnswers,
+          completed: isTaskCompletedToday,
+          expEarnedToday: dailyExpEarned,
+          questions: dailyQuestions
+        }));
+
+        // 2. Simpan progres ke Supabase Cloud (lintas perangkat)
+        if (typeof saveDailyTaskToSupabase === 'function') {
+          saveDailyTaskToSupabase(activeUser.username, todayStr, {
+            questions: dailyQuestions,
+            answers: userLockedAnswers,
+            completed: isTaskCompletedToday,
+            expEarnedToday: dailyExpEarned
+          });
+        }
+
+        // 3. Opsional: sinkron ke server lokal jika sedang aktif
         try {
-          await fetch('/api/save-daily-answer', {
+          fetch('/api/save-daily-answer', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -803,23 +889,36 @@
               questionIndex: currentQuestionIdx,
               answerIndex: selectedOptionIdx
             })
-          });
-        } catch (e) {
-          // Local fallback
-          const todayStr = new Date().toISOString().split('T')[0];
-          const savedKey = `cpns_daily_task_${activeUser.username}_${todayStr}`;
-          localStorage.setItem(savedKey, JSON.stringify({ answers: userLockedAnswers, completed: isTaskCompletedToday }));
-        }
+          }).catch(() => {});
+        } catch (e) {}
       }
 
       // Re-render tampilan soal saat ini
       renderQuestion(currentQuestionIdx);
+      updateAllBulletsUI();
 
-      // Jika belum di nomor terakhir, otomatis lanjut ke nomor berikutnya
-      if (currentQuestionIdx < dailyQuestions.length - 1) {
+      // Cek apakah semua 9 soal sudah terjawab -> OTOMATIS TUNTASKAN & NYALAKAN API STREAK FULL-SCREEN!
+      const totalQ = dailyQuestions.length || 9;
+      if (Object.keys(userLockedAnswers).length >= totalQ && !isTaskCompletedToday) {
+        setTimeout(() => {
+          submitDailyTaskAll();
+        }, 320);
+        return;
+      }
+
+      // Jika belum semua terjawab, otomatis lanjut ke nomor berikutnya yang belum dijawab
+      if (currentQuestionIdx < totalQ - 1) {
         setTimeout(() => {
           navigateDailyQuestion(1);
-        }, 300);
+        }, 280);
+      } else {
+        // Cari nomor yang belum dijawab jika nomor 9 sudah dijawab tapi ada nomor sebelumnya yang kosong
+        const nextUnanswered = dailyQuestions.findIndex((_, idx) => userLockedAnswers[idx] === undefined);
+        if (nextUnanswered >= 0) {
+          setTimeout(() => {
+            renderQuestion(nextUnanswered);
+          }, 280);
+        }
       }
     }
 
@@ -850,84 +949,263 @@
       const answeredCount = Object.keys(userLockedAnswers).length;
       const btnSubmit = document.getElementById('btnSubmitDailyTask');
       const btnConfirm = document.getElementById('btnConfirmDailyQ');
+      const btnPdf = document.getElementById('btnDownloadDailyPdf');
 
       if (isTaskCompletedToday) {
         if (btnSubmit) btnSubmit.style.display = 'none';
         if (btnConfirm) btnConfirm.style.display = 'none';
+        if (btnPdf) btnPdf.style.display = 'inline-flex';
         return;
       }
 
-      // Tombol Submit All muncul jika 9 soal sudah terkunci
-      if (answeredCount >= 9) {
-        if (btnSubmit) btnSubmit.style.display = 'inline-flex';
-      } else {
-        if (btnSubmit) btnSubmit.style.display = 'none';
-      }
+      if (btnPdf) btnPdf.style.display = 'none';
+      if (btnSubmit) btnSubmit.style.display = 'none';
     }
 
     // =========================================================================
-    // 4. TUNTASKAN TASK HARIAN & NYALAKAN STREAK (+200 EXP)
+    // 4. TUNTASKAN TASK HARIAN OTOMATIS & NYALAKAN API STREAK FULL-SCREEN (+200 EXP)
     // =========================================================================
+    let isSubmittingDailyTask = false;
     async function submitDailyTaskAll() {
-      if (!activeUser) return;
+      if (!activeUser || isTaskCompletedToday || isSubmittingDailyTask) return;
+      isSubmittingDailyTask = true;
       const username = activeUser.username;
+      const todayStr = new Date().toISOString().split('T')[0];
 
       let awardedExp = 200;
-      let newLevel = 1;
       let newStreak = 1;
 
+      // 1. Update Profil Lokal secara pasti (tidak bergantung pada fetch /api/)
+      const profileKey = `cpns_profile_${username}`;
+      let pData = null;
+      try {
+        const rawP = localStorage.getItem(profileKey);
+        pData = rawP ? JSON.parse(rawP) : {
+          username: username,
+          displayName: activeUser.displayName || username,
+          level: 1,
+          currentExp: 0,
+          nextLevelExp: 150,
+          streakDays: 0,
+          totalQuestionsSolved: 0,
+          totalCorrect: 0
+        };
+      } catch (e) {}
+
+      // Hitung jumlah benar dari 9 soal harian
+      let correctDaily = 0;
+      dailyQuestions.forEach((q, i) => {
+        const cIdx = getCorrectOptionIndex(q);
+        if (cIdx !== null && userLockedAnswers[i] === cIdx) correctDaily++;
+      });
+
+      if (pData) {
+        const lastDailyDate = pData.lastDailyTaskDate || '';
+        if (lastDailyDate !== todayStr) {
+          pData.streakDays = (pData.streakDays || 0) + 1;
+          pData.currentExp = (pData.currentExp || 0) + awardedExp;
+          pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + (dailyQuestions.length || 9);
+          pData.totalCorrect = (pData.totalCorrect || 0) + correctDaily;
+          pData.lastDailyTaskDate = todayStr;
+          pData.lastActiveDate = todayStr;
+          while (pData.currentExp >= (pData.nextLevelExp || 150)) {
+            pData.level = (pData.level || 1) + 1;
+            pData.nextLevelExp = pData.level * 150;
+          }
+        }
+        newStreak = pData.streakDays || 1;
+        localStorage.setItem(profileKey, JSON.stringify(pData));
+      }
+
+      isTaskCompletedToday = true;
+      dailyExpEarned = awardedExp;
+
+      // 2. SELALU simpan permanen ke localStorage (anti-reset saat refresh!)
+      const savedKey = `cpns_daily_task_${username}_${todayStr}`;
+      localStorage.setItem(savedKey, JSON.stringify({
+        answers: userLockedAnswers,
+        completed: true,
+        expEarnedToday: dailyExpEarned,
+        streakAfter: newStreak,
+        questions: dailyQuestions
+      }));
+
+      // 3. SELALU simpan permanen ke Supabase Cloud (Task Harian + Profil Streak/EXP)
+      if (typeof saveDailyTaskToSupabase === 'function') {
+        await saveDailyTaskToSupabase(username, todayStr, {
+          questions: dailyQuestions,
+          answers: userLockedAnswers,
+          completed: true,
+          expEarnedToday: dailyExpEarned,
+          streakAfter: newStreak
+        });
+      }
+      if (typeof syncProfileToSupabase === 'function' && pData) {
+        syncProfileToSupabase(pData);
+      }
+
+      // 4. Opsional: sinkron ke server lokal jika aktif
       try {
         const res = await fetch('/api/submit-daily-task', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username })
         });
-
         if (res.ok) {
           const result = await res.json();
-          awardedExp = result.awardedExp || 200;
-          newLevel = result.level || 1;
-          newStreak = result.streakDays || 1;
-          dailyExpEarned = result.expEarnedToday || 200;
-
-          // Perbarui data soal dengan kunci & pembahasan
           if (Array.isArray(result.questionsWithReview)) {
             dailyQuestions = result.questionsWithReview;
           }
         }
-      } catch (err) {
-        console.warn('⚠️ [Submit Daily Task API] Fallback ke lokal:', err);
-        // Fallback lokal
-        const todayStr = new Date().toISOString().split('T')[0];
-        const savedKey = `cpns_daily_task_${username}_${todayStr}`;
-        localStorage.setItem(savedKey, JSON.stringify({ answers: userLockedAnswers, completed: true }));
+      } catch (err) {}
 
-        const profileKey = `cpns_profile_${username}`;
-        const rawP = localStorage.getItem(profileKey);
-        if (rawP) {
-          const p = JSON.parse(rawP);
-          p.streakDays = (p.streakDays || 1) + 1;
-          p.currentExp = (p.currentExp || 0) + 200;
-          newStreak = p.streakDays;
-          localStorage.setItem(profileKey, JSON.stringify(p));
-        }
-      }
+      isSubmittingDailyTask = false;
 
-      isTaskCompletedToday = true;
-
-      // Update Visual Header & Mascot
+      // Update Visual Header, Mascot, & Review Pembahasan
       updateStreakHeaderUI();
       renderQuestion(currentQuestionIdx);
+      updateAllBulletsUI();
+      checkCompletionEligibility();
 
-      // Update Nav Streak Count & Level
+      // Update Nav Streak Count
       const streakCount = document.getElementById('streakCount');
       if (streakCount) streakCount.innerText = `${newStreak}`;
 
       // Trigger Celebration Slime
       setSlimeMood('celebration');
 
-      // Alert Sukses
-      alert(`🎉 LUAR BIASA! 9 Soal Task Harian Tuntas!\n\n🔥 Api Streak Menyala Berkobar: ${newStreak} Hari Beruntun!\n⚡ EXP Didapat: +${awardedExp} EXP tersimpan permanen di database.`);
+      // TAMPILKAN ANIMASI FULL-SCREEN API STREAK MENYALA!
+      showStreakFireAnimation(newStreak, awardedExp);
+    }
+
+    function showStreakFireAnimation(streakNum, expAmount) {
+      const overlay = document.getElementById('streakFireFullscreenOverlay');
+      const numEl = document.getElementById('streakFireOverlayNum');
+      const labelEl = document.getElementById('streakFireOverlayLabel');
+      const expEl = document.getElementById('streakFireOverlayExp');
+      const sparksEl = document.getElementById('streakFireSparks');
+
+      if (!overlay) return;
+
+      // Generate partikel percikan api
+      if (sparksEl) {
+        let sparksHtml = '';
+        for (let i = 0; i < 28; i++) {
+          const left = Math.random() * 100;
+          const delay = (Math.random() * 2.2).toFixed(2);
+          const dur = (1.6 + Math.random() * 1.6).toFixed(2);
+          const size = 4 + Math.round(Math.random() * 7);
+          sparksHtml += `<span class="fire-spark" style="left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${dur}s;"></span>`;
+        }
+        sparksEl.innerHTML = sparksHtml;
+      }
+
+      const prevStreak = Math.max(0, (streakNum || 1) - 1);
+      if (numEl) numEl.innerText = prevStreak;
+      if (labelEl) labelEl.innerText = `${streakNum} HARI STREAK MENYALA!`;
+      if (expEl) expEl.innerHTML = `<i class="fa-solid fa-bolt"></i> +${expAmount || 200} EXP Tersimpan Permanen`;
+
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      // Animasi naik angka streak (prev -> current)
+      setTimeout(() => {
+        if (numEl) {
+          numEl.innerText = streakNum;
+          numEl.style.transform = 'scale(1.22)';
+          setTimeout(() => { numEl.style.transform = 'scale(1)'; }, 260);
+        }
+      }, 450);
+    }
+
+    function closeStreakFireAnimation() {
+      const overlay = document.getElementById('streakFireFullscreenOverlay');
+      if (overlay) overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Export Pembahasan Task Harian ke PDF (A4 Vertikal Siap Print)
+    function exportDailyTaskToPDF() {
+      if (!dailyQuestions || dailyQuestions.length === 0) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const userName = activeUser ? (activeUser.displayName || activeUser.username) : 'Pelajar CPNS';
+      const todayFormatted = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+
+      let correctCount = 0;
+      const itemsHtml = dailyQuestions.map((q, idx) => {
+        const correctIdx = getCorrectOptionIndex(q);
+        const userAns = userLockedAnswers[idx];
+        const isCorrect = (userAns !== undefined && correctIdx !== null && userAns === correctIdx);
+        if (isCorrect) correctCount++;
+
+        const statusBadge = isCorrect
+          ? '<span class="pdf-badge correct">BENAR</span>'
+          : '<span class="pdf-badge wrong">SALAH</span>';
+
+        const optsHtml = (q.pilihan || []).map((opt, oi) => {
+          const isKey = oi === correctIdx;
+          const isUser = oi === userAns;
+          let cls = 'pdf-opt';
+          let tags = '';
+          if (isKey) { cls += ' is-key'; tags += ' <span class="opt-tag key">✓ Kunci Benar</span>'; }
+          if (isUser) {
+            cls += isKey ? '' : ' is-user-wrong';
+            tags += isKey ? ' <span class="opt-tag user-ok">Pilihan Anda</span>' : ' <span class="opt-tag user-err">✕ Pilihan Anda</span>';
+          }
+          const cleanOpt = String(opt).replace(/width:\s*100%/gi, 'width:auto');
+          return `<div class="${cls}"><strong>${letters[oi]}.</strong> ${cleanOpt}${tags}</div>`;
+        }).join('');
+
+        return `
+          <section class="pdf-q-block">
+            <div class="pdf-q-head"><strong>Soal No. ${idx + 1}</strong> <span class="pdf-cat">[${q.kategori || 'SKD'}]</span> ${statusBadge}</div>
+            <div class="pdf-q-text">${q.pertanyaan || ''}</div>
+            <div class="pdf-opts">${optsHtml}</div>
+            <div class="pdf-exp"><strong>Pembahasan:</strong><br>${q.pembahasan || 'Pembahasan tidak tersedia.'}</div>
+          </section>
+        `;
+      }).join('');
+
+      const printHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><base href="${baseUrl}"><title>Pembahasan Task Harian - ${userName}</title>
+      <style>
+        @page { size: A4 portrait; margin: 14mm; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; color: #1E293B; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+        .doc-header { border-bottom: 2px solid #0F172A; padding-bottom: 8px; margin-bottom: 14px; }
+        .doc-brand { font-size: 9pt; font-weight: 700; color: #EA580C; text-transform: uppercase; }
+        .doc-title { font-size: 14pt; font-weight: 800; margin: 2px 0 6px; }
+        .pdf-q-block { border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid; }
+        .pdf-q-head { border-bottom: 1px solid #F1F5F9; padding-bottom: 5px; margin-bottom: 6px; font-size: 9.5pt; }
+        .pdf-badge { padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; font-weight: 800; margin-left: 6px; }
+        .pdf-badge.correct { background: #DCFCE7; color: #166534; }
+        .pdf-badge.wrong { background: #FEE2E2; color: #991B1B; }
+        .pdf-q-text img { max-width: 340px; max-height: 180px; }
+        .pdf-opt { padding: 4px 8px; border-radius: 5px; margin-bottom: 3px; border: 1px solid transparent; }
+        .pdf-opt img { max-width: 90px; max-height: 90px; vertical-align: middle; }
+        .pdf-opt.is-key { background: #ECFDF5; border-color: #10B981; }
+        .pdf-opt.is-user-wrong { background: #FEF2F2; border-color: #EF4444; }
+        .opt-tag { font-size: 7.5pt; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
+        .opt-tag.key { background: #10B981; color: #fff; }
+        .opt-tag.user-ok { background: #059669; color: #fff; }
+        .opt-tag.user-err { background: #EF4444; color: #fff; }
+        .pdf-exp { background: #FFFBEB; border-left: 3px solid #F59E0B; padding: 7px 10px; margin-top: 6px; font-size: 9.3pt; }
+        .print-toolbar { position: sticky; top: 0; background: #0F172A; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .print-toolbar button { background: #FF7A45; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        @media print { .print-toolbar { display: none !important; } }
+      </style></head><body>
+      <div class="print-toolbar"><span>📄 Pembahasan Task Harian (A4 Vertikal)</span><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+      <div class="doc-header">
+        <div class="doc-brand">VIRAL CPNS SQUAD • TASK HARIAN (STREAK IGNITER)</div>
+        <div class="doc-title">Rekap & Pembahasan 9 Soal Harian</div>
+        <div style="font-size:9.3pt;color:#475569;"><strong>Peserta:</strong> ${userName} &nbsp;|&nbsp; <strong>Tanggal:</strong> ${todayFormatted} &nbsp;|&nbsp; <strong>Skor Benar:</strong> ${correctCount} / ${dailyQuestions.length}</div>
+      </div>
+      ${itemsHtml}
+      <script>window.addEventListener('load', () => setTimeout(() => window.print(), 450));</script>
+      </body></html>`;
+
+      const w = window.open('', '_blank', 'width=900,height=1000');
+      if (!w) { alert('Izinkan popup untuk mengunduh PDF.'); return; }
+      w.document.open(); w.document.write(printHtml); w.document.close();
     }
 
     function updateStreakHeaderUI() {

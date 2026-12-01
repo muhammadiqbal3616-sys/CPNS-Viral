@@ -255,6 +255,11 @@
             <span class="hide-mobile">Cakaran</span>
           </button>
 
+          <button type="button" class="btn-header-pdf" id="btnDownloadReviewPdf" onclick="exportReviewToPDF()" title="Unduh Pembahasan dalam Format PDF A4 Siap Print" style="display: none;">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="hide-mobile">Download PDF</span>
+          </button>
+
           <button type="button" class="btn-finish-exam" id="btnFinishExam" onclick="confirmFinishExam()">
             <i class="fa-solid fa-circle-check"></i>
             <span>Selesai Ujian</span>
@@ -266,6 +271,11 @@
     <!-- Review Mode Comparison Bar (Komparasi Antar-Take pada Paket yang Sama) -->
     <div class="review-compare-bar-wrapper" id="reviewCompareBarWrapper" style="display: none;">
       <div class="review-compare-bar" id="reviewCompareBar"></div>
+    </div>
+
+    <!-- Review Mode Session Analytics Panel (Statistik Khusus Sesi TO Ini) -->
+    <div class="review-stats-panel-wrapper" id="reviewStatsPanelWrapper" style="display: none;">
+      <div class="review-stats-panel" id="reviewStatsPanel"></div>
     </div>
 
     <!-- Dual Pane Exam Workspace -->

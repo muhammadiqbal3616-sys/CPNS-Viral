@@ -751,6 +751,10 @@ async function sendFriendRequest(targetUsername, targetName) {
   friendRequests.outgoing.push(newReq);
   saveSocialData();
 
+  if (typeof upsertFriendshipInSupabase === 'function') {
+    upsertFriendshipInSupabase(myUname, targetUsername, 'pending');
+  }
+
   // Kirim ke server jika ada
   try {
     await fetch('/api/friends/request', {
@@ -881,6 +885,12 @@ async function respondFriendRequest(senderUsername, action) {
   saveSocialData();
   renderAllSections();
 
+  if (action === 'accept' && typeof upsertFriendshipInSupabase === 'function') {
+    upsertFriendshipInSupabase(senderUsername, currentUser.username, 'accepted');
+  } else if (action !== 'accept' && typeof deleteFriendshipInSupabase === 'function') {
+    deleteFriendshipInSupabase(senderUsername, currentUser.username);
+  }
+
   // Sinkronkan ke server
   try {
     await fetch('/api/friends/respond', {
@@ -898,6 +908,9 @@ async function respondFriendRequest(senderUsername, action) {
 function cancelOutgoingRequest(targetUsername) {
   friendRequests.outgoing = friendRequests.outgoing.filter(r => r.targetUsername.toLowerCase() !== targetUsername.toLowerCase());
   saveSocialData();
+  if (typeof deleteFriendshipInSupabase === 'function' && currentUser) {
+    deleteFriendshipInSupabase(currentUser.username, targetUsername);
+  }
   renderAllSections();
   showToast(`Permintaan ke @${targetUsername} dibatalkan.`, 'info');
 }
@@ -906,6 +919,9 @@ function confirmRemoveFriend(username) {
   if (confirm(`Apakah Anda yakin ingin menghapus @${username} dari lingkaran teman?`)) {
     myFriends = myFriends.filter(f => f.username.toLowerCase() !== username.toLowerCase());
     saveSocialData();
+    if (typeof deleteFriendshipInSupabase === 'function' && currentUser) {
+      deleteFriendshipInSupabase(currentUser.username, username);
+    }
     renderAllSections();
     showToast(`@${username} telah dihapus dari daftar teman.`, 'info');
 
