@@ -902,6 +902,12 @@ function renderPowerupsInventory() {
 // ==========================================
 // 9. BOSS HARIAN (TITAN SKD) & RAID ENGINE
 // ==========================================
+function formatNumber(n) {
+  const num = Number(n);
+  if (isNaN(num)) return "0";
+  return num.toLocaleString("id-ID");
+}
+
 function getBossDailyConfig(group) {
   const memberCount = Math.max(group.members ? group.members.length : 1, 4);
   const totalQuestions = 3 * memberCount;
@@ -910,6 +916,8 @@ function getBossDailyConfig(group) {
   const maxHP = Math.round(totalQuestions * 100 * hpRatio);
 
   return {
+    name: isWeekend ? "Titan Enraged SKD (Weekend Boss)" : "Titan Silogisme & Logika Analitis",
+    icon: isWeekend ? "🔥" : "👹",
     memberCount,
     totalQuestions,
     isWeekend,
@@ -988,6 +996,13 @@ function renderDailyBossUI(g) {
   }
 
   // Quota Info
+  const allContribs = Object.values(bossState.contributions || {});
+  const totalQuestionsAnsweredClass = allContribs.reduce((sum, c) => sum + (c.questionsAnswered || 0), 0);
+  const classQuotaDisplay = document.getElementById("bossQuotaTotalDisplay");
+  if (classQuotaDisplay) {
+    classQuotaDisplay.textContent = `${totalQuestionsAnsweredClass}/${bossConfig.totalQuestions} Soal Terjawab`;
+  }
+
   const userContrib = bossState.contributions[currentUser.username];
   const userAttemptsLeft = userContrib ? Math.max(0, 3 - userContrib.questionsAnswered) : 3;
 
@@ -996,7 +1011,7 @@ function renderDailyBossUI(g) {
     quotaDisplay.textContent = `${userAttemptsLeft}/3 Kesempatan`;
   }
 
-  const btnBattle = document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
+  const btnBattle = document.getElementById("btnOpenDailyBossBattle") || document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
   if (btnBattle) {
     if (userAttemptsLeft === 0) {
       btnBattle.disabled = true;
@@ -1007,7 +1022,7 @@ function renderDailyBossUI(g) {
       btnBattle.classList.remove("disabled");
       btnBattle.innerHTML = isDefeated
         ? `<i class="fa-solid fa-bolt"></i> Serang Overkill (${userAttemptsLeft} Soal Tersisa)`
-        : `<i class="fa-solid fa-wand-magic-sparkles"></i> Serang Boss Sekarang (${userAttemptsLeft} Soal Tersisa)`;
+        : `<i class="fa-solid fa-burst"></i> Tantang Boss Harian (${userAttemptsLeft} Soal)`;
     }
   }
 }
