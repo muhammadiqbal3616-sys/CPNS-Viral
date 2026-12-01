@@ -2656,6 +2656,29 @@ function setupEventListeners() {
     });
   }
 
+  // Navigasi Tab Grup Belajar (Papan Diskusi | Anggota Kelas | Statistik & Leaderboard)
+  document.querySelectorAll(".group-tabs-nav .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetTabId = btn.dataset.tab;
+      if (!targetTabId) return;
+
+      document.querySelectorAll(".group-tabs-nav .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".tab-pane").forEach(pane => pane.classList.remove("active"));
+      const targetPane = document.getElementById(targetTabId);
+      if (targetPane) targetPane.classList.add("active");
+
+      if (targetTabId === "tabMembers" && typeof activeGroup !== "undefined" && activeGroup) {
+        if (typeof renderGroupMembers === "function") renderGroupMembers(activeGroup);
+      } else if (targetTabId === "tabStats") {
+        if (typeof renderLeaderboard === "function") renderLeaderboard();
+      } else if (targetTabId === "tabFeed" && typeof activeGroup !== "undefined" && activeGroup) {
+        if (typeof renderGroupFeed === "function") renderGroupFeed(activeGroup);
+      }
+    });
+  });
+
   // Leaderboard Metric Filters
   document.querySelectorAll(".m-chip").forEach(chip => {
     chip.addEventListener("click", () => {
