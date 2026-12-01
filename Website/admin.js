@@ -544,8 +544,9 @@ function renderUsersTable() {
     if (filterGroup === 'NO_GROUP' && u.groupName) return false;
 
     if (searchQuery) {
-      const hay = `${u.mem.displayName || ''} ${u.mem.username || ''} ${u.groupName || ''}`.toLowerCase();
-      if (!hay.includes(searchQuery)) return false;
+      const cleanQuery = searchQuery.replace(/^@+/, '');
+      const hay = `${u.mem.displayName || ''} ${u.mem.username || ''} @${u.mem.username || ''} ${u.groupName || ''}`.toLowerCase();
+      if (!hay.includes(searchQuery) && !hay.includes(cleanQuery)) return false;
     }
     return true;
   });
