@@ -130,6 +130,17 @@
         },
         "completedAt": "2026-11-30T07:34:58.342Z"
       }
+    },
+    "2026-12-01": {
+      "iqbal": {
+        "date": "2026-12-01",
+        "username": "iqbal",
+        "expEarnedToday": 0,
+        "dailyCap": 400,
+        "taskCompleted": false,
+        "answers": {},
+        "completedAt": null
+      }
     }
   },
   "daily_questions": {
@@ -477,6 +488,218 @@
         "paketAsal": "TO_SKD_CASN_2027_PART_28",
         "subKategori": "sosial_budaya",
         "subKategoriNama": "Sosial Budaya & Toleransi"
+      }
+    ],
+    "2026-12-01": [
+      {
+        "id": 100028,
+        "no": 28,
+        "noSub": 28,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 10) Konflik kepentingan (conflict of interest) dalam birokrasi pemerintahan paling rentan terjadi apabila seorang pejabat publik ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengikuti uji kompetensi kenaikan jenjang jabatan secara terbuka dan transparan.</p>",
+          "<p style=\"text-align:justify\">Turut serta dalam pengambilan keputusan proyek yang melibatkan perusahaan milik keluarga atau kerabat dekatnya.</p>",
+          "<p style=\"text-align:justify\">Menyusun standar operasional prosedur bersama perwakilan akademisi independen.</p>",
+          "<p style=\"text-align:justify\">Menolak undangan jamuan makan malam dari vendor penyedia barang yang sedang mengikuti lelang.</p>",
+          "<p style=\"text-align:justify\">Mengumumkan harta kekayaannya secara berkala dalam LHKPN kepada Komisi Pemberantasan Korupsi.</p>"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Konflik kepentingan terjadi ketika keputusan resmi pejabat dipengaruhi oleh kepentingan pribadi, bisnis keluarga, atau keuntungan golongan di atas kepentingan publik.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_10",
+        "subKategori": "pilar_negara",
+        "subKategoriNama": "Pilar Negara (Pancasila & UUD 1945)"
+      },
+      {
+        "id": 80007,
+        "no": 7,
+        "noSub": 7,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 08) Sila Kedua Pancasila, 'Kemanusiaan yang Adil dan Beradab', mengandung nilai pengakuan terhadap persamaan harkat dan martabat manusia. Penerapan nilai ini dalam penegakan hukum di Indonesia adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Memberikan keringanan hukuman kepada pejabat tinggi negara karena jasanya bagi daerah.</p>",
+          "<p style=\"text-align:justify\">Memperlakukan setiap orang sama di hadapan hukum (equality before the law) tanpa diskriminasi status sosial atau ekonomi.</p>",
+          "<p style=\"text-align:justify\">Menghukum pelaku kejahatan dengan kekerasan fisik di hadapan masyarakat umum.</p>",
+          "<p style=\"text-align:justify\">Menolak hak tersangka untuk mendapatkan bantuan pendampingan dari penasihat hukum.</p>",
+          "<p style=\"text-align:justify\">Menunda proses peradilan bagi tersangka yang memiliki pengaruh politik besar di daerah.</p>"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Prinsip kemanusiaan yang adil dan beradab mewajibkan asas kesetaraan di depan hukum (*equality before the law*) dan penghormatan hak asasi bagi setiap warga negara tanpa pandang bulu.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_08",
+        "subKategori": "pilar_negara",
+        "subKategoriNama": "Pilar Negara (Pancasila & UUD 1945)"
+      },
+      {
+        "id": 80027,
+        "no": 27,
+        "noSub": 27,
+        "kategori": "TWK",
+        "namaKategori": "Tes Wawasan Kebangsaan",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 08) Seorang auditor inspektorat daerah menemukan penggelembungan anggaran pengadaan seragam dinas oleh kepala bidang yang merupakan mentor kariernya. Sikap berintegritas yang wajib diambil auditor tersebut adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Menghapus temuan tersebut dari laporan audit demi menghormati jasa sang mentor.</p>",
+          "<p style=\"text-align:justify\">Tetap mencatatkan temuan penggelembungan secara objektif dalam Laporan Hasil Pemeriksaan (LHP) sesuai fakta lapangan.</p>",
+          "<p style=\"text-align:justify\">Menyarankan mentornya untuk segera memusnahkan bukti dokumen pengadaan seragam.</p>",
+          "<p style=\"text-align:justify\">Meminta bagian dari selisih anggaran pengadaan sebagai uang tutup mulut.</p>",
+          "<p style=\"text-align:justify\">Membocorkan temuan tersebut kepada media massa sebelum laporan resmi diserahkan ke pimpinan inspektorat.</p>"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Integritas auditor menuntut objektivitas dan independensi mutlak. Kekerabatan atau rasa hormat personal tidak boleh mengorbankan akuntabilitas keuangan negara.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_08",
+        "subKategori": "integritas",
+        "subKategoriNama": "Integritas & Anti-Korupsi"
+      },
+      {
+        "id": 30049,
+        "no": 49,
+        "noSub": 19,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Perhatikan pola barisan angka berikut: 28, 56, 59, 118, 121, ... Angka berikutnya adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">242</p>",
+          "<p style=\"text-align:justify\">240</p>",
+          "<p style=\"text-align:justify\">246</p>",
+          "<p style=\"text-align:justify\">236</p>",
+          "<p style=\"text-align:justify\">250</p>"
+        ],
+        "kunci": 1,
+        "pembahasan": "<p style=\"text-align:justify\">Pola operasi berulang: dikalikan 2 (x2), kemudian ditambah 3 (+3), dikalikan 2, ditambah 3, dan seterusnya.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_03",
+        "subKategori": "hitung_aljabar",
+        "subKategoriNama": "Aljabar & Perbandingan"
+      },
+      {
+        "id": 70041,
+        "no": 41,
+        "noSub": 11,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Nilai dari selisih kuadrat $\\frac{(1083^2 - 1079^2)}{1081 \\times 8} = \\dots$</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">0,5</p>",
+          "<p style=\"text-align:justify\">1</p>",
+          "<p style=\"text-align:justify\">2</p>",
+          "<p style=\"text-align:justify\">4</p>",
+          "<p style=\"text-align:justify\">8</p>"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Faktorisasi selisih kuadrat: $(a-b)(a+b) = 4 \\times (2 \\times 1081) = 8 \\times 1081$. Dibagi penyebut yang sama menghasilkan nilai 1.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_07",
+        "subKategori": "hitung_aljabar",
+        "subKategoriNama": "Aljabar & Perbandingan"
+      },
+      {
+        "id": 80043,
+        "no": 43,
+        "noSub": 13,
+        "kategori": "TIU",
+        "namaKategori": "Tes Intelegensi Umum",
+        "pertanyaan": "<p style=\"text-align:justify\">Nilai dari selisih kuadrat $\\frac{(1095^2 - 1091^2)}{1093 \\times 8} = \\dots$</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">0,5</p>",
+          "<p style=\"text-align:justify\">1</p>",
+          "<p style=\"text-align:justify\">2</p>",
+          "<p style=\"text-align:justify\">4</p>",
+          "<p style=\"text-align:justify\">8</p>"
+        ],
+        "kunci": 2,
+        "pembahasan": "<p style=\"text-align:justify\">Faktorisasi selisih kuadrat: $(a-b)(a+b) = 4 \\times (2 \\times 1093) = 8 \\times 1093$. Dibagi penyebut yang sama menghasilkan nilai 1.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_08",
+        "subKategori": "hitung_aljabar",
+        "subKategoriNama": "Aljabar & Perbandingan"
+      },
+      {
+        "id": 80106,
+        "no": 106,
+        "noSub": 41,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 08 - Profesionalisme) Anda mendapati situasi di mana target kinerja unit Anda dituntut meningkat 30% dalam waktu singkat dengan alokasi anggaran terbatas. Langkah solutif dan profesional yang Anda ambil adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengeluh kepada rekan kerja dan menolak target tersebut karena dianggap tidak realistis.</p>",
+          "<p style=\"text-align:justify\">Mengidentifikasi inefisiensi alur kerja, mengoptimalkan otomatisasi digital gratis, dan membagi beban prioritas tim secara proporsional.</p>",
+          "<p style=\"text-align:justify\">Bekerja lembur setiap hari tanpa peduli pada kesehatan fisik demi mencapai target.</p>",
+          "<p style=\"text-align:justify\">Meminta pimpinan menurunkan target kinerja agar tidak membebani pegawai.</p>",
+          "<p style=\"text-align:justify\">Menyusun laporan kinerja palsu di akhir triwulan agar target terlihat tercapai.</p>"
+        ],
+        "kunci": 2,
+        "skorDetail": [
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        "pembahasan": "<p style=\"text-align:justify\">Opsi B bernilai Skor 5 karena mencerminkan ASN BerAKHLAK (Kompeten dan Adaptif): cerdas mengelola sumber daya, menerapkan otomatisasi teknologi, dan memimpin efisiensi alur kerja secara kolaboratif.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_08",
+        "subKategori": "profesionalisme",
+        "subKategoriNama": "Profesionalisme & Kinerja"
+      },
+      {
+        "id": 30104,
+        "no": 104,
+        "noSub": 39,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 03 - Sosial Budaya) Anda mendapati situasi di mana target kinerja unit Anda dituntut meningkat 30% dalam waktu singkat dengan alokasi anggaran terbatas. Langkah solutif dan profesional yang Anda ambil adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengeluh kepada rekan kerja dan menolak target tersebut karena dianggap tidak realistis.</p>",
+          "<p style=\"text-align:justify\">Mengidentifikasi inefisiensi alur kerja, mengoptimalkan otomatisasi digital gratis, dan membagi beban prioritas tim secara proporsional.</p>",
+          "<p style=\"text-align:justify\">Bekerja lembur setiap hari tanpa peduli pada kesehatan fisik demi mencapai target.</p>",
+          "<p style=\"text-align:justify\">Meminta pimpinan menurunkan target kinerja agar tidak membebani pegawai.</p>",
+          "<p style=\"text-align:justify\">Menyusun laporan kinerja palsu di akhir triwulan agar target terlihat tercapai.</p>"
+        ],
+        "kunci": 2,
+        "skorDetail": [
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        "pembahasan": "<p style=\"text-align:justify\">Opsi B bernilai Skor 5 karena mencerminkan ASN BerAKHLAK (Kompeten dan Adaptif): cerdas mengelola sumber daya, menerapkan otomatisasi teknologi, dan memimpin efisiensi alur kerja secara kolaboratif.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_03",
+        "subKategori": "sosial_budaya",
+        "subKategoriNama": "Sosial Budaya & Keberagaman"
+      },
+      {
+        "id": 40083,
+        "no": 83,
+        "noSub": 18,
+        "kategori": "TKP",
+        "namaKategori": "Tes Karakteristik Pribadi",
+        "pertanyaan": "<p style=\"text-align:justify\">(Paket 04 - Anti Radikalisme) Anda mendapati situasi di mana target kinerja unit Anda dituntut meningkat 30% dalam waktu singkat dengan alokasi anggaran terbatas. Langkah solutif dan profesional yang Anda ambil adalah ....</p>",
+        "pilihan": [
+          "<p style=\"text-align:justify\">Mengeluh kepada rekan kerja dan menolak target tersebut karena dianggap tidak realistis.</p>",
+          "<p style=\"text-align:justify\">Mengidentifikasi inefisiensi alur kerja, mengoptimalkan otomatisasi digital gratis, dan membagi beban prioritas tim secara proporsional.</p>",
+          "<p style=\"text-align:justify\">Bekerja lembur setiap hari tanpa peduli pada kesehatan fisik demi mencapai target.</p>",
+          "<p style=\"text-align:justify\">Meminta pimpinan menurunkan target kinerja agar tidak membebani pegawai.</p>",
+          "<p style=\"text-align:justify\">Menyusun laporan kinerja palsu di akhir triwulan agar target terlihat tercapai.</p>"
+        ],
+        "kunci": 2,
+        "skorDetail": [
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        "pembahasan": "<p style=\"text-align:justify\">Opsi B bernilai Skor 5 karena mencerminkan ASN BerAKHLAK (Kompeten dan Adaptif): cerdas mengelola sumber daya, menerapkan otomatisasi teknologi, dan memimpin efisiensi alur kerja secara kolaboratif.</p>",
+        "isVerified": false,
+        "paketAsal": "TO_UNVERIFIED_PAKET_04",
+        "subKategori": "anti_radikalisme",
+        "subKategoriNama": "Anti Radikalisme"
       }
     ]
   },

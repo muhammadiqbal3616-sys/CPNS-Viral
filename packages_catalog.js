@@ -60,6 +60,36 @@ const TRYOUT_PACKAGES = [
     "source": "Paket Resmi Scrapping BKN"
   },
   {
+    "id": "TO_SKD_CASN_2027_PART_24",
+    "title": "TRY OUT SKD CASN 2027 - PART 24",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_24.json",
+    "isVerified": true,
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_25",
+    "title": "TRY OUT SKD CASN 2027 - PART 25",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_25.json",
+    "isVerified": true,
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_26",
+    "title": "TRY OUT SKD CASN 2027 - PART 26",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_26.json",
+    "isVerified": true,
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN"
+  },
+  {
     "id": "TO_SKD_CASN_2027_PART_27",
     "title": "TRY OUT SKD CASN 2027 - PART 27",
     "totalSoal": 110,
@@ -90,6 +120,78 @@ const TRYOUT_PACKAGES = [
     "source": "Paket Resmi Scrapping BKN"
   },
   {
+    "id": "TO_SKD_CASN_2027_PART_39",
+    "title": "TRY OUT SKD CASN 2027 - PART 39 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_39.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_40",
+    "title": "TRY OUT SKD CASN 2027 - PART 40 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_40.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_41",
+    "title": "TRY OUT SKD CASN 2027 - PART 41 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_41.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_42",
+    "title": "TRY OUT SKD CASN 2027 - PART 42 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_42.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_43",
+    "title": "TRY OUT SKD CASN 2027 - PART 43 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_43.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
+    "id": "TO_SKD_CASN_2027_PART_44",
+    "title": "TRY OUT SKD CASN 2027 - PART 44 (HOTS)",
+    "totalSoal": 110,
+    "durationMinutes": 100,
+    "file": "data/TO_SKD_CASN_2027_PART_44.json",
+    "isVerified": true,
+    "isHots": true,
+    "level": "HOTS",
+    "type": "verified",
+    "source": "Paket Resmi Scrapping BKN (HOTS)"
+  },
+  {
     "id": "TO_UNVERIFIED_PAKET_01",
     "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 01",
     "totalSoal": 110,
@@ -99,95 +201,4 @@ const TRYOUT_PACKAGES = [
     "type": "unverified",
     "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
   }
-,
-  {
-  "id": "TO_UNVERIFIED_PAKET_02",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 02",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_02.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_03",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 03",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_03.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_04",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 04",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_04.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_05",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 05",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_05.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_06",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 06",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_06.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_07",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 07",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_07.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_08",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 08",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_08.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_09",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 09",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_09.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-},
-  {
-  "id": "TO_UNVERIFIED_PAKET_10",
-  "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 10",
-  "totalSoal": 110,
-  "durationMinutes": 100,
-  "file": "data/TO_UNVERIFIED_PAKET_10.json",
-  "isVerified": false,
-  "type": "unverified",
-  "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-}
 ];
