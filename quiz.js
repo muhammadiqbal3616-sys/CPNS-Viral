@@ -1518,8 +1518,8 @@ function handleQuestionTimeout() {
   if (me && !me.isAlive) return;
 
   myHasAnswered = true;
-  mySelectedAnswer = -1; // timed out
-  const timeoutPenalty = roomConfig.penaltyWrong ? -200 : 0;
+  mySelectedAnswer = -1; // timed out (tidak menjawab)
+  const timeoutPenalty = 0; // Tidak menjawab tidak terkena penalti minus poin
   myPendingResult = { choiceIndex: -1, isCorrect: false, pointsEarned: timeoutPenalty };
 
   document.querySelectorAll('.arena-option-btn').forEach(b => b.disabled = true);
@@ -1671,7 +1671,8 @@ function executeSynchronizedReveal(payload) {
     sfx.playWrong();
     const penaltyMsg = (roomConfig.penaltyWrong && myPendingResult && myPendingResult.pointsEarned < 0) ? ` (${myPendingResult.pointsEarned} Pts)` : '';
     if (mySelectedAnswer === -1) {
-      toast.innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: #EF4444;"></i> <span>Waktu Habis! Kamu belum menjawab${penaltyMsg} ⚠️</span>`;
+      const lifeNote = roomConfig.gameMode === 'survival' ? ', -1 Nyawa' : '';
+      toast.innerHTML = `<i class="fa-solid fa-clock" style="color: #F59E0B;"></i> <span>Waktu Habis! Tidak menjawab (0 Poin${lifeNote}) ⚠️</span>`;
     } else {
       toast.innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: #EF4444;"></i> <span>Jawaban Kurang Tepat!${penaltyMsg} ❌</span>`;
     }
