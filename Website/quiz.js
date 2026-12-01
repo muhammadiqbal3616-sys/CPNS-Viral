@@ -977,7 +977,10 @@ function updateLobbyRuleBadges() {
     : '';
   catChip.innerHTML = `<i class="fa-solid fa-book"></i> <span>${roomConfig.kategori}${srcTag}</span>`;
   qCountChip.innerHTML = `<i class="fa-solid fa-list-ol"></i> <span>${roomConfig.questionCount} Soal</span>`;
-  timerChip.innerHTML = `<i class="fa-solid fa-clock"></i> <span>${roomConfig.duration}s / Soal</span>`;
+  const durLabel = (roomConfig.duration >= 60 && roomConfig.duration % 60 === 0)
+    ? `${roomConfig.duration / 60} Menit / Soal`
+    : `${roomConfig.duration}s / Soal`;
+  timerChip.innerHTML = `<i class="fa-solid fa-clock"></i> <span>${durLabel}</span>`;
   powerChip.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Power-Up ${roomConfig.powerUps ? 'Aktif' : 'Nonaktif'}</span>`;
 
   const penaltyChip = document.getElementById('lobbyRulePenalty');
@@ -1358,6 +1361,9 @@ function launchArenaQuestion(idx) {
     grid.appendChild(btn);
   });
 
+  // Render Rumus Matematika & Pecahan (KaTeX + Fallback) pada soal & pilihan jawaban
+  renderMathFormulas(document.getElementById('arenaQuestionWrapper'));
+
   // Handle Sabotase Status on Player Screen
   applyActiveSabotages();
 
@@ -1707,7 +1713,9 @@ function showRoundRecapScreen() {
   document.getElementById('recapRoundNum').innerText = currentQuestionIndex + 1;
   const letters = ['A', 'B', 'C', 'D', 'E'];
   document.getElementById('recapCorrectKey').innerText = `${letters[q.kunci - 1]}`;
-  document.getElementById('recapExplanation').innerHTML = q.pembahasan || 'Tidak ada pembahasan khusus untuk soal ini.';
+  const recapExpEl = document.getElementById('recapExplanation');
+  recapExpEl.innerHTML = q.pembahasan || 'Tidak ada pembahasan khusus untuk soal ini.';
+  renderMathFormulas(recapExpEl);
 
   // Render Leaderboard
   renderRecapLeaderboard();
@@ -2272,4 +2280,111 @@ function triggerConfetti() {
     }
   }
   frame();
+}
+
+// 15. Formatter Rumus Matematika & Pecahan (KaTeX Direct & Fallback)
+function renderMathFormulas(container) {
+  if (!container) return;
+
+  // 1. Eksekusi langsung ke semua tag span.math-tex
+  const mathSpans = container.querySelectorAll('.math-tex');
+  mathSpans.forEach(span => {
+    let raw = (span.textContent || span.innerText || '').trim();
+    if (!raw) return;
+
+    // Bersihkan delimiter LaTeX jika ada (\( \), \[ \], $$, $)
+    if (raw.startsWith('\\(') && raw.endsWith('\\)')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('\\[') && raw.endsWith('\\]')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$$') && raw.endsWith('$$')) {
+      raw = raw.slice(2, -2).trim();
+    } else if (raw.startsWith('$') && raw.endsWith('$')) {
+      raw = raw.slice(1, -1).trim();
+    }
+
+    // Render menggunakan KaTeX jika tersedia
+    if (typeof katex !== 'undefined') {
+      try {
+        const formattedLatex = raw
+          .replace(/\\frac/g, '\\dfrac')
+          .replace(/:\s*\\dfrac/g, ' \\div \\dfrac')
+          .replace(/:\s*\\frac/g, ' \\div \\dfrac');
+
+        span.innerHTML = katex.renderToString(formattedLatex, {
+          throwOnError: false,
+          displayMode: false
+        });
+        span.classList.add('katex-rendered');
+        return;
+      } catch (err) {
+        console.warn('KaTeX render error on span:', raw, err);
+      }
+    }
+
+    // Fallback format jika KaTeX tidak aktif
+    span.innerHTML = formatMathStringFallback(raw);
+    span.classList.add('html-math-rendered');
+  });
+
+  // 2. Scan teks sisa di luar math-tex yang mengandung delimiter math
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(container, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '$', right: '$', display: false }
+        ],
+        ignoredClasses: ['katex-rendered', 'html-fraction', 'html-math-rendered'],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn('KaTeX auto-render error:', e);
+    }
+  }
+
+  // 3. Fallback traversal untuk teks sisa yang masih memiliki rumus raw (\frac, \times, dll)
+  fallbackMathParser(container);
+}
+
+function formatMathStringFallback(text) {
+  return text
+    .replace(/\\neq/g, '≠')
+    .replace(/\\times/g, '×')
+    .replace(/\\cdot/g, '·')
+    .replace(/\\div/g, '÷')
+    .replace(/\\pm/g, '±')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+    .replace(/\\left\(/g, '(')
+    .replace(/\\right\)/g, ')')
+    .replace(/\\(?:d)?frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="html-fraction"><span class="html-num">$1</span><span class="html-denom">$2</span></span>')
+    .replace(/\\\(/g, '')
+    .replace(/\\\)/g, '')
+    .replace(/\\ /g, ' ');
+}
+
+function fallbackMathParser(container) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    const parent = walker.currentNode.parentElement;
+    if (parent && parent.closest('.katex, .katex-rendered, .html-math-rendered')) continue;
+    textNodes.push(walker.currentNode);
+  }
+
+  textNodes.forEach(node => {
+    const text = node.nodeValue;
+    if (text && (text.includes('\\frac') || text.includes('\\dfrac') || text.includes('\\neq') || text.includes('\\times') || text.includes('\\div') || text.includes('\\sqrt') || text.includes('\\('))) {
+      const span = document.createElement('span');
+      span.className = 'html-math-rendered';
+      span.innerHTML = formatMathStringFallback(text);
+      if (node.parentNode) {
+        node.parentNode.replaceChild(span, node);
+      }
+    }
+  });
 }
