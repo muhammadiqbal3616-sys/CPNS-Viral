@@ -3030,5 +3030,192 @@ body.mode-exam-running .option-card.wrong-answer .option-letter-badge,
   margin-top: 0.75rem;
 }
 
+/* ==========================================================================
+   TOMBOL DOWNLOAD PDF & PANEL STATISTIK KHUSUS PER RIWAYAT TO (STRUK)
+   ========================================================================== */
+.btn-header-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #E11D48, #F43F5E);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-header-pdf:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+}
+
+.review-stats-panel-wrapper {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 1rem;
+  padding: 0 1.25rem;
+  position: relative;
+  z-index: 9;
+}
+
+.review-stats-panel {
+  background: #FFFFFF;
+  border: 1.5px solid #EDE7E1;
+  border-radius: 18px;
+  padding: 1rem 1.35rem;
+  box-shadow: 0 8px 24px rgba(92, 60, 52, 0.05);
+}
+
+.rsp-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed #EDE7E1;
+}
+
+.rsp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.rsp-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #2D2424;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rsp-title i {
+  color: #FF7A45;
+}
+
+.rsp-receipt-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6B5E5E;
+  background: #FAF8F5;
+  border: 1px solid #E8DFD7;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rsp-toggle-btn {
+  background: #FAF8F5;
+  border: 1px solid #E5DCD4;
+  color: #5C4E4E;
+  padding: 0.32rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: inherit;
+}
+
+.rsp-toggle-btn:hover {
+  background: #FFF4EE;
+  color: #EA580C;
+  border-color: #FFD6C4;
+}
+
+.rsp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+}
+
+.rsp-card {
+  background: #FAF8F5;
+  border: 1px solid #EFE8E1;
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rsp-card.clickable {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rsp-card.clickable:hover {
+  background: #FFF4EE;
+  border-color: #FF9C75;
+  transform: translateY(-2px);
+}
+
+.rsp-card-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8A7B7A;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rsp-card-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #2D2424;
+}
+
+.rsp-card-sub {
+  font-size: 0.74rem;
+  color: #7A6F6E;
+  font-weight: 600;
+}
+
+.rsp-pillar-strip {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rsp-pillar-chip {
+  flex: 1;
+  min-width: 170px;
+  background: #FFFFFF;
+  border: 1px solid #EDE7E1;
+  border-radius: 12px;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.rsp-pillar-chip .p-tag {
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.rsp-pillar-chip.twk .p-tag { background: #EFF6FF; color: #1D4ED8; }
+.rsp-pillar-chip.tiu .p-tag { background: #F5F3FF; color: #6D28D9; }
+.rsp-pillar-chip.tkp .p-tag { background: #ECFDF5; color: #047857; }
+
+
 
 

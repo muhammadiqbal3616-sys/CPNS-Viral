@@ -132,12 +132,37 @@ async function updateUserPasswordInCloud(username, newPassword) {
   }
 }
 
-// 3. Simpan Hasil Try Out Lengkap (Termasuk Analisis Waktu Per Soal) ke Supabase
+// Helper deteksi pillarMode dari row cloud
+function detectPillarModeFromRow(row) {
+  if (row.pillar_mode && ['FULL', 'TWK', 'TIU', 'TKP'].includes(row.pillar_mode.toUpperCase())) {
+    return row.pillar_mode.toUpperCase();
+  }
+  if (row.time_analytics && row.time_analytics.pillarMode) {
+    return String(row.time_analytics.pillarMode).toUpperCase();
+  }
+  const title = String(row.package_title || '').toUpperCase();
+  if (title.includes('FOKUS TWK') || title.includes('(TWK)')) return 'TWK';
+  if (title.includes('FOKUS TIU') || title.includes('(TIU)')) return 'TIU';
+  if (title.includes('FOKUS TKP') || title.includes('(TKP)')) return 'TKP';
+  if (row.total_questions === 30) return 'TWK';
+  if (row.total_questions === 35) return 'TIU';
+  if (row.total_questions === 45) return 'TKP';
+  return 'FULL';
+}
+
+// 3. Simpan Hasil Try Out Lengkap ("Struk Belanja" Permanen) ke Supabase
 async function recordTryoutToSupabase(tryoutRecord) {
   const sb = getSupabase();
-  if (!sb) return;
+  if (!sb) return null;
 
-  const fullPayload = {
+  const pillarMode = (tryoutRecord.pillarMode || tryoutRecord.pillar_mode || 'FULL').toUpperCase();
+  const receiptCode = tryoutRecord.receiptCode || tryoutRecord.id || `RCPT-${Date.now()}`;
+  const enrichedAnalytics = Object.assign({}, tryoutRecord.timeAnalytics || {}, {
+    pillarMode: pillarMode,
+    receiptCode: receiptCode
+  });
+
+  const baseDetailedPayload = {
     username: tryoutRecord.username,
     package_id: tryoutRecord.packageId || tryoutRecord.package_id,
     package_title: tryoutRecord.packageTitle || tryoutRecord.package_title,
@@ -148,42 +173,100 @@ async function recordTryoutToSupabase(tryoutRecord) {
     is_pass: !!tryoutRecord.isPass,
     duration_seconds: tryoutRecord.durationSeconds || tryoutRecord.duration_seconds || 0,
     question_times: tryoutRecord.questionTimes || {},
-    time_analytics: tryoutRecord.timeAnalytics || null,
+    time_analytics: enrichedAnalytics,
     user_answers: tryoutRecord.userAnswers || {},
     doubt_status: tryoutRecord.doubtStatus || {},
     twk_correct: tryoutRecord.twkCorrect || 0,
     tiu_correct: tryoutRecord.tiuCorrect || 0,
     tkp_perfect_fives: tryoutRecord.tkpPerfectFives || 0,
     total_questions: tryoutRecord.totalQuestions || 110,
-    total_answered: tryoutRecord.totalAnswered || 110
+    total_answered: tryoutRecord.totalAnswered || Object.keys(tryoutRecord.userAnswers || {}).length
   };
 
-  try {
-    const { data, error } = await sb
-      .from('tryout_results')
-      .insert([fullPayload]);
+  const fullPayloadWithReceipt = Object.assign({}, baseDetailedPayload, {
+    pillar_mode: pillarMode,
+    receipt_code: receiptCode
+  });
 
-    if (error) {
-      console.warn('[Supabase Record Tryout Full Error, mencoba fallback dasar]:', error.message);
-      // Fallback ke kolom dasar jika tabel cloud belum di-alter
-      const basicPayload = {
-        username: tryoutRecord.username,
-        package_id: tryoutRecord.packageId || tryoutRecord.package_id,
-        package_title: tryoutRecord.packageTitle || tryoutRecord.package_title,
-        twk_score: tryoutRecord.twkScore || 0,
-        tiu_score: tryoutRecord.tiuScore || 0,
-        tkp_score: tryoutRecord.tkpScore || 0,
-        total_score: tryoutRecord.totalScore || 0,
-        is_pass: !!tryoutRecord.isPass,
-        duration_seconds: tryoutRecord.durationSeconds || 0
-      };
-      await sb.from('tryout_results').insert([basicPayload]);
-    } else {
-      console.log('🏆 [Supabase] Riwayat Try Out berhasil tersimpan di cloud:', tryoutRecord.packageTitle);
+  try {
+    // 1. Coba insert lengkap dengan pillar_mode & receipt_code
+    let res = await sb.from('tryout_results').insert([fullPayloadWithReceipt]).select('id').maybeSingle();
+    if (!res.error) {
+      console.log('🧾 [Supabase Struk] Riwayat Try Out permanen tersimpan:', receiptCode);
+      return res.data ? res.data.id : true;
     }
+
+    // 2. Fallback aman: jika kolom pillar_mode/receipt_code belum di-alter, tetap simpan user_answers & question_times!
+    console.warn('[Supabase Struk] Mencoba insert tanpa kolom baru (tetap membawa user_answers & question_times):', res.error.message);
+    res = await sb.from('tryout_results').insert([baseDetailedPayload]).select('id').maybeSingle();
+    if (!res.error) {
+      console.log('🧾 [Supabase Struk] Tersimpan via skema standar lengkap (jawaban & waktu aman).');
+      return res.data ? res.data.id : true;
+    }
+
+    // 3. Fallback terakhir jika tabel benar-benar skema lama
+    console.warn('[Supabase Struk Fallback Dasar]:', res.error.message);
+    const basicPayload = {
+      username: tryoutRecord.username,
+      package_id: tryoutRecord.packageId || tryoutRecord.package_id,
+      package_title: tryoutRecord.packageTitle || tryoutRecord.package_title,
+      twk_score: tryoutRecord.twkScore || 0,
+      tiu_score: tryoutRecord.tiuScore || 0,
+      tkp_score: tryoutRecord.tkpScore || 0,
+      total_score: tryoutRecord.totalScore || 0,
+      is_pass: !!tryoutRecord.isPass,
+      duration_seconds: tryoutRecord.durationSeconds || 0
+    };
+    const basicRes = await sb.from('tryout_results').insert([basicPayload]).select('id').maybeSingle();
+    return basicRes.data ? basicRes.data.id : null;
   } catch (e) {
     console.warn('[Supabase Record Tryout Exception]:', e);
+    return null;
   }
+}
+
+// 3.1 Ambil 1 Struk Try Out Spesifik berdasarkan ID atau Receipt Code
+async function fetchSingleTryoutFromSupabase(tryoutId) {
+  const sb = getSupabase();
+  if (!sb || !tryoutId) return null;
+  try {
+    let res = await sb.from('tryout_results').select('*').eq('id', tryoutId).maybeSingle();
+    if (res.data) return mapCloudTryoutRowToHistoryItem(res.data);
+    // Coba cari berdasarkan receipt_code
+    res = await sb.from('tryout_results').select('*').eq('receipt_code', tryoutId).maybeSingle();
+    if (res.data) return mapCloudTryoutRowToHistoryItem(res.data);
+  } catch (e) {}
+  return null;
+}
+
+function mapCloudTryoutRowToHistoryItem(row) {
+  const pillarMode = detectPillarModeFromRow(row);
+  return {
+    id: row.id,
+    receiptCode: row.receipt_code || (row.time_analytics && row.time_analytics.receiptCode) || row.id,
+    packageId: row.package_id,
+    packageTitle: row.package_title,
+    packageFile: `data/${row.package_id}.json`,
+    pillarMode: pillarMode,
+    date: row.created_at,
+    totalScore: row.total_score,
+    twkScore: row.twk_score,
+    tiuScore: row.tiu_score,
+    tkpScore: row.tkp_score,
+    twkCorrect: row.twk_correct || Math.round((row.twk_score || 0) / 5),
+    twkWrong: Math.max(0, 30 - (row.twk_correct || Math.round((row.twk_score || 0) / 5))),
+    tiuCorrect: row.tiu_correct || Math.round((row.tiu_score || 0) / 5),
+    tiuWrong: Math.max(0, 35 - (row.tiu_correct || Math.round((row.tiu_score || 0) / 5))),
+    tkpPerfectFives: row.tkp_perfect_fives || Math.round((row.tkp_score || 0) / 5),
+    totalQuestions: row.total_questions || (pillarMode === 'TWK' ? 30 : pillarMode === 'TIU' ? 35 : pillarMode === 'TKP' ? 45 : 110),
+    totalAnswered: row.total_answered || Object.keys(row.user_answers || {}).length,
+    isPass: !!row.is_pass,
+    durationSeconds: row.duration_seconds || 0,
+    questionTimes: row.question_times || {},
+    timeAnalytics: row.time_analytics || null,
+    userAnswers: row.user_answers || {},
+    doubtStatus: row.doubt_status || {}
+  };
 }
 
 // 4. Ambil Semua Riwayat Try Out dari Supabase
@@ -237,7 +320,7 @@ async function deleteTryoutFromSupabase(tryoutId, username, packageId) {
   }
 }
 
-// 6. Muat Seluruh Data Pengguna dari Cloud (Dipanggil saat Login / Buka Profil)
+// 6. Muat Seluruh Data Pengguna dari Cloud dengan Smart Merge (Anti-Timpa Jawaban!)
 async function loadCloudDataForUser(username) {
   const sb = getSupabase();
   if (!sb || !username) return null;
@@ -246,75 +329,152 @@ async function loadCloudDataForUser(username) {
     // 1. Tarik Profil Cloud
     const pData = await fetchProfileFromSupabase(username);
     if (pData) {
-      const profileObj = {
+      let existingLocalProfile = {};
+      try {
+        existingLocalProfile = JSON.parse(localStorage.getItem(`cpns_profile_${username}`) || '{}');
+      } catch (e) {}
+
+      const profileObj = Object.assign({}, existingLocalProfile, {
         username: pData.username,
         displayName: pData.display_name,
         role: (pData.username === 'admin') ? 'Admin' : 'Pelajar',
-        avatarColor: pData.avatar_color || '#9B8BE8',
-        avatarBg: pData.avatar_bg || '#EFEBFD',
-        level: pData.level || 1,
-        currentExp: pData.current_exp || 0,
-        nextLevelExp: pData.next_level_exp || 150,
-        streakDays: pData.streak_days || 1,
-        totalQuestionsSolved: pData.total_questions_solved || 0,
-        totalCorrect: pData.total_correct || 0,
-        survivalBestStreak: pData.survival_best_streak || 0,
-        lastActiveDate: pData.last_active_date || new Date().toISOString().split('T')[0],
-        lastTryout: pData.last_tryout || null
-      };
+        avatarColor: pData.avatar_color || existingLocalProfile.avatarColor || '#9B8BE8',
+        avatarBg: pData.avatar_bg || existingLocalProfile.avatarBg || '#EFEBFD',
+        level: Math.max(pData.level || 1, existingLocalProfile.level || 1),
+        currentExp: pData.current_exp !== undefined ? pData.current_exp : (existingLocalProfile.currentExp || 0),
+        nextLevelExp: pData.next_level_exp || existingLocalProfile.nextLevelExp || 150,
+        streakDays: Math.max(pData.streak_days || 1, existingLocalProfile.streakDays || 1),
+        totalQuestionsSolved: Math.max(pData.total_questions_solved || 0, existingLocalProfile.totalQuestionsSolved || 0),
+        totalCorrect: Math.max(pData.total_correct || 0, existingLocalProfile.totalCorrect || 0),
+        survivalBestStreak: Math.max(pData.survival_best_streak || 0, existingLocalProfile.survivalBestStreak || 0),
+        lastActiveDate: pData.last_active_date || existingLocalProfile.lastActiveDate || new Date().toISOString().split('T')[0],
+        lastTryout: pData.last_tryout || existingLocalProfile.lastTryout || null,
+        studyGroup: pData.study_group !== undefined ? pData.study_group : (existingLocalProfile.studyGroup || null),
+        study_group: pData.study_group !== undefined ? pData.study_group : (existingLocalProfile.study_group || null),
+        groupRole: pData.group_role !== undefined ? pData.group_role : (existingLocalProfile.groupRole || null),
+        powerups: pData.powerups || existingLocalProfile.powerups || {},
+        dailyAbsenDate: pData.daily_absen_date || existingLocalProfile.dailyAbsenDate || null,
+        targetConfig: pData.target_config || existingLocalProfile.targetConfig || null
+      });
       localStorage.setItem(`cpns_profile_${username}`, JSON.stringify(profileObj));
+
+      // Sinkronkan juga powerup & absen harian ke cache lokal grup bila ada di cloud
+      if (pData.powerups && Object.keys(pData.powerups).length > 0) {
+        try {
+          const pStore = JSON.parse(localStorage.getItem('cpns_user_powerups') || '{}');
+          pStore[username.toLowerCase()] = pData.powerups;
+          localStorage.setItem('cpns_user_powerups', JSON.stringify(pStore));
+        } catch (e) {}
+      }
+      if (pData.daily_absen_date) {
+        try {
+          const aStore = JSON.parse(localStorage.getItem('cpns_daily_absen') || '{}');
+          aStore[`${username.toLowerCase()}_${pData.daily_absen_date}`] = true;
+          localStorage.setItem('cpns_daily_absen', JSON.stringify(aStore));
+        } catch (e) {}
+      }
+
       console.log('☁️ [Supabase Sync] Profil cloud dimuat untuk:', username);
     }
 
-    // 2. Tarik Seluruh Riwayat Try Out Cloud
+    // 2. Tarik Seluruh Riwayat Try Out Cloud + SMART MERGE dengan lokal
     const toData = await fetchTryoutsFromSupabase(username);
-    if (toData && toData.length > 0) {
-      const historyList = toData.map(row => ({
-        id: row.id,
-        packageId: row.package_id,
-        packageTitle: row.package_title,
-        packageFile: `data/${row.package_id}.json`,
-        date: row.created_at,
-        totalScore: row.total_score,
-        twkScore: row.twk_score,
-        tiuScore: row.tiu_score,
-        tkpScore: row.tkp_score,
-        twkCorrect: row.twk_correct || Math.round(row.twk_score / 5),
-        twkWrong: Math.max(0, 30 - (row.twk_correct || Math.round(row.twk_score / 5))),
-        tiuCorrect: row.tiu_correct || Math.round(row.tiu_score / 5),
-        tiuWrong: Math.max(0, 35 - (row.tiu_correct || Math.round(row.tiu_score / 5))),
-        tkpPerfectFives: row.tkp_perfect_fives || Math.round(row.tkp_score / 5),
-        totalQuestions: row.total_questions || 110,
-        totalAnswered: row.total_answered || 110,
-        isPass: !!row.is_pass,
-        durationSeconds: row.duration_seconds || 0,
-        questionTimes: row.question_times || {},
-        timeAnalytics: row.time_analytics || null,
-        userAnswers: row.user_answers || {},
-        doubtStatus: row.doubt_status || {}
-      }));
+    let localHistory = [];
+    try {
+      localHistory = JSON.parse(localStorage.getItem(`cpns_tryout_history_${username}`) || '[]');
+    } catch (e) {}
 
-      localStorage.setItem(`cpns_tryout_history_${username}`, JSON.stringify(historyList));
+    if (toData && toData.length > 0) {
+      const cloudHistory = toData.map(row => mapCloudTryoutRowToHistoryItem(row));
+
+      // Smart Merge: pertahankan userAnswers & questionTimes dari lokal jika cloud kosong (akibat skema lama)
+      const mergedMap = new Map();
+      cloudHistory.forEach(ch => {
+        const localMatch = localHistory.find(lh =>
+          lh.id === ch.id ||
+          lh.id === ch.receiptCode ||
+          (lh.receiptCode && lh.receiptCode === ch.receiptCode) ||
+          (lh.packageId === ch.packageId && lh.totalScore === ch.totalScore &&
+            Math.abs(new Date(lh.date).getTime() - new Date(ch.date).getTime()) < 120000)
+        );
+        if (localMatch) {
+          if (!ch.userAnswers || Object.keys(ch.userAnswers).length === 0) {
+            if (localMatch.userAnswers && Object.keys(localMatch.userAnswers).length > 0) {
+              ch.userAnswers = localMatch.userAnswers;
+            }
+          }
+          if (!ch.questionTimes || Object.keys(ch.questionTimes).length === 0) {
+            if (localMatch.questionTimes && Object.keys(localMatch.questionTimes).length > 0) {
+              ch.questionTimes = localMatch.questionTimes;
+            }
+          }
+          if (!ch.timeAnalytics && localMatch.timeAnalytics) {
+            ch.timeAnalytics = localMatch.timeAnalytics;
+          }
+          if (ch.pillarMode === 'FULL' && localMatch.pillarMode && localMatch.pillarMode !== 'FULL') {
+            ch.pillarMode = localMatch.pillarMode;
+          }
+        }
+        mergedMap.set(ch.id, ch);
+      });
+
+      // Sertakan juga riwayat lokal yang belum sempat terunggah ke cloud
+      localHistory.forEach(lh => {
+        const existsInCloud = Array.from(mergedMap.values()).some(ch =>
+          ch.id === lh.id ||
+          ch.receiptCode === lh.id ||
+          (lh.receiptCode && ch.receiptCode === lh.receiptCode) ||
+          (ch.packageId === lh.packageId && ch.totalScore === lh.totalScore &&
+            Math.abs(new Date(ch.date).getTime() - new Date(lh.date).getTime()) < 120000)
+        );
+        if (!existsInCloud) {
+          mergedMap.set(lh.id || `local_${Date.now()}_${Math.random()}`, lh);
+        }
+      });
+
+      const finalHistoryList = Array.from(mergedMap.values()).sort((a, b) => new Date(b.date) - new Date(a.date));
+      localStorage.setItem(`cpns_tryout_history_${username}`, JSON.stringify(finalHistoryList));
 
       const userRecords = {};
-      historyList.forEach(h => {
+      finalHistoryList.forEach(h => {
         if (!userRecords[h.packageId]) {
           userRecords[h.packageId] = {
             packageId: h.packageId,
             packageTitle: h.packageTitle,
+            pillarMode: h.pillarMode || 'FULL',
             date: h.date,
             totalScore: h.totalScore,
             twkScore: h.twkScore,
             tiuScore: h.tiuScore,
             tkpScore: h.tkpScore,
             isPass: h.isPass,
-            durationSeconds: h.durationSeconds
+            durationSeconds: h.durationSeconds,
+            userAnswers: h.userAnswers || {},
+            questionTimes: h.questionTimes || {}
           };
         }
       });
       localStorage.setItem(`cpns_tryout_records_${username}`, JSON.stringify(userRecords));
-      console.log(`☁️ [Supabase Sync] ${historyList.length} sesi Try Out dimuat dari cloud untuk:`, username);
+      console.log(`☁️ [Supabase Sync] ${finalHistoryList.length} struk Try Out tersinkronisasi utuh untuk:`, username);
     }
+
+    // 3. Tarik Riwayat Latihan / Kuis Cloud (practice_history)
+    try {
+      const pracList = await fetchPracticeFromSupabase(username);
+      if (pracList && pracList.length > 0) {
+        const qHistKey = `cpns_quiz_history_${username}`;
+        let localQ = [];
+        try { localQ = JSON.parse(localStorage.getItem(qHistKey) || '[]'); } catch (e) {}
+        const pMap = new Map();
+        pracList.forEach(p => pMap.set(p.id, p));
+        localQ.forEach(lq => {
+          if (lq.id && !pMap.has(lq.id)) pMap.set(lq.id, lq);
+        });
+        const mergedQ = Array.from(pMap.values()).sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at));
+        localStorage.setItem(qHistKey, JSON.stringify(mergedQ.slice(0, 100)));
+      }
+    } catch (e) {}
+
     if (pData || (toData && toData.length > 0)) {
       return { profile: pData, history: toData || [] };
     }
@@ -699,4 +859,372 @@ async function testSupabaseConnection() {
     return { ok: false, error: e.message || String(e) };
   }
 }
+
+// ==========================================================================
+// 9. MODUL PERMANEN: TASK HARIAN, STRUK LATIHAN, POWERUP, CLAN & TEMAN
+// ==========================================================================
+
+// 9.1 Simpan & Tarik Task Harian (Streak Igniter) Permanen ke Supabase
+async function saveDailyTaskToSupabase(username, taskDate, payload) {
+  const sb = getSupabase();
+  if (!sb || !username || !taskDate) return false;
+  try {
+    const row = {
+      username: username.toLowerCase(),
+      task_date: taskDate,
+      questions: payload.questions || [],
+      user_answers: payload.answers || payload.userAnswers || {},
+      completed: !!payload.completed,
+      exp_earned: payload.expEarnedToday || 0,
+      streak_after: payload.streakAfter || 1,
+      completed_at: payload.completed ? new Date().toISOString() : null
+    };
+    const { error } = await sb
+      .from('daily_task_history')
+      .upsert(row, { onConflict: 'username,task_date' });
+    if (error) {
+      console.warn('[Supabase Daily Task Upsert Error]:', error.message);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.warn('[Supabase Daily Task Exception]:', e);
+    return false;
+  }
+}
+
+async function fetchDailyTaskFromSupabase(username, taskDate) {
+  const sb = getSupabase();
+  if (!sb || !username || !taskDate) return null;
+  try {
+    const { data, error } = await sb
+      .from('daily_task_history')
+      .select('*')
+      .eq('username', username.toLowerCase())
+      .eq('task_date', taskDate)
+      .maybeSingle();
+    if (error || !data) return null;
+    return {
+      questions: data.questions || [],
+      answers: data.user_answers || {},
+      completed: !!data.completed,
+      expEarnedToday: data.exp_earned || 0,
+      streakAfter: data.streak_after || 1,
+      completedAt: data.completed_at
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+// 9.2 Simpan & Tarik Struk Latihan Drill / Kuis / Time Attack / Survival
+async function recordPracticeToSupabase(record) {
+  const sb = getSupabase();
+  if (!sb || !record || !record.username) return null;
+  try {
+    const row = {
+      username: record.username.toLowerCase(),
+      mode: record.mode || 'DRILL',
+      title: record.title || 'Latihan Soal SKD',
+      category: record.category || 'MIX',
+      score: record.score || 0,
+      correct_count: record.correctCount || record.correct || 0,
+      total_questions: record.totalQuestions || record.total || 0,
+      accuracy: record.accuracy || 0,
+      duration_seconds: record.durationSeconds || 0,
+      user_answers: record.userAnswers || {},
+      question_times: record.questionTimes || {},
+      meta: record.meta || {}
+    };
+    const { data, error } = await sb.from('practice_history').insert([row]).select('id').maybeSingle();
+    if (error) {
+      console.warn('[Supabase Practice History Error]:', error.message);
+      return null;
+    }
+    return data ? data.id : true;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function fetchPracticeFromSupabase(username) {
+  const sb = getSupabase();
+  if (!sb || !username) return [];
+  try {
+    const { data, error } = await sb
+      .from('practice_history')
+      .select('*')
+      .eq('username', username.toLowerCase())
+      .order('created_at', { ascending: false })
+      .limit(100);
+    if (error || !data) return [];
+    return data.map(r => ({
+      id: r.id,
+      mode: r.mode,
+      title: r.title,
+      category: r.category,
+      score: r.score,
+      correct: r.correct_count,
+      total: r.total_questions,
+      accuracy: r.accuracy,
+      durationSeconds: r.duration_seconds,
+      userAnswers: r.user_answers || {},
+      questionTimes: r.question_times || {},
+      meta: r.meta || {},
+      date: r.created_at
+    }));
+  } catch (e) {
+    return [];
+  }
+}
+
+// 9.3 Sinkronisasi Power-Up, Absen Harian Grup & Boss Harian Grup ke Supabase
+async function syncUserPowerupsAndAbsenToSupabase(username, powerups, absenDate) {
+  const sb = getSupabase();
+  if (!sb || !username) return false;
+  try {
+    const patch = {};
+    if (powerups !== undefined) patch.powerups = powerups;
+    if (absenDate !== undefined) patch.daily_absen_date = absenDate;
+    const { error } = await sb.from('profiles').update(patch).eq('username', username.toLowerCase());
+    return !error;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function syncGroupBossStateToSupabase(groupId, bossState) {
+  const sb = getSupabase();
+  if (!sb || !groupId || !bossState) return false;
+  try {
+    const { error } = await sb
+      .from('study_groups')
+      .update({ daily_boss_state: bossState })
+      .eq('id', groupId);
+    return !error;
+  } catch (e) {
+    return false;
+  }
+}
+
+// 9.4 Strict Single-Clan (Ala COC): Leave Group, Transfer Owner, & Inspect Clan/Members
+async function leaveStudyGroupInSupabase(username, groupId, newOwnerUsername = null, disband = false) {
+  const sb = getSupabase();
+  if (!sb || !username || !groupId) return false;
+  const uLower = username.toLowerCase();
+  try {
+    if (disband) {
+      await sb.from('profiles').update({ study_group: null, group_role: null }).eq('username', uLower);
+      await sb.from('group_members').delete().eq('group_id', groupId);
+      await sb.from('study_groups').delete().eq('id', groupId);
+      return true;
+    }
+
+    if (newOwnerUsername) {
+      const nextOwner = newOwnerUsername.toLowerCase();
+      const { data: nextProf } = await sb.from('profiles').select('display_name').eq('username', nextOwner).maybeSingle();
+      await sb.from('study_groups').update({
+        owner_username: nextOwner,
+        owner_name: (nextProf && nextProf.display_name) ? nextProf.display_name : nextOwner
+      }).eq('id', groupId);
+      await sb.from('group_members').update({ role: 'owner' }).eq('group_id', groupId).eq('username', nextOwner);
+      await sb.from('profiles').update({ group_role: 'owner' }).eq('username', nextOwner);
+    }
+
+    await sb.from('group_members').delete().eq('group_id', groupId).eq('username', uLower);
+    await sb.from('profiles').update({ study_group: null, group_role: null }).eq('username', uLower);
+
+    // Perbarui member_count
+    const { count } = await sb.from('group_members').select('*', { count: 'exact', head: true }).eq('group_id', groupId);
+    if (typeof count === 'number') {
+      await sb.from('study_groups').update({ member_count: count }).eq('id', groupId);
+    }
+    return true;
+  } catch (e) {
+    console.warn('[Supabase Leave Group Exception]:', e);
+    return false;
+  }
+}
+
+async function fetchAllGroupsWithMembersFromSupabase() {
+  const sb = getSupabase();
+  if (!sb) return [];
+  try {
+    const { data: groups, error } = await sb
+      .from('study_groups')
+      .select('*')
+      .order('current_exp', { ascending: false });
+    if (error || !groups) return [];
+
+    const { data: members } = await sb.from('group_members').select('*');
+    const memberMap = {};
+    (members || []).forEach(m => {
+      if (!memberMap[m.group_id]) memberMap[m.group_id] = [];
+      memberMap[m.group_id].push({
+        username: m.username,
+        displayName: m.display_name,
+        role: m.role || 'siswa',
+        contributionExp: m.contribution_exp || 0,
+        joinedAt: m.joined_at
+      });
+    });
+
+    return groups.map(g => ({
+      id: g.id,
+      name: g.name,
+      code: g.code,
+      ownerUsername: g.owner_username,
+      ownerName: g.owner_name,
+      description: g.description || '',
+      maxMembers: g.max_members || 30,
+      level: g.level || 1,
+      currentExp: g.current_exp || 0,
+      streakDays: g.streak_days || 1,
+      announcement: g.announcement || '',
+      bannerColor: g.banner_color || 'gradient-orange',
+      dailyBossState: g.daily_boss_state || null,
+      status: g.status || 'Aktif',
+      members: memberMap[g.id] || []
+    }));
+  } catch (e) {
+    return [];
+  }
+}
+
+async function fetchMemberPublicStatsFromSupabase(username) {
+  const sb = getSupabase();
+  if (!username) return null;
+  const uLower = username.toLowerCase();
+
+  // Fallback lokal dulu
+  let localProf = null;
+  try {
+    const raw = localStorage.getItem(`cpns_profile_${uLower}`);
+    if (raw) localProf = JSON.parse(raw);
+  } catch (e) {}
+
+  if (!sb) return localProf;
+
+  try {
+    const { data: p } = await sb
+      .from('profiles')
+      .select('username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days, total_questions_solved, total_correct, survival_best_streak, last_tryout, study_group, group_role')
+      .eq('username', uLower)
+      .maybeSingle();
+
+    const { data: tos } = await sb
+      .from('tryout_results')
+      .select('total_score, twk_score, tiu_score, tkp_score, is_pass, package_title, created_at')
+      .eq('username', uLower)
+      .order('total_score', { ascending: false })
+      .limit(5);
+
+    if (!p) return localProf;
+
+    const bestTryout = (tos && tos.length > 0) ? tos[0] : null;
+    const totalTryouts = tos ? tos.length : 0;
+
+    return {
+      username: p.username,
+      displayName: p.display_name,
+      avatarColor: p.avatar_color || '#FF7A45',
+      avatarBg: p.avatar_bg || '#FFF4EE',
+      level: p.level || 1,
+      currentExp: p.current_exp || 0,
+      streakDays: p.streak_days || 0,
+      totalQuestionsSolved: p.total_questions_solved || 0,
+      totalCorrect: p.total_correct || 0,
+      survivalBestStreak: p.survival_best_streak || 0,
+      lastTryout: p.last_tryout || null,
+      bestTryout: bestTryout,
+      totalTryouts: totalTryouts,
+      studyGroup: p.study_group || null,
+      groupRole: p.group_role || null
+    };
+  } catch (e) {
+    return localProf;
+  }
+}
+
+// 9.5 Sinkronisasi Lingkaran Teman & Feed Prestasi ke Supabase
+async function fetchFriendshipsFromSupabase(username) {
+  const sb = getSupabase();
+  if (!sb || !username) return null;
+  const u = username.toLowerCase();
+  try {
+    const { data, error } = await sb
+      .from('friendships')
+      .select('*')
+      .or(`requester.eq.${u},addressee.eq.${u}`);
+    if (error) return null;
+    return data || [];
+  } catch (e) {
+    return null;
+  }
+}
+
+async function upsertFriendshipInSupabase(requester, addressee, status = 'pending') {
+  const sb = getSupabase();
+  if (!sb || !requester || !addressee) return false;
+  try {
+    const { error } = await sb.from('friendships').upsert({
+      requester: requester.toLowerCase(),
+      addressee: addressee.toLowerCase(),
+      status: status
+    }, { onConflict: 'requester,addressee' });
+    return !error;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function deleteFriendshipInSupabase(userA, userB) {
+  const sb = getSupabase();
+  if (!sb || !userA || !userB) return false;
+  const a = userA.toLowerCase();
+  const b = userB.toLowerCase();
+  try {
+    await sb.from('friendships').delete().eq('requester', a).eq('addressee', b);
+    await sb.from('friendships').delete().eq('requester', b).eq('addressee', a);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function fetchSocialFeedFromSupabase() {
+  const sb = getSupabase();
+  if (!sb) return null;
+  try {
+    const { data, error } = await sb
+      .from('social_activity_feed')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(50);
+    if (error) return null;
+    return data || [];
+  } catch (e) {
+    return null;
+  }
+}
+
+async function upsertSocialFeedItemToSupabase(item) {
+  const sb = getSupabase();
+  if (!sb || !item || !item.id) return false;
+  try {
+    const { error } = await sb.from('social_activity_feed').upsert({
+      id: String(item.id),
+      username: (item.username || 'pejuang').toLowerCase(),
+      display_name: item.displayName || item.username || 'Pejuang',
+      action_type: item.type || 'achievement',
+      message: item.message || '',
+      meta: item.meta || {},
+      reactions: item.reactions || {}
+    }, { onConflict: 'id' });
+    return !error;
+  } catch (e) {
+    return false;
+  }
+}
+
 

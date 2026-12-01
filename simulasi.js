@@ -406,9 +406,13 @@ async function executeStartExam() {
   activeCompareTakeId = null;
   isCompareModeActive = false;
 
-  // Pastikan elemen komparasi dan UI review disembunyikan
+  // Pastikan elemen komparasi, statistik review, dan PDF disembunyikan saat ujian aktif
   const compBarWrapper = document.getElementById('reviewCompareBarWrapper');
   if (compBarWrapper) compBarWrapper.style.display = 'none';
+  const statsWrapper = document.getElementById('reviewStatsPanelWrapper');
+  if (statsWrapper) statsWrapper.style.display = 'none';
+  const btnPdf = document.getElementById('btnDownloadReviewPdf');
+  if (btnPdf) btnPdf.style.display = 'none';
   const compStrip = document.getElementById('questionCompareStrip');
   if (compStrip) compStrip.style.display = 'none';
 
@@ -462,6 +466,10 @@ function backToPackageSelection() {
   clearInterval(timerInterval);
   const compBarWrapper = document.getElementById('reviewCompareBarWrapper');
   if (compBarWrapper) compBarWrapper.style.display = 'none';
+  const statsWrapper = document.getElementById('reviewStatsPanelWrapper');
+  if (statsWrapper) statsWrapper.style.display = 'none';
+  const btnPdf = document.getElementById('btnDownloadReviewPdf');
+  if (btnPdf) btnPdf.style.display = 'none';
   const compStrip = document.getElementById('questionCompareStrip');
   if (compStrip) compStrip.style.display = 'none';
 
@@ -550,16 +558,29 @@ function loadQuestion(index) {
     scoringRule.innerText = 'Benar +5 • Salah / Kosong 0';
   }
 
-  // Tampilkan waktu pengerjaan per soal di mode review
+  // Tampilkan waktu pengerjaan per soal di mode review (contoh: 40s / 1m 12s)
   const timeBadge = document.getElementById('questionTimeSpentBadge');
   if (timeBadge) {
-    const secs = (questionTimes && questionTimes[index] !== undefined) ? questionTimes[index] : null;
-    if (isReviewMode && secs !== null && secs > 0) {
+    if (isReviewMode) {
+      const secs = (questionTimes && questionTimes[index] !== undefined) ? Math.max(0, Math.round(questionTimes[index])) : 0;
       const mins = Math.floor(secs / 60);
       const remSecs = secs % 60;
-      const formatted = mins > 0 ? `${mins}m ${remSecs}s` : `${secs} detik`;
+      const formatted = mins > 0 ? `${mins}m ${remSecs}s` : `${secs}s`;
       timeBadge.style.display = 'inline-flex';
-      timeBadge.innerHTML = `<i class="fa-regular fa-clock"></i> <span>Waktu: <b>${formatted}</b></span>`;
+      if (secs > 75) {
+        timeBadge.style.background = '#FEF2F2';
+        timeBadge.style.color = '#B91C1C';
+        timeBadge.style.border = '1px solid rgba(239, 68, 68, 0.35)';
+      } else if (secs > 45) {
+        timeBadge.style.background = '#FEF3C7';
+        timeBadge.style.color = '#92400E';
+        timeBadge.style.border = '1px solid rgba(217, 119, 6, 0.35)';
+      } else {
+        timeBadge.style.background = '#ECFDF5';
+        timeBadge.style.color = '#065F46';
+        timeBadge.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+      }
+      timeBadge.innerHTML = `<i class="fa-regular fa-clock"></i> <span>Durasi: <b>${formatted}</b></span>`;
     } else {
       timeBadge.style.display = 'none';
     }
@@ -1303,13 +1324,19 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
 
   const timeAnalytics = calculateTimeAnalytics(questionTimes, questions);
 
+  const nowStamp = Date.now();
+  const dateCompact = new Date(nowStamp).toISOString().slice(0, 10).replace(/-/g, '');
+  const randCode = String(nowStamp).slice(-4);
+  const receiptCode = `STRUK-TO-${dateCompact}-${randCode}`;
+
   const historyItem = {
-    id: 'to_' + Date.now(),
+    id: 'to_' + nowStamp,
+    receiptCode: receiptCode,
     packageId: currentPackage.id,
     packageTitle: titleWithPillar,
     packageFile: currentPackage.file,
     pillarMode: selectedPillarMode,
-    date: new Date().toISOString(),
+    date: new Date(nowStamp).toISOString(),
     totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
     twkScore: twk,
     tiuScore: tiu,
@@ -1324,13 +1351,14 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     isPass: isPass,
     durationSeconds: durationUsed,
     questionTimes: { ...questionTimes },
-    timeAnalytics: timeAnalytics,
+    timeAnalytics: Object.assign({}, timeAnalytics || {}, { pillarMode: selectedPillarMode, receiptCode: receiptCode }),
     userAnswers: { ...userAnswers },
     doubtStatus: { ...doubtStatus }
   };
 
   historyList.unshift(historyItem);
   localStorage.setItem(historyKey, JSON.stringify(historyList));
+  currentReviewItem = historyItem;
 
   // 3. Update Profil Pengguna (Membaca aktivitas Try Out!)
   const profileKey = `cpns_profile_${username}`;
@@ -1407,24 +1435,41 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
 
   if (typeof recordTryoutToSupabase === 'function') {
     recordTryoutToSupabase({
+      id: historyItem.id,
+      receiptCode: historyItem.receiptCode,
       username: activeUser.username,
       packageId: currentPackage.id,
       packageTitle: titleWithPillar,
+      pillarMode: selectedPillarMode,
       twkScore: twk,
       tiuScore: tiu,
       tkpScore: tkp,
       totalScore: (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp)),
       isPass: isPass,
       durationSeconds: durationUsed,
-      questionTimes: questionTimes,
-      timeAnalytics: timeAnalytics,
-      userAnswers: userAnswers,
-      doubtStatus: doubtStatus,
+      questionTimes: { ...questionTimes },
+      timeAnalytics: historyItem.timeAnalytics,
+      userAnswers: { ...userAnswers },
+      doubtStatus: { ...doubtStatus },
       twkCorrect: twkCorrect,
       tiuCorrect: tiuCorrect,
       tkpPerfectFives: tkpPerfectFives,
       totalQuestions: questions.length,
       totalAnswered: Object.keys(userAnswers).length
+    }).then(cloudId => {
+      if (cloudId && typeof cloudId === 'string') {
+        try {
+          const list = JSON.parse(localStorage.getItem(historyKey) || '[]');
+          const target = list.find(x => x.id === historyItem.id || x.receiptCode === historyItem.receiptCode);
+          if (target) {
+            target.id = cloudId;
+            localStorage.setItem(historyKey, JSON.stringify(list));
+            if (currentReviewItem && currentReviewItem.receiptCode === historyItem.receiptCode) {
+              currentReviewItem.id = cloudId;
+            }
+          }
+        } catch (e) {}
+      }
     });
   }
 
@@ -1452,10 +1497,22 @@ async function loadReviewFromHistory(historyId, packageId) {
 
   let item = null;
   if (historyId) {
-    item = historyList.find(h => h.id === historyId);
+    item = historyList.find(h => h.id === historyId || h.receiptCode === historyId);
   }
   if (!item && packageId) {
     item = historyList.find(h => h.packageId === packageId);
+  }
+
+  // Jika tidak ada di localStorage atau userAnswers kosong, tarik langsung struk dari Supabase Cloud!
+  if ((!item || !item.userAnswers || Object.keys(item.userAnswers).length === 0) && historyId && typeof fetchSingleTryoutFromSupabase === 'function') {
+    const cloudItem = await fetchSingleTryoutFromSupabase(historyId);
+    if (cloudItem) {
+      item = cloudItem;
+      if (!historyList.some(h => h.id === cloudItem.id)) {
+        historyList.unshift(cloudItem);
+        localStorage.setItem(historyKey, JSON.stringify(historyList));
+      }
+    }
   }
 
   // Fallback ke cpns_tryout_records jika belum di history
@@ -1487,11 +1544,13 @@ async function loadReviewFromHistory(historyId, packageId) {
   // Ubah UI ke tampilan exam
   document.getElementById('simulasiBody').className = 'mode-exam-running';
 
-  // Sembunyikan indikator autosave dan tombol keluar saat mode pembahasan
+  // Sembunyikan indikator autosave dan tombol keluar; tampilkan tombol Download PDF
   const autosave = document.getElementById('autosaveIndicator');
   if (autosave) autosave.style.display = 'none';
   const btnExit = document.getElementById('btnExitExam');
   if (btnExit) btnExit.style.display = 'none';
+  const btnPdf = document.getElementById('btnDownloadReviewPdf');
+  if (btnPdf) btnPdf.style.display = 'inline-flex';
 
   // Ubah tombol "Selesai Ujian" jadi "Kembali ke Riwayat"
   const btnFinish = document.getElementById('btnFinishExam');
@@ -1581,6 +1640,9 @@ async function loadReviewFromHistory(historyId, packageId) {
   // Inisialisasi Fitur Komparasi Antar-Take pada Paket yang Sama
   initReviewComparison(historyList, pkg.id, selectedPillarMode, item ? item.id : null);
 
+  // Render Panel Statistik Khusus Sesi TO Ini (Struk Evaluasi)
+  renderReviewSessionStats();
+
   // Render navigasi soal & buka nomor 1
   renderNumbersGrid();
   loadQuestion(0);
@@ -1598,11 +1660,13 @@ function enterReviewMode() {
   const timerBox = document.getElementById('timerBox');
   if (timerBox) timerBox.classList.remove('warning');
 
-  // Sembunyikan indikator autosave dan tombol keluar saat mode pembahasan
+  // Sembunyikan indikator autosave dan tombol keluar; tampilkan tombol Download PDF
   const autosave = document.getElementById('autosaveIndicator');
   if (autosave) autosave.style.display = 'none';
   const btnExit = document.getElementById('btnExitExam');
   if (btnExit) btnExit.style.display = 'none';
+  const btnPdf = document.getElementById('btnDownloadReviewPdf');
+  if (btnPdf) btnPdf.style.display = 'inline-flex';
 
   const btnFinish = document.getElementById('btnFinishExam');
   if (btnFinish) {
@@ -1618,7 +1682,12 @@ function enterReviewMode() {
     historyList = JSON.parse(localStorage.getItem(`cpns_tryout_history_${username}`) || '[]');
   } catch(e) {}
 
-  initReviewComparison(historyList, currentPackage.id, selectedPillarMode, historyList[0] ? historyList[0].id : null);
+  if (!currentReviewItem && historyList[0]) {
+    currentReviewItem = historyList[0];
+  }
+
+  initReviewComparison(historyList, currentPackage.id, selectedPillarMode, currentReviewItem ? currentReviewItem.id : null);
+  renderReviewSessionStats();
 
   updateGridStats();
   loadQuestion(0);
@@ -1812,6 +1881,7 @@ function switchReviewActiveTake(takeId) {
   }
 
   renderCompareBar();
+  renderReviewSessionStats();
   updateGridStats();
   loadQuestion(currentIndex);
 }
@@ -1822,6 +1892,350 @@ function switchReviewCompareTake(takeId) {
   renderCompareBar();
   updateGridStats();
   loadQuestion(currentIndex);
+}
+
+// =========================================================================
+// PANEL STATISTIK KHUSUS PER RIWAYAT TO (STRUK EVALUASI SESI INI)
+// =========================================================================
+let isReviewStatsExpanded = true;
+
+function formatDurationShort(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m === 0) return `${r}s`;
+  return `${m}m ${r}s`;
+}
+
+function toggleReviewStatsBody() {
+  isReviewStatsExpanded = !isReviewStatsExpanded;
+  const bodyEl = document.getElementById('rspBodyContent');
+  const btnEl = document.getElementById('rspToggleBtn');
+  if (bodyEl) bodyEl.style.display = isReviewStatsExpanded ? 'block' : 'none';
+  if (btnEl) {
+    btnEl.innerHTML = isReviewStatsExpanded
+      ? '<i class="fa-solid fa-chevron-up"></i> Sembunyikan'
+      : '<i class="fa-solid fa-chevron-down"></i> Tampilkan Statistik';
+  }
+}
+
+function renderReviewSessionStats() {
+  const wrapper = document.getElementById('reviewStatsPanelWrapper');
+  const panel = document.getElementById('reviewStatsPanel');
+  if (!wrapper || !panel || !isReviewMode || !questions.length) {
+    if (wrapper) wrapper.style.display = 'none';
+    return;
+  }
+
+  wrapper.style.display = 'block';
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let emptyCount = 0;
+  let totalSecMeasured = 0;
+  let timedCount = 0;
+
+  let slowest = { idx: -1, sec: -1, cat: '' };
+  let fastest = { idx: -1, sec: Infinity, cat: '' };
+
+  const pillarStats = {
+    TWK: { count: 0, correct: 0, sec: 0, score: 0 },
+    TIU: { count: 0, correct: 0, sec: 0, score: 0 },
+    TKP: { count: 0, correct: 0, sec: 0, score: 0 }
+  };
+
+  questions.forEach((q, i) => {
+    const cat = (q.kategori || 'TWK').toUpperCase();
+    const ans = userAnswers[i];
+    const sec = (questionTimes && questionTimes[i] !== undefined) ? Math.max(0, Math.round(questionTimes[i])) : 0;
+
+    if (pillarStats[cat]) {
+      pillarStats[cat].count++;
+      pillarStats[cat].sec += sec;
+    }
+
+    if (ans === undefined) {
+      emptyCount++;
+    } else if (cat === 'TKP') {
+      const pts = (ans === q.kunci) ? 5 : Math.max(1, 5 - Math.abs(ans - q.kunci));
+      if (pillarStats[cat]) pillarStats[cat].score += pts;
+      if (ans === q.kunci) {
+        correctCount++;
+        if (pillarStats[cat]) pillarStats[cat].correct++;
+      } else {
+        wrongCount++;
+      }
+    } else {
+      if (ans === q.kunci) {
+        correctCount++;
+        if (pillarStats[cat]) {
+          pillarStats[cat].correct++;
+          pillarStats[cat].score += 5;
+        }
+      } else {
+        wrongCount++;
+      }
+    }
+
+    if (sec > 0) {
+      totalSecMeasured += sec;
+      timedCount++;
+      if (sec > slowest.sec) slowest = { idx: i, sec: sec, cat: cat };
+      if (sec < fastest.sec) fastest = { idx: i, sec: sec, cat: cat };
+    }
+  });
+
+  const totalQ = questions.length;
+  const accuracyPct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+  const sessionDuration = (currentReviewItem && currentReviewItem.durationSeconds) ? currentReviewItem.durationSeconds : totalSecMeasured;
+  const avgSec = timedCount > 0 ? Math.round(totalSecMeasured / timedCount) : (totalQ > 0 ? Math.round(sessionDuration / totalQ) : 0);
+  const receiptLabel = (currentReviewItem && (currentReviewItem.receiptCode || currentReviewItem.id))
+    ? (currentReviewItem.receiptCode || String(currentReviewItem.id).slice(0, 14).toUpperCase())
+    : 'STRUK-LOKAL';
+  const sessionDateStr = (currentReviewItem && currentReviewItem.date)
+    ? new Date(currentReviewItem.date).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : 'Baru saja';
+  const totalScoreDisplay = (currentReviewItem && currentReviewItem.totalScore !== undefined)
+    ? currentReviewItem.totalScore
+    : (pillarStats.TWK.score + pillarStats.TIU.score + pillarStats.TKP.score);
+
+  const slowestHtml = slowest.idx >= 0
+    ? `<div class="rsp-card clickable" onclick="loadQuestion(${slowest.idx})" title="Klik untuk lompat ke soal terlama">
+         <span class="rsp-card-label"><i class="fa-solid fa-hourglass-end" style="color:#EF4444;"></i> Soal Terlama</span>
+         <span class="rsp-card-value" style="color:#DC2626;">No. ${slowest.idx + 1} (${formatDurationShort(slowest.sec)})</span>
+         <span class="rsp-card-sub">Kategori ${slowest.cat} • Klik untuk tinjau</span>
+       </div>`
+    : `<div class="rsp-card">
+         <span class="rsp-card-label"><i class="fa-solid fa-hourglass-end"></i> Soal Terlama</span>
+         <span class="rsp-card-value">-</span>
+         <span class="rsp-card-sub">Belum ada rekaman waktu per soal</span>
+       </div>`;
+
+  const fastestHtml = (fastest.idx >= 0 && fastest.sec < Infinity)
+    ? `<div class="rsp-card clickable" onclick="loadQuestion(${fastest.idx})" title="Klik untuk lompat ke soal tercepat">
+         <span class="rsp-card-label"><i class="fa-solid fa-bolt" style="color:#10B981;"></i> Soal Tercepat</span>
+         <span class="rsp-card-value" style="color:#059669;">No. ${fastest.idx + 1} (${formatDurationShort(fastest.sec)})</span>
+         <span class="rsp-card-sub">Kategori ${fastest.cat} • Klik untuk tinjau</span>
+       </div>`
+    : `<div class="rsp-card">
+         <span class="rsp-card-label"><i class="fa-solid fa-bolt"></i> Soal Tercepat</span>
+         <span class="rsp-card-value">-</span>
+         <span class="rsp-card-sub">Belum ada rekaman waktu per soal</span>
+       </div>`;
+
+  let pillarChipsHtml = '';
+  ['TWK', 'TIU', 'TKP'].forEach(cat => {
+    const ps = pillarStats[cat];
+    if (ps.count > 0) {
+      const pAvg = Math.round(ps.sec / ps.count);
+      const pAcc = Math.round((ps.correct / ps.count) * 100);
+      pillarChipsHtml += `
+        <div class="rsp-pillar-chip ${cat.toLowerCase()}">
+          <div>
+            <span class="p-tag">${cat}</span>
+            <span style="margin-left:6px; font-weight:700; color:#2D2424;">Skor ${ps.score}</span>
+          </div>
+          <div style="color:#6B5E5E; font-weight:600;">
+            ⏱️ ${formatDurationShort(ps.sec)} <span style="opacity:0.7;">(~${pAvg}s/soal)</span> • ${pAcc}%
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  panel.innerHTML = `
+    <div class="rsp-top-bar">
+      <div class="rsp-title-group">
+        <span class="rsp-title"><i class="fa-solid fa-receipt"></i> Struk Evaluasi & Statistik Sesi TO Ini</span>
+        <span class="rsp-receipt-badge">ID: ${receiptLabel}</span>
+        <span style="font-size:0.75rem; color:#7A6F6E; font-weight:600;"><i class="fa-regular fa-calendar"></i> ${sessionDateStr}</span>
+      </div>
+      <button type="button" class="rsp-toggle-btn" id="rspToggleBtn" onclick="toggleReviewStatsBody()">
+        <i class="fa-solid fa-chevron-${isReviewStatsExpanded ? 'up' : 'down'}"></i> ${isReviewStatsExpanded ? 'Sembunyikan' : 'Tampilkan Statistik'}
+      </button>
+    </div>
+    <div id="rspBodyContent" style="display: ${isReviewStatsExpanded ? 'block' : 'none'};">
+      <div class="rsp-grid">
+        <div class="rsp-card">
+          <span class="rsp-card-label"><i class="fa-solid fa-award" style="color:#FF7A45;"></i> Skor & Akurasi</span>
+          <span class="rsp-card-value">${totalScoreDisplay} Poin (${accuracyPct}%)</span>
+          <span class="rsp-card-sub">✅ ${correctCount} Benar • ❌ ${wrongCount} Salah • ⚪ ${emptyCount} Kosong</span>
+        </div>
+        <div class="rsp-card">
+          <span class="rsp-card-label"><i class="fa-solid fa-stopwatch" style="color:#3B82F6;"></i> Durasi & Kecepatan</span>
+          <span class="rsp-card-value">${formatDurationShort(sessionDuration)}</span>
+          <span class="rsp-card-sub">Rata-rata ~${avgSec} detik / soal</span>
+        </div>
+        ${slowestHtml}
+        ${fastestHtml}
+      </div>
+      ${pillarChipsHtml ? `<div class="rsp-pillar-strip">${pillarChipsHtml}</div>` : ''}
+    </div>
+  `;
+}
+
+// =========================================================================
+// EXPORT PEMBAHASAN TO KE PDF (DOKUMEN A4 VERTIKAL SIAP PRINT)
+// =========================================================================
+function exportReviewToPDF() {
+  if (!questions || questions.length === 0) {
+    alert('Tidak ada soal untuk diekspor ke PDF.');
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const pkgTitle = (currentPackage && currentPackage.title) ? currentPackage.title : 'Try Out SKD CPNS';
+  const modeLabel = selectedPillarMode === 'FULL' ? 'Full 110 Soal' : `Fokus ${selectedPillarMode} (${questions.length} Soal)`;
+  const userName = activeUser ? (activeUser.displayName || activeUser.username) : 'Pelajar CPNS';
+  const receiptId = (currentReviewItem && (currentReviewItem.receiptCode || currentReviewItem.id)) || `STRUK-${Date.now()}`;
+  const dateStr = (currentReviewItem && currentReviewItem.date)
+    ? new Date(currentReviewItem.date).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : new Date().toLocaleString('id-ID');
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let emptyCount = 0;
+  let totalScore = (currentReviewItem && currentReviewItem.totalScore !== undefined) ? currentReviewItem.totalScore : 0;
+
+  const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+
+  const itemsHtml = questions.map((q, idx) => {
+    const ans = userAnswers[idx];
+    const sec = (questionTimes && questionTimes[idx] !== undefined) ? Math.max(0, Math.round(questionTimes[idx])) : 0;
+    const isCorrect = (ans !== undefined && ans === q.kunci);
+    if (ans === undefined) emptyCount++;
+    else if (isCorrect) correctCount++;
+    else wrongCount++;
+
+    const statusLabel = ans === undefined
+      ? '<span class="pdf-badge empty">TIDAK DIJAWAB</span>'
+      : (isCorrect
+        ? '<span class="pdf-badge correct">BENAR</span>'
+        : (q.kategori === 'TKP'
+          ? `<span class="pdf-badge partial">SKOR TKP +${Math.max(1, 5 - Math.abs(ans - q.kunci))}</span>`
+          : '<span class="pdf-badge wrong">SALAH</span>'));
+
+    const optionsHtml = (q.pilihan || []).map((optHtml, oi) => {
+      const cNum = oi + 1;
+      const isKey = cNum === q.kunci;
+      const isUser = cNum === ans;
+      let cls = 'pdf-opt';
+      let tags = '';
+      if (isKey) {
+        cls += ' is-key';
+        tags += ' <span class="opt-tag key">✓ Kunci Benar</span>';
+      }
+      if (isUser) {
+        cls += isKey ? ' is-user-correct' : ' is-user-wrong';
+        tags += isKey
+          ? ' <span class="opt-tag user-ok">Pilihan Anda</span>'
+          : ' <span class="opt-tag user-err">✕ Pilihan Anda</span>';
+      }
+      const cleanOpt = String(optHtml).replace(/width:\s*100%/gi, 'width:auto');
+      return `<div class="${cls}"><strong>${letters[oi]}.</strong> <span class="opt-body">${cleanOpt}</span>${tags}</div>`;
+    }).join('');
+
+    return `
+      <section class="pdf-q-block">
+        <div class="pdf-q-head">
+          <div><strong>Soal No. ${idx + 1}</strong> <span class="pdf-cat">[${q.kategori || 'SKD'}]</span> ${statusLabel}</div>
+          <div class="pdf-time">⏱️ Waktu: ${formatDurationShort(sec)}</div>
+        </div>
+        <div class="pdf-q-text">${q.pertanyaan || ''}</div>
+        <div class="pdf-opts">${optionsHtml}</div>
+        <div class="pdf-exp">
+          <div class="pdf-exp-title">Pembahasan Resmi:</div>
+          <div>${q.pembahasan || 'Pembahasan tidak tersedia.'}</div>
+        </div>
+      </section>
+    `;
+  }).join('');
+
+  const accuracy = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
+  const durStr = formatDurationShort((currentReviewItem && currentReviewItem.durationSeconds) || 0);
+
+  const printHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <base href="${baseUrl}">
+  <title>Pembahasan ${pkgTitle} - ${userName}</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1E293B; font-size: 10.5pt; line-height: 1.5; margin: 0; padding: 0; background: #fff; }
+    .doc-header { border-bottom: 2px solid #0F172A; padding-bottom: 10px; margin-bottom: 14px; }
+    .doc-brand { font-size: 9pt; font-weight: 700; color: #EA580C; letter-spacing: 0.06em; text-transform: uppercase; }
+    .doc-title { font-size: 15pt; font-weight: 800; margin: 2px 0 6px; color: #0F172A; }
+    .doc-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font-size: 9.2pt; color: #475569; }
+    .doc-summary { display: flex; gap: 10px; margin: 10px 0 16px; padding: 8px 12px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 9.5pt; flex-wrap: wrap; }
+    .doc-summary span { margin-right: 12px; }
+    .pdf-q-block { border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid; }
+    .pdf-q-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F1F5F9; padding-bottom: 5px; margin-bottom: 8px; font-size: 9.5pt; }
+    .pdf-cat { font-weight: 700; color: #475569; margin-left: 4px; }
+    .pdf-time { font-size: 8.8pt; color: #64748B; font-weight: 600; }
+    .pdf-badge { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 7.8pt; font-weight: 800; margin-left: 6px; }
+    .pdf-badge.correct { background: #DCFCE7; color: #166534; }
+    .pdf-badge.wrong { background: #FEE2E2; color: #991B1B; }
+    .pdf-badge.partial { background: #FEF3C7; color: #92400E; }
+    .pdf-badge.empty { background: #F1F5F9; color: #475569; }
+    .pdf-q-text { margin-bottom: 8px; }
+    .pdf-q-text img { max-width: 340px; max-height: 180px; height: auto; display: block; margin: 6px 0; }
+    .pdf-opts { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .pdf-opt { padding: 4px 8px; border-radius: 5px; border: 1px solid transparent; font-size: 9.8pt; }
+    .pdf-opt img { max-width: 90px; max-height: 90px; vertical-align: middle; }
+    .pdf-opt.is-key { background: #ECFDF5; border-color: #10B981; }
+    .pdf-opt.is-user-wrong { background: #FEF2F2; border-color: #EF4444; }
+    .opt-tag { display: inline-block; font-size: 7.5pt; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
+    .opt-tag.key { background: #10B981; color: #fff; }
+    .opt-tag.user-ok { background: #059669; color: #fff; }
+    .opt-tag.user-err { background: #EF4444; color: #fff; }
+    .pdf-exp { background: #FFFBEB; border-left: 3px solid #F59E0B; padding: 7px 10px; font-size: 9.3pt; color: #334155; border-radius: 0 5px 5px 0; }
+    .pdf-exp-title { font-weight: 800; color: #92400E; margin-bottom: 2px; }
+    .print-toolbar { position: sticky; top: 0; background: #0F172A; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .print-toolbar button { background: #FF7A45; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media print { .print-toolbar { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <span>📄 Pratinjau Dokumen PDF (A4 Vertikal) — Pilih "Save as PDF" pada dialog print</span>
+    <button onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  </div>
+  <div class="doc-header">
+    <div class="doc-brand">VIRAL CPNS SQUAD • LEMBAR EVALUASI & PEMBAHASAN RESMI</div>
+    <div class="doc-title">${pkgTitle} — ${modeLabel}</div>
+    <div class="doc-meta-grid">
+      <div><strong>Peserta:</strong> ${userName}</div>
+      <div><strong>No. Struk:</strong> ${receiptId}</div>
+      <div><strong>Tanggal:</strong> ${dateStr}</div>
+      <div><strong>Durasi Total:</strong> ${durStr}</div>
+    </div>
+  </div>
+  <div class="doc-summary">
+    <span><strong>Total Skor:</strong> ${totalScore}</span>
+    <span><strong>Akurasi:</strong> ${accuracy}%</span>
+    <span><strong>Benar:</strong> ${correctCount}</span>
+    <span><strong>Salah:</strong> ${wrongCount}</span>
+    <span><strong>Kosong:</strong> ${emptyCount}</span>
+  </div>
+  ${itemsHtml}
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() { window.print(); }, 450);
+    });
+  </script>
+</body>
+</html>`;
+
+  const w = window.open('', '_blank', 'width=900,height=1000');
+  if (!w) {
+    alert('Popup diblokir browser. Izinkan popup untuk mengunduh PDF pembahasan.');
+    return;
+  }
+  w.document.open();
+  w.document.write(printHtml);
+  w.document.close();
 }
 
 // 18. Adjust Font Size

@@ -1154,6 +1154,9 @@ function finishDrillSession() {
       pData.currentExp = (pData.currentExp || 0) + sessionEarnedExp;
       pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + total;
       pData.totalCorrect = (pData.totalCorrect || 0) + sessionCorrectCount;
+      if (currentMode === 'SURVIVAL' && typeof survivalStreak !== 'undefined') {
+        pData.survivalBestStreak = Math.max(pData.survivalBestStreak || 0, survivalStreak);
+      }
 
       while (pData.currentExp >= (pData.nextLevelExp || 100)) {
         pData.level = (pData.level || 1) + 1;
@@ -1164,12 +1167,13 @@ function finishDrillSession() {
         syncProfileToSupabase(pData);
       }
 
-      // Simpan riwayat sesi latihan untuk analitik profil multi-source
+      // Simpan riwayat sesi latihan untuk analitik profil multi-source (Local + Supabase Cloud)
       try {
         const histKey = `cpns_latihan_history_${activeUser.username}`;
         let lHist = JSON.parse(localStorage.getItem(histKey) || '[]');
         const modeTitle = currentMode === 'TIME_ATTACK' ? 'Time Attack' : (currentMode === 'SURVIVAL' ? 'Survival Mode' : 'Latihan Soal Adaptif');
-        lHist.unshift({
+        const durSec = currentMode === 'TIME_ATTACK' ? Math.max(1, timeAttackDuration - Math.max(0, timeAttackTimer)) : (total * 45);
+        const lEntry = {
           id: 'lat_' + Date.now(),
           sourceType: 'LATIHAN_DRILL',
           mode: currentMode,
@@ -1180,10 +1184,26 @@ function finishDrillSession() {
           wrongCount: Math.max(0, total - sessionCorrectCount),
           accuracyPercent: accuracy,
           earnedExp: sessionEarnedExp,
-          durationSeconds: currentMode === 'TIME_ATTACK' ? Math.max(1, timeAttackDuration - Math.max(0, timeAttackTimer)) : (total * 45)
-        });
+          durationSeconds: durSec
+        };
+        lHist.unshift(lEntry);
         if (lHist.length > 50) lHist = lHist.slice(0, 50);
         localStorage.setItem(histKey, JSON.stringify(lHist));
+
+        if (typeof recordPracticeToSupabase === 'function') {
+          recordPracticeToSupabase({
+            username: activeUser.username,
+            mode: currentMode || 'DRILL',
+            title: lEntry.title,
+            category: 'MIX',
+            score: sessionEarnedExp,
+            correctCount: sessionCorrectCount,
+            totalQuestions: total,
+            accuracy: accuracy,
+            durationSeconds: durSec,
+            meta: { earnedExp: sessionEarnedExp }
+          });
+        }
       } catch (e) {}
     }
   }

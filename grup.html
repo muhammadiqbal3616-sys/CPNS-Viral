@@ -1081,6 +1081,42 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       MODAL INSPECT CLAN / GRUP LAIN (ALA CLASH OF CLANS)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalInspectClan" style="display: none;">
+    <div class="modal-card" style="max-width: 640px; width: 95%;">
+      <div class="modal-header">
+        <div>
+          <h3 id="inspectClanName">Nama Grup Belajar</h3>
+          <p id="inspectClanSub" style="font-size: 0.82rem; color: #7A6F6E; margin: 0.2rem 0 0;">Info Clan & Anggota</p>
+        </div>
+        <button class="btn-close-modal" onclick="hideModal('modalInspectClan')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="inspectClanBody" style="max-height: 70vh; overflow-y: auto;">
+        <!-- Diisi via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PROFIL & STATISTIK PUBLIK ANGGOTA GRUP
+       ========================================================================= -->
+  <div class="modal-overlay" id="modalMemberPublicProfile" style="display: none; z-index: 1200;">
+    <div class="modal-card" style="max-width: 480px; width: 94%;">
+      <div class="modal-header">
+        <div>
+          <h3 id="memberPubName">Profil Pelajar</h3>
+          <p id="memberPubSub" style="font-size: 0.8rem; color: #7A6F6E; margin: 0.15rem 0 0;">@username</p>
+        </div>
+        <button class="btn-close-modal" onclick="hideModal('modalMemberPublicProfile')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="memberPubBody">
+        <!-- Diisi via JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 

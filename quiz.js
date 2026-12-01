@@ -1732,9 +1732,10 @@ function showFinalPodium(payload) {
       try {
         const qHistKey = `cpns_quiz_history_${currentUser.username}`;
         let qHist = JSON.parse(localStorage.getItem(qHistKey) || '[]');
-        qHist.unshift({
+        const qEntry = {
           id: 'quiz_' + Date.now(),
           sourceType: 'QUIZ_ARENA',
+          mode: 'QUIZ_ARENA',
           title: `Quiz Arena: Room #${currentRoomCode || 'SQUAD'}`,
           date: new Date().toISOString(),
           rank: idx + 1,
@@ -1744,9 +1745,25 @@ function showFinalPodium(payload) {
           totalQuestions: (roomConfig && roomConfig.totalQuestions) ? roomConfig.totalQuestions : 10,
           earnedExp: expEarned,
           durationSeconds: ((roomConfig && roomConfig.totalQuestions) ? roomConfig.totalQuestions : 10) * 25
-        });
+        };
+        qHist.unshift(qEntry);
         if (qHist.length > 50) qHist = qHist.slice(0, 50);
         localStorage.setItem(qHistKey, JSON.stringify(qHist));
+
+        if (typeof recordPracticeToSupabase === 'function') {
+          recordPracticeToSupabase({
+            username: currentUser.username,
+            mode: 'QUIZ_ARENA',
+            title: qEntry.title,
+            category: 'MIX',
+            score: qEntry.score,
+            correctCount: Math.round((qEntry.score || 0) / 100),
+            totalQuestions: qEntry.totalQuestions,
+            accuracy: 0,
+            durationSeconds: qEntry.durationSeconds,
+            meta: { rank: qEntry.rank, isWinner: qEntry.isWinner, earnedExp: expEarned }
+          });
+        }
       } catch (e) {}
     }
 
