@@ -438,6 +438,18 @@ async function syncMembersFromDatabase() {
   }
 }
 
+function resetUserTableFilters() {
+  const fTier = document.getElementById('filterUserTier');
+  const fGroup = document.getElementById('filterUserGroup');
+  const fSort = document.getElementById('sortUsersBy');
+  const fSearch = document.getElementById('filterUserSearch');
+  if (fTier) fTier.value = 'ALL';
+  if (fGroup) fGroup.value = 'ALL';
+  if (fSort) fSort.value = 'DEFAULT';
+  if (fSearch) fSearch.value = '';
+  renderUsersTable();
+}
+
 function renderUsersTable() {
   const tbody = document.getElementById('usersTableBody');
   if (!tbody) return;
@@ -445,7 +457,12 @@ function renderUsersTable() {
   const members = getAllSquadMembers();
   tbody.innerHTML = '';
 
+  const summaryEl = document.getElementById('usersFilterSummary');
+  const resetBtn = document.getElementById('btnResetUserFilters');
+
   if (members.length === 0) {
+    if (summaryEl) summaryEl.innerText = 'Total: 0 akun terdaftar.';
+    if (resetBtn) resetBtn.style.display = 'none';
     tbody.innerHTML = `
       <tr>
         <td colspan="8" style="text-align: center; padding: 3.5rem 1rem; color: #64748B;">
@@ -467,7 +484,8 @@ function renderUsersTable() {
     return;
   }
 
-  members.forEach(mem => {
+  // Enrich data tiap anggota untuk kebutuhan filter & sorting
+  const enriched = members.map((mem, originalIdx) => {
     const profileKey = `cpns_profile_${mem.username}`;
     let pData = null;
     try {
@@ -485,10 +503,109 @@ function renderUsersTable() {
     const solved = pData ? (pData.totalQuestionsSolved || 0) : 0;
     const correct = pData ? (pData.totalCorrect || 0) : 0;
     const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
-
     const groupName = pData?.studyGroup || pData?.study_group || mem.studyGroup || null;
     const userPwd = getUserPassword(mem.username);
     const isCustomPwd = (userPwd !== 'lulus');
+
+    return {
+      mem,
+      originalIdx,
+      isBanned,
+      accountTier,
+      isSpecial,
+      level,
+      exp,
+      solved,
+      correct,
+      acc,
+      groupName,
+      isCustomPwd
+    };
+  });
+
+  // Hitung ringkasan global role
+  const countSpesial = enriched.filter(u => !u.isBanned && u.isSpecial).length;
+  const countBiasa = enriched.filter(u => !u.isBanned && !u.isSpecial).length;
+  const countBanned = enriched.filter(u => u.isBanned).length;
+
+  // Baca nilai filter & sorting
+  const filterTier = (document.getElementById('filterUserTier')?.value || 'ALL').toUpperCase();
+  const filterGroup = (document.getElementById('filterUserGroup')?.value || 'ALL').toUpperCase();
+  const sortBy = (document.getElementById('sortUsersBy')?.value || 'DEFAULT').toUpperCase();
+  const searchQuery = (document.getElementById('filterUserSearch')?.value || '').trim().toLowerCase();
+
+  // 1. Terapkan Filter
+  let filtered = enriched.filter(u => {
+    if (filterTier === 'SPESIAL' && (u.isBanned || !u.isSpecial)) return false;
+    if (filterTier === 'BIASA' && (u.isBanned || u.isSpecial)) return false;
+    if (filterTier === 'BANNED' && !u.isBanned) return false;
+
+    if (filterGroup === 'HAS_GROUP' && !u.groupName) return false;
+    if (filterGroup === 'NO_GROUP' && u.groupName) return false;
+
+    if (searchQuery) {
+      const hay = `${u.mem.displayName || ''} ${u.mem.username || ''} ${u.groupName || ''}`.toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+
+  // 2. Terapkan Sorting
+  filtered.sort((a, b) => {
+    switch (sortBy) {
+      case 'NAME_ASC':
+        return (a.mem.displayName || a.mem.username).localeCompare(b.mem.displayName || b.mem.username, 'id');
+      case 'NAME_DESC':
+        return (b.mem.displayName || b.mem.username).localeCompare(a.mem.displayName || a.mem.username, 'id');
+      case 'TIER_SPESIAL': {
+        const rankA = a.isBanned ? 2 : (a.isSpecial ? 0 : 1);
+        const rankB = b.isBanned ? 2 : (b.isSpecial ? 0 : 1);
+        return rankA - rankB || a.originalIdx - b.originalIdx;
+      }
+      case 'TIER_BIASA': {
+        const rankA = a.isBanned ? 2 : (a.isSpecial ? 1 : 0);
+        const rankB = b.isBanned ? 2 : (b.isSpecial ? 1 : 0);
+        return rankA - rankB || a.originalIdx - b.originalIdx;
+      }
+      case 'LEVEL_DESC':
+        return (b.level - a.level) || (b.exp - a.exp) || a.originalIdx - b.originalIdx;
+      case 'LEVEL_ASC':
+        return (a.level - b.level) || (a.exp - b.exp) || a.originalIdx - b.originalIdx;
+      case 'SOLVED_DESC':
+        return (b.solved - a.solved) || a.originalIdx - b.originalIdx;
+      case 'ACC_DESC':
+        return (b.acc - a.acc) || (b.solved - a.solved) || a.originalIdx - b.originalIdx;
+      default:
+        return a.originalIdx - b.originalIdx;
+    }
+  });
+
+  // Update Summary Bar & Tombol Reset Filter
+  const hasActiveFilter = (filterTier !== 'ALL' || filterGroup !== 'ALL' || sortBy !== 'DEFAULT' || searchQuery !== '');
+  if (summaryEl) {
+    summaryEl.innerHTML = `Menampilkan <strong>${filtered.length}</strong> dari <strong>${enriched.length}</strong> akun &nbsp;•&nbsp; 👑 Spesial: <strong>${countSpesial}</strong> &nbsp;|&nbsp; 🎓 Biasa: <strong>${countBiasa}</strong>${countBanned > 0 ? ` &nbsp;|&nbsp; ⛔ Banned: <strong>${countBanned}</strong>` : ''}`;
+  }
+  if (resetBtn) {
+    resetBtn.style.display = hasActiveFilter ? 'inline-flex' : 'none';
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8" style="text-align: center; padding: 2.5rem 1rem; color: #64748B;">
+          <i class="fa-solid fa-magnifying-glass" style="font-size: 1.6rem; color: #94A3B8; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-weight: 700; color: #334155;">Tidak ada akun yang cocok dengan filter saat ini.</div>
+          <button type="button" class="btn-action-sm btn-sm-edit" onclick="resetUserTableFilters()" style="margin-top: 0.65rem;">
+            <i class="fa-solid fa-filter-circle-xmark"></i> Tampilkan Semua Akun
+          </button>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const { mem, isBanned, isSpecial, level, exp, solved, acc, groupName, isCustomPwd } = item;
 
     const tr = document.createElement('tr');
     tr.innerHTML = `

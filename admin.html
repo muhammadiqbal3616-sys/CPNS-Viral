@@ -185,6 +185,56 @@
         </div>
       </div>
 
+      <!-- Filter & Sorting Controls Bar (Manajemen Akun) -->
+      <div class="admin-filter-bar" style="flex-wrap: wrap;">
+        <div class="filter-col">
+          <label for="filterUserTier"><i class="fa-solid fa-crown"></i> Filter Role Akun:</label>
+          <select id="filterUserTier" class="admin-select" onchange="renderUsersTable()">
+            <option value="ALL">Semua Role Akun</option>
+            <option value="SPESIAL">👑 Pelajar Spesial</option>
+            <option value="BIASA">🎓 Pelajar Biasa</option>
+            <option value="BANNED">⛔ Akun Banned</option>
+          </select>
+        </div>
+
+        <div class="filter-col">
+          <label for="filterUserGroup"><i class="fa-solid fa-people-group"></i> Grup Belajar:</label>
+          <select id="filterUserGroup" class="admin-select" onchange="renderUsersTable()">
+            <option value="ALL">Semua Status Grup</option>
+            <option value="HAS_GROUP">🏫 Sudah Punya Grup</option>
+            <option value="NO_GROUP">➖ Belum Ada Grup</option>
+          </select>
+        </div>
+
+        <div class="filter-col">
+          <label for="sortUsersBy"><i class="fa-solid fa-arrow-down-wide-short"></i> Urutkan (Sort):</label>
+          <select id="sortUsersBy" class="admin-select" onchange="renderUsersTable()">
+            <option value="DEFAULT">Urutan Default</option>
+            <option value="NAME_ASC">Nama (A → Z)</option>
+            <option value="NAME_DESC">Nama (Z → A)</option>
+            <option value="TIER_SPESIAL">Role (Spesial Dulu)</option>
+            <option value="TIER_BIASA">Role (Biasa Dulu)</option>
+            <option value="LEVEL_DESC">Level & EXP (Tertinggi)</option>
+            <option value="LEVEL_ASC">Level & EXP (Terendah)</option>
+            <option value="SOLVED_DESC">Total Soal (Terbanyak)</option>
+            <option value="ACC_DESC">Akurasi (Tertinggi)</option>
+          </select>
+        </div>
+
+        <div class="filter-col search-col">
+          <label for="filterUserSearch"><i class="fa-solid fa-magnifying-glass"></i> Cari Akun:</label>
+          <input type="text" id="filterUserSearch" class="admin-input" placeholder="Cari nama, @username, atau grup..." oninput="renderUsersTable()">
+        </div>
+      </div>
+
+      <!-- Counter & Quick Reset Filter Akun -->
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin: -0.35rem 0 0.9rem; font-size: 0.82rem; color: #64748B;">
+        <div id="usersFilterSummary">Memuat daftar akun...</div>
+        <button type="button" id="btnResetUserFilters" class="btn-action-sm btn-sm-edit" style="display: none;" onclick="resetUserTableFilters()">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Reset Filter
+        </button>
+      </div>
+
       <!-- Users Table -->
       <div class="admin-table-container">
         <table class="admin-table" id="usersTable">
