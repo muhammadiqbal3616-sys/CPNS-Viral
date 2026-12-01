@@ -1741,7 +1741,7 @@ function openTransferOwnerModal() {
   showModal("modalTransferOwnership");
 }
 
-function handleTransferOwnership(newOwnerUsername) {
+async function handleTransferOwnership(newOwnerUsername) {
   if (!newOwnerUsername) {
     alert("Pilih salah satu anggota terlebih dahulu!");
     return;
@@ -1752,7 +1752,7 @@ function handleTransferOwnership(newOwnerUsername) {
 
   const groups = getStoredGroups();
   const gIdx = groups.findIndex(x => x.id === g.id);
-  if (gIdx !== -1) return;
+  if (gIdx === -1) return;
 
   const currentMembers = groups[gIdx].members || [];
   const targetIdx = currentMembers.findIndex(m => m.username.toLowerCase() === newOwnerUsername.toLowerCase());
@@ -1760,7 +1760,7 @@ function handleTransferOwnership(newOwnerUsername) {
 
   if (targetIdx === -1) return;
 
-  const newOwnerName = currentMembers[targetIdx].name;
+  const newOwnerName = currentMembers[targetIdx].name || newOwnerUsername;
 
   if (!confirm(`Apakah Anda yakin ingin menyerahkan otoritas Kepala Sekolah kepada ${newOwnerName} (@${newOwnerUsername})?\n\nAnda akan otomatis menjadi Wakil Kepala Sekolah.`)) {
     return;
@@ -1769,6 +1769,7 @@ function handleTransferOwnership(newOwnerUsername) {
   // 1. Ubah role target menjadi Kepsek
   currentMembers[targetIdx].role = "kepsek";
   groups[gIdx].ownerUsername = newOwnerUsername;
+  groups[gIdx].ownerName = newOwnerName;
 
   // 2. Ubah mantan kepsek menjadi Wakepsek
   if (selfIdx !== -1) {
@@ -1777,6 +1778,29 @@ function handleTransferOwnership(newOwnerUsername) {
 
   saveStoredGroups(groups);
   currentGroup = groups[gIdx];
+
+  // 3. Sinkronisasi ke Supabase Cloud agar permanen saat refresh
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        await sb.from("study_groups").update({
+          owner_username: newOwnerUsername,
+          owner_name: newOwnerName
+        }).eq("id", g.id);
+
+        await sb.from("group_members").update({ role: "kepsek" })
+          .eq("group_id", g.id).ilike("username", newOwnerUsername);
+        await sb.from("group_members").update({ role: "wakepsek" })
+          .eq("group_id", g.id).ilike("username", currentUser.username);
+
+        await sb.from("profiles").update({ group_role: "kepsek" }).ilike("username", newOwnerUsername);
+        await sb.from("profiles").update({ group_role: "wakepsek" }).ilike("username", currentUser.username);
+      } catch (err) {
+        console.warn("Transfer ownership cloud sync notice:", err);
+      }
+    }
+  }
 
   hideModal("modalTransferOwnership");
   hideModal("modalGroupSettings");
@@ -1943,7 +1967,7 @@ function openManageMemberModal(targetUsername) {
   showModal("modalManageMember");
 }
 
-function assignMemberRole(targetUsername, newRole) {
+async function assignMemberRole(targetUsername, newRole) {
   const g = currentGroup;
   if (!g) return;
 
@@ -1975,13 +1999,31 @@ function assignMemberRole(targetUsername, newRole) {
   saveStoredGroups(groups);
   currentGroup = groups[gIdx];
 
+  // Sinkronisasi jabatan ke Supabase Cloud agar permanen saat refresh
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        await sb.from("group_members")
+          .update({ role: newRole })
+          .eq("group_id", g.id)
+          .ilike("username", targetUsername);
+        await sb.from("profiles")
+          .update({ group_role: newRole })
+          .ilike("username", targetUsername);
+      } catch (err) {
+        console.warn("Assign role cloud sync notice:", err);
+      }
+    }
+  }
+
   hideModal("modalManageMember");
 
   alert(`Jabatan murid ${groups[gIdx].members[mIdx].name} berhasil diubah menjadi ${SCHOOL_ROLES[newRole].label}!`);
   renderApp();
 }
 
-function kickMember(targetUsername) {
+async function kickMember(targetUsername) {
   const g = currentGroup;
   if (!g) return;
 
@@ -2011,8 +2053,45 @@ function kickMember(targetUsername) {
   if (gIdx === -1) return;
 
   groups[gIdx].members = groups[gIdx].members.filter(m => m.username.toLowerCase() !== targetUsername.toLowerCase());
+  groups[gIdx].memberCount = groups[gIdx].members.length;
   saveStoredGroups(groups);
   currentGroup = groups[gIdx];
+
+  // Bersihkan juga referensi grup di profil lokal target (jika ada di browser ini)
+  try {
+    const targetKey = `cpns_profile_${targetUsername.toLowerCase()}`;
+    const rawTarget = localStorage.getItem(targetKey) || localStorage.getItem(`cpns_profile_${targetUsername}`);
+    if (rawTarget) {
+      const pObj = JSON.parse(rawTarget);
+      pObj.studyGroup = null;
+      pObj.study_group = null;
+      pObj.groupRole = null;
+      localStorage.setItem(targetKey, JSON.stringify(pObj));
+    }
+  } catch (e) {}
+
+  // Hapus permanen dari Supabase Cloud (group_members, profiles, dan update member_count study_groups)
+  if (typeof getSupabase === "function") {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        await sb.from("group_members")
+          .delete()
+          .eq("group_id", g.id)
+          .ilike("username", targetUsername);
+
+        await sb.from("profiles")
+          .update({ study_group: null, group_role: null })
+          .ilike("username", targetUsername);
+
+        await sb.from("study_groups")
+          .update({ member_count: Math.max(groups[gIdx].members.length, 1) })
+          .eq("id", g.id);
+      } catch (err) {
+        console.warn("Kick member cloud sync notice:", err);
+      }
+    }
+  }
 
   hideModal("modalManageMember");
 
