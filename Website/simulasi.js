@@ -78,10 +78,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// 4. Render Layar Pilih Paket (Group By: Verified vs Unverified)
+// 4. Render Layar Pilih Paket (Role-Aware: Pelajar Spesial vs Pelajar Biasa)
 let currentPackageFilter = 'ALL';
 
+function isSimulasiSpecialUser() {
+  if (typeof canCurrentUserAccessVerified === 'function') {
+    return canCurrentUserAccessVerified();
+  }
+  return true;
+}
+
+function getDisplayPackageTitle(pkg) {
+  if (!pkg) return 'Try Out';
+  if (isSimulasiSpecialUser()) return pkg.title;
+  const unverifiedList = (typeof TRYOUT_PACKAGES !== 'undefined' && Array.isArray(TRYOUT_PACKAGES))
+    ? TRYOUT_PACKAGES.filter(p => p.isVerified === false)
+    : [];
+  const idx = unverifiedList.findIndex(p => p.id === pkg.id);
+  return `Try Out Part ${idx >= 0 ? (idx + 1) : 1}`;
+}
+
 function switchPackageFilter(tabKey) {
+  if (!isSimulasiSpecialUser()) {
+    currentPackageFilter = 'UNVERIFIED';
+    renderPackageSelection();
+    return;
+  }
   currentPackageFilter = tabKey;
   
   const tabAll = document.getElementById('pkgTabAll');
@@ -108,11 +130,17 @@ function renderPackageSelection() {
     return;
   }
 
+  const canAccessVerified = isSimulasiSpecialUser();
+  const filterBar = document.querySelector('.package-filter-bar');
+  if (filterBar) {
+    filterBar.style.display = canAccessVerified ? '' : 'none';
+  }
+
   // Pisahkan paket Verified dan Unverified
   const verifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified !== false);
   const unverifiedList = TRYOUT_PACKAGES.filter(p => p.isVerified === false);
 
-  // Update Badge Counts di Tab Filter
+  // Update Badge Counts di Tab Filter (untuk Pelajar Spesial / Admin)
   const elAll = document.getElementById('pkgCountAll');
   const elVer = document.getElementById('pkgCountVerified');
   const elUnver = document.getElementById('pkgCountUnverified');
@@ -129,9 +157,9 @@ function renderPackageSelection() {
   } catch (e) {}
 
   // Helper render kartu paket
-  const renderCard = (pkg, idx, isVerified) => {
+  const renderCard = (pkg, idx, isVerified, cleanMode = false) => {
     const card = document.createElement('div');
-    card.className = `package-card ${isVerified ? 'verified-card' : 'unverified-card'}`;
+    card.className = `package-card ${cleanMode || isVerified ? 'verified-card' : 'unverified-card'}`;
 
     const record = userRecords[pkg.id];
     let recordBadge = '<span>Status: <b>Belum Dikerjakan</b></span>';
@@ -140,28 +168,39 @@ function renderPackageSelection() {
       recordBadge = `<span>Skor: <b>${record.totalScore}</b> (${passTag})</span>`;
     }
 
-    const typeBadge = isVerified 
-      ? `<span class="pkg-verified-badge"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>`
-      : `<span class="pkg-unverified-badge"><i class="fa-solid fa-flask-vial"></i> Unverified / Draft</span>`;
+    const displayTitle = cleanMode ? `Try Out Part ${idx + 1}` : pkg.title;
+    const typeBadge = cleanMode
+      ? ''
+      : (isVerified
+        ? `<span class="pkg-verified-badge"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>`
+        : `<span class="pkg-unverified-badge"><i class="fa-solid fa-flask-vial"></i> Unverified / Draft</span>`);
 
-    const descText = isVerified
-      ? 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.'
-      : 'Paket pengayaan soal baru hasil generate AI / input Admin yang sedang ditinjau.';
+    const descText = cleanMode
+      ? 'Simulasi Try Out SKD CAT BKN lengkap (30 TWK, 35 TIU, 45 TKP) dengan penilaian ambang batas resmi.'
+      : (isVerified
+        ? 'Simulasi resmi standar CAT BKN PermenPAN-RB terbaru hasil scrapping teruji.'
+        : 'Paket pengayaan soal baru hasil generate AI / input Admin yang sedang ditinjau.');
 
-    const numberTag = isVerified ? `PAKET 0${idx + 1}` : `DRAFT 0${idx + 1}`;
+    const numberTag = cleanMode
+      ? `PART ${idx + 1}`
+      : (isVerified ? `PAKET 0${idx + 1}` : `DRAFT 0${idx + 1}`);
+
+    const iconStyle = (!cleanMode && !isVerified) ? 'background: rgba(245, 158, 11, 0.15); color: #D97706;' : '';
+    const iconClass = (!cleanMode && !isVerified) ? 'fa-flask' : 'fa-file-signature';
+    const btnStyle = (!cleanMode && !isVerified) ? 'background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);' : '';
 
     card.innerHTML = `
       <div>
         <div class="package-card-header">
-          <div class="package-icon" style="${isVerified ? '' : 'background: rgba(245, 158, 11, 0.15); color: #D97706;'}">
-            <i class="fa-solid ${isVerified ? 'fa-file-signature' : 'fa-flask'}"></i>
+          <div class="package-icon" style="${iconStyle}">
+            <i class="fa-solid ${iconClass}"></i>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
             ${typeBadge}
             <span class="package-number-badge">${numberTag}</span>
           </div>
         </div>
-        <h3>${pkg.title}</h3>
+        <h3>${displayTitle}</h3>
         <p>${descText}</p>
         
         <div class="package-specs">
@@ -176,7 +215,7 @@ function renderPackageSelection() {
         </div>
       </div>
 
-      <button type="button" class="btn-start-pkg" style="${isVerified ? '' : 'background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);'}" onclick="openStartModal('${pkg.id}')">
+      <button type="button" class="btn-start-pkg" style="${btnStyle}" onclick="openStartModal('${pkg.id}')">
         <span>Mulai Tryout</span>
         <i class="fa-solid fa-arrow-right"></i>
       </button>
@@ -184,7 +223,22 @@ function renderPackageSelection() {
     return card;
   };
 
-  // Logika Render berdasarkan Tab Aktif
+  // MODE PELAJAR BIASA: Hanya 1 jenis Try Out bersih (Try Out Part 1, Part 2, dst.) tanpa keterangan verified/unverified
+  if (!canAccessVerified) {
+    const gClean = document.createElement('div');
+    gClean.className = 'pkg-group-header verified';
+    gClean.innerHTML = `
+      <span class="pkg-group-title">
+        <i class="fa-solid fa-file-signature"></i> Daftar Paket Try Out SKD CAT
+      </span>
+      <span class="pkg-group-badge-count" style="color: #065F46;">${unverifiedList.length} Paket Siap Ujian</span>
+    `;
+    container.appendChild(gClean);
+    unverifiedList.forEach((pkg, idx) => container.appendChild(renderCard(pkg, idx, false, true)));
+    return;
+  }
+
+  // MODE PELAJAR SPESIAL & ADMIN: Render berdasarkan Tab Aktif (Verified & Unverified)
   if (currentPackageFilter === 'ALL') {
     // 1. Group Header Verified
     if (verifiedList.length > 0) {
@@ -302,11 +356,18 @@ async function refreshSimulasiExpModal() {
 }
 
 function openStartModal(pkgId) {
-  pendingPkgId = pkgId;
   const pkg = TRYOUT_PACKAGES.find(p => p.id === pkgId);
   if (!pkg) return;
 
-  document.getElementById('modalStartPkgTitle').innerText = `Mulai ${pkg.title}?`;
+  // Proteksi Role Level: Pelajar Biasa tidak dapat membuka paket verified
+  if (pkg.isVerified !== false && !isSimulasiSpecialUser()) {
+    alert('Paket Try Out ini tidak tersedia untuk akun Anda.');
+    return;
+  }
+
+  pendingPkgId = pkgId;
+  const displayTitle = getDisplayPackageTitle(pkg);
+  document.getElementById('modalStartPkgTitle').innerText = `Mulai ${displayTitle}?`;
   selectPillarMode('FULL');
   document.getElementById('confirmStartModal').style.display = 'flex';
   refreshSimulasiExpModal();
@@ -320,9 +381,17 @@ function closeStartModal() {
 // 6. Eksekusi Mulai Tryout (Mendukung Simulasi Penuh & Fokus 1 Pilar)
 async function executeStartExam() {
   if (!pendingPkgId) return;
-  const pkg = TRYOUT_PACKAGES.find(p => p.id === pendingPkgId);
-  if (!pkg) return;
+  const rawPkg = TRYOUT_PACKAGES.find(p => p.id === pendingPkgId);
+  if (!rawPkg) return;
 
+  // Proteksi Role Level: Pelajar Biasa tidak dapat menjalankan paket verified
+  if (rawPkg.isVerified !== false && !isSimulasiSpecialUser()) {
+    alert('Paket Try Out ini tidak tersedia untuk akun Anda.');
+    closeStartModal();
+    return;
+  }
+
+  const pkg = { ...rawPkg, title: getDisplayPackageTitle(rawPkg) };
   currentPackage = pkg;
   closeStartModal();
 

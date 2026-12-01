@@ -320,18 +320,19 @@ function populateSubcategories() {
   const selectSub = document.getElementById('selectSubKategori');
   selectSub.innerHTML = '<option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>';
 
-  if (typeof ALL_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
+  if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
     return;
   }
 
   let source = [];
   if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
     source = DASAR_DRILL_QUESTIONS;
-  } else if (typeof ALL_DRILL_QUESTIONS !== 'undefined') {
+  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
+    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
     if (kategori === 'CAMPURAN') {
-      source = ALL_DRILL_QUESTIONS;
+      source = safePool;
     } else {
-      source = ALL_DRILL_QUESTIONS.filter(q => q.kategori === kategori);
+      source = safePool.filter(q => q.kategori === kategori);
     }
   }
 
@@ -355,18 +356,19 @@ function populateEditSubcategories() {
   const selectSub = document.getElementById('editSelectSubKategori');
   selectSub.innerHTML = '<option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>';
 
-  if (typeof ALL_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
+  if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
     return;
   }
 
   let source = [];
   if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
     source = DASAR_DRILL_QUESTIONS;
-  } else if (typeof ALL_DRILL_QUESTIONS !== 'undefined') {
+  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
+    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
     if (kategori === 'CAMPURAN') {
-      source = ALL_DRILL_QUESTIONS;
+      source = safePool;
     } else {
-      source = ALL_DRILL_QUESTIONS.filter(q => q.kategori === kategori);
+      source = safePool.filter(q => q.kategori === kategori);
     }
   }
 
@@ -876,11 +878,12 @@ function prepareGameQuestions() {
 
   if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
     pool = [...DASAR_DRILL_QUESTIONS];
-  } else if (typeof ALL_DRILL_QUESTIONS !== 'undefined') {
+  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
+    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
     if (kategori === 'CAMPURAN') {
-      pool = [...ALL_DRILL_QUESTIONS];
+      pool = [...safePool];
     } else {
-      pool = ALL_DRILL_QUESTIONS.filter(q => q.kategori === kategori);
+      pool = safePool.filter(q => q.kategori === kategori);
     }
   }
 
@@ -916,7 +919,7 @@ function handleHostStartGame() {
   const questions = prepareGameQuestions();
 
   if (questions.length === 0) {
-    alert('Bank soal tidak ditemukan atau kosong. Pastikan drill_bank.js termuat dengan benar.');
+    alert('Bank soal tidak ditemukan atau kosong. Pastikan unverified_drill_bank.js termuat dengan benar.');
     return;
   }
 

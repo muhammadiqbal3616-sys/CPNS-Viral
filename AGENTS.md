@@ -31,3 +31,9 @@ Workspace ini didedikasikan untuk persiapan belajar dan drill soal seleksi CPNS 
    - Website dirancang untuk mendukung grup belajar mandiri.
    - Setiap pengguna memiliki atribut grup belajar (`study_group` / `studyGroup`), tetapi sifatnya **opsional** (boleh kosong jika ingin belajar sendiri tanpa kelompok).
    - Di panel admin disediakan pemantauan **Daftar Grup Belajar** yang memuat nama kelompok, kode akses, jumlah anggota, dan identitas **Owner (Pemilik Grup)**. Fitur pembentukan grup baru oleh pengguna akan dikembangkan bertahap.
+4. **Role Level Akun & Isolasi Soal Verified (`account_tier`)**:
+   - Sistem memiliki 3 role level: `admin` (Super Admin), `spesial` (**Pelajar Spesial**), dan `biasa` (**Pelajar Biasa**).
+   - Akun eksisting secara default setara `spesial`, sedangkan akun baru yang ditambahkan via Panel Admin otomatis berstatus `biasa`. Admin dapat menaikkan/menurunkan role secara manual (`biasa` ↔ `spesial`) dari Panel Admin (`Website/admin.html`).
+   - **Pelajar Spesial** dapat mengakses soal `verified` dan `unverified` di Try Out dan Latihan Soal.
+   - **Pelajar Biasa** TIDAK dapat mengakses soal `verified`, tidak melihat pilihan/label `verified`/`unverified` di Latihan Soal maupun Try Out, dan daftar Try Out-nya hanya menampilkan paket non-verified dengan judul bersih (`Try Out Part 1`, `Try Out Part 2`, dst.).
+   - **Soal Global Bebas Verified**: Fitur **Quis**, **Bos Grup Belajar**, dan **Task Harian (Soal Harian)** bersifat global dan **DILARANG** memunculkan soal `verified` untuk semua role (wajib menggunakan `unverified_drill_bank.js`).
