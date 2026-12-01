@@ -1434,7 +1434,7 @@
 /* Spectator Banner */
 .spectator-banner-top {
   position: absolute;
-  top: 1rem;
+  top: 5.5rem;
   left: 50%;
   transform: translateX(-50%);
   background: #FEF2F2;
@@ -2173,4 +2173,31 @@
   height: 100vh;
   pointer-events: none;
   z-index: 99998;
+}
+
+/* Math & Fraction Fallback Styling */
+.html-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 1em;
+  padding: 0 0.25em;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.html-fraction .html-num {
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.html-fraction .html-denom {
+  padding-top: 2px;
+}
+
+.arena-question-stem .katex,
+.arena-option-btn .katex,
+.recap-explanation-box .katex {
+  font-size: 1.12em;
 }
