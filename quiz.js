@@ -93,18 +93,62 @@ const sfx = new SoundFx();
 let currentRoomCode = null;
 let isHost = false;
 let realtimeChannel = null;
-let playersRoster = []; // Array of { username, displayName, color, bg, isHost, lives, score, isAlive, hasAnswered }
+let myJoinedAt = 0;
+let hadHostInRoom = false;
+let hostMigrationCheckTimer = null;
+let roomHistoryGuardPushed = false;
+let allowUnloadWithoutPrompt = false;
+let revealedQuestionIndex = -1;
+let isGameFinished = false;
+let playersRoster = []; // Array of { username, displayName, color, bg, isHost, joinedAt, lives, score, isAlive, hasAnswered }
 let roomConfig = {
   gameMode: 'survival', // 'survival' or 'speed'
   initialLives: 3,
   kategori: 'CAMPURAN',
   subKategori: 'SEMUA',
+  questionSource: 'UNVERIFIED', // 'UNVERIFIED' | 'VERIFIED' | 'ALL' (VERIFIED/ALL hanya untuk Pelajar Spesial & Admin)
   questionCount: 10,
   duration: 30,
   powerUps: true,
   penaltyWrong: false,
   allowNegativeScore: false
 };
+
+function isQuizSpecialUser() {
+  if (typeof canCurrentUserAccessVerified === 'function') {
+    return canCurrentUserAccessVerified();
+  }
+  return false;
+}
+
+function getQuizQuestionPool(kategori, requestedSource = 'UNVERIFIED') {
+  if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
+    return [...DASAR_DRILL_QUESTIONS];
+  }
+
+  // Pelajar Biasa selalu dipaksa menggunakan bank soal non-verified
+  const effectiveSource = isQuizSpecialUser()
+    ? String(requestedSource || 'UNVERIFIED').toUpperCase()
+    : 'UNVERIFIED';
+
+  let basePool = [];
+  const hasVerified = (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS));
+  const hasUnverified = (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_UNVERIFIED_DRILL_QUESTIONS));
+
+  if (effectiveSource === 'VERIFIED' && hasVerified) {
+    basePool = ALL_DRILL_QUESTIONS.filter(q => q && q.isVerified !== false);
+  } else if (effectiveSource === 'ALL') {
+    if (hasVerified) basePool = basePool.concat(ALL_DRILL_QUESTIONS);
+    if (hasUnverified) basePool = basePool.concat(ALL_UNVERIFIED_DRILL_QUESTIONS);
+  } else if (hasUnverified) {
+    basePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
+  }
+
+  if (kategori === 'CAMPURAN') {
+    return [...basePool];
+  }
+  return basePool.filter(q => q.kategori === kategori);
+}
 
 let questionsList = [];
 let currentQuestionIndex = 0;
@@ -120,6 +164,7 @@ let activeSabotages = {
   mirror: false,
   shield: false
 };
+let pendingNextRoundSabotage = null;
 let recapNextTimerInterval = null;
 
 // DOM Elements
@@ -139,6 +184,20 @@ const modalEditSettings = document.getElementById('modalEditRoomSettings');
 document.addEventListener('DOMContentLoaded', () => {
   setupUserHeader();
   setupEventListeners();
+  setupRoomExitProtection();
+
+  // Tampilkan pilihan Sumber Bank Soal (Verified / Unverified) HANYA untuk Pelajar Spesial & Admin
+  const canPickSource = isQuizSpecialUser();
+  const createSrcGrp = document.getElementById('createQuestionSourceGroup');
+  const editSrcGrp = document.getElementById('editQuestionSourceGroup');
+  if (createSrcGrp) createSrcGrp.style.display = canPickSource ? 'block' : 'none';
+  if (editSrcGrp) editSrcGrp.style.display = canPickSource ? 'block' : 'none';
+
+  const createSrcSel = document.getElementById('selectQuestionSource');
+  const editSrcSel = document.getElementById('editSelectQuestionSource');
+  if (createSrcSel) createSrcSel.addEventListener('change', populateSubcategories);
+  if (editSrcSel) editSrcSel.addEventListener('change', populateEditSubcategories);
+
   populateSubcategories();
 
   // Cek apakah datang dari link undangan feed grup (?join=XXXX)
@@ -312,7 +371,8 @@ function setupEventListeners() {
     });
   });
 
-  document.getElementById('btnApplyPowerUp').addEventListener('click', applyChosenPowerUp);
+  const btnApplyPowerUp = document.getElementById('btnApplyPowerUp');
+  if (btnApplyPowerUp) btnApplyPowerUp.addEventListener('click', applyChosenPowerUp);
 }
 
 function populateSubcategories() {
@@ -320,21 +380,10 @@ function populateSubcategories() {
   const selectSub = document.getElementById('selectSubKategori');
   selectSub.innerHTML = '<option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>';
 
-  if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
-    return;
-  }
-
-  let source = [];
-  if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
-    source = DASAR_DRILL_QUESTIONS;
-  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
-    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
-    if (kategori === 'CAMPURAN') {
-      source = safePool;
-    } else {
-      source = safePool.filter(q => q.kategori === kategori);
-    }
-  }
+  const srcEl = document.getElementById('selectQuestionSource');
+  const qSource = (isQuizSpecialUser() && srcEl) ? srcEl.value : 'UNVERIFIED';
+  const source = getQuizQuestionPool(kategori, qSource);
+  if (!source || source.length === 0) return;
 
   const subMap = new Map();
   source.forEach(q => {
@@ -356,21 +405,10 @@ function populateEditSubcategories() {
   const selectSub = document.getElementById('editSelectSubKategori');
   selectSub.innerHTML = '<option value="SEMUA" selected>Semua Sub-Materi (Rekomendasi)</option>';
 
-  if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS === 'undefined' && typeof DASAR_DRILL_QUESTIONS === 'undefined') {
-    return;
-  }
-
-  let source = [];
-  if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
-    source = DASAR_DRILL_QUESTIONS;
-  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
-    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
-    if (kategori === 'CAMPURAN') {
-      source = safePool;
-    } else {
-      source = safePool.filter(q => q.kategori === kategori);
-    }
-  }
+  const srcEl = document.getElementById('editSelectQuestionSource');
+  const qSource = (isQuizSpecialUser() && srcEl) ? srcEl.value : 'UNVERIFIED';
+  const source = getQuizQuestionPool(kategori, qSource);
+  if (!source || source.length === 0) return;
 
   const subMap = new Map();
   source.forEach(q => {
@@ -408,7 +446,11 @@ function populateEditModalFields() {
     r.checked = (parseInt(r.value, 10) === roomConfig.initialLives);
   });
 
-  // 4. Kategori & Subkategori
+  // 4. Sumber Bank Soal (khusus Spesial/Admin), Kategori & Subkategori
+  const editSrcSel = document.getElementById('editSelectQuestionSource');
+  if (editSrcSel) {
+    editSrcSel.value = isQuizSpecialUser() ? (roomConfig.questionSource || 'UNVERIFIED') : 'UNVERIFIED';
+  }
   document.getElementById('editSelectKategori').value = roomConfig.kategori || 'CAMPURAN';
   populateEditSubcategories();
   if (roomConfig.subKategori) {
@@ -444,6 +486,8 @@ function handleSaveRoomSettings(e) {
   const kategori = document.getElementById('editSelectKategori').value;
   const subKategori = document.getElementById('editSelectSubKategori').value;
   const questionCount = parseInt(document.getElementById('editSelectQuestionCount').value, 10);
+  const editSrcSel = document.getElementById('editSelectQuestionSource');
+  const questionSource = (isQuizSpecialUser() && editSrcSel) ? editSrcSel.value : 'UNVERIFIED';
   const duration = parseInt(document.getElementById('editSelectDuration').value, 10);
   const powerUps = document.getElementById('editCheckPowerUps').checked;
   const editPenalty = document.getElementById('editCheckPenaltyWrong');
@@ -456,6 +500,7 @@ function handleSaveRoomSettings(e) {
     initialLives,
     kategori,
     subKategori,
+    questionSource,
     questionCount,
     duration,
     powerUps,
@@ -503,6 +548,8 @@ async function handleCreateRoom(e) {
 
   const gameMode = document.querySelector('input[name="gameMode"]:checked').value;
   const initialLives = parseInt(document.querySelector('input[name="initialLives"]:checked').value, 10);
+  const createSrcSel = document.getElementById('selectQuestionSource');
+  const questionSource = (isQuizSpecialUser() && createSrcSel) ? createSrcSel.value : 'UNVERIFIED';
   const kategori = document.getElementById('selectKategori').value;
   const subKategori = document.getElementById('selectSubKategori').value;
   const questionCount = parseInt(document.getElementById('selectQuestionCount').value, 10);
@@ -518,6 +565,7 @@ async function handleCreateRoom(e) {
     initialLives,
     kategori,
     subKategori,
+    questionSource,
     questionCount,
     duration,
     powerUps,
@@ -527,6 +575,7 @@ async function handleCreateRoom(e) {
 
   currentRoomCode = generateRoomCode();
   isHost = true;
+  pushRoomHistoryGuard();
 
   modalCreate.classList.remove('active');
   await connectToRealtimeRoom(currentRoomCode, true);
@@ -548,6 +597,7 @@ async function handleJoinRoom(e) {
 
   currentRoomCode = inputCode;
   isHost = false;
+  pushRoomHistoryGuard();
 
   modalJoin.classList.remove('active');
   await connectToRealtimeRoom(currentRoomCode, false);
@@ -559,6 +609,10 @@ async function connectToRealtimeRoom(code, amIHost) {
   const sb = typeof getSupabase === 'function' ? getSupabase() : null;
   const channelName = `quiz_room_${code}`;
 
+  myJoinedAt = Date.now();
+  hadHostInRoom = !!amIHost;
+  clearTimeout(hostMigrationCheckTimer);
+
   playersRoster = [
     {
       username: currentUser.username,
@@ -566,6 +620,7 @@ async function connectToRealtimeRoom(code, amIHost) {
       color: currentUser.color || '#FF7A45',
       bg: currentUser.bg || '#FFE8DF',
       isHost: amIHost,
+      joinedAt: myJoinedAt,
       lives: roomConfig.initialLives,
       score: 0,
       isAlive: true,
@@ -593,6 +648,7 @@ async function connectToRealtimeRoom(code, amIHost) {
 
     // Handle Presence (Who is in the room)
     realtimeChannel.on('presence', { event: 'sync' }, () => {
+      if (!realtimeChannel) return;
       const state = realtimeChannel.presenceState();
       const updatedList = [];
       Object.keys(state).forEach(key => {
@@ -613,14 +669,44 @@ async function connectToRealtimeRoom(code, amIHost) {
             color: u.color || '#FF7A45',
             bg: u.bg || '#FFE8DF',
             isHost: !!u.isHost,
+            joinedAt: u.joinedAt || (existing ? existing.joinedAt : Date.now()),
             lives: existing ? existing.lives : (roomConfig.initialLives || 3),
             score: existing ? existing.score : 0,
             isAlive: existing ? existing.isAlive : true,
-            hasAnswered: existing ? existing.hasAnswered : false
+            hasAnswered: existing ? existing.hasAnswered : false,
+            pendingPoints: existing ? existing.pendingPoints : 0,
+            pendingIsCorrect: existing ? existing.pendingIsCorrect : undefined
           };
         });
       }
+
+      // Cek apakah Host masih ada di dalam room; jika keluar, migrasikan otomatis ke peserta terlama
+      const activeHost = playersRoster.find(p => p.isHost);
+      if (activeHost) {
+        hadHostInRoom = true;
+        clearTimeout(hostMigrationCheckTimer);
+        const hostDisp = document.getElementById('hostNameDisplay');
+        if (hostDisp) hostDisp.innerText = activeHost.displayName || activeHost.username;
+      } else if (playersRoster.length > 0) {
+        if (hadHostInRoom) {
+          electNewHost();
+        } else {
+          clearTimeout(hostMigrationCheckTimer);
+          hostMigrationCheckTimer = setTimeout(() => {
+            if (currentRoomCode && playersRoster.length > 0 && !playersRoster.some(p => p.isHost)) {
+              electNewHost();
+            }
+          }, 1200);
+        }
+      }
+
       renderRoster();
+
+      // Jika sedang di tengah pertandingan (Arena), perbarui indikator & cek apakah semua pemain tersisa sudah menjawab
+      if (viewArena && viewArena.style.display === 'flex') {
+        updateLiveSubmissionIndicator();
+        checkIfAllActivePlayersAnswered();
+      }
     });
 
     // Handle Broadcast Events
@@ -647,7 +733,8 @@ async function connectToRealtimeRoom(code, amIHost) {
           displayName: currentUser.displayName || currentUser.username,
           color: currentUser.color || '#FF7A45',
           bg: currentUser.bg || '#FFE8DF',
-          isHost: amIHost
+          isHost: amIHost,
+          joinedAt: myJoinedAt
         });
 
         // Jika bukan host, tanyakan konfigurasi room ke host
@@ -664,6 +751,108 @@ async function connectToRealtimeRoom(code, amIHost) {
   } catch (err) {
     console.error('Error connecting to Supabase realtime:', err);
   }
+}
+
+async function electNewHost() {
+  if (!currentRoomCode || playersRoster.length === 0) return;
+  if (playersRoster.some(p => p.isHost)) return;
+
+  // Urutkan berdasarkan waktu bergabung paling awal (peserta terlama di dalam room)
+  const sortedByJoin = [...playersRoster].sort((a, b) => {
+    const ta = a.joinedAt || Number.MAX_SAFE_INTEGER;
+    const tb = b.joinedAt || Number.MAX_SAFE_INTEGER;
+    if (ta !== tb) return ta - tb;
+    return (a.username || '').localeCompare(b.username || '');
+  });
+
+  const nextHost = sortedByJoin[0];
+  if (!nextHost) return;
+
+  playersRoster.forEach(p => {
+    p.isHost = (p.username === nextHost.username);
+  });
+  hadHostInRoom = true;
+
+  const nextHostName = nextHost.displayName || nextHost.username;
+  const hostDisp = document.getElementById('hostNameDisplay');
+  if (hostDisp) hostDisp.innerText = nextHostName;
+
+  if (nextHost.username === currentUser.username) {
+    isHost = true;
+    updateHostLobbyUI();
+    showRoomToast('👑 Host sebelumnya telah keluar. Kamu sekarang menjadi Host Room!', 5000);
+
+    if (realtimeChannel) {
+      try {
+        await realtimeChannel.track({
+          username: currentUser.username,
+          displayName: currentUser.displayName || currentUser.username,
+          color: currentUser.color || '#FF7A45',
+          bg: currentUser.bg || '#FFE8DF',
+          isHost: true,
+          joinedAt: myJoinedAt
+        });
+        realtimeChannel.send({
+          type: 'broadcast',
+          event: 'game_event',
+          payload: {
+            type: 'HOST_MIGRATED',
+            newHostUsername: currentUser.username,
+            newHostName: nextHostName,
+            config: roomConfig
+          }
+        });
+      } catch (e) {
+        console.warn('Host migration track error:', e);
+      }
+    }
+  } else {
+    isHost = false;
+    updateHostLobbyUI();
+    showRoomToast(`👑 Host sebelumnya keluar. ${nextHostName} sekarang menjadi Host Room!`, 4500);
+  }
+
+  renderRoster();
+}
+
+function showRoomToast(message, durationMs = 4500) {
+  let toastEl = document.getElementById('quizGlobalToast');
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.id = 'quizGlobalToast';
+    toastEl.style.cssText = [
+      'position: fixed',
+      'top: 1.25rem',
+      'left: 50%',
+      'transform: translateX(-50%)',
+      'background: rgba(45, 36, 36, 0.94)',
+      'color: #FFFFFF',
+      'padding: 0.75rem 1.4rem',
+      'border-radius: 9999px',
+      'font-size: 0.9rem',
+      'font-weight: 700',
+      'box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25)',
+      'z-index: 9999',
+      'display: flex',
+      'align-items: center',
+      'gap: 0.5rem',
+      'transition: opacity 0.25s ease',
+      'max-width: 90vw',
+      'text-align: center'
+    ].join(';');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = message;
+  toastEl.style.display = 'flex';
+  toastEl.style.opacity = '1';
+
+  clearTimeout(toastEl._hideTimer);
+  toastEl._hideTimer = setTimeout(() => {
+    toastEl.style.opacity = '0';
+    setTimeout(() => {
+      toastEl.style.display = 'none';
+    }, 260);
+  }, durationMs);
 }
 
 function handleBroadcastGameEvent(payload) {
@@ -693,6 +882,24 @@ function handleBroadcastGameEvent(payload) {
       }
       break;
 
+    case 'HOST_MIGRATED':
+      if (payload.newHostUsername) {
+        hadHostInRoom = true;
+        playersRoster.forEach(p => {
+          p.isHost = (p.username === payload.newHostUsername);
+        });
+        isHost = (payload.newHostUsername === currentUser.username);
+        if (payload.config && !isHost) {
+          roomConfig = payload.config;
+          updateLobbyRuleBadges();
+        }
+        const hostDisp = document.getElementById('hostNameDisplay');
+        if (hostDisp) hostDisp.innerText = payload.newHostName || payload.newHostUsername;
+        updateHostLobbyUI();
+        renderRoster();
+      }
+      break;
+
     case 'START_COUNTDOWN':
       questionsList = payload.questions;
       roomConfig = payload.config;
@@ -712,10 +919,33 @@ function handleBroadcastGameEvent(payload) {
     case 'GAME_OVER_VICTORY':
       showFinalPodium(payload);
       break;
+
+    case 'AUTO_TOP30_SABOTAGE':
+      handleAutoTop30Sabotage(payload);
+      break;
   }
 }
 
 // 7. Lobby UI & Rules Summary
+function updateHostLobbyUI() {
+  const hostHint = document.getElementById('hostHintBadge');
+  const hostControls = document.getElementById('hostControls');
+  const participantWaiting = document.getElementById('participantWaitingBox');
+  const hostEditBox = document.getElementById('hostEditSettingsBox');
+
+  if (isHost) {
+    if (hostHint) hostHint.style.display = 'inline-block';
+    if (hostControls) hostControls.style.display = 'block';
+    if (hostEditBox) hostEditBox.style.display = 'flex';
+    if (participantWaiting) participantWaiting.style.display = 'none';
+  } else {
+    if (hostHint) hostHint.style.display = 'none';
+    if (hostControls) hostControls.style.display = 'none';
+    if (hostEditBox) hostEditBox.style.display = 'none';
+    if (participantWaiting) participantWaiting.style.display = 'inline-flex';
+  }
+}
+
 function showLobbyView() {
   viewHub.style.display = 'none';
   viewArena.style.display = 'none';
@@ -725,24 +955,7 @@ function showLobbyView() {
 
   document.getElementById('roomCodeText').innerText = currentRoomCode;
   updateLobbyRuleBadges();
-
-  const hostHint = document.getElementById('hostHintBadge');
-  const hostControls = document.getElementById('hostControls');
-  const participantWaiting = document.getElementById('participantWaitingBox');
-  const hostEditBox = document.getElementById('hostEditSettingsBox');
-
-  if (isHost) {
-    hostHint.style.display = 'inline-block';
-    hostControls.style.display = 'block';
-    if (hostEditBox) hostEditBox.style.display = 'flex';
-    participantWaiting.style.display = 'none';
-  } else {
-    hostHint.style.display = 'none';
-    hostControls.style.display = 'none';
-    if (hostEditBox) hostEditBox.style.display = 'none';
-    participantWaiting.style.display = 'inline-flex';
-  }
-
+  updateHostLobbyUI();
   renderRoster();
 }
 
@@ -759,7 +972,10 @@ function updateLobbyRuleBadges() {
     modeChip.innerHTML = `<i class="fa-solid fa-stopwatch-20"></i> <span>Speed Rush (Poin)</span>`;
   }
 
-  catChip.innerHTML = `<i class="fa-solid fa-book"></i> <span>${roomConfig.kategori}</span>`;
+  const srcTag = (isQuizSpecialUser() && roomConfig.questionSource)
+    ? (roomConfig.questionSource === 'VERIFIED' ? ' • Verified' : (roomConfig.questionSource === 'ALL' ? ' • Campuran' : ' • Unverified'))
+    : '';
+  catChip.innerHTML = `<i class="fa-solid fa-book"></i> <span>${roomConfig.kategori}${srcTag}</span>`;
   qCountChip.innerHTML = `<i class="fa-solid fa-list-ol"></i> <span>${roomConfig.questionCount} Soal</span>`;
   timerChip.innerHTML = `<i class="fa-solid fa-clock"></i> <span>${roomConfig.duration}s / Soal</span>`;
   powerChip.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Power-Up ${roomConfig.powerUps ? 'Aktif' : 'Nonaktif'}</span>`;
@@ -858,16 +1074,99 @@ async function shareRoomToGroup() {
   }
 }
 
-function leaveCurrentRoom() {
-  if (confirm('Yakin ingin keluar dari Room Kuis ini?')) {
-    if (realtimeChannel && typeof getSupabase === 'function') {
-      getSupabase().removeChannel(realtimeChannel);
+function pushRoomHistoryGuard() {
+  if (!roomHistoryGuardPushed) {
+    try {
+      history.pushState({ inQuizRoom: true, roomCode: currentRoomCode }, '', window.location.href);
+      roomHistoryGuardPushed = true;
+    } catch (e) {}
+  }
+}
+
+function setupRoomExitProtection() {
+  // 1. Cegah refresh / tutup tab tanpa konfirmasi saat berada di dalam room
+  window.addEventListener('beforeunload', (e) => {
+    if (currentRoomCode && !allowUnloadWithoutPrompt) {
+      e.preventDefault();
+      e.returnValue = 'Kamu sedang berada di dalam Room Kuis. Yakin ingin keluar atau memuat ulang halaman?';
+      return e.returnValue;
     }
-    realtimeChannel = null;
-    currentRoomCode = null;
-    isHost = false;
-    viewLobby.style.display = 'none';
-    viewHub.style.display = 'block';
+  });
+
+  // 2. Cegah tombol Back browser melempar keluar tanpa konfirmasi
+  window.addEventListener('popstate', () => {
+    if (currentRoomCode) {
+      const confirmExit = confirm('Kamu sedang berada di dalam Room Kuis. Apakah kamu benar-benar ingin keluar dari room?');
+      if (confirmExit) {
+        forceLeaveCurrentRoom();
+      } else {
+        // Batalkan back: dorong kembali state history agar tetap berada di dalam room
+        try {
+          history.pushState({ inQuizRoom: true, roomCode: currentRoomCode }, '', window.location.href);
+          roomHistoryGuardPushed = true;
+        } catch (e) {}
+      }
+    }
+  });
+
+  // 3. Konfirmasi juga jika klik ikon navigasi Floating Dock saat berada di dalam room
+  document.querySelectorAll('#floatingDock a.dock-item').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (currentRoomCode) {
+        e.preventDefault();
+        if (confirm('Kamu sedang berada di dalam Room Kuis. Apakah kamu benar-benar ingin keluar dari room?')) {
+          allowUnloadWithoutPrompt = true;
+          forceLeaveCurrentRoom();
+          window.location.href = link.href;
+        }
+      }
+    });
+  });
+}
+
+async function forceLeaveCurrentRoom() {
+  clearInterval(questionTimerInterval);
+  clearInterval(recapNextTimerInterval);
+  clearTimeout(hostMigrationCheckTimer);
+
+  if (realtimeChannel) {
+    try {
+      await realtimeChannel.untrack();
+    } catch (e) {}
+    if (typeof getSupabase === 'function') {
+      try {
+        getSupabase().removeChannel(realtimeChannel);
+      } catch (e) {}
+    }
+  }
+
+  realtimeChannel = null;
+  currentRoomCode = null;
+  isHost = false;
+  hadHostInRoom = false;
+  roomHistoryGuardPushed = false;
+  revealedQuestionIndex = -1;
+  isGameFinished = false;
+  pendingNextRoundSabotage = null;
+  playersRoster = [];
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+
+  clearActiveSabotages();
+  if (floatingDock) floatingDock.style.display = 'flex';
+  if (viewLobby) viewLobby.style.display = 'none';
+  if (viewCountdown) viewCountdown.style.display = 'none';
+  if (viewArena) viewArena.style.display = 'none';
+  if (viewRoundRecap) viewRoundRecap.style.display = 'none';
+  if (viewPodium) viewPodium.style.display = 'none';
+  if (viewHub) viewHub.style.display = 'block';
+}
+
+function leaveCurrentRoom() {
+  if (confirm('Apakah kamu benar-benar ingin keluar dari Room Kuis ini?')) {
+    forceLeaveCurrentRoom();
   }
 }
 
@@ -876,16 +1175,8 @@ function prepareGameQuestions() {
   let pool = [];
   const { kategori, subKategori, questionCount } = roomConfig;
 
-  if (kategori === 'DASAR' && typeof DASAR_DRILL_QUESTIONS !== 'undefined') {
-    pool = [...DASAR_DRILL_QUESTIONS];
-  } else if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined') {
-    const safePool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
-    if (kategori === 'CAMPURAN') {
-      pool = [...safePool];
-    } else {
-      pool = safePool.filter(q => q.kategori === kategori);
-    }
-  }
+  const qSource = isQuizSpecialUser() ? (roomConfig.questionSource || 'UNVERIFIED') : 'UNVERIFIED';
+  pool = getQuizQuestionPool(kategori, qSource);
 
   // Filter subkategori jika bukan SEMUA
   if (subKategori && subKategori !== 'SEMUA') {
@@ -949,13 +1240,24 @@ function handleHostStartGame() {
   }
 }
 
+function isSurvivalAllEliminated() {
+  if (roomConfig.gameMode !== 'survival') return false;
+  const alivePlayers = playersRoster.filter(p => p.isAlive && p.lives > 0);
+  return alivePlayers.length === 0;
+}
+
 function initGamePlayers(list) {
+  revealedQuestionIndex = -1;
+  isGameFinished = false;
+  pendingNextRoundSabotage = null;
   playersRoster = list.map(p => ({
     ...p,
     lives: roomConfig.initialLives,
     score: 0,
     isAlive: true,
-    hasAnswered: false
+    hasAnswered: false,
+    pendingPoints: 0,
+    pendingIsCorrect: undefined
   }));
 }
 
@@ -1002,7 +1304,7 @@ function startSynchronizedCountdown() {
 function launchArenaQuestion(idx) {
   currentQuestionIndex = idx;
   const qData = questionsList[idx];
-  if (!qData) {
+  if (!qData || isSurvivalAllEliminated()) {
     handleFinishGame();
     return;
   }
@@ -1010,11 +1312,16 @@ function launchArenaQuestion(idx) {
   // Reset state untuk soal ini
   myHasAnswered = false;
   mySelectedAnswer = null;
+  myPendingResult = null;
   myAnswerTimeSeconds = 0;
   remainingSeconds = roomConfig.duration;
 
-  // Reset hasAnswered status for all players in roster
-  playersRoster.forEach(p => p.hasAnswered = false);
+  // Reset status menjawab & pending hasil untuk semua pemain di roster
+  playersRoster.forEach(p => {
+    p.hasAnswered = false;
+    p.pendingPoints = 0;
+    p.pendingIsCorrect = undefined;
+  });
 
   // Sembunyikan view recap & tampilkan view arena
   viewRoundRecap.style.display = 'none';
@@ -1250,15 +1557,22 @@ function handleRemotePlayerAnswer(payload) {
 }
 
 function checkIfAllActivePlayersAnswered() {
+  if (isSurvivalAllEliminated()) {
+    clearInterval(questionTimerInterval);
+    handleFinishGame();
+    return;
+  }
+
   const activePlayers = playersRoster.filter(p => p.isAlive);
-  const allAnswered = activePlayers.every(p => p.hasAnswered);
+  const allAnswered = activePlayers.length > 0 && activePlayers.every(p => p.hasAnswered);
 
   if (allAnswered || remainingSeconds <= 0) {
     clearInterval(questionTimerInterval);
 
     // Host mentrigger reveal serentak untuk seluruh pemain
-    if (isHost) {
+    if (isHost && revealedQuestionIndex !== currentQuestionIndex) {
       setTimeout(() => {
+        if (revealedQuestionIndex === currentQuestionIndex) return;
         const revealPayload = {
           type: 'SYNCHRONIZED_REVEAL',
           questionIndex: currentQuestionIndex
@@ -1279,6 +1593,10 @@ function checkIfAllActivePlayersAnswered() {
 
 // EKSEKUSI REVEAL JAWABAN BENAR SERENTAK DI SELURUH LAYAR PEMAIN
 function executeSynchronizedReveal(payload) {
+  const qIdx = (payload && typeof payload.questionIndex === 'number') ? payload.questionIndex : currentQuestionIndex;
+  if (revealedQuestionIndex === qIdx) return;
+  revealedQuestionIndex = qIdx;
+
   clearInterval(questionTimerInterval);
   const q = questionsList[currentQuestionIndex];
   if (!q) return;
@@ -1305,24 +1623,29 @@ function executeSynchronizedReveal(payload) {
   // 2. Commit nilai skor dan nyawa seluruh pemain di roster
   playersRoster.forEach(p => {
     if (p.username === currentUser.username) {
-      if (myPendingResult) {
-        if (roomConfig.allowNegativeScore) {
-          p.score += myPendingResult.pointsEarned;
-        } else {
-          p.score = Math.max(0, p.score + myPendingResult.pointsEarned);
-        }
-        if (!myPendingResult.isCorrect && roomConfig.gameMode === 'survival') {
+      if (p.isAlive) {
+        if (myPendingResult) {
+          if (roomConfig.allowNegativeScore) {
+            p.score += myPendingResult.pointsEarned;
+          } else {
+            p.score = Math.max(0, p.score + myPendingResult.pointsEarned);
+          }
+          if (!myPendingResult.isCorrect && roomConfig.gameMode === 'survival') {
+            p.lives = Math.max(0, p.lives - 1);
+            if (p.lives === 0) p.isAlive = false;
+          }
+        } else if (roomConfig.gameMode === 'survival') {
           p.lives = Math.max(0, p.lives - 1);
           if (p.lives === 0) p.isAlive = false;
         }
       }
-    } else {
+    } else if (p.isAlive) {
       if (roomConfig.allowNegativeScore) {
         p.score += (p.pendingPoints || 0);
       } else {
         p.score = Math.max(0, p.score + (p.pendingPoints || 0));
       }
-      if (p.pendingIsCorrect === false && roomConfig.gameMode === 'survival') {
+      if (p.pendingIsCorrect !== true && roomConfig.gameMode === 'survival') {
         p.lives = Math.max(0, p.lives - 1);
         if (p.lives === 0) p.isAlive = false;
       }
@@ -1331,7 +1654,11 @@ function executeSynchronizedReveal(payload) {
 
   // 3. Audio & Toast Reveal Feedback
   const toast = document.getElementById('arenaFeedbackToast');
-  if (myPendingResult && myPendingResult.isCorrect) {
+  const allEliminated = isSurvivalAllEliminated();
+  if (allEliminated) {
+    sfx.playWrong();
+    toast.innerHTML = `<i class="fa-solid fa-skull" style="color: #EF4444;"></i> <span>Semua pemain telah kehabisan nyawa! Pertandingan otomatis berakhir...</span>`;
+  } else if (myPendingResult && myPendingResult.isCorrect) {
     sfx.playCorrect();
     toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <span>Jawabanmu Tepat! +${myPendingResult.pointsEarned} Poin 🏆</span>`;
   } else {
@@ -1346,7 +1673,21 @@ function executeSynchronizedReveal(payload) {
   toast.style.display = 'flex';
   updateArenaStatsHUD();
 
-  // 4. Jeda 2.5 detik agar seluruh player melihat kunci jawaban bersamaan di arena,
+  // 4. Jika Mode Survival dan semua nyawa pemain sudah habis, langsung akhiri pertandingan!
+  if (allEliminated) {
+    setTimeout(() => {
+      if (isHost || !realtimeChannel) {
+        handleFinishGame();
+      } else {
+        setTimeout(() => {
+          if (!isGameFinished) handleFinishGame();
+        }, 1500);
+      }
+    }, 2500);
+    return;
+  }
+
+  // 5. Jeda 2.5 detik agar seluruh player melihat kunci jawaban bersamaan di arena,
   // lalu serentak beralih ke layar Round Recap & Leaderboard!
   setTimeout(() => {
     showRoundRecapScreen();
@@ -1371,8 +1712,8 @@ function showRoundRecapScreen() {
   // Render Leaderboard
   renderRecapLeaderboard();
 
-  // Evaluasi Underdog Power-Up
-  evaluateUnderdogPowerUp();
+  // Auto Power-Up Acak untuk 30% Peringkat Teratas
+  triggerAutoTop30PowerUps();
 
   // HITUNG MUNDUR SERENTAK KE SOAL BERIKUTNYA (6 DETIK)
   let recapCountdown = 6;
@@ -1391,7 +1732,7 @@ function showRoundRecapScreen() {
 
       if (isHost) {
         const nextIdx = currentQuestionIndex + 1;
-        if (nextIdx >= questionsList.length) {
+        if (nextIdx >= questionsList.length || isSurvivalAllEliminated()) {
           handleFinishGame();
         } else {
           if (realtimeChannel) {
@@ -1450,67 +1791,96 @@ function renderRecapLeaderboard() {
   });
 }
 
-function evaluateUnderdogPowerUp() {
+function triggerAutoTop30PowerUps() {
   const powerSection = document.getElementById('powerupTriggerSection');
-  if (!roomConfig.powerUps) {
-    powerSection.style.display = 'none';
+  pendingNextRoundSabotage = null;
+
+  // Jangan aktifkan jika Power-Up nonaktif atau ini sudah soal terakhir
+  if (!roomConfig.powerUps || currentQuestionIndex + 1 >= questionsList.length) {
+    if (powerSection) powerSection.style.display = 'none';
     return;
   }
 
-  // Tentukan apakah user saat ini berada di peringkat paling bawah
-  const sorted = [...playersRoster].sort((a, b) => b.score - a.score);
-  const lowestRankUser = sorted[sorted.length - 1];
-
-  if (lowestRankUser && lowestRankUser.username === currentUser.username && playersRoster.length > 1) {
-    powerSection.style.display = 'block';
-
-    // Isi daftar target pemain lawan
-    const targetContainer = document.getElementById('targetPlayersList');
-    targetContainer.innerHTML = '';
-
-    sorted.filter(p => p.username !== currentUser.username).forEach((target, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `target-pill-btn ${idx === 0 ? 'active' : ''}`;
-      btn.dataset.target = target.username;
-      btn.innerText = `🎯 ${target.displayName || target.username} (Rank #${idx + 1})`;
-
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.target-pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+  // Host menentukan 30% peringkat teratas dan menyebarkan power-up acak serentak
+  if (isHost || !realtimeChannel) {
+    const eligiblePlayers = playersRoster
+      .filter(p => p.isAlive)
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.lives - a.lives;
       });
-      targetContainer.appendChild(btn);
+
+    if (eligiblePlayers.length === 0) {
+      if (powerSection) powerSection.style.display = 'none';
+      return;
+    }
+
+    const topCount = Math.max(1, Math.ceil(eligiblePlayers.length * 0.3));
+    const topPlayers = eligiblePlayers.slice(0, topCount);
+    const powerPool = ['freeze', 'ink', 'mirror'];
+
+    const assignments = topPlayers.map(p => ({
+      username: p.username,
+      displayName: p.displayName || p.username,
+      powerType: powerPool[Math.floor(Math.random() * powerPool.length)]
+    }));
+
+    const payload = {
+      type: 'AUTO_TOP30_SABOTAGE',
+      roundIndex: currentQuestionIndex,
+      assignments
+    };
+
+    if (realtimeChannel) {
+      realtimeChannel.send({
+        type: 'broadcast',
+        event: 'game_event',
+        payload
+      });
+    } else {
+      handleAutoTop30Sabotage(payload);
+    }
+  }
+}
+
+function handleAutoTop30Sabotage(payload) {
+  const powerSection = document.getElementById('powerupTriggerSection');
+  const listContainer = document.getElementById('autoPowerupList');
+  if (!payload || !Array.isArray(payload.assignments) || payload.assignments.length === 0) {
+    if (powerSection) powerSection.style.display = 'none';
+    return;
+  }
+
+  const powerLabels = {
+    freeze: '❄️ Ice Freeze (Beku 5d)',
+    ink: '🖋️ Ink Splash (Tinta Layar)',
+    mirror: '🪞 Mirror Text (Teks Terbalik)'
+  };
+
+  if (listContainer) {
+    listContainer.innerHTML = '';
+    payload.assignments.forEach(item => {
+      const isMe = item.username === currentUser.username;
+      const pill = document.createElement('div');
+      pill.className = `target-pill-btn ${isMe ? 'active' : ''}`;
+      pill.style.cursor = 'default';
+      pill.innerHTML = `<strong>${item.displayName}${isMe ? ' (Kamu!)' : ''}</strong> &rarr; ${powerLabels[item.powerType] || item.powerType}`;
+      listContainer.appendChild(pill);
     });
-  } else {
-    powerSection.style.display = 'none';
+  }
+
+  if (powerSection) powerSection.style.display = 'block';
+
+  // Simpan sabotase untuk dieksekusi tepat saat soal berikutnya dimulai
+  const myHit = payload.assignments.find(item => item.username === currentUser.username);
+  if (myHit) {
+    pendingNextRoundSabotage = myHit.powerType;
+    sfx.playFreeze();
   }
 }
 
 function applyChosenPowerUp() {
-  const activePowerBtn = document.querySelector('.btn-powerup-choice.active');
-  const activeTargetBtn = document.querySelector('.target-pill-btn.active');
-
-  if (!activePowerBtn || !activeTargetBtn) return;
-
-  const powerType = activePowerBtn.dataset.power;
-  const targetUsername = activeTargetBtn.dataset.target;
-
-  sfx.playFreeze();
-  document.getElementById('powerupTriggerSection').style.display = 'none';
-
-  if (realtimeChannel) {
-    realtimeChannel.send({
-      type: 'broadcast',
-      event: 'apply_sabotage',
-      payload: {
-        sender: currentUser.displayName || currentUser.username,
-        target: targetUsername,
-        powerType
-      }
-    });
-  }
-
-  alert(`⚡ Power-Up ${powerType.toUpperCase()} berhasil ditembakkan ke ${targetUsername}!`);
+  // Tidak digunakan lagi karena Power-Up otomatis menghantam 30% pemain teratas
 }
 
 function handleIncomingSabotage(payload) {
@@ -1549,7 +1919,9 @@ function triggerIceFreezeFx(senderName) {
   const senderText = document.getElementById('freezeSenderText');
   const countdownEl = document.getElementById('freezeCountdownSec');
 
-  senderText.innerText = `Kamu dibekukan oleh ${senderName}! Tombol terkunci 5 detik.`;
+  senderText.innerText = senderName === 'Sistem Top 30%'
+    ? 'Kamu masuk Top 30% Teratas! Layar dibekukan otomatis 5 detik.'
+    : `Kamu dibekukan oleh ${senderName}! Tombol terkunci 5 detik.`;
   overlay.style.display = 'flex';
 
   let sec = 5;
@@ -1635,10 +2007,27 @@ function triggerShieldGlowFx() {
 
 function applyActiveSabotages() {
   const wrapper = document.getElementById('arenaQuestionWrapper');
-  if (activeSabotages.mirror) {
+  if (wrapper) wrapper.classList.remove('mirror-flipped');
+
+  // Eksekusi Power-Up acak Top 30% yang dijadwalkan dari ronde sebelumnya tepat saat soal muncul
+  const me = playersRoster.find(p => p.username === currentUser.username);
+  if (pendingNextRoundSabotage && (!me || me.isAlive)) {
+    const powerType = pendingNextRoundSabotage;
+    pendingNextRoundSabotage = null;
+
+    activeSabotages[powerType] = true;
+    if (powerType === 'freeze') {
+      triggerIceFreezeFx('Sistem Top 30%');
+    } else if (powerType === 'ink') {
+      triggerInkSplashFx();
+    } else if (powerType === 'mirror') {
+      triggerMirrorGlitchFx();
+    }
+    return;
+  }
+
+  if (activeSabotages.mirror && wrapper) {
     wrapper.classList.add('mirror-flipped');
-  } else {
-    wrapper.classList.remove('mirror-flipped');
   }
 }
 
@@ -1681,6 +2070,13 @@ function handleFinishGame() {
 }
 
 function showFinalPodium(payload) {
+  if (isGameFinished) return;
+  isGameFinished = true;
+
+  clearInterval(questionTimerInterval);
+  clearInterval(recapNextTimerInterval);
+  clearActiveSabotages();
+
   viewArena.style.display = 'none';
   viewRoundRecap.style.display = 'none';
   viewPodium.style.display = 'block';
@@ -1805,6 +2201,10 @@ function awardExpToProfile(exp) {
 }
 
 function returnToLobby() {
+  isGameFinished = false;
+  revealedQuestionIndex = -1;
+  pendingNextRoundSabotage = null;
+
   viewPodium.style.display = 'none';
   viewArena.style.display = 'none';
   viewRoundRecap.style.display = 'none';
@@ -1818,7 +2218,10 @@ function returnToLobby() {
     p.score = 0;
     p.isAlive = true;
     p.hasAnswered = false;
+    p.pendingPoints = 0;
+    p.pendingIsCorrect = undefined;
   });
+  updateHostLobbyUI();
   renderRoster();
 }
 
