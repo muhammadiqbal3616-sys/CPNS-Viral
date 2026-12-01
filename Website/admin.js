@@ -100,38 +100,58 @@ async function syncStudyGroupsFromDatabase() {
   if (!sb) return;
 
   try {
-    const { data, error } = await sb
-      .from('study_groups')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [groupsRes, membersRes, profilesRes] = await Promise.all([
+      sb.from('study_groups').select('*').order('created_at', { ascending: false }),
+      sb.from('group_members').select('group_id, username'),
+      sb.from('profiles').select('username, display_name, study_group')
+    ]);
 
-    if (!error && Array.isArray(data)) {
-      const localStore = JSON.parse(localStorage.getItem('cpns_study_groups_store') || '[]');
-      const localCustom = JSON.parse(localStorage.getItem('cpns_custom_study_groups') || '[]');
-      const combined = [...localStore, ...localCustom];
+    if (!groupsRes.error && Array.isArray(groupsRes.data)) {
+      const profileMap = new Map();
+      if (!profilesRes.error && Array.isArray(profilesRes.data)) {
+        profilesRes.data.forEach(p => {
+          if (p && p.username) profileMap.set(p.username.toLowerCase(), p);
+        });
+      }
 
-      data.forEach(cloudG => {
-        const idx = combined.findIndex(l => (cloudG.id && l.id === cloudG.id) || (cloudG.code && l.code === cloudG.code));
-        const mapped = {
+      const memberSetByGroup = new Map();
+      if (!membersRes.error && Array.isArray(membersRes.data)) {
+        membersRes.data.forEach(m => {
+          if (!m || !m.group_id || !m.username) return;
+          if (!memberSetByGroup.has(m.group_id)) memberSetByGroup.set(m.group_id, new Set());
+          memberSetByGroup.get(m.group_id).add(m.username.toLowerCase());
+        });
+      }
+
+      const synced = groupsRes.data.map(cloudG => {
+        const ownerU = String(cloudG.owner_username || '').toLowerCase();
+        const ownerProf = profileMap.get(ownerU);
+        const ownerName = (ownerProf && ownerProf.display_name) || cloudG.owner_name || ownerU;
+
+        const mSet = memberSetByGroup.get(cloudG.id) || new Set();
+        if (ownerU) mSet.add(ownerU);
+        profileMap.forEach((p, u) => {
+          if (p.study_group && cloudG.code && String(p.study_group).toUpperCase() === String(cloudG.code).toUpperCase()) {
+            mSet.add(u);
+          }
+        });
+
+        return {
           id: cloudG.id,
           code: cloudG.code,
           name: cloudG.name,
-          ownerUsername: cloudG.owner_username,
-          ownerName: cloudG.owner_name || cloudG.owner_username,
+          ownerUsername: ownerU,
+          ownerName: ownerName,
           description: cloudG.description || 'Kelompok Belajar CPNS Mandiri',
-          memberCount: cloudG.member_count || 1,
-          status: cloudG.status || 'Aktif',
+          memberCount: Math.max(mSet.size, cloudG.member_count || 1),
+          status: cloudG.is_banned ? 'Banned' : (cloudG.status || 'Aktif'),
           createdAt: cloudG.created_at || 'Baru'
         };
-        if (idx === -1) {
-          combined.push(mapped);
-        } else {
-          combined[idx] = { ...combined[idx], ...mapped };
-        }
       });
 
-      localStorage.setItem('cpns_study_groups_store', JSON.stringify(combined));
-      localStorage.setItem('cpns_custom_study_groups', JSON.stringify(combined));
+      // Gunakan data cloud sebagai sumber kebenaran utama (authoritative)
+      localStorage.setItem('cpns_study_groups_store', JSON.stringify(synced));
+      localStorage.setItem('cpns_custom_study_groups', JSON.stringify(synced));
       renderGroupsTable();
     }
   } catch (e) {

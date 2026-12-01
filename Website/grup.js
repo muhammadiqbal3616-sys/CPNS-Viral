@@ -244,8 +244,8 @@ let currentFeedFilter = "all";
 let currentLeaderboardMetric = "exp";
 let battleSession = null;
 
-// LocalStorage Keys
-const KEY_CURRENT_USER = "cpns_current_user";
+// LocalStorage Keys (Tersinkronisasi penuh dengan sesi login resmi cpns_auth_user)
+const KEY_CURRENT_USER = "cpns_auth_user";
 const KEY_STUDY_GROUPS = "cpns_study_groups_store";
 const KEY_GROUP_POSTS = "cpns_group_posts_store";
 const KEY_USER_POWERUPS = "cpns_user_powerups_store";
@@ -263,31 +263,55 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   initCurrentUser();
+  if (!currentUser || !currentUser.username) return;
+
   initSeedGroups();
   renderApp();
-  syncGroupsWithCloud();
+  await syncGroupsWithCloud();
   setupEventListeners();
   checkUrlParamsForSharedPosts();
 });
 
 function initCurrentUser() {
   try {
-    const raw = localStorage.getItem(KEY_CURRENT_USER);
+    // Selalu baca sesi login resmi dari cpns_auth_user (sama dengan seluruh halaman lain)
+    const raw = localStorage.getItem("cpns_auth_user");
     if (raw) {
-      currentUser = JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.username) {
+        currentUser = {
+          ...parsed,
+          username: String(parsed.username).trim().toLowerCase(),
+          displayName: parsed.displayName || parsed.name || parsed.username,
+          name: parsed.displayName || parsed.name || parsed.username
+        };
+
+        // Lengkapi studyGroup & groupRole dari profil lokal jika ada
+        try {
+          const pRaw = localStorage.getItem(`cpns_profile_${currentUser.username}`);
+          if (pRaw) {
+            const pObj = JSON.parse(pRaw);
+            if (!currentUser.studyGroup && (pObj.studyGroup || pObj.study_group)) {
+              currentUser.studyGroup = pObj.studyGroup || pObj.study_group;
+              currentUser.studyGroupCode = currentUser.studyGroup;
+            }
+            if (!currentUser.groupRole && (pObj.groupRole || pObj.group_role)) {
+              currentUser.groupRole = pObj.groupRole || pObj.group_role;
+            }
+          }
+        } catch (e) {}
+
+        // Hapus sisa key lama yang salah agar tidak membingungkan
+        try { localStorage.removeItem("cpns_current_user"); } catch (e) {}
+        return;
+      }
     }
   } catch (e) {
     currentUser = null;
   }
 
-  if (!currentUser) {
-    currentUser = {
-      username: "pejuang_nip",
-      name: "Pejuang NIP (Tamu)",
-      studyGroup: null,
-      role: "user"
-    };
-  }
+  // Jika belum login, arahkan ke halaman login — JANGAN buat akun tamu/dummy pejuang_nip!
+  window.location.replace("login.html");
 }
 
 function initSeedGroups() {
@@ -372,49 +396,122 @@ async function syncGroupsWithCloud() {
   if (!sb) return;
 
   try {
-    const { data, error } = await sb.from('study_groups').select('*');
-    if (!error && Array.isArray(data)) {
-      const local = getStoredGroups();
-      const updated = [...local];
+    // 1. Tarik data relasional dari 3 tabel: study_groups, group_members, dan profiles
+    const [groupsRes, membersRes, profilesRes] = await Promise.all([
+      sb.from('study_groups').select('*').order('created_at', { ascending: false }),
+      sb.from('group_members').select('*'),
+      sb.from('profiles').select('username, display_name, study_group, group_role, level, current_exp')
+    ]);
 
-      data.forEach(cloudG => {
-        const existingIdx = updated.findIndex(g => (cloudG.id && g.id === cloudG.id) || (cloudG.code && g.code && g.code === cloudG.code));
-        if (existingIdx === -1) {
-          updated.push({
-            id: cloudG.id,
-            code: cloudG.code,
-            name: cloudG.name,
-            motto: cloudG.description || 'Bersama tembus NIP!',
-            equippedTitle: null,
-            ownerUsername: cloudG.owner_username,
-            ownerName: cloudG.owner_name || cloudG.owner_username,
-            level: cloudG.level || 1,
-            exp: cloudG.current_exp || 0,
-            streakDays: cloudG.streak_days || 1,
-            maxMembers: cloudG.max_members || 30,
-            announcement: cloudG.announcement || "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
-            status: cloudG.status || 'Aktif',
-            members: [
-              {
-                username: cloudG.owner_username,
-                name: cloudG.owner_name || cloudG.owner_username,
-                role: 'kepsek',
-                joinedAt: cloudG.created_at || new Date().toISOString(),
-                damageContributed: 0,
-                avgScore: 0
-              }
-            ]
-          });
-        } else {
-          updated[existingIdx].name = cloudG.name || updated[existingIdx].name;
-          updated[existingIdx].motto = cloudG.description || updated[existingIdx].motto;
-          updated[existingIdx].status = cloudG.status || updated[existingIdx].status || 'Aktif';
+    if (groupsRes.error || !Array.isArray(groupsRes.data)) {
+      console.warn('Sync study_groups error:', groupsRes.error);
+      return;
+    }
+
+    const profileMap = new Map();
+    if (!profilesRes.error && Array.isArray(profilesRes.data)) {
+      profilesRes.data.forEach(p => {
+        if (p && p.username) {
+          profileMap.set(p.username.toLowerCase(), p);
+        }
+      });
+    }
+
+    const membersByGroup = new Map();
+    if (!membersRes.error && Array.isArray(membersRes.data)) {
+      membersRes.data.forEach(m => {
+        if (!m || !m.group_id || !m.username) return;
+        const u = m.username.toLowerCase();
+        const prof = profileMap.get(u);
+        if (!membersByGroup.has(m.group_id)) membersByGroup.set(m.group_id, []);
+        membersByGroup.get(m.group_id).push({
+          username: u,
+          name: (prof && prof.display_name) || m.display_name || u,
+          role: m.role === 'owner' ? 'kepsek' : (m.role || 'siswa'),
+          joinedAt: m.joined_at || new Date().toISOString(),
+          damageContributed: m.contribution_exp || 0,
+          avgScore: 0
+        });
+      });
+    }
+
+    const syncedGroups = groupsRes.data.map(cloudG => {
+      const ownerU = String(cloudG.owner_username || '').toLowerCase();
+      const ownerProf = profileMap.get(ownerU);
+      const ownerDisplayName = (ownerProf && ownerProf.display_name) || cloudG.owner_name || ownerU;
+
+      // Gabungkan anggota dari tabel group_members + profiles yang memiliki study_group sama + owner
+      const groupMembersList = [...(membersByGroup.get(cloudG.id) || [])];
+
+      // Tambahkan anggota dari tabel profiles yang terhubung via study_group = cloudG.code
+      profileMap.forEach((prof, u) => {
+        const sg = String(prof.study_group || '').toUpperCase();
+        if (sg && cloudG.code && sg === String(cloudG.code).toUpperCase()) {
+          if (!groupMembersList.some(m => m.username.toLowerCase() === u)) {
+            groupMembersList.push({
+              username: u,
+              name: prof.display_name || u,
+              role: u === ownerU ? 'kepsek' : (prof.group_role || 'siswa'),
+              joinedAt: cloudG.created_at || new Date().toISOString(),
+              damageContributed: 0,
+              avgScore: 0
+            });
+          }
         }
       });
 
-      saveStoredGroups(updated);
-      renderApp();
+      // Pastikan owner selalu ada di daftar members
+      if (ownerU && !groupMembersList.some(m => m.username.toLowerCase() === ownerU)) {
+        groupMembersList.unshift({
+          username: ownerU,
+          name: ownerDisplayName,
+          role: 'kepsek',
+          joinedAt: cloudG.created_at || new Date().toISOString(),
+          damageContributed: 0,
+          avgScore: 0
+        });
+      }
+
+      return {
+        id: cloudG.id,
+        code: cloudG.code,
+        name: cloudG.name,
+        motto: cloudG.description || 'Bersama tembus NIP!',
+        equippedTitle: null,
+        ownerUsername: ownerU,
+        ownerName: ownerDisplayName,
+        level: cloudG.level || 1,
+        exp: cloudG.current_exp || 0,
+        expTarget: 2000 + ((cloudG.level || 1) - 1) * 1000,
+        streakDays: cloudG.streak_days || 1,
+        maxMembers: cloudG.max_members || 30,
+        announcement: cloudG.announcement || "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
+        status: cloudG.is_banned ? 'Banned' : (cloudG.status || 'Aktif'),
+        createdAt: cloudG.created_at,
+        members: groupMembersList
+      };
+    });
+
+    // Sinkronkan juga keanggotaan user aktif dari tabel profiles / group_members cloud
+    if (currentUser && currentUser.username) {
+      const meLower = currentUser.username.toLowerCase();
+      const myProfile = profileMap.get(meLower);
+      const myGroup = syncedGroups.find(g =>
+        (myProfile && myProfile.study_group && g.code && g.code.toUpperCase() === String(myProfile.study_group).toUpperCase()) ||
+        (g.members && g.members.some(m => m.username.toLowerCase() === meLower))
+      );
+      if (myGroup) {
+        currentUser.studyGroupId = myGroup.id;
+        currentUser.studyGroupCode = myGroup.code;
+        currentUser.studyGroup = myGroup.code;
+        const myMemberRec = myGroup.members.find(m => m.username.toLowerCase() === meLower);
+        currentUser.groupRole = myMemberRec ? myMemberRec.role : (myGroup.ownerUsername === meLower ? 'kepsek' : 'siswa');
+        localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+      }
     }
+
+    saveStoredGroups(syncedGroups);
+    renderApp();
   } catch (err) {
     console.warn('Sync groups with cloud notice:', err);
   }
@@ -2238,17 +2335,95 @@ function createNewPost(type, title, content, spoiler, quizRoomCode) {
 // ==========================================
 // 16. OPERASI BUAT & GABUNG GRUP
 // ==========================================
-function joinGroupByCode(code) {
-  if (!code) return;
-  if (currentGroup && currentGroup.code && currentGroup.code.toUpperCase() !== code.trim().toUpperCase()) {
+async function joinGroupByCode(code) {
+  if (!code || !code.trim()) return;
+  const cleanCode = code.trim().toUpperCase();
+
+  if (currentGroup && currentGroup.code && currentGroup.code.toUpperCase() !== cleanCode) {
     alert(`Sistem 1 Pelajar = 1 Grup (Clan): Anda masih tergabung di "${currentGroup.name}". Silakan keluar dari grup Anda terlebih dahulu untuk bergabung ke grup lain.`);
     return;
   }
-  const groups = getStoredGroups();
-  const target = groups.find(g => g.code && g.code.toUpperCase() === code.trim().toUpperCase());
+
+  // 1. Selalu cek langsung ke Supabase Cloud terlebih dahulu agar lintas perangkat (laptop teman) selalu ketemu!
+  let groups = getStoredGroups();
+  let target = null;
+
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        const { data: cloudG, error } = await sb
+          .from('study_groups')
+          .select('*')
+          .ilike('code', cleanCode)
+          .maybeSingle();
+
+        if (!error && cloudG) {
+          // Tarik anggota terkini dari tabel group_members
+          let cloudMembers = [];
+          const { data: mRows } = await sb.from('group_members').select('*').eq('group_id', cloudG.id);
+          if (Array.isArray(mRows)) {
+            cloudMembers = mRows.map(m => ({
+              username: String(m.username).toLowerCase(),
+              name: m.display_name || m.username,
+              role: m.role === 'owner' ? 'kepsek' : (m.role || 'siswa'),
+              joinedAt: m.joined_at || new Date().toISOString(),
+              damageContributed: m.contribution_exp || 0,
+              avgScore: 0
+            }));
+          }
+
+          const ownerU = String(cloudG.owner_username || '').toLowerCase();
+          if (ownerU && !cloudMembers.some(m => m.username === ownerU)) {
+            cloudMembers.unshift({
+              username: ownerU,
+              name: cloudG.owner_name || ownerU,
+              role: 'kepsek',
+              joinedAt: cloudG.created_at || new Date().toISOString(),
+              damageContributed: 0,
+              avgScore: 0
+            });
+          }
+
+          const mappedGroup = {
+            id: cloudG.id,
+            code: cloudG.code,
+            name: cloudG.name,
+            motto: cloudG.description || 'Bersama tembus NIP!',
+            equippedTitle: null,
+            ownerUsername: ownerU,
+            ownerName: cloudG.owner_name || ownerU,
+            level: cloudG.level || 1,
+            exp: cloudG.current_exp || 0,
+            expTarget: 2000 + ((cloudG.level || 1) - 1) * 1000,
+            streakDays: cloudG.streak_days || 1,
+            maxMembers: cloudG.max_members || 30,
+            announcement: cloudG.announcement || "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
+            status: cloudG.is_banned ? 'Banned' : (cloudG.status || 'Aktif'),
+            members: cloudMembers
+          };
+
+          const existingIdx = groups.findIndex(g => g.id === mappedGroup.id || (g.code && g.code.toUpperCase() === cleanCode));
+          if (existingIdx === -1) {
+            groups.push(mappedGroup);
+          } else {
+            groups[existingIdx] = mappedGroup;
+          }
+          target = mappedGroup;
+        }
+      } catch (e) {
+        console.warn('Supabase lookup group by code failed:', e);
+      }
+    }
+  }
+
+  // Fallback ke cache lokal jika offline
+  if (!target) {
+    target = groups.find(g => g.code && g.code.toUpperCase() === cleanCode);
+  }
 
   if (!target) {
-    alert("Kode grup tidak ditemukan! Silakan periksa kembali huruf dan angkanya.");
+    alert(`Kode grup "${cleanCode}" tidak ditemukan di database! Silakan periksa kembali huruf dan angkanya.`);
     return;
   }
 
@@ -2258,11 +2433,15 @@ function joinGroupByCode(code) {
     return;
   }
 
-  if (target.members && target.members.some(m => m.username.toLowerCase() === currentUser.username.toLowerCase())) {
+  const meLower = String(currentUser.username).toLowerCase();
+  const meName = currentUser.displayName || currentUser.name || meLower;
+
+  if (target.members && target.members.some(m => m.username.toLowerCase() === meLower)) {
     currentUser.studyGroupId = target.id;
     currentUser.studyGroupCode = target.code;
     currentUser.studyGroup = target.code;
     localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
+    saveStoredGroups(groups);
     alert(`Kamu sudah menjadi anggota dari "${target.name}". Membuka markas belajar...`);
     renderApp();
     return;
@@ -2276,8 +2455,8 @@ function joinGroupByCode(code) {
   if (!target.members) target.members = [];
 
   target.members.push({
-    username: currentUser.username,
-    name: currentUser.displayName || currentUser.name || currentUser.username,
+    username: meLower,
+    name: meName,
     role: "siswa",
     joinedAt: new Date().toISOString(),
     damageContributed: 0,
@@ -2292,7 +2471,7 @@ function joinGroupByCode(code) {
   localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
 
   try {
-    const pKey = `cpns_profile_${currentUser.username}`;
+    const pKey = `cpns_profile_${meLower}`;
     const pRaw = localStorage.getItem(pKey);
     const pObj = pRaw ? JSON.parse(pRaw) : {};
     pObj.studyGroup = target.code;
@@ -2301,11 +2480,24 @@ function joinGroupByCode(code) {
     localStorage.setItem(pKey, JSON.stringify(pObj));
   } catch (e) {}
 
+  // Simpan relasi ke 3 tabel Supabase: group_members, study_groups, dan profiles
   if (typeof getSupabase === 'function') {
     const sb = getSupabase();
     if (sb) {
-      sb.from('study_groups').update({ member_count: target.members.length }).eq('id', target.id).then(() => {});
-      sb.from('profiles').update({ study_group: target.code, group_role: 'siswa' }).eq('username', currentUser.username).then(() => {});
+      try {
+        await sb.from('group_members').upsert([{
+          group_id: target.id,
+          username: meLower,
+          display_name: meName,
+          role: 'siswa',
+          contribution_exp: 0
+        }], { onConflict: 'group_id,username' });
+
+        await sb.from('study_groups').update({ member_count: target.members.length }).eq('id', target.id);
+        await sb.from('profiles').update({ study_group: target.code, group_role: 'siswa' }).ilike('username', meLower);
+      } catch (e) {
+        console.warn('Supabase join group sync notice:', e);
+      }
     }
   }
 
@@ -2313,7 +2505,7 @@ function joinGroupByCode(code) {
   renderApp();
 }
 
-function createNewGroup(name, motto) {
+async function createNewGroup(name, motto) {
   if (currentGroup) {
     alert(`Sistem 1 Pelajar = 1 Grup (Clan): Anda sudah tergabung di "${currentGroup.name}". Silakan keluar dari grup Anda terlebih dahulu untuk membuat grup baru.`);
     return;
@@ -2322,6 +2514,9 @@ function createNewGroup(name, motto) {
     alert("Nama grup belajar tidak boleh kosong!");
     return;
   }
+
+  const ownerUsername = String(currentUser.username).trim().toLowerCase();
+  const ownerDisplayName = currentUser.displayName || currentUser.name || ownerUsername;
 
   // Nama grup TIDAK unik: grup memiliki ID unik dan Kode Akses unik tersendiri
   const groups = getStoredGroups();
@@ -2334,20 +2529,21 @@ function createNewGroup(name, motto) {
     name: name.trim(),
     motto: motto ? motto.trim() : "Bersama tembus NIP!",
     equippedTitle: null,
-    ownerUsername: currentUser.username,
+    ownerUsername: ownerUsername,
+    ownerName: ownerDisplayName,
     level: 1,
     exp: 100,
     expTarget: 2000,
     streakDays: 1,
     maxMembers: 30,
     announcement: "Selamat datang di markas belajar! Mari saling dukung dan drill soal setiap hari.",
-    announcementUpdatedBy: currentUser.username,
+    announcementUpdatedBy: ownerUsername,
     announcementUpdatedAt: new Date().toISOString(),
     status: "Aktif",
     members: [
       {
-        username: currentUser.username,
-        name: currentUser.displayName || currentUser.name || currentUser.username,
+        username: ownerUsername,
+        name: ownerDisplayName,
         role: "kepsek", // Pembuat otomatis jadi Kepala Sekolah
         joinedAt: new Date().toISOString(),
         damageContributed: 0,
@@ -2355,6 +2551,53 @@ function createNewGroup(name, motto) {
       }
     ]
   };
+
+  // 1. Simpan ke Supabase Cloud terlebih dahulu agar langsung bisa dicari oleh teman di perangkat lain!
+  if (typeof getSupabase === 'function') {
+    const sb = getSupabase();
+    if (sb) {
+      try {
+        const { error: insertErr } = await sb.from('study_groups').insert([{
+          id: newGroup.id,
+          name: newGroup.name,
+          code: newGroup.code,
+          owner_username: ownerUsername,
+          owner_name: ownerDisplayName,
+          description: newGroup.motto,
+          member_count: 1,
+          max_members: 30,
+          level: 1,
+          current_exp: 100,
+          streak_days: 1,
+          announcement: newGroup.announcement,
+          status: 'Aktif'
+        }]);
+
+        if (insertErr) {
+          console.error('❌ [Supabase] Gagal menyimpan grup ke cloud:', insertErr);
+          alert(`⚠️ Gagal menyimpan grup ke database cloud Supabase: ${insertErr.message}\n\nPastikan tabel study_groups sudah aktif di Supabase.`);
+          return;
+        }
+
+        // Insert owner ke tabel relasi group_members
+        await sb.from('group_members').upsert([{
+          group_id: newGroup.id,
+          username: ownerUsername,
+          display_name: ownerDisplayName,
+          role: 'kepsek',
+          contribution_exp: 0
+        }], { onConflict: 'group_id,username' });
+
+        // Update kolom study_group & group_role di tabel profiles
+        await sb.from('profiles').update({
+          study_group: newGroup.code,
+          group_role: 'kepsek'
+        }).ilike('username', ownerUsername);
+      } catch (err) {
+        console.error('Supabase create group exception:', err);
+      }
+    }
+  }
 
   groups.push(newGroup);
   saveStoredGroups(groups);
@@ -2366,7 +2609,7 @@ function createNewGroup(name, motto) {
   localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(currentUser));
 
   try {
-    const pKey = `cpns_profile_${currentUser.username}`;
+    const pKey = `cpns_profile_${ownerUsername}`;
     const pRaw = localStorage.getItem(pKey);
     const pObj = pRaw ? JSON.parse(pRaw) : {};
     pObj.studyGroup = newGroup.code;
@@ -2375,33 +2618,7 @@ function createNewGroup(name, motto) {
     localStorage.setItem(pKey, JSON.stringify(pObj));
   } catch (e) {}
 
-  if (typeof getSupabase === 'function') {
-    const sb = getSupabase();
-    if (sb) {
-      sb.from('study_groups').insert([{
-        id: newGroup.id,
-        name: newGroup.name,
-        code: newGroup.code,
-        owner_username: currentUser.username,
-        owner_name: currentUser.displayName || currentUser.name || currentUser.username,
-        description: newGroup.motto,
-        member_count: 1,
-        max_members: 30,
-        level: 1,
-        current_exp: 100,
-        streak_days: 1,
-        announcement: newGroup.announcement,
-        status: 'Aktif'
-      }]).then(() => {
-        sb.from('profiles').update({
-          study_group: newGroup.code,
-          group_role: 'kepsek'
-        }).eq('username', currentUser.username).then(() => {});
-      }).catch(err => console.warn('Supabase create group sync notice:', err));
-    }
-  }
-
-  alert(`Kelompok belajar "${newGroup.name}" berhasil dibuat!\nKode Undangan: ${newCode}\nPeranmu: Kepala Sekolah (Owner)`);
+  alert(`✅ Kelompok belajar "${newGroup.name}" berhasil dibuat & tersimpan di database cloud!\n\n• Kode Undangan: ${newCode}\n• Owner (Kepala Sekolah): ${ownerDisplayName} (@${ownerUsername})\n\nTemanmu sekarang bisa langsung bergabung menggunakan kode ${newCode} dari perangkat mana pun!`);
   renderApp();
 }
 
