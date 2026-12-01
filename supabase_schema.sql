@@ -35,6 +35,13 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS powerups JSONB DEFAULT '{}'::jsonb
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS daily_absen_date DATE DEFAULT NULL;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS target_config JSONB DEFAULT NULL;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT FALSE;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS account_tier TEXT;
+
+-- Backfill akun eksisting menjadi 'spesial' (default akun saat ini), admin menjadi 'admin',
+-- lalu set default untuk akun baru yang dibuat ke depannya menjadi 'biasa'.
+UPDATE profiles SET account_tier = 'admin' WHERE LOWER(username) = 'admin' AND (account_tier IS NULL OR account_tier = '');
+UPDATE profiles SET account_tier = 'spesial' WHERE LOWER(username) != 'admin' AND (account_tier IS NULL OR account_tier = '');
+ALTER TABLE profiles ALTER COLUMN account_tier SET DEFAULT 'biasa';
 
 -- 1.1 TABEL DAFTAR GRUP BELAJAR (STUDY GROUPS & RPG GUILD)
 -- Catatan: Nama grup TIDAK unik (grup memiliki id unik dan code unik tersendiri)

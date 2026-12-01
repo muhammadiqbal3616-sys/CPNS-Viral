@@ -115,6 +115,7 @@ async function handleLogin(event) {
       username: 'admin',
       displayName: 'Administrator CPNS',
       role: 'Super Admin',
+      accountTier: 'admin',
       color: '#10B981',
       bg: '#D1FAE5',
       isAdmin: true,
@@ -144,15 +145,23 @@ async function handleLogin(event) {
       const remote = await fetchProfileFromSupabase(enteredUsername);
       if (remote && remote.username && remote.username !== 'admin') {
         const isRemoteBanned = (remote.role === 'Banned') || isUserBanned(remote.username);
+        const remoteTier = (typeof normalizeAccountTier === 'function')
+          ? normalizeAccountTier(remote.account_tier, remote.username, remote.role)
+          : (remote.account_tier || 'spesial');
         member = {
           username: remote.username,
           displayName: remote.display_name || remote.username,
           role: isRemoteBanned ? 'Banned' : 'Pelajar',
+          accountTier: remoteTier,
+          account_tier: remoteTier,
           isBanned: isRemoteBanned,
           color: remote.avatar_color || '#4F46E5',
           bg: remote.avatar_bg || '#EEF2FF',
           studyGroup: remote.study_group || null
         };
+        if (typeof setStoredUserTier === 'function') {
+          setStoredUserTier(member.username, remoteTier);
+        }
         let custom = getSquadMembers();
         if (!custom.some(c => c.username === member.username)) {
           custom.push(member);
@@ -173,17 +182,29 @@ async function handleLogin(event) {
 
   let expectedPassword = getUserPassword(enteredUsername);
 
-  // Jika password diubah di cloud oleh Admin
+  // Jika password atau account_tier diubah di cloud oleh Admin
   if (typeof fetchProfileFromSupabase === 'function') {
     try {
       const remote = await fetchProfileFromSupabase(enteredUsername);
-      if (remote && remote.password) {
-        expectedPassword = remote.password;
-        try {
-          const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
-          creds[enteredUsername.toLowerCase()] = remote.password;
-          localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
-        } catch (e) {}
+      if (remote) {
+        if (remote.password) {
+          expectedPassword = remote.password;
+          try {
+            const creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
+            creds[enteredUsername.toLowerCase()] = remote.password;
+            localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+          } catch (e) {}
+        }
+        if (remote.account_tier && typeof setStoredUserTier === 'function') {
+          const syncedTier = (typeof normalizeAccountTier === 'function')
+            ? normalizeAccountTier(remote.account_tier, remote.username, remote.role)
+            : remote.account_tier;
+          setStoredUserTier(remote.username, syncedTier);
+          if (member) {
+            member.accountTier = syncedTier;
+            member.account_tier = syncedTier;
+          }
+        }
       }
     } catch (e) {}
   }
@@ -198,10 +219,16 @@ async function handleLogin(event) {
   // Berhasil Login!
   setMascotSpeech(`Yey! Selamat datang kembali, <b>${member.displayName}</b>! 🎉`, 'happy');
 
+  const resolvedTier = (typeof getStoredUserTier === 'function')
+    ? getStoredUserTier(member.username)
+    : (member.accountTier || member.account_tier || 'spesial');
+
   const authPayload = {
     username: member.username,
     displayName: member.displayName,
     role: member.role,
+    accountTier: resolvedTier,
+    account_tier: resolvedTier,
     avatarColor: member.color,
     avatarBg: member.bg,
     loginAt: new Date().toISOString()

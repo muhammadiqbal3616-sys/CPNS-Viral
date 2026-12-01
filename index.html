@@ -382,8 +382,8 @@
     </div>
   </div>
 
-  <!-- Script Dashboard & Task Harian (Streak Igniter Engine) -->
-  <script src="drill_bank.js"></script>
+  <!-- Script Dashboard & Task Harian (Streak Igniter Engine - Global Non-Verified Pool) -->
+  <script src="unverified_drill_bank.js"></script>
   <script src="topbar.js"></script>
   <script>
     // State Task Harian
@@ -458,11 +458,11 @@
     // 1. ENGINE TASK HARIAN (STREAK IGNITER - 0ms INSTANT LOAD)
     // =========================================================================
     function getQuestionsBank() {
-      if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
-        return ALL_DRILL_QUESTIONS;
+      if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_UNVERIFIED_DRILL_QUESTIONS) && ALL_UNVERIFIED_DRILL_QUESTIONS.length > 0) {
+        return ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
       }
-      if (typeof window !== 'undefined' && window.ALL_DRILL_QUESTIONS && Array.isArray(window.ALL_DRILL_QUESTIONS)) {
-        return window.ALL_DRILL_QUESTIONS;
+      if (typeof window !== 'undefined' && window.ALL_UNVERIFIED_DRILL_QUESTIONS && Array.isArray(window.ALL_UNVERIFIED_DRILL_QUESTIONS)) {
+        return window.ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
       }
       return [];
     }

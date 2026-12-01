@@ -136,24 +136,32 @@ function saveDatabase() {
 let masterDrillQuestions = [];
 function loadMasterBank() {
   try {
-    const drillPath = path.join(PUBLIC_DIR, 'drill_bank.js');
-    if (fs.existsSync(drillPath)) {
-      const code = fs.readFileSync(drillPath, 'utf8');
-      masterDrillQuestions = vm.runInNewContext(code + '\n; ALL_DRILL_QUESTIONS;');
-      console.log(`📚 [Master Bank] ${masterDrillQuestions.length} butir soal terkurasi siap digunakan.`);
+    // Task Harian (Global) HANYA menggunakan bank soal non-verified agar soal verified tidak pernah bocor
+    const unverifiedPath = path.join(PUBLIC_DIR, 'unverified_drill_bank.js');
+    if (fs.existsSync(unverifiedPath)) {
+      const code = fs.readFileSync(unverifiedPath, 'utf8');
+      const loaded = vm.runInNewContext(code + '\n; ALL_UNVERIFIED_DRILL_QUESTIONS;');
+      masterDrillQuestions = Array.isArray(loaded)
+        ? loaded.filter(q => q && q.isVerified !== true).map(q => ({ ...q, isVerified: false }))
+        : [];
+      console.log(`📚 [Master Bank Global] ${masterDrillQuestions.length} butir soal non-verified siap untuk Task Harian.`);
     }
   } catch (e) {
-    console.error('❌ [Master Bank] Gagal memuat drill_bank.js:', e);
+    console.error('❌ [Master Bank Global] Gagal memuat unverified_drill_bank.js:', e);
   }
 }
 
 function getDeterministicDailyQuestions(dateStr) {
-  if (db.daily_questions[dateStr] && db.daily_questions[dateStr].length === 9) {
-    return db.daily_questions[dateStr];
-  }
-
   if (!masterDrillQuestions || masterDrillQuestions.length === 0) {
     loadMasterBank();
+  }
+
+  // Pastikan cache harian tidak mengandung soal verified lama
+  if (db.daily_questions[dateStr] && db.daily_questions[dateStr].length === 9) {
+    const allSafe = db.daily_questions[dateStr].every(q => q && q.isVerified === false);
+    if (allSafe) {
+      return db.daily_questions[dateStr];
+    }
   }
 
   // Hash date string

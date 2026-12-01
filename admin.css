@@ -441,6 +441,40 @@ body {
   color: white;
 }
 
+.btn-sm-tier-up {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+.btn-sm-tier-up:hover {
+  background: #D97706;
+  color: white;
+}
+
+.btn-sm-tier-down {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+.btn-sm-tier-down:hover {
+  background: #475569;
+  color: white;
+}
+
+.badge-tier-spesial {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  font-weight: 800;
+}
+
+.badge-tier-biasa {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #C7D2FE;
+  font-weight: 700;
+}
+
 .btn-sm-approve {
   background: var(--success-50);
   color: var(--success-500);

@@ -25,6 +25,151 @@ function getSupabase() {
   return null;
 }
 
+// ==========================================================================
+// 0. ROLE LEVEL / ACCOUNT TIER HELPERS (admin | spesial | biasa)
+// ==========================================================================
+
+function normalizeAccountTier(tier, username = '', role = '') {
+  const u = String(username || '').trim().toLowerCase();
+  const r = String(role || '').trim().toLowerCase();
+  const t = String(tier || '').trim().toLowerCase();
+
+  if (u === 'admin' || r === 'super admin' || r === 'admin' || t === 'admin') {
+    return 'admin';
+  }
+  if (t === 'biasa' || t === 'regular' || t === 'pelajar biasa' || r === 'pelajar biasa') {
+    return 'biasa';
+  }
+  if (t === 'spesial' || t === 'special' || t === 'pelajar spesial' || r === 'pelajar spesial') {
+    return 'spesial';
+  }
+  // Akun eksisting sebelum fitur role level diperlakukan sebagai 'spesial'
+  return 'spesial';
+}
+
+function getAccountTierLabel(tier) {
+  const normalized = normalizeAccountTier(tier);
+  if (normalized === 'admin') return 'Super Admin';
+  if (normalized === 'spesial') return 'Pelajar Spesial';
+  return 'Pelajar Biasa';
+}
+
+function getStoredUserTier(username) {
+  if (!username) return 'biasa';
+  const u = String(username).trim().toLowerCase();
+  if (u === 'admin') return 'admin';
+
+  // 1. Cek map override lokal (prioritas tinggi dari perubahan admin)
+  try {
+    const tierMap = JSON.parse(localStorage.getItem('cpns_user_tiers') || '{}');
+    if (tierMap && tierMap[u]) {
+      return normalizeAccountTier(tierMap[u], u);
+    }
+  } catch (e) {}
+
+  // 2. Cek profil lokal
+  try {
+    const p = JSON.parse(localStorage.getItem(`cpns_profile_${u}`) || '{}');
+    if (p && (p.accountTier || p.account_tier)) {
+      return normalizeAccountTier(p.accountTier || p.account_tier, u, p.role);
+    }
+  } catch (e) {}
+
+  // 3. Cek daftar squad lokal
+  try {
+    const squad = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+    if (Array.isArray(squad)) {
+      const found = squad.find(m => m && m.username && m.username.toLowerCase() === u);
+      if (found && (found.accountTier || found.account_tier)) {
+        return normalizeAccountTier(found.accountTier || found.account_tier, u, found.role);
+      }
+    }
+  } catch (e) {}
+
+  // 4. Cek sesi auth aktif
+  try {
+    const auth = JSON.parse(localStorage.getItem('cpns_auth_user') || '{}');
+    if (auth && auth.username && auth.username.toLowerCase() === u) {
+      if (auth.isAdmin === true) return 'admin';
+      if (auth.accountTier || auth.account_tier) {
+        return normalizeAccountTier(auth.accountTier || auth.account_tier, u, auth.role);
+      }
+    }
+  } catch (e) {}
+
+  // Default untuk akun lama yang belum punya field accountTier = spesial
+  return 'spesial';
+}
+
+function setStoredUserTier(username, newTier) {
+  if (!username) return;
+  const u = String(username).trim().toLowerCase();
+  const normalized = normalizeAccountTier(newTier, u);
+
+  // 1. Simpan di cpns_user_tiers
+  try {
+    const tierMap = JSON.parse(localStorage.getItem('cpns_user_tiers') || '{}');
+    tierMap[u] = normalized;
+    localStorage.setItem('cpns_user_tiers', JSON.stringify(tierMap));
+  } catch (e) {}
+
+  // 2. Update cpns_profile_<username>
+  try {
+    const key = `cpns_profile_${u}`;
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const p = JSON.parse(raw);
+      p.accountTier = normalized;
+      p.account_tier = normalized;
+      localStorage.setItem(key, JSON.stringify(p));
+    }
+  } catch (e) {}
+
+  // 3. Update cpns_custom_squad
+  try {
+    const squad = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+    if (Array.isArray(squad)) {
+      const idx = squad.findIndex(m => m && m.username && m.username.toLowerCase() === u);
+      if (idx !== -1) {
+        squad[idx].accountTier = normalized;
+        squad[idx].account_tier = normalized;
+        localStorage.setItem('cpns_custom_squad', JSON.stringify(squad));
+      }
+    }
+  } catch (e) {}
+
+  // 4. Update cpns_auth_user jika user ini yang sedang login
+  try {
+    const rawAuth = localStorage.getItem('cpns_auth_user');
+    if (rawAuth) {
+      const auth = JSON.parse(rawAuth);
+      if (auth && auth.username && auth.username.toLowerCase() === u) {
+        auth.accountTier = normalized;
+        auth.account_tier = normalized;
+        localStorage.setItem('cpns_auth_user', JSON.stringify(auth));
+      }
+    }
+  } catch (e) {}
+}
+
+function getCurrentUserAccountTier() {
+  try {
+    const rawAuth = localStorage.getItem('cpns_auth_user');
+    if (!rawAuth) return 'biasa';
+    const auth = JSON.parse(rawAuth);
+    if (!auth || !auth.username) return 'biasa';
+    if (auth.username.toLowerCase() === 'admin' || auth.isAdmin === true) return 'admin';
+    return getStoredUserTier(auth.username);
+  } catch (e) {
+    return 'biasa';
+  }
+}
+
+function canCurrentUserAccessVerified() {
+  const tier = getCurrentUserAccountTier();
+  return tier === 'admin' || tier === 'spesial';
+}
+
 // 1. Simpan / Perbarui Profil ke Supabase
 async function syncProfileToSupabase(profile) {
   if (!profile || !profile.username) return;
@@ -32,10 +177,17 @@ async function syncProfileToSupabase(profile) {
   if (!sb) return;
 
   const usernameLower = profile.username.toLowerCase();
+  const resolvedTier = normalizeAccountTier(
+    profile.accountTier || profile.account_tier || getStoredUserTier(usernameLower),
+    usernameLower,
+    profile.role
+  );
+
   const payload = {
     username: usernameLower,
     display_name: profile.displayName || profile.display_name || profile.username,
     role: (usernameLower === 'admin') ? 'Admin' : 'Pelajar',
+    account_tier: resolvedTier,
     avatar_color: profile.avatarColor || profile.avatar_color || (profile.color || '#4F46E5'),
     avatar_bg: profile.avatarBg || profile.avatar_bg || (profile.bg || '#EEF2FF'),
     level: profile.level || 1,
@@ -54,7 +206,16 @@ async function syncProfileToSupabase(profile) {
       .upsert(payload, { onConflict: 'username' });
 
     if (error) {
-      console.warn('[Supabase Sync Profile Error]:', error.message);
+      // Fallback jika kolom account_tier belum dijalankan di SQL Editor Supabase
+      if (String(error.message || '').toLowerCase().includes('account_tier')) {
+        delete payload.account_tier;
+        const retry = await sb.from('profiles').upsert(payload, { onConflict: 'username' });
+        if (retry.error) {
+          console.warn('[Supabase Sync Profile Retry Error]:', retry.error.message);
+        }
+      } else {
+        console.warn('[Supabase Sync Profile Error]:', error.message);
+      }
     } else {
       console.log('☁️ [Supabase] Profil berhasil disinkronkan ke cloud untuk:', usernameLower);
     }
@@ -128,6 +289,31 @@ async function updateUserPasswordInCloud(username, newPassword) {
     return true;
   } catch (e) {
     console.warn('[Supabase Update Password Exception]:', e);
+    return false;
+  }
+}
+
+// 2.3 Update Role Level (Account Tier: 'biasa' | 'spesial') oleh Administrator
+async function updateUserAccountTierInCloud(username, newTier) {
+  const sb = getSupabase();
+  if (!sb || !username) return false;
+  const u = username.trim().toLowerCase();
+  const normalized = normalizeAccountTier(newTier, u);
+
+  try {
+    const { error } = await sb
+      .from('profiles')
+      .update({ account_tier: normalized })
+      .ilike('username', u);
+
+    if (error) {
+      console.warn('[Supabase Update Account Tier Error]:', error.message);
+      return false;
+    }
+    console.log(`⭐ [Supabase] Role level akun @${u} berhasil diperbarui ke "${normalized}" di cloud.`);
+    return true;
+  } catch (e) {
+    console.warn('[Supabase Update Account Tier Exception]:', e);
     return false;
   }
 }
@@ -334,10 +520,18 @@ async function loadCloudDataForUser(username) {
         existingLocalProfile = JSON.parse(localStorage.getItem(`cpns_profile_${username}`) || '{}');
       } catch (e) {}
 
+      const resolvedTier = normalizeAccountTier(
+        pData.account_tier || existingLocalProfile.accountTier || existingLocalProfile.account_tier,
+        pData.username,
+        pData.role
+      );
+
       const profileObj = Object.assign({}, existingLocalProfile, {
         username: pData.username,
         displayName: pData.display_name,
         role: (pData.username === 'admin') ? 'Admin' : 'Pelajar',
+        accountTier: resolvedTier,
+        account_tier: resolvedTier,
         avatarColor: pData.avatar_color || existingLocalProfile.avatarColor || '#9B8BE8',
         avatarBg: pData.avatar_bg || existingLocalProfile.avatarBg || '#EFEBFD',
         level: Math.max(pData.level || 1, existingLocalProfile.level || 1),
@@ -357,6 +551,7 @@ async function loadCloudDataForUser(username) {
         targetConfig: pData.target_config || existingLocalProfile.targetConfig || null
       });
       localStorage.setItem(`cpns_profile_${username}`, JSON.stringify(profileObj));
+      setStoredUserTier(pData.username, resolvedTier);
 
       // Sinkronkan juga powerup & absen harian ke cache lokal grup bila ada di cloud
       if (pData.powerups && Object.keys(pData.powerups).length > 0) {

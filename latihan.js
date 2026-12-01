@@ -84,6 +84,33 @@ let sessionCorrectCount = 0;
 let sessionEarnedExp = 0;
 let isOptionLocked = false;
 
+function isLatihanSpecialUser() {
+  if (typeof canCurrentUserAccessVerified === 'function') {
+    return canCurrentUserAccessVerified();
+  }
+  return true;
+}
+
+function applyLatihanRoleRestrictions() {
+  if (isLatihanSpecialUser()) return;
+
+  // Pelajar Biasa: tidak dapat memilih filter verified/unverified & tidak melihat badge status
+  normalVerification = 'UNVERIFIED';
+  survivalVerification = 'UNVERIFIED';
+  timeAttackVerification = 'UNVERIFIED';
+
+  ['btnNormalVerVERIFIED', 'btnTAVerVERIFIED', 'btnSurvVerVERIFIED'].forEach(btnId => {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      const container = btn.closest('.sub-filter-group') || btn.closest('.config-group') || (btn.parentElement && btn.parentElement.parentElement);
+      if (container) container.style.display = 'none';
+    }
+  });
+
+  const statusBadge = document.getElementById('drillStatusBadge');
+  if (statusBadge) statusBadge.style.display = 'none';
+}
+
 // 2. Inisialisasi DOM
 document.addEventListener('DOMContentLoaded', () => {
   // Load Auth User
@@ -102,6 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSurvivalRecord();
     loadTimeAttackRecord();
   }
+
+  // Terapkan pembatasan UI & data berdasarkan Role Level (Pelajar Biasa vs Pelajar Spesial)
+  applyLatihanRoleRestrictions();
 
   // Populate sub-materi selector awal (Default SEMUA / ALL)
   populateSubtopicOptions(normalPilar);
@@ -190,11 +220,15 @@ function updateSubtopicDescAndPreview() {
   const previewEl = document.getElementById('drillSelectionPreviewText');
   if (previewEl && current) {
     const cleanSubName = current.name.replace(/^[^\s]+\s/, '');
-    const verLabel = normalVerification === 'ALL'
-      ? 'Keduanya'
-      : (normalVerification === 'VERIFIED' ? 'Verified Resmi' : 'Draft / Unverified');
     const pilarLabel = normalPilar === 'ALL' ? 'Semua Pilar' : normalPilar;
-    previewEl.textContent = `${pilarLabel} • ${cleanSubName} • ${verLabel} • ${normalCount} Nomor (Tersedia ${pool.length} Butir)`;
+    if (isLatihanSpecialUser()) {
+      const verLabel = normalVerification === 'ALL'
+        ? 'Keduanya'
+        : (normalVerification === 'VERIFIED' ? 'Verified Resmi' : 'Draft / Unverified');
+      previewEl.textContent = `${pilarLabel} • ${cleanSubName} • ${verLabel} • ${normalCount} Nomor (Tersedia ${pool.length} Butir)`;
+    } else {
+      previewEl.textContent = `${pilarLabel} • ${cleanSubName} • ${normalCount} Nomor (Tersedia ${pool.length} Butir)`;
+    }
   }
 }
 
@@ -275,9 +309,9 @@ function updateSurvivalPreview() {
   const previewEl = document.getElementById('survivalSelectionPreviewText');
   if (!previewEl) return;
 
-  const verLabel = survivalVerification === 'ALL'
-    ? 'Keduanya'
-    : (survivalVerification === 'VERIFIED' ? 'Verified' : 'Draft');
+  const verLabel = isLatihanSpecialUser()
+    ? (survivalVerification === 'ALL' ? ' • Keduanya' : (survivalVerification === 'VERIFIED' ? ' • Verified' : ' • Draft'))
+    : '';
 
   const durText = survivalTimePerQuestion < 60 
     ? `${survivalTimePerQuestion} Detik/Soal` 
@@ -285,7 +319,7 @@ function updateSurvivalPreview() {
 
   if (survivalPilar === 'ALL') {
     const total = getMasterPool(survivalVerification).length;
-    previewEl.textContent = `Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${durText} • ${verLabel} • ${total} Soal Tersedia`;
+    previewEl.textContent = `Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • ${durText}${verLabel} • ${total} Soal Tersedia`;
   } else {
     const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
     const current = subtopics.find(s => s.id === survivalSubtopic);
@@ -295,7 +329,7 @@ function updateSurvivalPreview() {
     const pool = (survivalSubtopic === 'ALL') 
       ? getSubtopicPool(survivalPilar, 'ALL', survivalVerification) 
       : getSubtopicPool(survivalPilar, survivalSubtopic, survivalVerification);
-    previewEl.textContent = `${survivalPilar} • ${subName} • ${durText} • ${verLabel} • ${pool.length} Soal Tersedia`;
+    previewEl.textContent = `${survivalPilar} • ${subName} • ${durText}${verLabel} • ${pool.length} Soal Tersedia`;
   }
 }
 
@@ -375,13 +409,13 @@ function updateTimeAttackPreview() {
   if (!previewEl) return;
 
   const durMinutes = Math.round(timeAttackDuration / 60);
-  const verLabel = timeAttackVerification === 'ALL'
-    ? 'Keduanya'
-    : (timeAttackVerification === 'VERIFIED' ? 'Verified' : 'Draft');
+  const verLabel = isLatihanSpecialUser()
+    ? (timeAttackVerification === 'ALL' ? ' • Keduanya' : (timeAttackVerification === 'VERIFIED' ? ' • Verified' : ' • Draft'))
+    : '';
 
   if (timeAttackPilar === 'ALL') {
     const total = getMasterPool(timeAttackVerification).length;
-    previewEl.textContent = `${durMinutes} Menit • Campuran Semua Pilar • ${verLabel} • ${total} Soal Siap`;
+    previewEl.textContent = `${durMinutes} Menit • Campuran Semua Pilar${verLabel} • ${total} Soal Siap`;
   } else {
     const subtopics = SUBTOPICS_BY_PILAR[timeAttackPilar] || [];
     const current = subtopics.find(s => s.id === timeAttackSubtopic);
@@ -391,7 +425,7 @@ function updateTimeAttackPreview() {
     const pool = (timeAttackSubtopic === 'ALL') 
       ? getSubtopicPool(timeAttackPilar, 'ALL', timeAttackVerification) 
       : getSubtopicPool(timeAttackPilar, timeAttackSubtopic, timeAttackVerification);
-    previewEl.textContent = `${durMinutes} Menit • ${timeAttackPilar} • ${subName} • ${verLabel} • ${pool.length} Soal Tersedia`;
+    previewEl.textContent = `${durMinutes} Menit • ${timeAttackPilar} • ${subName}${verLabel} • ${pool.length} Soal Tersedia`;
   }
 }
 
@@ -492,7 +526,7 @@ function startNormalMode() {
     ? 'SEMUA SUB-MATERI'
     : (curSub ? curSub.name.replace(/^[^\s]+\s/, '').toUpperCase() : 'SUB-MATERI');
 
-  const verBadge = normalVerification === 'ALL' ? '' : (normalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
+  const verBadge = (!isLatihanSpecialUser() || normalVerification === 'ALL') ? '' : (normalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
   const pilarName = normalPilar === 'ALL' ? 'SEMUA PILAR' : normalPilar;
 
   const badge = document.getElementById('sessionModeBadge');
@@ -550,7 +584,7 @@ function startTimeAttackMode() {
     badgeTitle += ` • ${timeAttackPilar} (${sName.toUpperCase()})`;
   }
 
-  const verBadge = timeAttackVerification === 'ALL' ? '' : (timeAttackVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
+  const verBadge = (!isLatihanSpecialUser() || timeAttackVerification === 'ALL') ? '' : (timeAttackVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
   badgeTitle += verBadge;
 
   const badge = document.getElementById('sessionModeBadge');
@@ -648,7 +682,7 @@ function startSurvivalMode() {
     badgeTitle += ` (${survivalPilar} • ${sName.toUpperCase()})`;
   }
 
-  const verBadge = survivalVerification === 'ALL' ? '' : (survivalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
+  const verBadge = (!isLatihanSpecialUser() || survivalVerification === 'ALL') ? '' : (survivalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
   badgeTitle += verBadge;
 
   const badge = document.getElementById('sessionModeBadge');
@@ -737,14 +771,19 @@ function loadDrillQuestion(index) {
   document.getElementById('drillTopicName').innerText = topicLabel;
   document.getElementById('drillQuestionText').innerHTML = q.pertanyaan;
 
-  // Status badge (Verified vs Unverified)
-  const isQVerified = (q.isVerified !== false);
+  // Status badge (Verified vs Unverified) — HANYA ditampilkan untuk Pelajar Spesial / Admin
   const statusBadge = document.getElementById('drillStatusBadge');
   if (statusBadge) {
-    statusBadge.className = `q-status-badge ${isQVerified ? 'badge-verified' : 'badge-unverified'}`;
-    statusBadge.innerHTML = isQVerified 
-      ? '<i class="fa-solid fa-circle-check"></i> Verified' 
-      : '<i class="fa-solid fa-flask-vial"></i> Unverified / Draft';
+    if (isLatihanSpecialUser()) {
+      const isQVerified = (q.isVerified !== false);
+      statusBadge.style.display = '';
+      statusBadge.className = `q-status-badge ${isQVerified ? 'badge-verified' : 'badge-unverified'}`;
+      statusBadge.innerHTML = isQVerified 
+        ? '<i class="fa-solid fa-circle-check"></i> Verified' 
+        : '<i class="fa-solid fa-flask-vial"></i> Unverified / Draft';
+    } else {
+      statusBadge.style.display = 'none';
+    }
   }
 
   // Hide feedback box
@@ -1219,20 +1258,25 @@ function repeatCurrentDrill() {
   else startSurvivalMode();
 }
 
-// 14. Helpers & Master Pool (990+ Verified + 1.100 Unverified + Dasar + Custom Admin)
+// 14. Helpers & Master Pool (Role-Aware: Pelajar Biasa hanya mendapat Non-Verified + Dasar)
 function getMasterPool(verificationFilter = 'ALL') {
+  const canAccessVerified = isLatihanSpecialUser();
   let list = [];
-  if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
-    ALL_DRILL_QUESTIONS.forEach(q => {
-      list.push({ ...q, isVerified: (q.isVerified !== false) });
-    });
-  } else if (typeof TRYOUT_QUESTIONS !== 'undefined' && Array.isArray(TRYOUT_QUESTIONS)) {
-    TRYOUT_QUESTIONS.forEach(q => {
-      list.push({ ...q, isVerified: (q.isVerified !== false) });
-    });
+
+  // 1. Soal VERIFIED (drill_bank.js) HANYA boleh masuk jika user adalah Pelajar Spesial / Admin
+  if (canAccessVerified) {
+    if (typeof ALL_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_DRILL_QUESTIONS) && ALL_DRILL_QUESTIONS.length > 0) {
+      ALL_DRILL_QUESTIONS.forEach(q => {
+        list.push({ ...q, isVerified: (q.isVerified !== false) });
+      });
+    } else if (typeof TRYOUT_QUESTIONS !== 'undefined' && Array.isArray(TRYOUT_QUESTIONS)) {
+      TRYOUT_QUESTIONS.forEach(q => {
+        list.push({ ...q, isVerified: (q.isVerified !== false) });
+      });
+    }
   }
 
-  // Tambahkan butir soal UNVERIFIED dari unverified_drill_bank.js jika tersedia
+  // 2. Tambahkan butir soal UNVERIFIED dari unverified_drill_bank.js jika tersedia
   if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== 'undefined' && Array.isArray(ALL_UNVERIFIED_DRILL_QUESTIONS)) {
     ALL_UNVERIFIED_DRILL_QUESTIONS.forEach(q => {
       if (!list.some(existing => existing.id === q.id)) {
@@ -1241,27 +1285,29 @@ function getMasterPool(verificationFilter = 'ALL') {
     });
   }
 
-  // Tambahkan butir soal DASAR jika belum tergabung
+  // 3. Tambahkan butir soal DASAR (Matematika Dasar buatan sendiri) jika belum tergabung
   if (typeof DASAR_QUESTIONS !== 'undefined' && typeof DASAR_QUESTIONS === 'object') {
     Object.keys(DASAR_QUESTIONS).forEach(k => {
       const arr = DASAR_QUESTIONS[k];
       if (Array.isArray(arr)) {
         arr.forEach(q => {
           if (!list.some(existing => existing.id === q.id)) {
-            list.push({ ...q, isVerified: true });
+            list.push({ ...q, isVerified: canAccessVerified ? true : false, isDasarLocal: true });
           }
         });
       }
     });
   }
 
-  // Tambahkan butir soal kustom dari Admin / Q-Gen
+  // 4. Tambahkan butir soal kustom dari Admin / Q-Gen
   try {
     const custom = JSON.parse(localStorage.getItem('cpns_custom_questions') || '[]');
     if (Array.isArray(custom) && custom.length > 0) {
       custom.forEach(q => {
+        const isQVer = (q.isVerified === true);
+        if (!canAccessVerified && isQVer) return;
         if (!list.some(existing => existing.id === q.id)) {
-          list.push({ ...q, isVerified: (q.isVerified === true) });
+          list.push({ ...q, isVerified: isQVer });
         }
       });
     }
@@ -1276,19 +1322,26 @@ function getMasterPool(verificationFilter = 'ALL') {
     }
   } catch (e) {}
 
-  // Tandai approval manual admin
-  try {
-    const approved = new Set(JSON.parse(localStorage.getItem('cpns_approved_question_ids') || '[]'));
-    if (approved.size > 0) {
-      list.forEach(q => {
-        if (approved.has(q.id)) {
-          q.isVerified = true;
-        }
-      });
-    }
-  } catch (e) {}
+  // Tandai approval manual admin (hanya relevan untuk Pelajar Spesial / Admin)
+  if (canAccessVerified) {
+    try {
+      const approved = new Set(JSON.parse(localStorage.getItem('cpns_approved_question_ids') || '[]'));
+      if (approved.size > 0) {
+        list.forEach(q => {
+          if (approved.has(q.id)) {
+            q.isVerified = true;
+          }
+        });
+      }
+    } catch (e) {}
+  }
 
-  // Filter berdasarkan status Verified / Unverified / Keduanya
+  // Pelajar Biasa: tidak boleh ada soal verified sama sekali
+  if (!canAccessVerified) {
+    return list.filter(q => q.isVerified === false || q.isDasarLocal === true);
+  }
+
+  // Pelajar Spesial / Admin: Filter berdasarkan status Verified / Unverified / Keduanya
   if (verificationFilter === 'VERIFIED') {
     list = list.filter(q => q.isVerified === true);
   } else if (verificationFilter === 'UNVERIFIED') {

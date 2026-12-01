@@ -358,6 +358,45 @@ async function toggleUserBanStatus(username, displayName) {
   updateTopStatsOverview();
 }
 
+async function toggleUserAccountTier(username, displayName) {
+  if (!username) return;
+  const u = username.toLowerCase();
+  if (u === 'admin') {
+    alert('Akun Administrator selalu memiliki akses penuh.');
+    return;
+  }
+
+  const currentTier = (typeof getStoredUserTier === 'function')
+    ? getStoredUserTier(u)
+    : 'spesial';
+  const nextTier = (currentTier === 'spesial') ? 'biasa' : 'spesial';
+
+  const confirmMsg = (nextTier === 'spesial')
+    ? `Ubah role akun "${displayName}" (@${username}) menjadi ⭐ PELAJAR SPESIAL?\n\nAkun ini akan dapat mengakses soal Verified & Unverified pada Try Out dan Latihan Soal.`
+    : `Ubah role akun "${displayName}" (@${username}) menjadi 🎓 PELAJAR BIASA?\n\nAkun ini TIDAK akan dapat mengakses soal Verified dan hanya melihat Try Out & Latihan standar tanpa keterangan Verified/Unverified.`;
+
+  if (!confirm(confirmMsg)) return;
+
+  // 1. Update lokal (cpns_user_tiers, cpns_profile_*, cpns_custom_squad, cpns_auth_user)
+  if (typeof setStoredUserTier === 'function') {
+    setStoredUserTier(u, nextTier);
+  }
+
+  // 2. Sinkronisasi ke Supabase Cloud
+  if (typeof updateUserAccountTierInCloud === 'function') {
+    try {
+      await updateUserAccountTierInCloud(u, nextTier);
+    } catch (e) {
+      console.warn('Update cloud account tier skip:', e);
+    }
+  }
+
+  const label = (nextTier === 'spesial') ? '⭐ Pelajar Spesial' : '🎓 Pelajar Biasa';
+  alert(`✅ Role akun "${displayName}" (@${username}) berhasil diubah menjadi ${label}!`);
+  renderUsersTable();
+  updateTopStatsOverview();
+}
+
 async function syncMembersFromDatabase() {
   if (typeof getSupabase !== 'function') return;
   const sb = getSupabase();
@@ -370,16 +409,26 @@ async function syncMembersFromDatabase() {
       .order('created_at', { ascending: true });
 
     if (!error && Array.isArray(data)) {
-      const mapped = data.map(d => ({
-        username: d.username,
-        displayName: d.display_name || d.username,
-        role: d.role === 'Banned' ? 'Banned' : 'Pelajar',
-        isBanned: d.role === 'Banned' || isUserBanned(d.username),
-        studyGroup: d.study_group || null,
-        color: d.avatar_color || '#4F46E5',
-        bg: d.avatar_bg || '#EEF2FF',
-        createdAt: d.created_at
-      }));
+      const mapped = data.map(d => {
+        const resolvedTier = (typeof normalizeAccountTier === 'function')
+          ? normalizeAccountTier(d.account_tier || (typeof getStoredUserTier === 'function' ? getStoredUserTier(d.username) : null), d.username, d.role)
+          : (d.account_tier || 'spesial');
+        if (d.account_tier && typeof setStoredUserTier === 'function') {
+          setStoredUserTier(d.username, resolvedTier);
+        }
+        return {
+          username: d.username,
+          displayName: d.display_name || d.username,
+          role: d.role === 'Banned' ? 'Banned' : 'Pelajar',
+          accountTier: resolvedTier,
+          account_tier: resolvedTier,
+          isBanned: d.role === 'Banned' || isUserBanned(d.username),
+          studyGroup: d.study_group || null,
+          color: d.avatar_color || '#4F46E5',
+          bg: d.avatar_bg || '#EEF2FF',
+          createdAt: d.created_at
+        };
+      });
       localStorage.setItem('cpns_custom_squad', JSON.stringify(mapped));
       renderUsersTable();
       updateTopStatsOverview();
@@ -427,6 +476,10 @@ function renderUsersTable() {
     } catch (e) {}
 
     const isBanned = isUserBanned(mem.username) || mem.role === 'Banned' || mem.isBanned === true;
+    const accountTier = (typeof getStoredUserTier === 'function')
+      ? getStoredUserTier(mem.username)
+      : (mem.accountTier || mem.account_tier || 'spesial');
+    const isSpecial = (accountTier === 'spesial');
     const level = pData ? (pData.level || 1) : 1;
     const exp = pData ? (pData.currentExp || 0) : 0;
     const solved = pData ? (pData.totalQuestionsSolved || 0) : 0;
@@ -454,9 +507,11 @@ function renderUsersTable() {
       <td>
         ${isBanned ? `
           <span class="badge-status" style="background:#FEE2E2; color:#991B1B; font-weight:700;"><i class="fa-solid fa-ban"></i> Banned</span>
+        ` : (isSpecial ? `
+          <span class="badge-status badge-tier-spesial" title="Dapat mengakses soal Verified & Unverified"><i class="fa-solid fa-crown"></i> Pelajar Spesial</span>
         ` : `
-          <span class="badge-status" style="background:#E0E7FF; color:#3730A3; font-weight:600;"><i class="fa-solid fa-graduation-cap"></i> Pelajar</span>
-        `}
+          <span class="badge-status badge-tier-biasa" title="Akses standar (tanpa soal Verified)"><i class="fa-solid fa-graduation-cap"></i> Pelajar Biasa</span>
+        `)}
       </td>
       <td>
         ${groupName ? `
@@ -481,6 +536,15 @@ function renderUsersTable() {
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+          ${isSpecial ? `
+            <button type="button" class="btn-action-sm btn-sm-tier-down" onclick="toggleUserAccountTier('${mem.username}', '${mem.displayName}')" title="Turunkan role menjadi Pelajar Biasa">
+              <i class="fa-solid fa-arrow-down"></i> Jadi Biasa
+            </button>
+          ` : `
+            <button type="button" class="btn-action-sm btn-sm-tier-up" onclick="toggleUserAccountTier('${mem.username}', '${mem.displayName}')" title="Naikkan role menjadi Pelajar Spesial (akses Verified)">
+              <i class="fa-solid fa-crown"></i> Jadi Spesial
+            </button>
+          `}
           <button type="button" class="btn-action-sm btn-sm-pwd" onclick="openAdminPasswordModal('${mem.username}', '${mem.displayName}')" title="Ubah kata sandi akun ${mem.displayName} (${isCustomPwd ? 'Sandi Kustom' : 'Sandi Standar: lulus'})">
             <i class="fa-solid fa-key"></i> Sandi
           </button>
@@ -701,8 +765,9 @@ async function handleSaveUser(e) {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ') || (username.charAt(0).toUpperCase() + username.slice(1));
 
-  // Role otomatis adalah Pelajar (Satu-satunya role non-admin)
+  // Role otomatis untuk akun baru adalah Pelajar Biasa (admin dapat upgrade ke Pelajar Spesial secara manual)
   const role = 'Pelajar';
+  const defaultAccountTier = 'biasa';
 
   // Palet warna avatar otomatis untuk identitas profil
   const AVATAR_PALETTE = [
@@ -725,6 +790,8 @@ async function handleSaveUser(e) {
     username: username,
     displayName: displayName,
     role: role,
+    accountTier: defaultAccountTier,
+    account_tier: defaultAccountTier,
     studyGroup: null, // Opsional: default null (belum ada grup)
     color: chosenPalette.color,
     bg: chosenPalette.bg,
@@ -739,12 +806,18 @@ async function handleSaveUser(e) {
   customList.push(newMember);
   localStorage.setItem('cpns_custom_squad', JSON.stringify(customList));
 
+  if (typeof setStoredUserTier === 'function') {
+    setStoredUserTier(username, defaultAccountTier);
+  }
+
   // Inisialisasi profil bersih 0
   const profileKey = `cpns_profile_${username}`;
   const cleanProfile = {
     username: username,
     displayName: displayName,
     role: role,
+    accountTier: defaultAccountTier,
+    account_tier: defaultAccountTier,
     studyGroup: null, // Opsional: default null (belum ada grup)
     level: 1,
     currentExp: 0,
@@ -765,7 +838,7 @@ async function handleSaveUser(e) {
     } catch (e) {}
   }
 
-  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Username: @${username} (Telah terverifikasi UNIK)\n• Peran: ${role}\n• Grup Belajar: Belum Ada (Opsional)\n• Password Default: ${DEFAULT_PASSWORD}\n• Status: Siap Login`);
+  alert(`✅ Akun baru "${displayName}" (@${username}) berhasil dibuat!\n\n• Username: @${username} (Telah terverifikasi UNIK)\n• Role Level: Pelajar Biasa (Default akun baru)\n• Grup Belajar: Belum Ada (Opsional)\n• Password Default: ${DEFAULT_PASSWORD}\n• Status: Siap Login (Admin bisa ubah ke Pelajar Spesial kapan saja)`);
   closeUserModal();
   renderUsersTable();
   updateTopStatsOverview();

@@ -1043,12 +1043,10 @@ function openDailyBossBattle() {
 }
 
 function getCombinedQuestionPool() {
+  // Soal Bos Grup bersifat global: HANYA menggunakan soal non-verified (soal verified tidak boleh muncul)
   let pool = [];
-  if (typeof ALL_DRILL_QUESTIONS !== "undefined" && Array.isArray(ALL_DRILL_QUESTIONS)) {
-    pool = pool.concat(ALL_DRILL_QUESTIONS);
-  }
   if (typeof ALL_UNVERIFIED_DRILL_QUESTIONS !== "undefined" && Array.isArray(ALL_UNVERIFIED_DRILL_QUESTIONS)) {
-    pool = pool.concat(ALL_UNVERIFIED_DRILL_QUESTIONS);
+    pool = ALL_UNVERIFIED_DRILL_QUESTIONS.filter(q => q && q.isVerified !== true);
   }
   return pool;
 }
