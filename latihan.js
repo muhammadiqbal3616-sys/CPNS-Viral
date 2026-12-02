@@ -21,15 +21,18 @@ const SUBTOPICS_BY_PILAR = {
     { id: 'pembagian', name: '➗ Pembagian Bersusun (Porogapit)', desc: 'Pembagian Bersusun ke Bawah (Bagi, Kali, Kurang, Turunkan Angka)' }
   ],
   TIU: [
-    { id: 'ALL', name: '🎲 Semua Sub-Materi TIU (Campuran)', desc: 'Kombinasi acak butir soal TIU dari seluruh paket bank soal' },
-    { id: 'operasi_pecahan', name: '🍰 Operasi Pecahan Murni', desc: 'Murni Operasi Hitung Pecahan Biasa, Campuran, Desimal & Persen (Tanpa Soal Cerita / Tabel)' },
-    { id: 'silogisme_kuantor', name: '⚖️ Silogisme & Hukum Kuantor', desc: 'Hukum Kuantor Universal & Eksistensial, Penarikan Kesimpulan, Modus Ponens/Tollens' },
-    { id: 'hitung_aljabar', name: '🔢 Aljabar & Perbandingan', desc: 'Operasi Aljabar, Persamaan Linier & Kuadrat, Eksponen, Perbandingan Kuantitatif' },
-    { id: 'soal_cerita', name: '📊 Soal Cerita & Aritmetika Sosial', desc: 'Kecepatan-Jarak-Waktu, Perbandingan Senilai & Berbalik Nilai, Laba/Rugi' },
-    { id: 'analitis', name: '🧩 Penalaran Analitis & Urutan Posisi', desc: 'Urutan Posisi Duduk, Jadwal, Peringkat & Perbandingan Kuantitatif' },
-    { id: 'analogi_kata', name: '🔗 Analogi Kata', desc: 'Hubungan Hubungan Makna Antarkata & Pasangan Logis' },
-    { id: 'deret_angka', name: '📈 Deret Angka & Huruf', desc: 'Pola Barisan Bilangan & Deret Aritmetika/Geometri' },
-    { id: 'figural', name: '🔲 Kemampuan Figural', desc: 'Analogi Gambar, Serial Gambar & Ketidaksamaan Pola' }
+    { id: 'ALL', name: '🎲 Semua Sub-Materi TIU (Campuran)', desc: 'Kombinasi acak butir soal TIU (Penalaran & Perhitungan) dari seluruh paket bank soal' },
+    { id: 'tiu_penalaran', name: '🧠 1. Soal Penalaran (Logika) — Semua', desc: 'Seluruh soal Penalaran/Logika TIU: Analogi, Silogisme & Argumen, Analitis, dan Figural' },
+    { id: 'tiu_perhitungan', name: '🧮 2. Soal Perhitungan (Numerik) — Semua', desc: 'Seluruh soal Perhitungan TIU: Pecahan, Berhitung Cepat/Estimasi, Deret/Pola, Kecukupan Data, dan Soal Cerita' },
+    { id: 'analogi_kata', name: '🔗 [Penalaran] Analogi Kata & Kalimat', desc: 'Hubungan makna 2 kata, 3 kata, dan padanan hubungan kalimat logis' },
+    { id: 'silogisme_kuantor', name: '⚖️ [Penalaran] Silogisme, Kuantor & Argumen', desc: 'Hukum kuantor, penarikan kesimpulan, modus ponens/tollens, serta evaluasi argumen & kesimpulan' },
+    { id: 'analitis', name: '🧩 [Penalaran] Penalaran Analitis & Urutan Posisi', desc: 'Urutan posisi duduk, meja bundar, jadwal, rute jalur, dan pengelompokan bersyarat' },
+    { id: 'figural', name: '🔲 [Penalaran] Kemampuan Figural', desc: 'Analogi gambar, ketidaksamaan pola (odd one out), dan serial gambar' },
+    { id: 'operasi_pecahan', name: '🍰 [Perhitungan] Operasi Pecahan, Desimal & Persen', desc: 'Operasi hitung pecahan biasa, campuran, desimal, dan persentase' },
+    { id: 'hitung_aljabar', name: '🔢 [Perhitungan] Berhitung Cepat, Estimasi & Ekuivalensi', desc: 'Estimasi pecahan bilangan besar, ekuivalensi perkalian/pembagian, dan hitung cepat' },
+    { id: 'deret_angka', name: '📈 [Perhitungan] Deret Angka & Pola Bilangan', desc: 'Barisan angka bertingkat, selang-seling, suku ke-n, serta pola tabel/kotak bilangan' },
+    { id: 'kecukupan_data', name: '⚖️ [Perhitungan] Perbandingan Kuantitatif & Kecukupan Data', desc: 'Hubungan kuantitas X vs Y dan kecukupan pernyataan (1) & (2)' },
+    { id: 'soal_cerita', name: '📊 [Perhitungan] Soal Cerita & Perbandingan', desc: 'Perbandingan senilai & berbalik nilai, kecepatan-jarak-waktu, proyek pekerja, dan aritmetika sosial' }
   ],
   TWK: [
     { id: 'ALL', name: '🎲 Semua Sub-Materi TWK (Campuran)', desc: 'Kombinasi acak butir soal TWK dari seluruh paket bank soal' },
@@ -798,7 +801,9 @@ function loadDrillQuestion(index) {
   }
 
   document.getElementById('drillCatTag').innerText = q.kategori;
-  const topicLabel = q.subKategoriNama ? `${q.kategori} • ${q.subKategoriNama}` : (q.namaKategori || 'Sub-Materi');
+  const topicLabel = (q.kategori === 'TIU' && q.tiuKelompokNama && q.subKategoriNama)
+    ? `TIU • ${q.tiuKelompokNama} › ${q.subKategoriNama}`
+    : (q.subKategoriNama ? `${q.kategori} • ${q.subKategoriNama}` : (q.namaKategori || 'Sub-Materi'));
   document.getElementById('drillTopicName').innerText = topicLabel;
   document.getElementById('drillQuestionText').innerHTML = q.pertanyaan;
 
@@ -1390,7 +1395,13 @@ function getSubtopicPool(pilar, subtopicId, verificationFilter = 'ALL') {
     pool = pool.filter(q => q.kategori === pilar);
   }
   if (subtopicId && subtopicId !== 'ALL') {
-    pool = pool.filter(q => q.subKategori === subtopicId);
+    if (subtopicId === 'tiu_penalaran') {
+      pool = pool.filter(q => q.tiuKelompok === 'penalaran');
+    } else if (subtopicId === 'tiu_perhitungan') {
+      pool = pool.filter(q => q.tiuKelompok === 'perhitungan');
+    } else {
+      pool = pool.filter(q => q.subKategori === subtopicId);
+    }
   }
   return pool;
 }
