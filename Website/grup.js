@@ -725,9 +725,86 @@ function renderGroupHub(g) {
   // Render Sub-Modul
   renderDailyCheckinUI(g);
   renderDailyBossUI(g);
+  renderBossLogsAndGroupStats(g);
   renderGroupMembers(g);
   renderGroupFeed(g);
   renderLeaderboard();
+}
+
+function renderBossLogsAndGroupStats(g) {
+  if (!g) return;
+  const members = Array.isArray(g.members) ? g.members : [];
+  const boss = g.dailyBoss || {};
+  const bossState = typeof getTodayBossState === "function" ? getTodayBossState(g.id) : { currentDamage: 0, contributions: {} };
+  const contribEntries = Object.entries(bossState.contributions || {});
+
+  // Helper lookup nama tampilan anggota
+  const getMemberName = (uname) => {
+    const found = members.find(m => (m.username || "").toLowerCase() === String(uname || "").toLowerCase());
+    return (found && (found.displayName || found.name || found.username)) || uname || "Pejuang";
+  };
+
+  // 1. Update Log Serangan Anggota Terkini (#bossLogStream)
+  const logStream = document.getElementById("bossLogStream");
+  if (logStream) {
+    let logs = [];
+    if (contribEntries.length > 0) {
+      logs = contribEntries
+        .filter(([, c]) => (Number(c && c.damageDone) || 0) > 0 || (Number(c && c.questionsAnswered) || 0) > 0)
+        .sort((a, b) => new Date((b[1] && b[1].completedAt) || 0) - new Date((a[1] && a[1].completedAt) || 0))
+        .map(([uname, c]) => ({
+          user: getMemberName(uname),
+          damage: Number(c.damageDone) || 0,
+          source: `Boss Harian (${Number(c.questionsAnswered) || 0} soal)`,
+          time: c.completedAt ? formatDate(c.completedAt) : "Hari ini"
+        }));
+    } else if (Array.isArray(boss.logs) && boss.logs.length > 0) {
+      logs = boss.logs;
+    } else if (Array.isArray(boss.attackLogs) && boss.attackLogs.length > 0) {
+      logs = boss.attackLogs;
+    } else {
+      logs = members
+        .filter(m => (Number(m.damageContributed) || Number(m.totalDamage) || Number(m.bossDamage) || 0) > 0)
+        .sort((a, b) => (Number(b.damageContributed || b.totalDamage || b.bossDamage) || 0) - (Number(a.damageContributed || a.totalDamage || a.bossDamage) || 0))
+        .map(m => ({
+          user: m.displayName || m.name || m.username || "Pejuang",
+          damage: Number(m.damageContributed || m.totalDamage || m.bossDamage) || 0,
+          source: "Boss Harian",
+          time: "Hari ini"
+        }));
+    }
+
+    if (logs.length === 0) {
+      logStream.innerHTML = `<div class="log-item" style="color:var(--text-muted);">Belum ada serangan Boss hari ini. Klik <strong>Tantang Boss Harian</strong> untuk memulai!</div>`;
+    } else {
+      logStream.innerHTML = logs.slice(0, 8).map(l => `
+        <div class="log-item">
+          <span class="log-user">${escapeHtml(l.user || l.displayName || "Pejuang")}</span> memberikan <strong class="dmg-text">${Number(l.damage || 0).toLocaleString("id-ID")} DMG</strong> (${escapeHtml(l.source || "Boss Harian")})
+          <span class="log-time">${escapeHtml(l.time || "Baru saja")}</span>
+        </div>
+      `).join("");
+    }
+  }
+
+  // 2. Update Tab Statistik & Leaderboard Kelas (#statTotalBossDmg, #statTotalQuestionsSquad, #statAvgTryoutScore)
+  const sumMemberDmg = members.reduce((acc, m) => acc + (Number(m.damageContributed || m.totalDamage || m.bossDamage) || 0), 0);
+  const bossStateDmg = Number(bossState.currentDamage) || 0;
+  const bossDealtToday = Math.max(0, (Number(boss.maxHp) || 0) - (Number(boss.currentHp) || 0));
+  const totalDmg = Math.max(sumMemberDmg, bossStateDmg, bossDealtToday, Number(g.totalDamage) || 0);
+
+  const bossStateQ = contribEntries.reduce((acc, [, c]) => acc + (Number(c && c.questionsAnswered) || 0), 0);
+  const sumMemberQ = members.reduce((acc, m) => acc + (Number(m.questionsSolved || m.bossQuestions) || 0), 0);
+  const totalQ = Math.max(bossStateQ, sumMemberQ, Number(boss.quotaUsed || boss.questionsAnsweredToday) || 0, Number(g.totalQuestions) || 0);
+
+  const elDmg = document.getElementById("statTotalBossDmg");
+  const elQ = document.getElementById("statTotalQuestionsSquad");
+  const elAvg = document.getElementById("statAvgTryoutScore");
+  if (elDmg) elDmg.textContent = `${totalDmg.toLocaleString("id-ID")} DMG`;
+  if (elQ) elQ.textContent = `${totalQ.toLocaleString("id-ID")} Butir`;
+  if (elAvg) {
+    const avgVal = Number(g.avgTryoutScore) || 0;
+    elAvg.textContent = avgVal > 0 ? avgVal.toFixed(1) : "-";
+  }
 }
 
 // ==========================================
@@ -803,6 +880,7 @@ function handleDailyCheckin() {
     checkGroupLevelUp(groups[gIdx]);
     saveStoredGroups(groups);
     currentGroup = groups[gIdx];
+    renderBossLogsAndGroupStats(currentGroup);
   }
 
   // Tampilkan Modal Visual Reward Seru (Bukan alert bawaan browser!)
@@ -1495,6 +1573,7 @@ function finishDailyBattle() {
     checkGroupLevelUp(groups[gIdx]);
     saveStoredGroups(groups);
     currentGroup = groups[gIdx];
+    renderBossLogsAndGroupStats(currentGroup);
   }
 
   // Tampilkan Layar Summary
@@ -1584,6 +1663,7 @@ function equipGroupTitle(titleToEquip) {
     groups[gIdx].equippedTitle = titleToEquip;
     saveStoredGroups(groups);
     currentGroup = groups[gIdx];
+    renderBossLogsAndGroupStats(currentGroup);
   }
 
   alert(`Gelar "${titleToEquip}" berhasil disematkan di profil dan klasemen grup!`);

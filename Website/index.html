@@ -538,6 +538,28 @@
         .toLowerCase();
     }
 
+    function hydrateDailyQuestions(qList) {
+      if (!Array.isArray(qList) || qList.length === 0) return qList;
+      const bank = getQuestionsBank();
+      if (!bank || bank.length === 0) return qList;
+      const bankById = new Map();
+      const bankBySig = new Map();
+      bank.forEach(item => {
+        if (item && item.id !== undefined) bankById.set(String(item.id), item);
+        const sig = normalizeQuestionSignature(item && item.pertanyaan);
+        if (sig && !bankBySig.has(sig)) bankBySig.set(sig, item);
+      });
+      return qList.map(q => {
+        if (!q) return q;
+        const full = bankById.get(String(q.id)) || bankBySig.get(normalizeQuestionSignature(q.pertanyaan));
+        if (!full) return q;
+        return Object.assign({}, full, q, {
+          kunci: (q.kunci !== undefined && q.kunci !== null && q.kunci !== '') ? q.kunci : full.kunci,
+          pembahasan: (q.pembahasan && String(q.pembahasan).trim() !== '') ? q.pembahasan : full.pembahasan
+        });
+      });
+    }
+
     async function initDailyTaskEngine() {
       if (!activeUser) return;
       const username = activeUser.username;
@@ -583,7 +605,7 @@
           const cloudTask = await fetchDailyTaskFromSupabase(username, todayStr);
           if (cloudTask) {
             if (Array.isArray(cloudTask.questions) && cloudTask.questions.length === 9 && cloudTask.completed) {
-              dailyQuestions = cloudTask.questions;
+              dailyQuestions = hydrateDailyQuestions(cloudTask.questions);
             }
             if (cloudTask.answers && Object.keys(cloudTask.answers).length > 0) {
               userLockedAnswers = Object.assign({}, userLockedAnswers, cloudTask.answers);
@@ -610,33 +632,42 @@
         }
       }
 
-      // 3. Cek backend REST API jika berjalan di server lokal
+      // 3. Cek backend REST API jika berjalan di server lokal (JANGAN timpa data completed / tanggal beda!)
       try {
-        const res = await fetch(`/api/daily-task?username=${encodeURIComponent(username)}`);
+        const res = await fetch(`/api/daily-task?username=${encodeURIComponent(username)}&date=${encodeURIComponent(todayStr)}`);
         if (res.ok) {
           const data = await res.json();
-          if (!isTaskCompletedToday && Array.isArray(data.questions) && data.questions.length === 9) {
-            dailyQuestions = data.questions;
-          }
-          if (data.savedAnswers && Object.keys(data.savedAnswers).length > Object.keys(userLockedAnswers).length) {
-            userLockedAnswers = data.savedAnswers;
-          }
-          if (data.taskCompleted) isTaskCompletedToday = true;
-          if (data.expEarnedToday !== undefined && data.expEarnedToday > dailyExpEarned) {
-            dailyExpEarned = data.expEarnedToday;
-          }
-          if (data.streakDays !== undefined) {
-            const streakCount = document.getElementById('streakCount');
-            if (streakCount) {
-              const curVal = parseInt(streakCount.innerText, 10) || 0;
-              streakCount.innerText = `${Math.max(curVal, Number(data.streakDays) || 0)}`;
+          if (data.date && data.date !== todayStr) {
+            // Abaikan jika tanggal server tidak sinkron dengan tanggal lokal
+          } else {
+            if (!isTaskCompletedToday && Array.isArray(data.questions) && data.questions.length === 9) {
+              // Pastikan kunci & pembahasan lokal tetap dipertahankan untuk review nanti
+              const bankById = new Map(getQuestionsBank().map(q => [String(q.id), q]));
+              dailyQuestions = data.questions.map(q => {
+                const full = bankById.get(String(q.id));
+                return full ? Object.assign({}, full, q, { kunci: full.kunci, pembahasan: full.pembahasan }) : q;
+              });
             }
-          }
+            if (!isTaskCompletedToday && data.savedAnswers && Object.keys(data.savedAnswers).length > Object.keys(userLockedAnswers).length) {
+              userLockedAnswers = data.savedAnswers;
+            }
+            if (data.taskCompleted) isTaskCompletedToday = true;
+            if (data.expEarnedToday !== undefined && data.expEarnedToday > dailyExpEarned) {
+              dailyExpEarned = data.expEarnedToday;
+            }
+            if (data.streakDays !== undefined) {
+              const streakCount = document.getElementById('streakCount');
+              if (streakCount) {
+                const curVal = parseInt(streakCount.innerText, 10) || 0;
+                streakCount.innerText = `${Math.max(curVal, Number(data.streakDays) || 0)}`;
+              }
+            }
 
-          updateStreakHeaderUI();
-          renderQuestion(currentQuestionIdx);
-          updateAllBulletsUI();
-          checkCompletionEligibility();
+            updateStreakHeaderUI();
+            renderQuestion(currentQuestionIdx);
+            updateAllBulletsUI();
+            checkCompletionEligibility();
+          }
         }
       } catch (err) {
         // Berjalan murni di Vercel / serverless static (Supabase handles persistence)
@@ -709,7 +740,7 @@
           isTaskCompletedToday = !!parsed.completed;
           dailyExpEarned = parsed.expEarnedToday || (isTaskCompletedToday ? 200 : 0);
           if (isTaskCompletedToday && Array.isArray(parsed.questions) && parsed.questions.length === 9) {
-            dailyQuestions = parsed.questions;
+            dailyQuestions = hydrateDailyQuestions(parsed.questions);
           }
         }
       } catch (e) {}

@@ -359,7 +359,8 @@ function handleApiRequest(req, res) {
     });
   };
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const _now = new Date();
+  const todayStr = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
 
   // ---------------------------------------------------------------------------
   // 0. GET /api/network-info (Deteksi IP LAN untuk Invite Link Live Sharing)
@@ -372,17 +373,19 @@ function handleApiRequest(req, res) {
   }
 
   // ---------------------------------------------------------------------------
-  // A. GET /api/daily-task?username=...
+  // A. GET /api/daily-task?username=...(&date=YYYY-MM-DD)
   // ---------------------------------------------------------------------------
   if (pathname === '/api/daily-task' && method === 'GET') {
     const username = urlObj.searchParams.get('username') || 'guest';
+    const reqDate = urlObj.searchParams.get('date');
+    const targetDate = (reqDate && /^\d{4}-\d{2}-\d{2}$/.test(reqDate)) ? reqDate : todayStr;
     const user = getOrCreateUser(username);
-    const dailyRec = getDailyRecord(todayStr, username);
-    const questions = getDeterministicDailyQuestions(todayStr);
+    const dailyRec = getDailyRecord(targetDate, username);
+    const questions = getDeterministicDailyQuestions(targetDate);
 
     // Kirim soal (tanpa membocorkan kunci sebelum selesai, atau lengkap untuk pembahasan)
     return sendJson(200, {
-      date: todayStr,
+      date: targetDate,
       username: user.username,
       dailyCap: DAILY_EXP_CAP,
       expEarnedToday: dailyRec.expEarnedToday,

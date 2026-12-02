@@ -530,7 +530,8 @@ function renderQuickStats() {
     let quizQuestions = 0, wins = 0;
     sessions.forEach(s => {
       quizQuestions += (s.totalQuestions || 10);
-      if (s.isWinner) wins++;
+      const won = !!(s.isWinner || s.rank === 1 || (s.meta && (s.meta.isWinner || s.meta.rank === 1)));
+      if (won) wins++;
     });
     const winRate = sessions.length > 0 ? Math.round((wins / sessions.length) * 100) : 0;
     if (streakEl) streakEl.innerText = `${sessions.length} Duel`;
@@ -675,65 +676,65 @@ function renderRadarPolygonChart() {
   }
 }
 
-// 9. Render Mastery & Passing Grade Bars (Membaca Try Out & Latihan Nyata)
+// 9. Render Mastery & Passing Grade Bars (Agregasi Aktual Seluruh Try Out & Latihan)
 function renderMasteryBars() {
   const sessions = getFilteredSessions(currentStatsFilter);
+  const allToSessions = sessions.filter(s => s.sourceType === 'TO_VERIFIED' || s.sourceType === 'TO_UNVERIFIED');
   const solved = userProfile.totalQuestionsSolved || 0;
   const correct = userProfile.totalCorrect || 0;
   const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
-  const latestTo = sessions.find(s => s.sourceType === 'TO_VERIFIED' || s.sourceType === 'TO_UNVERIFIED') || userProfile.lastTryout;
 
-  // TIU
-  const tiuScore = latestTo ? latestTo.tiuScore : (solved > 0 ? Math.round(acc * 1.75) : 0);
+  // Hitung skor terbaik aktual dari seluruh sesi TO per pilar (agar TO fokus 1 pilar tidak menimpa pilar lain jadi 0!)
+  const tiuScore = allToSessions.reduce((mx, s) => Math.max(mx, Number(s.tiuScore) || 0), userProfile.lastTryout ? (Number(userProfile.lastTryout.tiuScore) || 0) : 0);
+  const twkScore = allToSessions.reduce((mx, s) => Math.max(mx, Number(s.twkScore) || 0), userProfile.lastTryout ? (Number(userProfile.lastTryout.twkScore) || 0) : 0);
+  const tkpScore = allToSessions.reduce((mx, s) => Math.max(mx, Number(s.tkpScore) || 0), userProfile.lastTryout ? (Number(userProfile.lastTryout.tkpScore) || 0) : 0);
+  const hasTo = allToSessions.length > 0 || !!userProfile.lastTryout;
+
   const tiuPass = tiuScore >= 80;
   const tiuPercent = Math.min(100, Math.round((tiuScore / 175) * 100));
 
-  // TWK
-  const twkScore = latestTo ? latestTo.twkScore : (solved > 0 ? Math.round(acc * 1.5) : 0);
   const twkPass = twkScore >= 65;
   const twkPercent = Math.min(100, Math.round((twkScore / 150) * 100));
 
-  // TKP
-  const tkpScore = latestTo ? latestTo.tkpScore : (solved > 0 ? Math.round(acc * 2.25) : 0);
   const tkpPass = tkpScore >= 166;
   const tkpPercent = Math.min(100, Math.round((tkpScore / 225) * 100));
 
   const barsData = [
     {
-      pilar: '📐 MATEMATIKA DASAR',
-      scoreText: solved > 0 ? `Akurasi ${acc}%` : 'Akurasi 0%',
+      pilar: '📐 AKURASI KESELURUHAN',
+      scoreText: solved > 0 ? `Akurasi ${acc}% (${correct}/${solved} Soal)` : 'Akurasi 0%',
       percent: solved > 0 ? acc : 0,
       fillClass: 'fill-dasar',
-      status: solved > 0 ? (acc >= 85 ? 'Dominan 👑' : 'Perlu Drill ⚡') : 'Belum Latihan ⏳',
-      statusClass: solved > 0 ? (acc >= 85 ? 'status-dominant' : 'status-alert') : 'status-alert',
-      target: 85
+      status: solved > 0 ? (acc >= 80 ? 'Dominan 👑' : acc >= 60 ? 'Stabil ✅' : 'Perlu Drill ⚡') : 'Belum Latihan ⏳',
+      statusClass: solved > 0 ? (acc >= 60 ? 'status-dominant' : 'status-alert') : 'status-alert',
+      target: 80
     },
     {
-      pilar: '🧠 TIU (Tes Inteligensia)',
-      scoreText: (solved > 0 || to) ? `${tiuScore} / 175 Poin (PG: 80)` : '0 / 175 Poin (PG: 80)',
-      percent: (solved > 0 || to) ? tiuPercent : 0,
+      pilar: '🧠 TIU (Rekor Terbaik TO)',
+      scoreText: hasTo ? `${tiuScore} / 175 Poin (PG: 80)` : '0 / 175 Poin (PG: 80)',
+      percent: hasTo ? tiuPercent : 0,
       fillClass: 'fill-tiu',
-      status: (solved > 0 || to) ? (tiuPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: (solved > 0 || to) ? (tiuPass ? 'status-safe' : 'status-alert') : 'status-alert',
-      target: 46 // 80 dari 175 adalah 46%
+      status: hasTo ? (tiuPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Try Out ⏳',
+      statusClass: hasTo ? (tiuPass ? 'status-safe' : 'status-alert') : 'status-alert',
+      target: 46
     },
     {
-      pilar: '🛡️ TWK (Wawasan Kebangsaan)',
-      scoreText: (solved > 0 || to) ? `${twkScore} / 150 Poin (PG: 65)` : '0 / 150 Poin (PG: 65)',
-      percent: (solved > 0 || to) ? twkPercent : 0,
+      pilar: '🛡️ TWK (Rekor Terbaik TO)',
+      scoreText: hasTo ? `${twkScore} / 150 Poin (PG: 65)` : '0 / 150 Poin (PG: 65)',
+      percent: hasTo ? twkPercent : 0,
       fillClass: 'fill-twk',
-      status: (solved > 0 || to) ? (twkPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: (solved > 0 || to) ? (twkPass ? 'status-safe' : 'status-alert') : 'status-alert',
-      target: 43 // 65 dari 150 adalah 43%
+      status: hasTo ? (twkPass ? 'Aman (Lulus PG) 🛡️' : 'Di Bawah PG ⚠️') : 'Belum Try Out ⏳',
+      statusClass: hasTo ? (twkPass ? 'status-safe' : 'status-alert') : 'status-alert',
+      target: 43
     },
     {
-      pilar: '❤️ TKP (Karakteristik Pribadi)',
-      scoreText: (solved > 0 || to) ? `${tkpScore} / 225 Poin (PG: 166)` : '0 / 225 Poin (PG: 166)',
-      percent: (solved > 0 || to) ? tkpPercent : 0,
+      pilar: '❤️ TKP (Rekor Terbaik TO)',
+      scoreText: hasTo ? `${tkpScore} / 225 Poin (PG: 166)` : '0 / 225 Poin (PG: 166)',
+      percent: hasTo ? tkpPercent : 0,
       fillClass: 'fill-tkp',
-      status: (solved > 0 || to) ? (tkpPass ? 'Dominan (Lulus PG) 👑' : 'Di Bawah PG ⚠️') : 'Belum Latihan ⏳',
-      statusClass: (solved > 0 || to) ? (tkpPass ? 'status-dominant' : 'status-alert') : 'status-alert',
-      target: 74 // 166 dari 225 adalah 74%
+      status: hasTo ? (tkpPass ? 'Dominan (Lulus PG) 👑' : 'Di Bawah PG ⚠️') : 'Belum Try Out ⏳',
+      statusClass: hasTo ? (tkpPass ? 'status-dominant' : 'status-alert') : 'status-alert',
+      target: 74
     }
   ];
 
@@ -1223,66 +1224,106 @@ async function handleDeleteHistoryItem(historyId) {
   renderRiwayatCards();
 }
 
-// 10. Render Diagnostik Taktis (Stronghold & Vulnerability)
+// 10. Render Diagnostik Taktis (100% DATA AKTUAL — TANPA ANGKA MOCK HARDCODED!)
 function renderDiagnostics() {
-  const strengths = [
-    { name: 'Perkalian & Pembagian Bersusun', pilar: 'DASAR', acc: '96%' },
-    { name: 'Deret Angka & Pola Bilangan', pilar: 'TIU', acc: '91%' },
-    { name: 'Pilar Negara (Pancasila & UUD)', pilar: 'TWK', acc: '88%' }
-  ];
+  const allSessions = getFilteredSessions('ALL');
+  const toSessions = allSessions.filter(s => s.sourceType === 'TO_VERIFIED' || s.sourceType === 'TO_UNVERIFIED');
+  const latSessions = allSessions.filter(s => s.sourceType === 'LATIHAN_DRILL');
+  const quizSessions = allSessions.filter(s => s.sourceType === 'QUIZ_ARENA');
 
-  const weaknesses = [
-    { name: 'Silogisme & Hukum Kuantor', pilar: 'TIU', acc: '48%', link: 'latihan.html' },
-    { name: 'Pecahan Dasar Operasi Campuran', pilar: 'DASAR', acc: '54%', link: 'latihan.html' },
-    { name: 'Bahasa Indonesia (Kalimat Efektif)', pilar: 'TWK', acc: '58%', link: 'latihan.html' }
-  ];
+  const metrics = [];
+  if (toSessions.length > 0) {
+    const avgTwk = Math.round(toSessions.reduce((a, s) => a + (Number(s.twkScore) || 0), 0) / toSessions.length);
+    const avgTiu = Math.round(toSessions.reduce((a, s) => a + (Number(s.tiuScore) || 0), 0) / toSessions.length);
+    const avgTkp = Math.round(toSessions.reduce((a, s) => a + (Number(s.tkpScore) || 0), 0) / toSessions.length);
+    const pgPassCount = toSessions.filter(s => s.isPass).length;
+    metrics.push({ name: `Rata-rata TWK (${avgTwk}/150)`, pilar: 'TWK • Try Out', pct: Math.min(100, Math.round((avgTwk / 150) * 100)), link: 'simulasi.html' });
+    metrics.push({ name: `Rata-rata TIU (${avgTiu}/175)`, pilar: 'TIU • Try Out', pct: Math.min(100, Math.round((avgTiu / 175) * 100)), link: 'simulasi.html' });
+    metrics.push({ name: `Rata-rata TKP (${avgTkp}/225)`, pilar: 'TKP • Try Out', pct: Math.min(100, Math.round((avgTkp / 225) * 100)), link: 'simulasi.html' });
+    metrics.push({ name: `Kelulusan Passing Grade (${pgPassCount}/${toSessions.length} TO)`, pilar: 'PG BKN', pct: Math.round((pgPassCount / toSessions.length) * 100), link: 'simulasi.html' });
+  }
+  if (latSessions.length > 0) {
+    const latQ = latSessions.reduce((a, s) => a + (Number(s.totalQuestions) || 0), 0);
+    const latC = latSessions.reduce((a, s) => a + (Number(s.correctCount) || 0), 0);
+    const latAcc = latQ > 0 ? Math.round((latC / latQ) * 100) : 0;
+    metrics.push({ name: `Akurasi Latihan Drill (${latSessions.length} Sesi)`, pilar: 'LATIHAN', pct: latAcc, link: 'latihan.html' });
+  }
+  if (quizSessions.length > 0) {
+    const wins = quizSessions.filter(s => s.isWinner || s.rank === 1 || (s.meta && (s.meta.isWinner || s.meta.rank === 1))).length;
+    metrics.push({ name: `Win Rate Quiz Arena (${wins}/${quizSessions.length} Duel)`, pilar: 'QUIZ ARENA', pct: Math.round((wins / quizSessions.length) * 100), link: 'quiz.html' });
+  }
+
+  const sortedDesc = [...metrics].sort((a, b) => b.pct - a.pct);
+  const sortedAsc = [...metrics].sort((a, b) => a.pct - b.pct);
+  const strengths = sortedDesc.filter(m => m.pct >= 45).slice(0, 3);
+  const weaknesses = sortedAsc.filter(m => m.pct < 70).slice(0, 3);
 
   const strContainer = document.getElementById('strengthListContainer');
   const wknContainer = document.getElementById('weaknessListContainer');
 
   if (strContainer) {
-    strContainer.innerHTML = strengths.map(s => `
-      <div class="diag-item-card">
-        <div class="diag-item-left">
-          <span class="diag-topic-name">${s.name}</span>
-          <span class="diag-topic-pilar">${s.pilar} • Akurasi Tinggi</span>
+    if (strengths.length === 0) {
+      strContainer.innerHTML = `<div class="diag-item-card"><div class="diag-item-left"><span class="diag-topic-name">Belum ada sektor dominan</span><span class="diag-topic-pilar">Selesaikan Try Out atau Latihan dengan akurasi ≥ 45% untuk memetakan kekuatanmu.</span></div></div>`;
+    } else {
+      strContainer.innerHTML = strengths.map(s => `
+        <div class="diag-item-card">
+          <div class="diag-item-left">
+            <span class="diag-topic-name">${s.name}</span>
+            <span class="diag-topic-pilar">${s.pilar} • Performa Terkuat Aktual</span>
+          </div>
+          <div class="diag-item-right">
+            <span class="diag-acc-badge acc-high">${s.pct}%</span>
+          </div>
         </div>
-        <div class="diag-item-right">
-          <span class="diag-acc-badge acc-high">${s.acc}</span>
-        </div>
-      </div>
-    `).join('');
+      `).join('');
+    }
   }
 
   if (wknContainer) {
-    wknContainer.innerHTML = weaknesses.map(w => `
-      <div class="diag-item-card">
-        <div class="diag-item-left">
-          <span class="diag-topic-name">${w.name}</span>
-          <span class="diag-topic-pilar">${w.pilar} • Perlu Peningkatan</span>
+    if (weaknesses.length === 0) {
+      wknContainer.innerHTML = `<div class="diag-item-card"><div class="diag-item-left"><span class="diag-topic-name">Belum ada kelemahan terdeteksi</span><span class="diag-topic-pilar">${metrics.length === 0 ? 'Mulai kerjakan TO / Latihan agar sistem menganalisis celah nilaimu.' : 'Seluruh indikator berada di zona aman (≥ 70%)!'}</span></div></div>`;
+    } else {
+      wknContainer.innerHTML = weaknesses.map(w => `
+        <div class="diag-item-card">
+          <div class="diag-item-left">
+            <span class="diag-topic-name">${w.name}</span>
+            <span class="diag-topic-pilar">${w.pilar} • Prioritas Peningkatan</span>
+          </div>
+          <div class="diag-item-right">
+            <span class="diag-acc-badge acc-low">${w.pct}%</span>
+            <a href="${w.link}" class="btn-drill-direct" title="Buka Latihan Soal Terarah">
+              <span>Asah</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
-        <div class="diag-item-right">
-          <span class="diag-acc-badge acc-low">${w.acc}</span>
-          <a href="${w.link}" class="btn-drill-direct" title="Buka Latihan Soal Terarah">
-            <span>Asah</span> <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    `).join('');
+      `).join('');
+    }
   }
 }
 
-// 11. Render Trophy Room & Badges
+// 11. Render Trophy Room & Badges (100% DINAMIS DARI DATA AKTUAL)
 function renderBadges() {
+  const allSessions = getFilteredSessions('ALL');
+  const toSessions = allSessions.filter(s => s.sourceType === 'TO_VERIFIED' || s.sourceType === 'TO_UNVERIFIED');
+  const latSessions = allSessions.filter(s => s.sourceType === 'LATIHAN_DRILL');
+  const quizSessions = allSessions.filter(s => s.sourceType === 'QUIZ_ARENA');
+  const solved = userProfile.totalQuestionsSolved || 0;
+  const acc = solved > 0 ? Math.round(((userProfile.totalCorrect || 0) / solved) * 100) : 0;
+
+  const hasPassedPG = toSessions.some(s => s.isPass);
+  const hasTwk100 = toSessions.some(s => (Number(s.twkScore) || 0) >= 100);
+  const hasFastTo = toSessions.some(s => s.timeAnalytics && s.timeAnalytics.avgSecondsPerQuestion > 0 && s.timeAnalytics.avgSecondsPerQuestion < 45);
+  const hasQuizWin = quizSessions.some(s => s.isWinner || s.rank === 1 || (s.meta && (s.meta.isWinner || s.meta.rank === 1)));
+
   const badges = [
-    { icon: '🌟', title: 'Langkah Pertama', desc: 'Menyelesaikan 1 sesi latihan soal perdana', unlocked: true },
-    { icon: '🔥', title: 'Kobaran Api', desc: 'Mempertahankan streak aktif minimal 3 hari', unlocked: (userProfile.streakDays >= 3) },
-    { icon: '🧮', title: 'Pakar Operasi', desc: 'Akurasi > 85% pada pilar Matematika Dasar', unlocked: true },
-    { icon: '⚔️', title: 'Survivor Sejati', desc: 'Mencapai rekor 10+ soal di Survival Mode', unlocked: (userProfile.survivalBestStreak >= 10) },
-    { icon: '⚡', title: 'Kilat Tangkas', desc: 'Menjawab 5 soal berturut-turut di bawah 30 detik', unlocked: true },
-    { icon: '🛡️', title: 'Benteng Konstitusi', desc: 'Menuntaskan seluruh paket soal TWK', unlocked: false },
-    { icon: '👑', title: 'Passing Grade Crusher', desc: 'Lolos seluruh ambang batas BKN pada Simulasi CAT', unlocked: false },
-    { icon: '🏆', title: 'Calon ASN Tangguh', desc: 'Mencapai Level 5 ke atas di profil akun', unlocked: (userProfile.level >= 5) }
+    { icon: '🌟', title: 'Langkah Pertama', desc: 'Menyelesaikan minimal 1 sesi latihan / try out', unlocked: (allSessions.length >= 1 || solved >= 1) },
+    { icon: '🔥', title: 'Kobaran Api', desc: 'Mempertahankan streak aktif minimal 3 hari', unlocked: ((userProfile.streakDays || 0) >= 3) },
+    { icon: '🧮', title: 'Akurasi Tajam', desc: 'Mencapai akurasi total ≥ 75% (minimal 20 soal)', unlocked: (solved >= 20 && acc >= 75) },
+    { icon: '⚔️', title: 'Survivor Sejati', desc: 'Mencapai rekor 10+ soal di Survival Mode', unlocked: ((userProfile.survivalBestStreak || 0) >= 10) },
+    { icon: '⚡', title: 'Kilat Tangkas', desc: 'Rata-rata kecepatan Try Out < 45 detik/soal', unlocked: hasFastTo || latSessions.some(s => String(s.mode).toUpperCase() === 'TIME_ATTACK') },
+    { icon: '🛡️', title: 'Benteng Konstitusi', desc: 'Meraih skor TWK ≥ 100 pada Simulasi CAT', unlocked: hasTwk100 },
+    { icon: '👑', title: 'Passing Grade Crusher', desc: 'Lolos seluruh ambang batas BKN pada Simulasi CAT', unlocked: hasPassedPG },
+    { icon: '🏆', title: 'Calon ASN Tangguh', desc: 'Mencapai Level 5 ke atas atau Juara #1 Quiz Arena', unlocked: ((userProfile.level || 1) >= 5 || hasQuizWin) }
   ];
 
   const container = document.getElementById('badgesGridContainer');

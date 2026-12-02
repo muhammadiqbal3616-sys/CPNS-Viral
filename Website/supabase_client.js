@@ -653,20 +653,75 @@ async function loadCloudDataForUser(username) {
       console.log(`☁️ [Supabase Sync] ${finalHistoryList.length} struk Try Out tersinkronisasi utuh untuk:`, username);
     }
 
-    // 3. Tarik Riwayat Latihan / Kuis Cloud (practice_history)
+    // 3. Tarik Riwayat Latihan & Kuis Cloud (practice_history) — PISAHKAN QUIZ_ARENA vs LATIHAN!
     try {
       const pracList = await fetchPracticeFromSupabase(username);
       if (pracList && pracList.length > 0) {
         const qHistKey = `cpns_quiz_history_${username}`;
+        const lHistKey = `cpns_latihan_history_${username}`;
         let localQ = [];
+        let localL = [];
         try { localQ = JSON.parse(localStorage.getItem(qHistKey) || '[]'); } catch (e) {}
-        const pMap = new Map();
-        pracList.forEach(p => pMap.set(p.id, p));
-        localQ.forEach(lq => {
-          if (lq.id && !pMap.has(lq.id)) pMap.set(lq.id, lq);
+        try { localL = JSON.parse(localStorage.getItem(lHistKey) || '[]'); } catch (e) {}
+
+        // Bersihkan entry latihan yang sempat nyasar ke cpns_quiz_history sebelumnya
+        localQ = localQ.filter(item => !item.mode || String(item.mode).toUpperCase() === 'QUIZ_ARENA');
+
+        const qMap = new Map();
+        const lMap = new Map();
+
+        pracList.forEach(p => {
+          const modeUp = String(p.mode || '').toUpperCase();
+          const meta = p.meta || {};
+          const normalized = {
+            id: p.id,
+            mode: modeUp || 'DRILL',
+            title: p.title || (modeUp === 'QUIZ_ARENA' ? 'Quiz Arena Multiplayer' : 'Latihan Soal Adaptif'),
+            category: p.category || 'MIX',
+            date: p.created_at || p.date || new Date().toISOString(),
+            score: Number(p.score) || 0,
+            correctCount: Number(p.correct_count) || 0,
+            totalQuestions: Number(p.total_questions) || 10,
+            accuracyPercent: Number(p.accuracy) || 0,
+            durationSeconds: Number(p.duration_seconds) || 0,
+            earnedExp: Number(meta.earnedExp) || 0,
+            rank: meta.rank || 1,
+            isWinner: !!(meta.isWinner || meta.rank === 1),
+            isPodium: !!(meta.isWinner || (meta.rank && meta.rank <= 3)),
+            meta
+          };
+          if (modeUp === 'QUIZ_ARENA') {
+            normalized.sourceType = 'QUIZ_ARENA';
+            qMap.set(String(p.id), normalized);
+          } else {
+            normalized.sourceType = 'LATIHAN_DRILL';
+            lMap.set(String(p.id), normalized);
+          }
         });
-        const mergedQ = Array.from(pMap.values()).sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at));
+
+        localQ.forEach(lq => {
+          if (lq && lq.id && !qMap.has(String(lq.id))) {
+            // Hindari duplikasi lokal vs cloud jika tanggal & judul berjarak <15 detik
+            const dup = Array.from(qMap.values()).some(cq =>
+              cq.title === lq.title && Math.abs(new Date(cq.date) - new Date(lq.date || 0)) < 15000
+            );
+            if (!dup) qMap.set(String(lq.id), lq);
+          }
+        });
+
+        localL.forEach(ll => {
+          if (ll && ll.id && !lMap.has(String(ll.id))) {
+            const dup = Array.from(lMap.values()).some(cl =>
+              cl.title === ll.title && Math.abs(new Date(cl.date) - new Date(ll.date || 0)) < 15000
+            );
+            if (!dup) lMap.set(String(ll.id), ll);
+          }
+        });
+
+        const mergedQ = Array.from(qMap.values()).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        const mergedL = Array.from(lMap.values()).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         localStorage.setItem(qHistKey, JSON.stringify(mergedQ.slice(0, 100)));
+        localStorage.setItem(lHistKey, JSON.stringify(mergedL.slice(0, 100)));
       }
     } catch (e) {}
 
