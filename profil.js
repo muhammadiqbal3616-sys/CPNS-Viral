@@ -177,45 +177,61 @@ function loadAuthUser() {
   }
 }
 
-// Helper Migrasi Data Antar Akun (Aul ke Fudhol)
-function migrateUserData(fromUser, toUser) {
-  const fromProfileKey = `cpns_profile_${fromUser}`;
-  const toProfileKey = `cpns_profile_${toUser}`;
-  const fromRecordsKey = `cpns_tryout_records_${fromUser}`;
-  const toRecordsKey = `cpns_tryout_records_${toUser}`;
-  const fromHistoryKey = `cpns_tryout_history_${fromUser}`;
-  const toHistoryKey = `cpns_tryout_history_${toUser}`;
-  const fromSurvKey = `cpns_survival_record_${fromUser}`;
-  const toSurvKey = `cpns_survival_record_${toUser}`;
+// Helper Migrasi Data Antar Akun (Memindahkan & Menghapus Key Lama agar Anti-Duplikat)
+function migrateUserData(fromUser, toUser, customDisplayName) {
+  const oldU = String(fromUser || '').trim().toLowerCase();
+  const newU = String(toUser || '').trim().toLowerCase();
+  if (!oldU || !newU || oldU === newU) return true;
 
-  // 1. Profil
+  const keyPairs = [
+    [`cpns_tryout_records_${oldU}`, `cpns_tryout_records_${newU}`],
+    [`cpns_tryout_history_${oldU}`, `cpns_tryout_history_${newU}`],
+    [`cpns_latihan_history_${oldU}`, `cpns_latihan_history_${newU}`],
+    [`cpns_quiz_history_${oldU}`, `cpns_quiz_history_${newU}`],
+    [`cpns_survival_record_${oldU}`, `cpns_survival_record_${newU}`],
+    [`cpns_equipped_lb_title_${oldU}`, `cpns_equipped_lb_title_${newU}`],
+    [`cpns_ta_record_180_${oldU}`, `cpns_ta_record_180_${newU}`],
+    [`cpns_ta_record_300_${oldU}`, `cpns_ta_record_300_${newU}`],
+    [`cpns_ta_record_600_${oldU}`, `cpns_ta_record_600_${newU}`]
+  ];
+
+  // 1. Profil (pindah & hapus key lama)
+  const fromProfileKey = `cpns_profile_${oldU}`;
+  const toProfileKey = `cpns_profile_${newU}`;
   const rawP = localStorage.getItem(fromProfileKey);
   if (rawP) {
     try {
       const p = JSON.parse(rawP);
-      p.username = toUser;
-      p.displayName = toUser.charAt(0).toUpperCase() + toUser.slice(1);
+      p.username = newU;
+      if (customDisplayName) p.displayName = customDisplayName;
       localStorage.setItem(toProfileKey, JSON.stringify(p));
+      localStorage.removeItem(fromProfileKey);
     } catch (e) {}
   }
 
-  // 2. Records
-  const rawR = localStorage.getItem(fromRecordsKey);
-  if (rawR) localStorage.setItem(toRecordsKey, rawR);
-
-  // 3. History
-  const rawH = localStorage.getItem(fromHistoryKey);
-  if (rawH) localStorage.setItem(toHistoryKey, rawH);
-
-  // 4. Survival & Time Attack
-  const rawS = localStorage.getItem(fromSurvKey);
-  if (rawS) localStorage.setItem(toSurvKey, rawS);
-
-  [180, 300, 600].forEach(d => {
-    const k = `cpns_ta_record_${d}_${fromUser}`;
-    const v = localStorage.getItem(k);
-    if (v) localStorage.setItem(`cpns_ta_record_${d}_${toUser}`, v);
+  // 2. Pindah semua key standar & hapus key lama
+  keyPairs.forEach(([fromK, toK]) => {
+    const val = localStorage.getItem(fromK);
+    if (val !== null) {
+      localStorage.setItem(toK, val);
+      localStorage.removeItem(fromK);
+    }
   });
+
+  // 3. Pindah semua key daily task (cpns_daily_task_${oldU}_*) & hapus key lama
+  try {
+    const dailyPrefix = `cpns_daily_task_${oldU}_`;
+    const toMove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(dailyPrefix)) toMove.push(k);
+    }
+    toMove.forEach(oldK => {
+      const suffix = oldK.slice(dailyPrefix.length);
+      localStorage.setItem(`cpns_daily_task_${newU}_${suffix}`, localStorage.getItem(oldK));
+      localStorage.removeItem(oldK);
+    });
+  } catch (e) {}
 
   return true;
 }
@@ -1474,16 +1490,17 @@ function togglePasswordVisibility(inputId, btn) {
 }
 window.togglePasswordVisibility = togglePasswordVisibility;
 
-function handleSaveAccountSettings(event) {
+async function handleSaveAccountSettings(event) {
   event.preventDefault();
   const alertEl = document.getElementById('settingsAlert');
+  const submitBtn = event.target ? event.target.querySelector('button[type="submit"]') : null;
   const newDisplayName = document.getElementById('inputDisplayName').value.trim();
   const newUsername = document.getElementById('inputUsername').value.trim().toLowerCase();
   const oldPassword = document.getElementById('inputOldPassword').value.trim();
   const newPassword = document.getElementById('inputNewPassword').value.trim();
   const confirmPassword = document.getElementById('inputConfirmPassword').value.trim();
 
-  const currentUsername = activeUser.username.toLowerCase();
+  const currentUsername = String(activeUser.username || '').trim().toLowerCase();
 
   function showError(msg) {
     if (alertEl) {
@@ -1495,9 +1512,35 @@ function handleSaveAccountSettings(event) {
     }
   }
 
+  if (!newDisplayName) {
+    showError('Nama tampilan tidak boleh kosong.');
+    return;
+  }
+
   // Validasi konfirmasi password lama jika username berubah atau password baru diisi
   const isChangingUsername = (newUsername !== currentUsername);
   const isChangingPassword = (newPassword.length > 0);
+
+  if (isChangingUsername) {
+    // 1. Validasi format & kata kunci sistem terlarang
+    const reserved = ['admin', 'administrator', 'root', 'superuser', 'superadmin', 'system', 'sysadmin', 'moderator', 'mod', 'staff', 'support', 'guest'];
+    if (newUsername.length < 3 || newUsername.length > 24) {
+      showError('Username baru harus terdiri dari 3 hingga 24 karakter.');
+      return;
+    }
+    if (!/^[a-z0-9._-]+$/.test(newUsername)) {
+      showError('Username hanya boleh mengandung huruf kecil, angka, titik (.), garis bawah (_), atau strip (-).');
+      return;
+    }
+    if (reserved.includes(newUsername)) {
+      showError(`Username "${newUsername}" adalah kata kunci sistem yang dilarang digunakan.`);
+      return;
+    }
+    if (currentUsername === 'admin') {
+      showError('Username akun Administrator utama tidak boleh diubah.');
+      return;
+    }
+  }
 
   if (isChangingUsername || isChangingPassword) {
     if (!oldPassword) {
@@ -1523,62 +1566,116 @@ function handleSaveAccountSettings(event) {
     }
   }
 
-  // Simpan password baru jika ada
-  let creds = {};
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.dataset.origText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan & Sinkronisasi...';
+  }
+
   try {
-    creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
-  } catch (e) {}
-  if (isChangingPassword) {
-    creds[currentUsername] = newPassword;
-    creds[newUsername] = newPassword;
-    localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
-  }
+    // 2. Jika username berubah -> RENAME ATOMIC di Supabase Cloud (cek keunikan + pindah relasi + cegah duplikasi!)
+    if (isChangingUsername) {
+      // Cek keunikan di cache lokal terlebih dahulu
+      try {
+        const custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+        const clashLocal = custom.find(m => m && String(m.username || '').toLowerCase() === newUsername && String(m.username || '').toLowerCase() !== currentUsername);
+        if (clashLocal) {
+          showError(`Username "@${newUsername}" sudah dipakai pengguna lain.`);
+          return;
+        }
+      } catch (e) {}
 
-  // Migrasi data jika username berubah
-  if (isChangingUsername) {
-    migrateUserData(currentUsername, newUsername);
-
-    // Update list custom squad
-    try {
-      let custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
-      const existing = custom.find(m => m.username === currentUsername);
-      if (existing) {
-        existing.username = newUsername;
-        existing.displayName = newDisplayName;
-      } else {
-        custom.push({
-          username: newUsername,
+      if (typeof renameUsernameInSupabase === 'function') {
+        const cloudRes = await renameUsernameInSupabase(currentUsername, newUsername, {
           displayName: newDisplayName,
-          role: activeUser.role || 'Kandidat NIP',
-          color: activeUser.avatarColor || '#9B8BE8',
-          bg: activeUser.avatarBg || '#EFEBFD'
+          password: isChangingPassword ? newPassword : null
         });
+        if (!cloudRes || !cloudRes.ok) {
+          showError((cloudRes && cloudRes.error) ? cloudRes.error : 'Gagal mengubah username di database cloud. Username mungkin sudah digunakan.');
+          return;
+        }
       }
-      localStorage.setItem('cpns_custom_squad', JSON.stringify(custom));
+    } else {
+      // Jika tidak ubah username, tetap sinkronkan displayName & password ke Supabase Cloud
+      if (typeof getSupabase === 'function') {
+        const sb = getSupabase();
+        if (sb) {
+          const patch = { display_name: newDisplayName };
+          if (isChangingPassword) patch.password = newPassword;
+          await sb.from('profiles').update(patch).eq('username', currentUsername);
+        }
+      }
+    }
+
+    // 3. Simpan & pindahkan password di lokal (hapus key username lama!)
+    let creds = {};
+    try {
+      creds = JSON.parse(localStorage.getItem('cpns_user_credentials') || '{}');
     } catch (e) {}
+    const effectivePwd = isChangingPassword ? newPassword : (creds[currentUsername] || oldPassword || null);
+    if (isChangingUsername) {
+      if (effectivePwd) creds[newUsername] = effectivePwd;
+      delete creds[currentUsername];
+      localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+    } else if (isChangingPassword) {
+      creds[currentUsername] = newPassword;
+      localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
+    }
 
-    activeUser.username = newUsername;
+    // 4. Migrasi data lokal jika username berubah (pindah + hapus key lama)
+    if (isChangingUsername) {
+      migrateUserData(currentUsername, newUsername, newDisplayName);
+
+      // Update list custom squad tanpa menyisakan duplikat
+      try {
+        let custom = JSON.parse(localStorage.getItem('cpns_custom_squad') || '[]');
+        custom = custom.filter(m => m && String(m.username || '').toLowerCase() !== newUsername);
+        const existing = custom.find(m => m && String(m.username || '').toLowerCase() === currentUsername);
+        if (existing) {
+          existing.username = newUsername;
+          existing.displayName = newDisplayName;
+        } else {
+          custom.push({
+            username: newUsername,
+            displayName: newDisplayName,
+            role: activeUser.role || 'Pelajar',
+            color: activeUser.avatarColor || '#9B8BE8',
+            bg: activeUser.avatarBg || '#EFEBFD'
+          });
+        }
+        localStorage.setItem('cpns_custom_squad', JSON.stringify(custom));
+      } catch (e) {}
+
+      activeUser.username = newUsername;
+    }
+
+    // 5. Update Display Name & Profil aktif
+    activeUser.displayName = newDisplayName;
+    localStorage.setItem('cpns_auth_user', JSON.stringify(activeUser));
+
+    if (userProfile) {
+      userProfile.displayName = newDisplayName;
+      userProfile.username = newUsername;
+      localStorage.setItem(`cpns_profile_${newUsername}`, JSON.stringify(userProfile));
+    }
+
+    if (alertEl) {
+      alertEl.className = 'settings-alert success';
+      alertEl.innerText = isChangingUsername
+        ? `✅ Username berhasil diubah dari @${currentUsername} menjadi @${newUsername} (tanpa duplikasi)! Memuat ulang...`
+        : '✅ Pengaturan akun berhasil disimpan! Memuat ulang...';
+      alertEl.style.display = 'block';
+    }
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 700);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      if (submitBtn.dataset.origText) submitBtn.innerHTML = submitBtn.dataset.origText;
+    }
   }
-
-  // Update Display Name
-  activeUser.displayName = newDisplayName;
-  localStorage.setItem('cpns_auth_user', JSON.stringify(activeUser));
-
-  if (userProfile) {
-    userProfile.displayName = newDisplayName;
-    userProfile.username = newUsername;
-    localStorage.setItem(`cpns_profile_${newUsername}`, JSON.stringify(userProfile));
-  }
-
-  if (alertEl) {
-    alertEl.className = 'settings-alert success';
-    alertEl.innerText = '✅ Pengaturan akun berhasil disimpan! Memuat ulang...';
-    alertEl.style.display = 'block';
-  }
-
-  setTimeout(() => {
-    window.location.reload();
-  }, 600);
 }
 window.handleSaveAccountSettings = handleSaveAccountSettings;
 
