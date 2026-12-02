@@ -305,14 +305,14 @@
 .lb-tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.48rem;
-  padding: 0.7rem 1.15rem;
-  border-radius: 15px;
+  gap: 0.42rem;
+  padding: 0.62rem 0.95rem;
+  border-radius: 14px;
   border: 1.5px solid #EAE2DA;
   background: rgba(255, 255, 255, 0.86);
   color: #5C4F4E;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.2s ease;
@@ -755,9 +755,203 @@
   color: #374151;
 }
 
+/* Season Weekly Strip & Countdown */
+.lb-season-bar {
+  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 55%, #4338CA 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 28px -10px rgba(49, 46, 129, 0.45);
+}
+
+.lb-season-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.lb-season-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lb-season-dates {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}
+
+.lb-season-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lb-countdown-box {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.42rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FDE68A;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lb-season-select {
+  padding: 0.45rem 0.8rem;
+  border-radius: 11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1E1B4B;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Season History Archive Cards */
+.lb-season-history-section {
+  display: none;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.lb-season-history-section.active {
+  display: flex;
+}
+
+.lb-season-archive-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #EAE2DA;
+  border-radius: 22px;
+  padding: 1.3rem 1.45rem;
+  box-shadow: 0 10px 26px rgba(45, 36, 36, 0.05);
+}
+
+.lb-season-archive-card.current-season {
+  border-color: #6366F1;
+  background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 35%);
+}
+
+.lb-archive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #EFE7DF;
+}
+
+.lb-archive-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.lb-archive-title h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #1F1919;
+}
+
+.lb-archive-status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.lb-archive-status.live {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.lb-archive-status.ended {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.lb-archive-meta {
+  font-size: 0.8rem;
+  color: #6B5E5D;
+  font-weight: 600;
+}
+
+.lb-archive-champs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.lb-archive-champ-item {
+  border: 1.5px solid #EFE7DF;
+  border-radius: 15px;
+  padding: 0.8rem 0.95rem;
+  background: #FCFAF8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lb-archive-champ-user {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1F1919;
+}
+
+.lb-archive-champ-detail {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #6B5E5D;
+}
+
+.lb-btn-view-season {
+  background: #EEF2FF;
+  color: #4338CA;
+  border: 1px solid #C7D2FE;
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lb-btn-view-season:hover {
+  background: #E0E7FF;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .lb-hof-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lb-archive-champs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -774,7 +968,8 @@
   .lb-podium-card.rank-3 {
     order: unset;
   }
-  .lb-catalog-grid {
+  .lb-catalog-grid,
+  .lb-archive-champs-grid {
     grid-template-columns: 1fr;
   }
 }

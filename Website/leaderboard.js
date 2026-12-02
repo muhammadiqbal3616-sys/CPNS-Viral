@@ -5,11 +5,15 @@
   'use strict';
 
   let currentUser = null;
-  let lbData = null;
-  let championsMap = {};
+  let rawLbData = null;   // Semua data (belum difilter season)
+  let lbData = null;      // Data sesuai season yang dipilih user
+  let championsMap = {};  // Pemegang #1 pada Season Aktif (untuk hak Title Eksklusif)
+  let viewChampionsMap = {}; // Pemegang #1 pada Season yang sedang dilihat (untuk Hall of Fame)
+  let countdownInterval = null;
 
   // Active Filter State
-  let activeTab = 'TRYOUT'; // 'TRYOUT' | 'SURVIVAL' | 'TIME_ATTACK' | 'GLOBAL_STATS'
+  let selectedSeason = 'CURRENT'; // 'CURRENT' | 'ALL' | '1' | '2' ...
+  let activeTab = 'TRYOUT'; // 'TRYOUT' | 'SURVIVAL' | 'TIME_ATTACK' | 'GLOBAL_STATS' | 'SEASON_HISTORY'
   let toPackageFilter = 'ALL';
   let toMetricFilter = 'TOTAL'; // 'TOTAL' | 'TIU' | 'TWK' | 'TKP'
   let survivalPillarFilter = 'ALL'; // 'ALL' | 'TIU' | 'TWK' | 'TKP' | 'DASAR'
@@ -81,11 +85,65 @@
     }
   }
 
+  function initSeasonBarAndCountdown() {
+    if (typeof getCurrentSeasonInfo !== 'function') return;
+    const curInfo = getCurrentSeasonInfo();
+    const badgeEl = document.getElementById('lbSeasonBadge');
+    const datesEl = document.getElementById('lbSeasonDates');
+    const selectEl = document.getElementById('lbSeasonSelect');
+
+    if (badgeEl) {
+      badgeEl.innerHTML = `<i class="fa-solid fa-calendar-week"></i><span>${escapeHtml(curInfo.label)} Aktif (7 Hari)</span>`;
+    }
+    if (datesEl) {
+      datesEl.innerText = `Periode: ${curInfo.dateRangeText} • Reset otomatis tiap Senin 00:00`;
+    }
+
+    if (selectEl && typeof getAllSeasonsList === 'function') {
+      const allSeasons = getAllSeasonsList();
+      const opts = [
+        `<option value="CURRENT" ${selectedSeason === 'CURRENT' ? 'selected' : ''}>🔥 ${escapeHtml(curInfo.label)} (Aktif — Minggu Ini)</option>`,
+        ...allSeasons.filter(s => !s.isActive).map(s => `<option value="${s.seasonNumber}" ${String(selectedSeason) === String(s.seasonNumber) ? 'selected' : ''}>📜 ${escapeHtml(s.label)} (${escapeHtml(s.dateRangeText)})</option>`),
+        `<option value="ALL" ${selectedSeason === 'ALL' ? 'selected' : ''}>🌐 Sepanjang Masa (All-Time)</option>`
+      ];
+      selectEl.innerHTML = opts.join('');
+    }
+
+    if (countdownInterval) clearInterval(countdownInterval);
+    const updateTick = () => {
+      const el = document.getElementById('lbCountdownText');
+      if (!el) return;
+      const info = getCurrentSeasonInfo();
+      const diff = Math.max(0, info.endMs - Date.now());
+      if (diff <= 0) {
+        el.innerText = 'Season Baru Dimulai! Klik Segarkan';
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      el.innerText = `Reset dalam ${days}h ${String(hrs).padStart(2, '0')}j ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}d`;
+    };
+    updateTick();
+    countdownInterval = setInterval(updateTick, 1000);
+  }
+
+  function applySeasonScope() {
+    if (!rawLbData) return;
+    lbData = typeof filterLeaderboardDataBySeason === 'function'
+      ? filterLeaderboardDataBySeason(rawLbData, selectedSeason)
+      : rawLbData;
+    viewChampionsMap = computeGlobalLeaderboardChampions(rawLbData, selectedSeason);
+  }
+
   async function initLeaderboard(forceRefresh = false) {
     try {
       const rawAuth = localStorage.getItem('cpns_auth_user');
       if (rawAuth) currentUser = JSON.parse(rawAuth);
     } catch (e) {}
+
+    initSeasonBarAndCountdown();
 
     const tbody = document.getElementById('lbTableBody');
     if (tbody) {
@@ -97,26 +155,25 @@
       return;
     }
 
-    lbData = await fetchGlobalLeaderboardData(forceRefresh);
-    if (!lbData) {
+    const fetched = await fetchGlobalLeaderboardData(forceRefresh);
+    if (!fetched) {
       if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="lb-empty-state">Gagal mengambil data leaderboard. Periksa koneksi internetmu lalu klik Segarkan Data.</td></tr>`;
       return;
     }
 
     // Filter tryouts sesuai tier akun (Pelajar Biasa hanya melihat non-verified)
-    if (!isSpecialOrAdmin()) {
-      lbData = {
-        ...lbData,
-        tryouts: lbData.tryouts.filter(r => !isVerifiedPackage(r.package_id, r.package_title))
-      };
-    }
+    rawLbData = !isSpecialOrAdmin()
+      ? { ...fetched, tryouts: fetched.tryouts.filter(r => !isVerifiedPackage(r.package_id, r.package_title)) }
+      : fetched;
 
-    championsMap = computeGlobalLeaderboardChampions(lbData);
+    // Champions untuk hak Title selalu dihitung dari Season Aktif (reset tiap minggu!)
+    championsMap = computeGlobalLeaderboardChampions(rawLbData, 'CURRENT');
+    applySeasonScope();
 
-    // Validasi title user saat ini (cabut otomatis jika sudah disalip!)
+    // Validasi title user saat ini (cabut otomatis jika sudah disalip atau season reset!)
     if (currentUser && currentUser.username) {
       const myU = String(currentUser.username).toLowerCase();
-      const myProf = lbData.profileMap[myU];
+      const myProf = rawLbData.profileMap[myU];
       const check = getValidEquippedTitleForUser(myU, myProf, championsMap);
       const alertBox = document.getElementById('lbRevokedAlert');
       const alertText = document.getElementById('lbRevokedAlertText');
@@ -125,7 +182,7 @@
           await syncAndValidateMyLeaderboardTitle(myU);
         }
         if (alertBox && alertText) {
-          const overtaker = check.overtakenBy ? ` oleh <strong>${escapeHtml(check.overtakenBy)}</strong>` : '';
+          const overtaker = check.overtakenBy ? ` oleh <strong>${escapeHtml(check.overtakenBy)}</strong>` : ' karena reset Season baru';
           alertText.innerHTML = `Title <strong>${check.revokedTitleDef.icon} ${escapeHtml(check.revokedTitleDef.label)}</strong> yang sebelumnya kamu sematkan telah otomatis dicabut karena skormu disalip${overtaker}. Rebut kembali peringkat #1 untuk memasangnya lagi!`;
           alertBox.classList.add('show');
         }
@@ -142,10 +199,11 @@
   }
 
   function renderHallOfFame() {
-    const cTo = championsMap['top_global_to'];
-    const cSurv = championsMap['top_survival_global'];
-    const cTa = championsMap['top_time_attack'];
-    const cStreak = championsMap['top_streak'];
+    const map = viewChampionsMap || championsMap;
+    const cTo = map['top_global_to'];
+    const cSurv = map['top_survival_global'];
+    const cTa = map['top_time_attack'];
+    const cStreak = map['top_streak'];
 
     const setEl = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
 
@@ -534,7 +592,99 @@
     return entries;
   }
 
+  function renderSeasonHistoryArchive() {
+    const sec = document.getElementById('lbSeasonHistorySection');
+    if (!sec || !rawLbData || typeof buildSeasonArchives !== 'function') return;
+
+    const archives = buildSeasonArchives(rawLbData);
+    const keyTitles = ['top_global_to', 'top_global_tiu', 'top_global_twk', 'top_global_tkp', 'top_survival_global', 'top_time_attack'];
+
+    sec.innerHTML = archives.map(arc => {
+      const s = arc.seasonInfo;
+      const statusBadge = s.isActive
+        ? `<span class="lb-archive-status live">🟢 Sedang Berlangsung</span>`
+        : `<span class="lb-archive-status ended">🏁 Selesai (Terkunci)</span>`;
+
+      const champCards = keyTitles.map(tid => {
+        const def = LEADERBOARD_TITLE_DEFINITIONS.find(d => d.id === tid);
+        const champ = arc.champions[tid];
+        if (!def) return '';
+        let detailLine = 'Belum ada pemegang rekor';
+        if (champ) {
+          if (champ.packageId || champ.packageTitle) {
+            detailLine = `${champ.score} Poin • Di ${formatShortPackageName(champ.packageId, champ.packageTitle)}`;
+          } else {
+            detailLine = champ.detail || `${champ.score}`;
+          }
+        }
+        return `
+          <div class="lb-archive-champ-item">
+            <div><span class="lb-title-badge" style="color:${def.color};background:${def.bg};border-color:${def.border};">${def.icon} ${escapeHtml(def.label)}</span></div>
+            <div class="lb-archive-champ-user">${champ ? `${escapeHtml(champ.displayName)} <span style="font-weight:600;color:#8C7A75;font-size:0.78rem;">(@${escapeHtml(champ.username)})</span>` : '<span style="color:#9CA3AF;">Belum Ada Juara</span>'}</div>
+            <div class="lb-archive-champ-detail">${escapeHtml(detailLine)}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="lb-season-archive-card ${s.isActive ? 'current-season' : ''}">
+          <div class="lb-archive-head">
+            <div>
+              <div class="lb-archive-title">
+                <h3>🏆 ${escapeHtml(s.label)}</h3>
+                ${statusBadge}
+              </div>
+              <div class="lb-archive-meta">📅 ${escapeHtml(s.dateRangeText)} • 👥 ${arc.participantCount} Peserta Aktif • 📝 ${arc.totalTryouts} Sesi TO • 🔥 ${arc.totalPractices} Sesi Drill</div>
+            </div>
+            <button type="button" class="lb-btn-view-season" data-jump-season="${s.isActive ? 'CURRENT' : s.seasonNumber}">
+              <span>Lihat Papan Skor ${escapeHtml(s.label)}</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="lb-archive-champs-grid">${champCards}</div>
+        </div>
+      `;
+    }).join('');
+
+    sec.querySelectorAll('[data-jump-season]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSeason = btn.getAttribute('data-jump-season') || 'CURRENT';
+        const selEl = document.getElementById('lbSeasonSelect');
+        if (selEl) selEl.value = selectedSeason;
+        applySeasonScope();
+        activeTab = 'TRYOUT';
+        document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === 'TRYOUT');
+        });
+        renderHallOfFame();
+        renderFilterControls();
+        renderCurrentLeaderboard();
+      });
+    });
+  }
+
   function renderCurrentLeaderboard() {
+    const filtersCard = document.getElementById('lbFiltersCard');
+    const podiumEl = document.getElementById('lbPodiumGrid');
+    const tableCard = document.getElementById('lbTableCard');
+    const historySec = document.getElementById('lbSeasonHistorySection');
+
+    if (activeTab === 'SEASON_HISTORY') {
+      if (filtersCard) filtersCard.style.display = 'none';
+      if (podiumEl) podiumEl.style.display = 'none';
+      if (tableCard) tableCard.style.display = 'none';
+      if (historySec) {
+        historySec.classList.add('active');
+        renderSeasonHistoryArchive();
+      }
+      return;
+    } else {
+      if (filtersCard) filtersCard.style.display = '';
+      if (podiumEl) podiumEl.style.display = '';
+      if (tableCard) tableCard.style.display = '';
+      if (historySec) historySec.classList.remove('active');
+    }
+
     const entries = buildRankedEntries();
     const myU = currentUser ? String(currentUser.username || '').toLowerCase() : '';
 
@@ -561,7 +711,6 @@
     }
 
     // Render Top 3 Podium
-    const podiumEl = document.getElementById('lbPodiumGrid');
     if (podiumEl) {
       if (entries.length === 0) {
         podiumEl.innerHTML = '';
@@ -695,6 +844,18 @@
     if (searchEl) {
       searchEl.addEventListener('input', () => {
         searchQuery = searchEl.value || '';
+        renderCurrentLeaderboard();
+      });
+    }
+
+    // Season selector
+    const seasonSel = document.getElementById('lbSeasonSelect');
+    if (seasonSel) {
+      seasonSel.addEventListener('change', () => {
+        selectedSeason = seasonSel.value || 'CURRENT';
+        applySeasonScope();
+        renderHallOfFame();
+        renderFilterControls();
         renderCurrentLeaderboard();
       });
     }
