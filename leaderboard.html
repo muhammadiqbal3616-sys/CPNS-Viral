@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="leaderboard.css?v=1">
+  <link rel="stylesheet" href="leaderboard.css?v=2">
 </head>
 <body>
 
@@ -140,6 +140,27 @@
       </div>
     </section>
 
+    <!-- Season Weekly Bar & Reset Countdown -->
+    <section class="lb-season-bar" id="lbSeasonBar">
+      <div class="lb-season-left">
+        <span class="lb-season-pill" id="lbSeasonBadge">
+          <i class="fa-solid fa-calendar-week"></i>
+          <span>Season 1 Aktif</span>
+        </span>
+        <span class="lb-season-dates" id="lbSeasonDates">Reset otomatis setiap 7 hari (Senin 00:00)</span>
+      </div>
+      <div class="lb-season-right">
+        <div class="lb-countdown-box" id="lbSeasonCountdown" title="Waktu tersisa menuju reset Season baru">
+          <i class="fa-solid fa-hourglass-half"></i>
+          <span id="lbCountdownText">Menghitung waktu reset...</span>
+        </div>
+        <select id="lbSeasonSelect" class="lb-season-select" title="Pilih Periode Season">
+          <option value="CURRENT">🔥 Season Aktif (Minggu Ini)</option>
+          <option value="ALL">🌐 Sepanjang Masa (All-Time)</option>
+        </select>
+      </div>
+    </section>
+
     <!-- Alert jika Title User Baru Saja Disalip -->
     <div class="lb-revoked-alert" id="lbRevokedAlert">
       <i class="fa-solid fa-crown" style="font-size: 1.25rem;"></i>
@@ -209,10 +230,14 @@
         <i class="fa-solid fa-star"></i>
         <span>EXP & Streak Global</span>
       </button>
+      <button type="button" class="lb-tab-btn" data-tab="SEASON_HISTORY">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Riwayat Season</span>
+      </button>
     </div>
 
     <!-- Dynamic Filters Card -->
-    <section class="lb-filters-card">
+    <section class="lb-filters-card" id="lbFiltersCard">
       <div class="lb-filter-groups" id="lbFilterControls">
         <!-- Diisi dinamis sesuai tab aktif -->
       </div>
@@ -222,11 +247,14 @@
       </div>
     </section>
 
+    <!-- Season History Archive Section -->
+    <section class="lb-season-history-section" id="lbSeasonHistorySection"></section>
+
     <!-- Top 3 Podium -->
     <section class="lb-podium-grid" id="lbPodiumGrid"></section>
 
     <!-- Full Ranking Table -->
-    <section class="lb-table-card">
+    <section class="lb-table-card" id="lbTableCard">
       <div class="lb-table-header">
         <h3 id="lbTableTitle">Peringkat Try Out Global</h3>
         <span class="lb-count-pill" id="lbCountPill">0 Peserta</span>
@@ -260,9 +288,9 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_client.js?v=3"></script>
+  <script src="supabase_client.js?v=4"></script>
   <script src="packages_catalog.js?v=2"></script>
   <script src="topbar.js?v=3"></script>
-  <script src="leaderboard.js?v=1"></script>
+  <script src="leaderboard.js?v=2"></script>
 </body>
 </html>

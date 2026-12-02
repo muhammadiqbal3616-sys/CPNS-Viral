@@ -1509,12 +1509,94 @@ async function fetchGlobalLeaderboardData(forceRefresh = false) {
   }
 }
 
-function computeGlobalLeaderboardChampions(data) {
+// ==========================================================================
+// 10.1 WEEKLY SEASON ENGINE (RESET TIAP 7 HARI: SENIN 00:00 - MINGGU 23:59)
+// ==========================================================================
+const WEEKLY_SEASON_MS = 7 * 24 * 60 * 60 * 1000;
+
+function getSeason1EpochMs() {
+  // Season 1 dimulai Senin, 30 November 2026 00:00:00 waktu lokal
+  return new Date(2026, 10, 30, 0, 0, 0, 0).getTime();
+}
+
+function formatSeasonDateShort(d) {
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function getCurrentSeasonNumber(nowDate) {
+  const nowMs = (nowDate || new Date()).getTime();
+  const epochMs = getSeason1EpochMs();
+  if (nowMs < epochMs) return 1;
+  return Math.floor((nowMs - epochMs) / WEEKLY_SEASON_MS) + 1;
+}
+
+function getSeasonInfoByNumber(seasonNum) {
+  const num = Math.max(1, parseInt(seasonNum, 10) || 1);
+  const epochMs = getSeason1EpochMs();
+  const startMs = epochMs + (num - 1) * WEEKLY_SEASON_MS;
+  const endMs = startMs + WEEKLY_SEASON_MS - 1;
+  const startDate = new Date(startMs);
+  const endDate = new Date(endMs);
+  const currentNum = getCurrentSeasonNumber();
+  return {
+    seasonNumber: num,
+    label: `Season ${num}`,
+    startDate,
+    endDate,
+    startMs,
+    endMs,
+    dateRangeText: `${formatSeasonDateShort(startDate)} – ${formatSeasonDateShort(endDate)}`,
+    isActive: num === currentNum,
+    isFinished: num < currentNum
+  };
+}
+
+function getCurrentSeasonInfo() {
+  return getSeasonInfoByNumber(getCurrentSeasonNumber());
+}
+
+function getAllSeasonsList() {
+  const currentNum = getCurrentSeasonNumber();
+  const list = [];
+  for (let n = currentNum; n >= 1; n--) {
+    list.push(getSeasonInfoByNumber(n));
+  }
+  return list;
+}
+
+function filterLeaderboardDataBySeason(data, seasonSelector) {
+  if (!data) return null;
+  if (seasonSelector === 'ALL') {
+    return { ...data, seasonInfo: null, isAllTime: true };
+  }
+  const sNum = (seasonSelector === 'CURRENT' || !seasonSelector)
+    ? getCurrentSeasonNumber()
+    : parseInt(seasonSelector, 10);
+  const sInfo = getSeasonInfoByNumber(sNum);
+
+  const inRange = (isoStr) => {
+    if (!isoStr) return false;
+    const t = new Date(isoStr).getTime();
+    return !isNaN(t) && t >= sInfo.startMs && t <= sInfo.endMs;
+  };
+
+  return {
+    ...data,
+    seasonInfo: sInfo,
+    isAllTime: false,
+    tryouts: (data.tryouts || []).filter(r => inRange(r.created_at)),
+    practices: (data.practices || []).filter(r => inRange(r.created_at))
+  };
+}
+
+function computeGlobalLeaderboardChampions(data, seasonSelector = 'CURRENT') {
   const champions = {};
   if (!data) return champions;
-  const { profiles = [], profileMap = {}, tryouts = [], practices = [] } = data;
+  const scoped = filterLeaderboardDataBySeason(data, seasonSelector);
+  const { profiles = [], profileMap = {}, tryouts = [], practices = [], seasonInfo, isAllTime } = scoped;
+  const includeLiveProfileStats = isAllTime || (seasonInfo && seasonInfo.isActive);
 
-  const setBest = (titleId, username, score, detailText) => {
+  const setBest = (titleId, username, score, detailText, extraMeta) => {
     const u = String(username || '').toLowerCase();
     if (!u || !score || score <= 0) return;
     if (!champions[titleId] || score > champions[titleId].score) {
@@ -1523,8 +1605,10 @@ function computeGlobalLeaderboardChampions(data) {
         titleId,
         username: u,
         displayName: p.display_name || u,
+        avatarColor: p.avatar_color || '#FF7A45',
         score,
-        detail: detailText || ''
+        detail: detailText || '',
+        ...(extraMeta || {})
       };
     }
   };
@@ -1532,17 +1616,19 @@ function computeGlobalLeaderboardChampions(data) {
   // 1. Try Out Champions (Global Total, TIU, TWK, TKP)
   tryouts.forEach(r => {
     const pkgLabel = r.package_title || r.package_id || 'Try Out';
-    setBest('top_global_to', r.username, Number(r.total_score) || 0, `${Number(r.total_score) || 0} Poin • ${pkgLabel}`);
-    setBest('top_global_tiu', r.username, Number(r.tiu_score) || 0, `TIU ${Number(r.tiu_score) || 0} • ${pkgLabel}`);
-    setBest('top_global_twk', r.username, Number(r.twk_score) || 0, `TWK ${Number(r.twk_score) || 0} • ${pkgLabel}`);
-    setBest('top_global_tkp', r.username, Number(r.tkp_score) || 0, `TKP ${Number(r.tkp_score) || 0} • ${pkgLabel}`);
+    setBest('top_global_to', r.username, Number(r.total_score) || 0, `${Number(r.total_score) || 0} Poin • ${pkgLabel}`, { packageId: r.package_id, packageTitle: r.package_title });
+    setBest('top_global_tiu', r.username, Number(r.tiu_score) || 0, `TIU ${Number(r.tiu_score) || 0} • ${pkgLabel}`, { packageId: r.package_id, packageTitle: r.package_title });
+    setBest('top_global_twk', r.username, Number(r.twk_score) || 0, `TWK ${Number(r.twk_score) || 0} • ${pkgLabel}`, { packageId: r.package_id, packageTitle: r.package_title });
+    setBest('top_global_tkp', r.username, Number(r.tkp_score) || 0, `TKP ${Number(r.tkp_score) || 0} • ${pkgLabel}`, { packageId: r.package_id, packageTitle: r.package_title });
   });
 
   // 2. Survival Mode Champions (Global + Per Pilar)
-  profiles.forEach(p => {
-    const best = Number(p.survival_best_streak) || 0;
-    if (best > 0) setBest('top_survival_global', p.username, best, `${best} Soal Beruntun`);
-  });
+  if (includeLiveProfileStats) {
+    profiles.forEach(p => {
+      const best = Number(p.survival_best_streak) || 0;
+      if (best > 0) setBest('top_survival_global', p.username, best, `${best} Soal Beruntun`);
+    });
+  }
 
   practices.forEach(r => {
     const mode = String(r.mode || '').toUpperCase();
@@ -1561,13 +1647,33 @@ function computeGlobalLeaderboardChampions(data) {
     }
   });
 
-  // 3. Streak Harian Champion
-  profiles.forEach(p => {
-    const st = Number(p.streak_days) || 0;
-    if (st > 0) setBest('top_streak', p.username, st, `${st} Hari Beruntun`);
-  });
+  // 3. Streak Harian Champion (Hanya Season Aktif / All-Time)
+  if (includeLiveProfileStats) {
+    profiles.forEach(p => {
+      const st = Number(p.streak_days) || 0;
+      if (st > 0) setBest('top_streak', p.username, st, `${st} Hari Beruntun`);
+    });
+  }
 
   return champions;
+}
+
+function buildSeasonArchives(data) {
+  const seasons = getAllSeasonsList();
+  return seasons.map(sInfo => {
+    const scoped = filterLeaderboardDataBySeason(data, sInfo.seasonNumber);
+    const champions = computeGlobalLeaderboardChampions(data, sInfo.seasonNumber);
+    const activeUsers = new Set();
+    (scoped.tryouts || []).forEach(r => activeUsers.add(String(r.username || '').toLowerCase()));
+    (scoped.practices || []).forEach(r => activeUsers.add(String(r.username || '').toLowerCase()));
+    return {
+      seasonInfo: sInfo,
+      champions,
+      totalTryouts: (scoped.tryouts || []).length,
+      totalPractices: (scoped.practices || []).length,
+      participantCount: activeUsers.size
+    };
+  });
 }
 
 function getTitleDefinitionById(titleId) {
@@ -1699,6 +1805,11 @@ if (typeof window !== 'undefined') {
   window.normalizePracticePillar = normalizePracticePillar;
   window.getSurvivalScoreFromRecord = getSurvivalScoreFromRecord;
   window.getTimeAttackScoreFromRecord = getTimeAttackScoreFromRecord;
+  window.getCurrentSeasonInfo = getCurrentSeasonInfo;
+  window.getSeasonInfoByNumber = getSeasonInfoByNumber;
+  window.getAllSeasonsList = getAllSeasonsList;
+  window.filterLeaderboardDataBySeason = filterLeaderboardDataBySeason;
+  window.buildSeasonArchives = buildSeasonArchives;
 }
 
 
