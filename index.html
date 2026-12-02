@@ -114,6 +114,11 @@
 
       <!-- User Status & Quick Badges -->
       <div class="nav-user-status">
+        <a href="leaderboard.html" class="stat-pill" id="leaderboardShortcutPill" style="text-decoration: none; color: #D97706; background: #FFFBEB; border-color: rgba(245, 158, 11, 0.45); font-weight: 800;" title="Buka Leaderboard Global & Title Eksklusif">
+          <i class="fa-solid fa-trophy"></i>
+          <span>Leaderboard</span>
+        </a>
+
         <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
           <i class="fa-solid fa-shield-halved"></i>
           <span>Admin</span>
@@ -207,6 +212,27 @@
       </div>
       <a href="quiz.html" style="background: linear-gradient(135deg, #FF7A45 0%, #FF5A28 100%); color: #FFFFFF; text-decoration: none; padding: 0.75rem 1.35rem; border-radius: 14px; font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 18px rgba(255, 122, 69, 0.35); transition: transform 0.2s ease;">
         <span>Masuk Arena Kuis</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </section>
+
+    <!-- Leaderboard Global Feature Banner -->
+    <section class="leaderboard-callout" style="background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #FFF7ED 100%); border: 1.5px solid rgba(245, 158, 11, 0.42); border-radius: 24px; padding: 1.25rem 1.75rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: 0 12px 30px -8px rgba(245, 158, 11, 0.18); flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 1.25rem;">
+        <div style="width: 52px; height: 52px; border-radius: 18px; background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35); flex-shrink: 0;">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div>
+          <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #D97706; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 9999px; margin-bottom: 0.35rem;">
+            <i class="fa-solid fa-crown" style="font-size: 0.65rem;"></i>
+            <span>LEADERBOARD GLOBAL & TITLE EKSKLUSIF</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: #2D2424; margin: 0 0 0.2rem;">Papan Peringkat Nasional & Perebutan Tahta</h3>
+          <p style="font-size: 0.85rem; color: #7A6F6E; margin: 0;">Cek skor tertinggi Try Out (per paket & sub-skor), Survival Mode, dan Time Attack. Raih peringkat #1 untuk menyematkan <strong>Title Eksklusif</strong>!</p>
+        </div>
+      </div>
+      <a href="leaderboard.html" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: #FFFFFF; text-decoration: none; padding: 0.75rem 1.35rem; border-radius: 14px; font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35); transition: transform 0.2s ease;">
+        <span>Buka Leaderboard</span>
         <i class="fa-solid fa-arrow-right"></i>
       </a>
     </section>
@@ -390,7 +416,7 @@
 
   <!-- Script Dashboard & Task Harian (Streak Igniter Engine - Global Non-Verified Pool) -->
   <script src="unverified_drill_bank.js?v=2"></script>
-  <script src="topbar.js?v=2"></script>
+  <script src="topbar.js?v=3"></script>
   <script>
     // State Task Harian
     let activeUser = null;
@@ -1494,6 +1520,6 @@
   </script>
   <!-- Supabase Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_client.js"></script>
+  <script src="supabase_client.js?v=3"></script>
 </body>
 </html>

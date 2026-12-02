@@ -1249,18 +1249,30 @@ function finishDrillSession() {
         let lHist = JSON.parse(localStorage.getItem(histKey) || '[]');
         const modeTitle = currentMode === 'TIME_ATTACK' ? 'Time Attack' : (currentMode === 'SURVIVAL' ? 'Survival Mode' : 'Latihan Soal Adaptif');
         const durSec = currentMode === 'TIME_ATTACK' ? Math.max(1, timeAttackDuration - Math.max(0, timeAttackTimer)) : (total * 45);
+        const activePilar = currentMode === 'SURVIVAL'
+          ? (survivalPilar || 'ALL')
+          : (currentMode === 'TIME_ATTACK' ? (timeAttackPilar || 'ALL') : (typeof selectedPilar !== 'undefined' ? selectedPilar : 'ALL'));
+        const activeSubtopic = currentMode === 'SURVIVAL'
+          ? (survivalSubtopic || 'ALL')
+          : (currentMode === 'TIME_ATTACK' ? (timeAttackSubtopic || 'ALL') : 'ALL');
+        const taMinutes = currentMode === 'TIME_ATTACK' ? Math.round((timeAttackDuration || 300) / 60) : null;
+        const survStreakFinal = currentMode === 'SURVIVAL' ? Math.max(survivalStreak || 0, sessionCorrectCount || 0) : null;
+
         const lEntry = {
           id: 'lat_' + Date.now(),
           sourceType: 'LATIHAN_DRILL',
           mode: currentMode,
-          title: `Drill: ${modeTitle}`,
+          category: activePilar === 'ALL' ? 'MIX' : activePilar,
+          title: `Drill: ${modeTitle}${activePilar && activePilar !== 'ALL' ? ' (' + activePilar + ')' : ''}`,
           date: new Date().toISOString(),
           totalQuestions: total,
           correctCount: sessionCorrectCount,
           wrongCount: Math.max(0, total - sessionCorrectCount),
           accuracyPercent: accuracy,
           earnedExp: sessionEarnedExp,
-          durationSeconds: durSec
+          durationSeconds: durSec,
+          survivalStreak: survStreakFinal,
+          timeAttackDurationMinutes: taMinutes
         };
         lHist.unshift(lEntry);
         if (lHist.length > 50) lHist = lHist.slice(0, 50);
@@ -1271,13 +1283,23 @@ function finishDrillSession() {
             username: activeUser.username,
             mode: currentMode || 'DRILL',
             title: lEntry.title,
-            category: 'MIX',
-            score: sessionEarnedExp,
+            category: activePilar === 'ALL' ? 'MIX' : activePilar,
+            score: currentMode === 'SURVIVAL'
+              ? survStreakFinal
+              : (currentMode === 'TIME_ATTACK' ? sessionCorrectCount : sessionEarnedExp),
             correctCount: sessionCorrectCount,
             totalQuestions: total,
             accuracy: accuracy,
             durationSeconds: durSec,
-            meta: { earnedExp: sessionEarnedExp }
+            meta: {
+              earnedExp: sessionEarnedExp,
+              pillar: activePilar,
+              subtopic: activeSubtopic,
+              survivalStreak: survStreakFinal,
+              survivalTimePerQuestion: currentMode === 'SURVIVAL' ? survivalTimePerQuestion : undefined,
+              timeAttackDurationMinutes: taMinutes,
+              timeAttackAnswered: currentMode === 'TIME_ATTACK' ? timeAttackQuestionsAnswered : undefined
+            }
           });
         }
       } catch (e) {}

@@ -57,6 +57,9 @@
       if (levelLabel) levelLabel.innerText = `Lv. ${level} Pejuang`;
       if (streakCount) streakCount.innerText = `${streakDays}`;
 
+      // 3b. Dynamic Exclusive Leaderboard Title Pill (Auto-hide jika disalip!)
+      renderTopbarLeaderboardTitle(user);
+
       // 4. Logout Handler
       const btnLogout = document.getElementById('btnLogout');
       if (btnLogout && !btnLogout.dataset.boundLogout) {
@@ -76,6 +79,64 @@
       console.warn('topbar init warning:', err);
     }
   }
+
+  function applyTitlePillToTopbar(titleDef) {
+    const statusBar = document.querySelector('.nav-user-status');
+    if (!statusBar) return;
+    let pill = document.getElementById('topbarEquippedTitlePill');
+    if (!titleDef) {
+      if (pill) pill.remove();
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement('a');
+      pill.id = 'topbarEquippedTitlePill';
+      pill.href = 'leaderboard.html';
+      pill.className = 'stat-pill hide-mobile';
+      pill.style.textDecoration = 'none';
+      pill.style.fontWeight = '800';
+      pill.style.fontSize = '0.78rem';
+      const userBadge = statusBar.querySelector('.user-profile-badge');
+      if (userBadge) statusBar.insertBefore(pill, userBadge);
+      else statusBar.appendChild(pill);
+    }
+    pill.style.color = titleDef.color || '#D97706';
+    pill.style.background = titleDef.bg || '#FEF3C7';
+    pill.style.borderColor = titleDef.border || '#F59E0B';
+    pill.title = `${titleDef.desc || 'Title Eksklusif Leaderboard'} (Klik untuk kelola)`;
+    pill.innerHTML = `<span>${titleDef.icon || '👑'}</span><span>${titleDef.label}</span>`;
+  }
+
+  function renderTopbarLeaderboardTitle(user) {
+    if (!user || !user.username) return;
+    const uKey = String(user.username).toLowerCase();
+    if (uKey === 'admin') return;
+
+    // 1. Tampilkan segera dari cache lokal jika ada
+    try {
+      const cached = localStorage.getItem(`cpns_equipped_lb_title_${uKey}`);
+      if (cached) {
+        applyTitlePillToTopbar(JSON.parse(cached));
+      } else {
+        applyTitlePillToTopbar(null);
+      }
+    } catch (e) {}
+
+    // 2. Validasi real-time ke Supabase (jika sudah disalip orang lain, otomatis hilang!)
+    if (typeof window.syncAndValidateMyLeaderboardTitle === 'function') {
+      window.syncAndValidateMyLeaderboardTitle(uKey).then((res) => {
+        if (!res) return;
+        applyTitlePillToTopbar(res.activeTitle || null);
+      }).catch(() => {});
+    }
+  }
+
+  window.refreshTopbarLeaderboardTitle = function () {
+    try {
+      const rawAuth = localStorage.getItem('cpns_auth_user');
+      if (rawAuth) renderTopbarLeaderboardTitle(JSON.parse(rawAuth));
+    } catch (e) {}
+  };
 
   // =========================================================================
   // UNIVERSAL IN-APP MODAL & ALERT REPLACEMENT (NO BROWSER POPUPS)
