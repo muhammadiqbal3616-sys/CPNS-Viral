@@ -1535,7 +1535,7 @@ function renderQuestionsTable() {
   });
 
   // Render KaTeX pada tabel pratinjau soal jika ada
-  renderMathInElement(tbody);
+  renderAdminMathPreview(tbody);
 }
 
 function prevQuestionPage() {
@@ -1929,8 +1929,13 @@ function confirmFactoryReset() {
 }
 
 // Helper render rumus KaTeX pada tabel pratinjau soal
-function renderMathInElement(container) {
-  if (typeof katex === 'undefined' || !container) return;
+function renderAdminMathPreview(container) {
+  if (!container) return;
+  if (typeof renderUniversalMath === 'function') {
+    renderUniversalMath(container);
+    return;
+  }
+  if (typeof katex === 'undefined') return;
   const mathSpans = container.querySelectorAll('.math-tex');
   mathSpans.forEach(span => {
     let raw = (span.textContent || span.innerText || '').trim();
