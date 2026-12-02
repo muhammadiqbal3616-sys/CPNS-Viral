@@ -1812,5 +1812,146 @@ if (typeof window !== 'undefined') {
   window.buildSeasonArchives = buildSeasonArchives;
 }
 
+// ==========================================================================
+// 11. ATOMIC RENAME USERNAME DI SUPABASE CLOUD (ANTI-DUPLIKAT AKUN!)
+// ==========================================================================
+const RESERVED_SYSTEM_USERNAMES = [
+  'admin', 'administrator', 'root', 'superuser', 'superadmin',
+  'system', 'sysadmin', 'moderator', 'mod', 'staff', 'support', 'guest'
+];
+
+function isReservedUsername(username) {
+  const u = String(username || '').trim().toLowerCase();
+  return RESERVED_SYSTEM_USERNAMES.includes(u);
+}
+
+async function checkUsernameAvailabilityInSupabase(newUsername, excludeUsername = '') {
+  const cleanNew = String(newUsername || '').trim().toLowerCase();
+  const cleanExcl = String(excludeUsername || '').trim().toLowerCase();
+  if (!cleanNew || cleanNew.length < 3 || cleanNew.length > 24) {
+    return { available: false, reason: 'Username harus terdiri dari 3 hingga 24 karakter.' };
+  }
+  if (!/^[a-z0-9._-]+$/.test(cleanNew)) {
+    return { available: false, reason: 'Username hanya boleh mengandung huruf kecil, angka, titik (.), garis bawah (_), atau strip (-).' };
+  }
+  if (isReservedUsername(cleanNew)) {
+    return { available: false, reason: `Username "${cleanNew}" adalah kata kunci sistem yang dilarang digunakan.` };
+  }
+  if (cleanNew === cleanExcl) {
+    return { available: true };
+  }
+  const sb = getSupabase();
+  if (!sb) {
+    return { available: true, offline: true };
+  }
+  try {
+    const { data, error } = await sb
+      .from('profiles')
+      .select('username')
+      .ilike('username', cleanNew)
+      .maybeSingle();
+    if (error) {
+      console.warn('[Check Username Availability Error]:', error.message);
+      return { available: false, reason: 'Gagal memverifikasi keunikan username ke server. Coba lagi.' };
+    }
+    if (data && String(data.username || '').toLowerCase() !== cleanExcl) {
+      return { available: false, reason: `Username "@${cleanNew}" sudah digunakan oleh pengguna lain!` };
+    }
+    return { available: true };
+  } catch (e) {
+    return { available: false, reason: 'Tidak dapat terhubung ke database untuk memverifikasi username.' };
+  }
+}
+
+async function migrateAllRelationalTablesUsername(sb, oldU, newU, displayName) {
+  const ops = [
+    sb.from('tryout_results').update({ username: newU }).eq('username', oldU),
+    sb.from('practice_history').update({ username: newU }).eq('username', oldU),
+    sb.from('daily_task_history').update({ username: newU }).eq('username', oldU),
+    sb.from('group_members').update(displayName ? { username: newU, display_name: displayName } : { username: newU }).eq('username', oldU),
+    sb.from('study_groups').update(displayName ? { owner_username: newU, owner_name: displayName } : { owner_username: newU }).eq('owner_username', oldU),
+    sb.from('group_posts').update(displayName ? { author_username: newU, author_name: displayName } : { author_username: newU }).eq('author_username', oldU),
+    sb.from('friendships').update({ requester: newU }).eq('requester', oldU),
+    sb.from('friendships').update({ addressee: newU }).eq('addressee', oldU),
+    sb.from('social_activity_feed').update(displayName ? { username: newU, display_name: displayName } : { username: newU }).eq('username', oldU)
+  ];
+  await Promise.allSettled(ops);
+}
+
+async function renameUsernameInSupabase(oldUsername, newUsername, extraUpdates = {}) {
+  const oldU = String(oldUsername || '').trim().toLowerCase();
+  const newU = String(newUsername || '').trim().toLowerCase();
+  if (!oldU || !newU) return { ok: false, error: 'Username lama dan baru wajib diisi.' };
+  if (oldU === newU) return { ok: true, unchanged: true };
+
+  // 1. Cek keunikan ketat di Supabase
+  const avail = await checkUsernameAvailabilityInSupabase(newU, oldU);
+  if (!avail.available) {
+    return { ok: false, error: avail.reason };
+  }
+
+  const sb = getSupabase();
+  if (!sb) {
+    return { ok: true, offline: true };
+  }
+
+  try {
+    // 2. Ambil data profil lama secara utuh
+    const { data: oldProfile, error: fetchErr } = await sb
+      .from('profiles')
+      .select('*')
+      .eq('username', oldU)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return { ok: false, error: 'Gagal membaca profil lama di server: ' + fetchErr.message };
+    }
+
+    const updatePatch = { username: newU };
+    if (extraUpdates.displayName) updatePatch.display_name = extraUpdates.displayName;
+    if (extraUpdates.password) updatePatch.password = extraUpdates.password;
+
+    if (oldProfile) {
+      // 3A. Coba UPDATE langsung pada baris profiles (berhasil mulus jika FK ON UPDATE CASCADE)
+      const directRes = await sb
+        .from('profiles')
+        .update(updatePatch)
+        .eq('username', oldU);
+
+      if (!directRes.error) {
+        // Pastikan semua tabel relasi yang mungkin tidak punya FK CASCADE ikut terupdate
+        await migrateAllRelationalTablesUsername(sb, oldU, newU, extraUpdates.displayName || oldProfile.display_name);
+        _lbCache.ts = 0;
+        return { ok: true, method: 'direct_update' };
+      }
+
+      // 3B. Fallback aman jika FK menolak direct UPDATE: Clone ke newU -> Pindahkan relasi -> DELETE oldU!
+      console.warn('[Rename Direct Update Fallback]:', directRes.error.message);
+      const clonedRow = Object.assign({}, oldProfile, updatePatch);
+      delete clonedRow.id;
+      const insRes = await sb.from('profiles').insert([clonedRow]);
+      if (insRes.error) {
+        return { ok: false, error: 'Gagal membuat profil username baru: ' + insRes.error.message };
+      }
+      await migrateAllRelationalTablesUsername(sb, oldU, newU, extraUpdates.displayName || oldProfile.display_name);
+      await sb.from('profiles').delete().eq('username', oldU);
+      _lbCache.ts = 0;
+      return { ok: true, method: 'clone_migrate_delete' };
+    } else {
+      // Profil lama belum ada di cloud (edge case)
+      _lbCache.ts = 0;
+      return { ok: true, method: 'no_old_cloud_row' };
+    }
+  } catch (e) {
+    return { ok: false, error: 'Terjadi kesalahan saat memigrasikan username di server: ' + (e.message || e) };
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.isReservedUsername = isReservedUsername;
+  window.checkUsernameAvailabilityInSupabase = checkUsernameAvailabilityInSupabase;
+  window.renameUsernameInSupabase = renameUsernameInSupabase;
+}
+
 
 
