@@ -1422,4 +1422,284 @@ async function upsertSocialFeedItemToSupabase(item) {
   }
 }
 
+// ==========================================================================
+// 10. GLOBAL LEADERBOARD & DYNAMIC EXCLUSIVE TITLES ("KING OF THE HILL")
+// ==========================================================================
+const LEADERBOARD_TITLE_DEFINITIONS = [
+  { id: 'top_global_to', label: 'Top Global Try Out', icon: '👑', color: '#D97706', bg: '#FEF3C7', border: '#F59E0B', desc: 'Pemegang Skor Total Try Out Tertinggi Global' },
+  { id: 'top_global_tiu', label: 'Top Global TIU', icon: '🧠', color: '#2563EB', bg: '#DBEAFE', border: '#3B82F6', desc: 'Pemegang Skor TIU Tertinggi pada Try Out' },
+  { id: 'top_global_twk', label: 'Top Global TWK', icon: '🏛️', color: '#B91C1C', bg: '#FEE2E2', border: '#EF4444', desc: 'Pemegang Skor TWK Tertinggi pada Try Out' },
+  { id: 'top_global_tkp', label: 'Top Global TKP', icon: '🤝', color: '#7C3AED', bg: '#EDE9FE', border: '#8B5CF6', desc: 'Pemegang Skor TKP / TPA Tertinggi pada Try Out' },
+  { id: 'top_survival_global', label: 'Raja Survival Mode', icon: '🔥', color: '#EA580C', bg: '#FFEDD5', border: '#F97316', desc: 'Pemegang Rekor Survival Mode Terpanjang Global' },
+  { id: 'top_survival_tiu', label: 'Top Survival TIU', icon: '🎯', color: '#0284C7', bg: '#E0F2FE', border: '#0EA5E9', desc: 'Pemegang Rekor Survival Mode TIU Terpanjang' },
+  { id: 'top_survival_twk', label: 'Top Survival TWK', icon: '🛡️', color: '#DC2626', bg: '#FEE2E2', border: '#F87171', desc: 'Pemegang Rekor Survival Mode TWK Terpanjang' },
+  { id: 'top_survival_tkp', label: 'Top Survival TKP', icon: '💎', color: '#9333EA', bg: '#F3E8FF', border: '#A855F7', desc: 'Pemegang Rekor Survival Mode TKP / TPA Terpanjang' },
+  { id: 'top_survival_dasar', label: 'Top Survival Dasar', icon: '📐', color: '#059669', bg: '#D1FAE5', border: '#10B981', desc: 'Pemegang Rekor Survival Matematika Dasar Terpanjang' },
+  { id: 'top_time_attack', label: 'Dewa Time Attack', icon: '⚡', color: '#CA8A04', bg: '#FEF9C3', border: '#EAB308', desc: 'Pemegang Rekor Time Attack Terbanyak Global' },
+  { id: 'top_streak', label: 'Legenda Streak', icon: '☄️', color: '#E11D48', bg: '#FFE4E6', border: '#F43F5E', desc: 'Pemegang Streak Belajar Harian Terpanjang Global' }
+];
+
+let _lbCache = { ts: 0, data: null };
+
+function normalizePracticePillar(rec) {
+  const metaPillar = rec && rec.meta && rec.meta.pillar ? String(rec.meta.pillar).toUpperCase() : '';
+  if (metaPillar && metaPillar !== 'ALL' && metaPillar !== 'MIX') return metaPillar;
+  const cat = rec && rec.category ? String(rec.category).toUpperCase() : '';
+  if (cat && cat !== 'ALL' && cat !== 'MIX') return cat;
+  const title = rec && rec.title ? String(rec.title).toUpperCase() : '';
+  if (title.includes('TIU')) return 'TIU';
+  if (title.includes('TWK')) return 'TWK';
+  if (title.includes('TKP') || title.includes('TPA')) return 'TKP';
+  if (title.includes('DASAR')) return 'DASAR';
+  return 'ALL';
+}
+
+function getSurvivalScoreFromRecord(rec) {
+  if (!rec) return 0;
+  if (rec.meta && typeof rec.meta.survivalStreak === 'number') return rec.meta.survivalStreak;
+  if (typeof rec.correct_count === 'number' && rec.correct_count > 0) return rec.correct_count;
+  return Number(rec.score) || 0;
+}
+
+function getTimeAttackScoreFromRecord(rec) {
+  if (!rec) return 0;
+  if (typeof rec.correct_count === 'number') return rec.correct_count;
+  return Number(rec.score) || 0;
+}
+
+async function fetchGlobalLeaderboardData(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && _lbCache.data && (now - _lbCache.ts) < 45000) {
+    return _lbCache.data;
+  }
+  const sb = getSupabase();
+  if (!sb) return null;
+  try {
+    const [profRes, toRes, pracRes] = await Promise.all([
+      sb.from('profiles')
+        .select('username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days, survival_best_streak, total_questions_solved, total_correct, is_banned, target_config')
+        .order('current_exp', { ascending: false })
+        .limit(300),
+      sb.from('tryout_results')
+        .select('id, username, package_id, package_title, twk_score, tiu_score, tkp_score, total_score, is_pass, duration_seconds, pillar_mode, created_at')
+        .order('total_score', { ascending: false })
+        .limit(1000),
+      sb.from('practice_history')
+        .select('id, username, mode, category, score, correct_count, total_questions, accuracy, duration_seconds, title, meta, created_at')
+        .in('mode', ['SURVIVAL', 'TIME_ATTACK'])
+        .order('created_at', { ascending: false })
+        .limit(1000)
+    ]);
+
+    const profiles = (profRes.data || []).filter(p => p && !p.is_banned && String(p.username || '').toLowerCase() !== 'admin');
+    const profileMap = {};
+    profiles.forEach(p => {
+      profileMap[String(p.username).toLowerCase()] = p;
+    });
+
+    const tryouts = (toRes.data || []).filter(r => r && profileMap[String(r.username || '').toLowerCase()]);
+    const practices = (pracRes.data || []).filter(r => r && profileMap[String(r.username || '').toLowerCase()]);
+
+    const payload = { profiles, profileMap, tryouts, practices };
+    _lbCache = { ts: now, data: payload };
+    return payload;
+  } catch (e) {
+    console.warn('[Global Leaderboard Fetch Error]:', e);
+    return null;
+  }
+}
+
+function computeGlobalLeaderboardChampions(data) {
+  const champions = {};
+  if (!data) return champions;
+  const { profiles = [], profileMap = {}, tryouts = [], practices = [] } = data;
+
+  const setBest = (titleId, username, score, detailText) => {
+    const u = String(username || '').toLowerCase();
+    if (!u || !score || score <= 0) return;
+    if (!champions[titleId] || score > champions[titleId].score) {
+      const p = profileMap[u] || {};
+      champions[titleId] = {
+        titleId,
+        username: u,
+        displayName: p.display_name || u,
+        score,
+        detail: detailText || ''
+      };
+    }
+  };
+
+  // 1. Try Out Champions (Global Total, TIU, TWK, TKP)
+  tryouts.forEach(r => {
+    const pkgLabel = r.package_title || r.package_id || 'Try Out';
+    setBest('top_global_to', r.username, Number(r.total_score) || 0, `${Number(r.total_score) || 0} Poin • ${pkgLabel}`);
+    setBest('top_global_tiu', r.username, Number(r.tiu_score) || 0, `TIU ${Number(r.tiu_score) || 0} • ${pkgLabel}`);
+    setBest('top_global_twk', r.username, Number(r.twk_score) || 0, `TWK ${Number(r.twk_score) || 0} • ${pkgLabel}`);
+    setBest('top_global_tkp', r.username, Number(r.tkp_score) || 0, `TKP ${Number(r.tkp_score) || 0} • ${pkgLabel}`);
+  });
+
+  // 2. Survival Mode Champions (Global + Per Pilar)
+  profiles.forEach(p => {
+    const best = Number(p.survival_best_streak) || 0;
+    if (best > 0) setBest('top_survival_global', p.username, best, `${best} Soal Beruntun`);
+  });
+
+  practices.forEach(r => {
+    const mode = String(r.mode || '').toUpperCase();
+    const pillar = normalizePracticePillar(r);
+    if (mode === 'SURVIVAL') {
+      const sVal = getSurvivalScoreFromRecord(r);
+      setBest('top_survival_global', r.username, sVal, `${sVal} Soal (${pillar === 'ALL' ? 'Semua Pilar' : pillar})`);
+      if (pillar === 'TIU') setBest('top_survival_tiu', r.username, sVal, `${sVal} Soal TIU`);
+      if (pillar === 'TWK') setBest('top_survival_twk', r.username, sVal, `${sVal} Soal TWK`);
+      if (pillar === 'TKP') setBest('top_survival_tkp', r.username, sVal, `${sVal} Soal TKP`);
+      if (pillar === 'DASAR') setBest('top_survival_dasar', r.username, sVal, `${sVal} Soal Dasar`);
+    } else if (mode === 'TIME_ATTACK') {
+      const taVal = getTimeAttackScoreFromRecord(r);
+      const mins = (r.meta && r.meta.timeAttackDurationMinutes) ? `${r.meta.timeAttackDurationMinutes} Menit` : `${Math.max(1, Math.round((r.duration_seconds || 300) / 60))} Menit`;
+      setBest('top_time_attack', r.username, taVal, `${taVal} Benar (${mins})`);
+    }
+  });
+
+  // 3. Streak Harian Champion
+  profiles.forEach(p => {
+    const st = Number(p.streak_days) || 0;
+    if (st > 0) setBest('top_streak', p.username, st, `${st} Hari Beruntun`);
+  });
+
+  return champions;
+}
+
+function getTitleDefinitionById(titleId) {
+  return LEADERBOARD_TITLE_DEFINITIONS.find(t => t.id === titleId) || null;
+}
+
+function getUserOwnedLeaderboardTitles(username, champions) {
+  const u = String(username || '').toLowerCase();
+  if (!u || !champions) return [];
+  const owned = [];
+  LEADERBOARD_TITLE_DEFINITIONS.forEach(def => {
+    const champ = champions[def.id];
+    if (champ && champ.username === u) {
+      owned.push({ ...def, score: champ.score, detail: champ.detail });
+    }
+  });
+  return owned;
+}
+
+function getValidEquippedTitleForUser(username, profileObj, champions) {
+  const u = String(username || '').toLowerCase();
+  if (!u || !champions) return { activeTitle: null, wasRevoked: false, revokedTitleDef: null, overtakenBy: null };
+  const targetCfg = (profileObj && (profileObj.target_config || profileObj.targetConfig)) || {};
+  const equippedId = targetCfg.equippedLeaderboardTitleId || null;
+  if (!equippedId) return { activeTitle: null, wasRevoked: false, revokedTitleDef: null, overtakenBy: null };
+
+  const def = getTitleDefinitionById(equippedId);
+  if (!def) return { activeTitle: null, wasRevoked: false, revokedTitleDef: null, overtakenBy: null };
+
+  const champ = champions[equippedId];
+  if (champ && champ.username === u) {
+    return { activeTitle: { ...def, score: champ.score, detail: champ.detail }, wasRevoked: false, revokedTitleDef: null, overtakenBy: null };
+  }
+  // Disalip orang lain! Title otomatis hilang!
+  return {
+    activeTitle: null,
+    wasRevoked: true,
+    revokedTitleDef: def,
+    overtakenBy: champ ? champ.displayName : null
+  };
+}
+
+async function equipLeaderboardTitle(username, titleId) {
+  const u = String(username || '').toLowerCase();
+  if (!u) return { ok: false, message: 'Username tidak valid' };
+
+  const data = await fetchGlobalLeaderboardData(true);
+  const champions = computeGlobalLeaderboardChampions(data);
+
+  if (titleId) {
+    const champ = champions[titleId];
+    if (!champ || champ.username !== u) {
+      return { ok: false, message: 'Kamu bukan pemegang peringkat #1 untuk title ini saat ini.' };
+    }
+  }
+
+  const profileKey = `cpns_profile_${u}`;
+  let localP = {};
+  try { localP = JSON.parse(localStorage.getItem(profileKey) || '{}'); } catch (e) {}
+  const cloudP = (data && data.profileMap && data.profileMap[u]) || {};
+  const mergedCfg = Object.assign({}, cloudP.target_config || {}, localP.targetConfig || {}, {
+    equippedLeaderboardTitleId: titleId || null
+  });
+
+  localP.targetConfig = mergedCfg;
+  localStorage.setItem(profileKey, JSON.stringify(localP));
+
+  // Simpan juga cache ringan untuk topbar lintas halaman
+  if (titleId) {
+    const def = getTitleDefinitionById(titleId);
+    if (def) localStorage.setItem(`cpns_equipped_lb_title_${u}`, JSON.stringify(def));
+  } else {
+    localStorage.removeItem(`cpns_equipped_lb_title_${u}`);
+  }
+
+  const sb = getSupabase();
+  if (sb) {
+    try {
+      await sb.from('profiles').update({ target_config: mergedCfg }).eq('username', u);
+      _lbCache.ts = 0; // invalidate cache
+    } catch (e) {
+      console.warn('[Equip Title Supabase Error]:', e);
+    }
+  }
+  return { ok: true, title: titleId ? getTitleDefinitionById(titleId) : null };
+}
+
+async function syncAndValidateMyLeaderboardTitle(username) {
+  const u = String(username || '').toLowerCase();
+  if (!u || u === 'admin') return null;
+  const data = await fetchGlobalLeaderboardData(false);
+  if (!data) return null;
+  const champions = computeGlobalLeaderboardChampions(data);
+  const profileObj = data.profileMap[u] || {};
+  const check = getValidEquippedTitleForUser(u, profileObj, champions);
+
+  if (check.activeTitle) {
+    localStorage.setItem(`cpns_equipped_lb_title_${u}`, JSON.stringify(check.activeTitle));
+    return check;
+  }
+  if (check.wasRevoked) {
+    // Cabut otomatis di localStorage & Supabase!
+    localStorage.removeItem(`cpns_equipped_lb_title_${u}`);
+    const profileKey = `cpns_profile_${u}`;
+    try {
+      const localP = JSON.parse(localStorage.getItem(profileKey) || '{}');
+      const updatedCfg = Object.assign({}, profileObj.target_config || {}, localP.targetConfig || {}, {
+        equippedLeaderboardTitleId: null
+      });
+      localP.targetConfig = updatedCfg;
+      localStorage.setItem(profileKey, JSON.stringify(localP));
+      const sb = getSupabase();
+      if (sb) await sb.from('profiles').update({ target_config: updatedCfg }).eq('username', u);
+    } catch (e) {}
+    return check;
+  }
+  localStorage.removeItem(`cpns_equipped_lb_title_${u}`);
+  return check;
+}
+
+if (typeof window !== 'undefined') {
+  window.LEADERBOARD_TITLE_DEFINITIONS = LEADERBOARD_TITLE_DEFINITIONS;
+  window.fetchGlobalLeaderboardData = fetchGlobalLeaderboardData;
+  window.computeGlobalLeaderboardChampions = computeGlobalLeaderboardChampions;
+  window.getUserOwnedLeaderboardTitles = getUserOwnedLeaderboardTitles;
+  window.getValidEquippedTitleForUser = getValidEquippedTitleForUser;
+  window.equipLeaderboardTitle = equipLeaderboardTitle;
+  window.syncAndValidateMyLeaderboardTitle = syncAndValidateMyLeaderboardTitle;
+  window.normalizePracticePillar = normalizePracticePillar;
+  window.getSurvivalScoreFromRecord = getSurvivalScoreFromRecord;
+  window.getTimeAttackScoreFromRecord = getTimeAttackScoreFromRecord;
+}
+
+
 

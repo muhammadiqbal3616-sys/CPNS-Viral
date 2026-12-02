@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Leaderboard Global & Title Eksklusif - VIRAL CPNS SQUAD</title>
+
+  <!-- Strict Immediate Auth Guard Check (Zero Flash) -->
+  <style id="authGuardStyle">
+    html { display: none !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var auth = localStorage.getItem('cpns_auth_user');
+        if (!auth) {
+          window.location.replace('login.html');
+          return;
+        }
+        var st = document.getElementById('authGuardStyle');
+        if (st) st.parentNode.removeChild(st);
+        document.documentElement.style.display = '';
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="leaderboard.css?v=1">
+</head>
+<body>
+
+  <!-- Ambient Grain & Soft Mesh Background -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- FLOATING NAVIGATION DOCK -->
+  <nav class="floating-dock" id="floatingDock">
+    <a href="index.html" class="dock-item" title="Beranda (Task Harian)">
+      <i class="fa-solid fa-house"></i>
+      <span class="dock-label">Beranda</span>
+    </a>
+    <a href="simulasi.html" class="dock-item" title="Simulasi CAT SKD BKN">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span class="dock-label">Simulasi CAT</span>
+    </a>
+    <a href="latihan.html" class="dock-item" title="Latihan Soal Adaptif">
+      <i class="fa-solid fa-bullseye"></i>
+      <span class="dock-label">Latihan Soal</span>
+    </a>
+    <a href="quiz.html" class="dock-item" title="Quiz Interaktif Grup">
+      <i class="fa-solid fa-gamepad"></i>
+      <span class="dock-label">Quiz Arena</span>
+    </a>
+    <a href="grup.html" class="dock-item" title="Grup Belajar & Komunitas">
+      <i class="fa-solid fa-users-rectangle"></i>
+      <span class="dock-label">Grup Belajar</span>
+    </a>
+    <a href="teman.html" class="dock-item" title="Lingkaran Teman & Kolega">
+      <i class="fa-solid fa-user-group"></i>
+      <span class="dock-label">Teman</span>
+    </a>
+    <a href="profil.html" class="dock-item" title="Profil & Statistik RPG">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span class="dock-label">Profil & Stats</span>
+    </a>
+  </nav>
+
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VIRAL CPNS SQUAD</h1>
+          <span>Leaderboard Global</span>
+        </div>
+      </a>
+
+      <div class="nav-user-status">
+        <a href="admin.html" class="stat-pill" id="adminShortcutPill" style="display: none; text-decoration: none; color: #10B981; border-color: rgba(16, 185, 129, 0.4); font-weight: 800;" title="Buka Panel Administrator">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+
+        <div class="stat-pill streak" title="Runtutan Hari Belajar Aktif">
+          <i class="fa-solid fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <div class="stat-pill hide-mobile" id="levelPill" title="Tingkat Akun">
+          <i class="fa-solid fa-star" style="color: #FFB347;"></i>
+          <span id="levelLabel">Lv. 1 Pejuang</span>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle" id="userAvatarCircle">P</div>
+          <span class="user-name-label" id="userNameLabel">Pejuang</span>
+          <button class="btn-logout" id="btnLogout" title="Keluar / Ganti Akun">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Leaderboard Banner -->
+    <section class="lb-hero">
+      <div class="lb-hero-left">
+        <div class="lb-hero-badge">
+          <i class="fa-solid fa-trophy"></i>
+          <span>HALL OF FAME GLOBAL • SEMUA PENGGUNA</span>
+        </div>
+        <h2>Leaderboard Global & Perebutan Title 👑</h2>
+        <p>Pantau skor tertinggi seluruh pejuang di Try Out, Survival Mode, Time Attack, dan Streak. Raih peringkat #1 untuk menyematkan <strong>Title Eksklusif</strong> — jika skormu disalip, title otomatis berpindah ke pemegang rekor baru!</p>
+      </div>
+      <div class="lb-hero-actions">
+        <a href="index.html" class="lb-btn-back">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Beranda</span>
+        </a>
+        <button type="button" class="lb-btn-refresh" id="btnRefreshLeaderboard">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Segarkan Data</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Alert jika Title User Baru Saja Disalip -->
+    <div class="lb-revoked-alert" id="lbRevokedAlert">
+      <i class="fa-solid fa-crown" style="font-size: 1.25rem;"></i>
+      <span id="lbRevokedAlertText"></span>
+    </div>
+
+    <!-- Hall of Fame Spotlight (Top #1 Global Summary) -->
+    <section class="lb-hof-grid" id="lbHofGrid">
+      <div class="lb-hof-card gold">
+        <div class="lb-hof-label"><i class="fa-solid fa-crown" style="color: #D97706;"></i> TO Tertinggi Global</div>
+        <div class="lb-hof-holder" id="hofToHolder">Memuat...</div>
+        <div class="lb-hof-score" id="hofToScore">-</div>
+        <div class="lb-hof-sub" id="hofToPkg">Belum ada data TO</div>
+      </div>
+      <div class="lb-hof-card">
+        <div class="lb-hof-label"><i class="fa-solid fa-fire" style="color: #EA580C;"></i> Survival Terpanjang</div>
+        <div class="lb-hof-holder" id="hofSurvHolder">Memuat...</div>
+        <div class="lb-hof-score" id="hofSurvScore">-</div>
+        <div class="lb-hof-sub" id="hofSurvSub">Belum ada data</div>
+      </div>
+      <div class="lb-hof-card">
+        <div class="lb-hof-label"><i class="fa-solid fa-bolt" style="color: #EAB308;"></i> Time Attack Terbanyak</div>
+        <div class="lb-hof-holder" id="hofTaHolder">Memuat...</div>
+        <div class="lb-hof-score" id="hofTaScore">-</div>
+        <div class="lb-hof-sub" id="hofTaSub">Belum ada data</div>
+      </div>
+      <div class="lb-hof-card">
+        <div class="lb-hof-label"><i class="fa-solid fa-fire-flame-curved" style="color: #E11D48;"></i> Streak Terpanjang</div>
+        <div class="lb-hof-holder" id="hofStreakHolder">Memuat...</div>
+        <div class="lb-hof-score" id="hofStreakScore">-</div>
+        <div class="lb-hof-sub" id="hofStreakSub">Belum ada data</div>
+      </div>
+    </section>
+
+    <!-- Panel Title Eksklusif Saya -->
+    <section class="lb-titles-panel">
+      <div class="lb-titles-header">
+        <div>
+          <h3><i class="fa-solid fa-medal" style="color: #F59E0B;"></i> Title Eksklusif Leaderboard-mu</h3>
+          <div class="lb-titles-hint">Hanya pemegang peringkat #1 aktif yang dapat menyematkan title. Jika skormu disalip, title otomatis dicabut.</div>
+        </div>
+        <button type="button" class="lb-btn-catalog" id="btnOpenTitleCatalog">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Lihat Semua 11 Pemegang Title</span>
+        </button>
+      </div>
+      <div class="lb-my-titles-list" id="lbMyTitlesList">
+        <div class="lb-empty-titles">Memeriksa status peringkat #1 kamu di database...</div>
+      </div>
+    </section>
+
+    <!-- Main Category Tabs -->
+    <div class="lb-tabs-bar" id="lbTabsBar">
+      <button type="button" class="lb-tab-btn active" data-tab="TRYOUT">
+        <i class="fa-solid fa-trophy"></i>
+        <span>Try Out (TO) Tertinggi</span>
+      </button>
+      <button type="button" class="lb-tab-btn" data-tab="SURVIVAL">
+        <i class="fa-solid fa-fire"></i>
+        <span>Survival Mode Terpanjang</span>
+      </button>
+      <button type="button" class="lb-tab-btn" data-tab="TIME_ATTACK">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Time Attack Terbanyak</span>
+      </button>
+      <button type="button" class="lb-tab-btn" data-tab="GLOBAL_STATS">
+        <i class="fa-solid fa-star"></i>
+        <span>EXP & Streak Global</span>
+      </button>
+    </div>
+
+    <!-- Dynamic Filters Card -->
+    <section class="lb-filters-card">
+      <div class="lb-filter-groups" id="lbFilterControls">
+        <!-- Diisi dinamis sesuai tab aktif -->
+      </div>
+      <div class="lb-filter-field" style="min-width: 210px;">
+        <label for="lbSearchInput"><i class="fa-solid fa-magnifying-glass"></i> Cari Peserta</label>
+        <input type="text" id="lbSearchInput" class="lb-search-input" placeholder="Nama atau @username...">
+      </div>
+    </section>
+
+    <!-- Top 3 Podium -->
+    <section class="lb-podium-grid" id="lbPodiumGrid"></section>
+
+    <!-- Full Ranking Table -->
+    <section class="lb-table-card">
+      <div class="lb-table-header">
+        <h3 id="lbTableTitle">Peringkat Try Out Global</h3>
+        <span class="lb-count-pill" id="lbCountPill">0 Peserta</span>
+      </div>
+      <div class="lb-table-wrap">
+        <table class="lb-table">
+          <thead id="lbTableHead"></thead>
+          <tbody id="lbTableBody">
+            <tr><td colspan="6" class="lb-empty-state"><i class="fa-solid fa-spinner fa-spin"></i><div>Memuat data leaderboard dari Supabase...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p><i class="fa-solid fa-shield-halved"></i> VIRAL CPNS SQUAD • Leaderboard Global Real-Time & Dynamic Title System</p>
+    </footer>
+  </div>
+
+  <!-- Modal Katalog 11 Pemegang Title -->
+  <div class="lb-modal-overlay" id="lbCatalogModal">
+    <div class="lb-modal-card">
+      <div class="lb-modal-head">
+        <h3>👑 Daftar Pemegang Title Eksklusif Saat Ini</h3>
+        <button type="button" class="lb-modal-close" id="btnCloseCatalogModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="lb-catalog-grid" id="lbCatalogGrid"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_client.js?v=3"></script>
+  <script src="packages_catalog.js?v=2"></script>
+  <script src="topbar.js?v=3"></script>
+  <script src="leaderboard.js?v=1"></script>
+</body>
+</html>
