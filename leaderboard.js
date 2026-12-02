@@ -565,8 +565,12 @@
     } else {
       lbData.profiles.forEach(p => {
         const u = String(p.username).toLowerCase();
-        const exp = Number(p.current_exp) || 0;
-        const lvl = Number(p.level) || 1;
+        let exp = Number(p.current_exp) || 0;
+        let lvl = Number(p.level) || 1;
+        // Normalisasi jika EXP di DB melebihi threshold level
+        while (exp >= lvl * 150 && lvl < 20) {
+          lvl++;
+        }
         const st = Number(p.streak_days) || 0;
         const val = globalStatsMetric === 'STREAK' ? st : (lvl * 10000 + exp);
         entries.push({

@@ -2146,6 +2146,81 @@ function renderReviewSessionStats() {
         ${fastestHtml}
       </div>
       ${pillarChipsHtml ? `<div class="rsp-pillar-strip">${pillarChipsHtml}</div>` : ''}
+      ${buildReviewAnalyticsChartsHtml(pillarStats, questions, userAnswers, questionTimes)}
+    </div>
+  `;
+}
+
+function buildReviewAnalyticsChartsHtml(pillarStats, qList, ansMap, timeMap) {
+  // 1. Grafik Bar Waktu Pengerjaan per Pilar (TWK, TIU, TKP)
+  const colors = { TWK: '#2563EB', TIU: '#10B981', TKP: '#7C3AED' };
+  const activePillars = ['TWK', 'TIU', 'TKP'].filter(c => pillarStats[c] && (pillarStats[c].count > 0 || pillarStats[c].total > 0));
+  const totalPillarSec = activePillars.reduce((acc, c) => acc + (pillarStats[c].sec || 0), 0) || 1;
+  const maxPillarSec = Math.max(1, ...activePillars.map(c => pillarStats[c].sec || 0));
+
+  const barRowsHtml = activePillars.map(cat => {
+    const ps = pillarStats[cat];
+    const pCount = ps.count || ps.total || 0;
+    const pctTime = Math.round(((ps.sec || 0) / totalPillarSec) * 100);
+    const barWidth = Math.max(6, Math.round(((ps.sec || 0) / maxPillarSec) * 100));
+    const avgP = pCount > 0 ? Math.round((ps.sec || 0) / pCount) : 0;
+    const accP = pCount > 0 ? Math.round((ps.correct / pCount) * 100) : 0;
+    return `
+      <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;color:#2D2424;">
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${colors[cat]};margin-right:6px;"></span>${cat} (${pCount} Soal • Skor ${ps.score} • Akurasi ${accP}%)</span>
+          <span style="color:#5C4F4E;">⏱️ ${formatDurationShort(ps.sec || 0)} (${pctTime}% • ~${avgP}s/soal)</span>
+        </div>
+        <div style="width:100%;height:14px;background:#F1EAE3;border-radius:999px;overflow:hidden;">
+          <div style="width:${barWidth}%;height:100%;background:${colors[cat]};border-radius:999px;transition:width 0.4s ease;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 2. Grafik Timeline Durasi per Nomor Soal (Klik batang untuk loncat ke soal)
+  const timesArr = (qList || []).map((q, idx) => {
+    const sec = (timeMap && timeMap[idx] !== undefined) ? Math.max(0, Math.round(timeMap[idx])) : 0;
+    const ans = ansMap ? ansMap[idx] : undefined;
+    const status = ans === undefined ? 'empty' : (ans === q.kunci ? 'correct' : 'wrong');
+    return { idx, no: idx + 1, cat: q.kategori || 'SKD', sec, status };
+  });
+  const maxQSec = Math.max(10, ...timesArr.map(t => t.sec));
+  const timelineBarsHtml = timesArr.map(t => {
+    const hPct = Math.max(8, Math.round((t.sec / maxQSec) * 100));
+    const bg = t.status === 'correct' ? '#10B981' : (t.status === 'wrong' ? '#EF4444' : '#CBD5E1');
+    return `
+      <div onclick="jumpToReviewQuestion(${t.idx})" title="No. ${t.no} (${t.cat}) • ${formatDurationShort(t.sec)} • ${t.status === 'correct' ? 'Benar' : t.status === 'wrong' ? 'Salah' : 'Kosong'}" style="flex:1;min-width:10px;max-width:24px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;gap:2px;">
+        <div style="width:100%;height:${hPct}%;background:${bg};border-radius:4px 4px 0 0;transition:opacity 0.15s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'"></div>
+        ${timesArr.length <= 45 || t.no % 5 === 0 || t.no === 1 ? `<span style="font-size:0.62rem;color:#7A6F6E;font-weight:700;">${t.no}</span>` : `<span style="font-size:0.62rem;color:transparent;">.</span>`}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div id="reviewChartsContainer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1rem;">
+      <div id="reviewPillarBarChart" style="background:#FFFFFF;border:1.5px solid #EFE7DF;border-radius:16px;padding:1rem 1.15rem;">
+        <div style="font-size:0.84rem;font-weight:800;color:#2D2424;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.4rem;">
+          <i class="fa-solid fa-chart-bar" style="color:#2563EB;"></i> Grafik Bar Waktu Pengerjaan per Pilar (TWK / TIU / TKP)
+        </div>
+        ${barRowsHtml || '<div style="font-size:0.8rem;color:#8C7A75;">Belum ada data waktu per pilar.</div>'}
+      </div>
+      <div id="reviewTimelineChart" style="background:#FFFFFF;border:1.5px solid #EFE7DF;border-radius:16px;padding:1rem 1.15rem;display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+          <div style="font-size:0.84rem;font-weight:800;color:#2D2424;display:flex;align-items:center;gap:0.4rem;">
+            <i class="fa-solid fa-chart-column" style="color:#EA580C;"></i> Grafik Timeline Durasi per Nomor Soal
+          </div>
+          <div style="font-size:0.7rem;font-weight:700;color:#6B5E5D;display:flex;gap:0.55rem;">
+            <span><span style="color:#10B981;">●</span> Benar</span>
+            <span><span style="color:#EF4444;">●</span> Salah</span>
+            <span><span style="color:#94A3B8;">●</span> Kosong</span>
+          </div>
+        </div>
+        <div style="height:125px;display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:6px 4px 2px;border-bottom:1.5px solid #EFE7DF;background:#FCFAF8;border-radius:10px;">
+          ${timelineBarsHtml}
+        </div>
+        <div style="font-size:0.7rem;color:#8C7A75;margin-top:0.4rem;">Klik batang grafik untuk langsung melompat ke pembahasan nomor soal tersebut (Maks: ${formatDurationShort(maxQSec)}).</div>
+      </div>
     </div>
   `;
 }
@@ -2305,13 +2380,37 @@ function exportReviewToPDF() {
 </html>`;
 
   const w = window.open('', '_blank', 'width=900,height=1000');
-  if (!w) {
-    alert('Popup diblokir browser. Izinkan popup untuk mengunduh PDF pembahasan.');
+  if (w) {
+    w.document.open();
+    w.document.write(printHtml);
+    w.document.close();
     return;
   }
-  w.document.open();
-  w.document.write(printHtml);
-  w.document.close();
+
+  // Fallback aman jika popup diblokir browser: cetak melalui hidden iframe
+  try {
+    let iframe = document.getElementById('pdfPrintFallbackFrame');
+    if (iframe) iframe.remove();
+    iframe = document.createElement('iframe');
+    iframe.id = 'pdfPrintFallbackFrame';
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(printHtml);
+    doc.close();
+  } catch (err) {
+    if (typeof window.showInAppAlert === 'function') {
+      window.showInAppAlert('PDF Pembahasan Siap', 'Izinkan popup atau gunakan Ctrl+P untuk menyimpan pembahasan sebagai PDF.', 'info');
+    } else {
+      alert('Popup diblokir browser. Izinkan popup untuk mengunduh PDF pembahasan.');
+    }
+  }
 }
 
 // 18. Adjust Font Size
@@ -2510,6 +2609,24 @@ function fallbackMathParser(container) {
 // 21. ENGINE AUTO-SAVE REAL-TIME & PEMULIHAN SESI (ANTI CRASH / LAPTOP MATI)
 // =========================================================================
 
+// Helper Key Sesi Try Out Per-Username (Mencegah kebocoran sesi Verified lintas akun!)
+function getExamSessionStorageKey() {
+  const u = (activeUser && activeUser.username) ? String(activeUser.username).toLowerCase() : 'guest';
+  return `${EXAM_SESSION_STORAGE_KEY}_${u}`;
+}
+
+function isSessionAllowedForCurrentUser(session) {
+  if (!session || !session.questions || session.questions.length === 0) return false;
+  const curU = (activeUser && activeUser.username) ? String(activeUser.username).toLowerCase() : '';
+  if (session.username && String(session.username).toLowerCase() !== curU) return false;
+  if (!isSimulasiSpecialUser()) {
+    const pkgStr = `${session.packageId || ''} ${session.packageTitle || ''}`.toUpperCase();
+    const isVerifiedPkg = session.isVerified === true || (!pkgStr.includes('UNVERIFIED'));
+    if (isVerifiedPkg) return false;
+  }
+  return true;
+}
+
 function saveActiveExamSession() {
   if (!currentPackage || isExamSubmitted || isReviewMode || questions.length === 0) return;
 
@@ -2524,9 +2641,11 @@ function saveActiveExamSession() {
   }
 
   const sessionData = {
+    username: (activeUser && activeUser.username) ? String(activeUser.username).toLowerCase() : 'guest',
     packageId: currentPackage.id,
     packageTitle: currentPackage.title,
     packageFile: currentPackage.file,
+    isVerified: currentPackage.isVerified !== false,
     selectedPillarMode: selectedPillarMode,
     currentExamTotalSeconds: currentExamTotalSeconds,
     timeRemaining: timeRemaining,
@@ -2539,7 +2658,8 @@ function saveActiveExamSession() {
   };
 
   try {
-    localStorage.setItem(EXAM_SESSION_STORAGE_KEY, JSON.stringify(sessionData));
+    localStorage.removeItem(EXAM_SESSION_STORAGE_KEY); // bersihkan legacy global key
+    localStorage.setItem(getExamSessionStorageKey(), JSON.stringify(sessionData));
     flashAutosaveIndicator();
   } catch (e) {
     console.warn('Gagal menyimpan sesi tryout ke localStorage:', e);
@@ -2549,6 +2669,7 @@ function saveActiveExamSession() {
 function clearActiveExamSession() {
   try {
     localStorage.removeItem(EXAM_SESSION_STORAGE_KEY);
+    localStorage.removeItem(getExamSessionStorageKey());
     renderActiveSessionBanner();
   } catch (e) {}
 }
@@ -2571,12 +2692,14 @@ function flashAutosaveIndicator() {
 
 // Cek dan tampilkan modal pemulihan sesi jika ada data pengerjaan yang belum selesai
 function checkActiveExamRecovery() {
-  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  // Hapus legacy global key agar tidak pernah bocor lintas akun
+  try { localStorage.removeItem(EXAM_SESSION_STORAGE_KEY); } catch (e) {}
+  const raw = localStorage.getItem(getExamSessionStorageKey());
   if (!raw) return;
 
   try {
     const session = JSON.parse(raw);
-    if (!session || !session.questions || session.questions.length === 0) {
+    if (!isSessionAllowedForCurrentUser(session)) {
       clearActiveExamSession();
       return;
     }
@@ -2631,7 +2754,7 @@ function closeRecoveryModal() {
 }
 
 function resumeActiveExamSession() {
-  const rawSession = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  const rawSession = localStorage.getItem(getExamSessionStorageKey());
   if (!rawSession) {
     closeRecoveryModal();
     return;
@@ -2639,6 +2762,11 @@ function resumeActiveExamSession() {
 
   try {
     const session = JSON.parse(rawSession);
+    if (!isSessionAllowedForCurrentUser(session)) {
+      clearActiveExamSession();
+      closeRecoveryModal();
+      return;
+    }
 
     currentPackage = {
       id: session.packageId,
@@ -2715,7 +2843,7 @@ function renderActiveSessionBanner() {
   const container = document.getElementById('activeSessionBannerContainer');
   if (!container) return;
 
-  const raw = localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+  const raw = localStorage.getItem(getExamSessionStorageKey());
   if (!raw) {
     container.innerHTML = '';
     return;
@@ -2723,7 +2851,8 @@ function renderActiveSessionBanner() {
 
   try {
     const session = JSON.parse(raw);
-    if (!session || !session.questions || session.questions.length === 0) {
+    if (!isSessionAllowedForCurrentUser(session)) {
+      clearActiveExamSession();
       container.innerHTML = '';
       return;
     }

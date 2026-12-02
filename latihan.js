@@ -963,8 +963,8 @@ function handleOptionClick(selectedChoice, optionElement) {
       sessionEarnedExp += 10;
 
       // Beri Damage ke Raid Boss Mingguan Grup
-      if (typeof attackGroupBoss === 'function' && currentUser) {
-        attackGroupBoss(null, currentUser.username, currentUser.displayName, 25, `Latihan Soal ${q.kategori || 'SKD'}`);
+      if (typeof attackGroupBoss === 'function' && activeUser && activeUser.username) {
+        attackGroupBoss(null, activeUser.username, activeUser.displayName || activeUser.username, 25, `Latihan Soal ${q.kategori || 'SKD'}`);
       }
 
       if (currentMode === 'SURVIVAL') {
@@ -1066,13 +1066,24 @@ function startSurvivalTimer() {
     if (survivalTimer <= 0) {
       clearInterval(survivalInterval);
       const durText = survivalTimePerQuestion < 60 ? `${survivalTimePerQuestion} detik` : `${survivalTimePerQuestion / 60} menit`;
-      alert(`Waktu ${durText} untuk soal ini habis! Anda kehilangan 1 nyawa 💔`);
-      loseHeart();
-      // Auto highlight & buka pembahasan
+      // Highlight kunci benar sebelum lanjut
       const q = sessionQuestions[sessionCurrentIndex];
-      const correctEl = document.querySelector(`.drill-option[data-choice="${q.kunci}"]`);
+      const correctEl = q ? document.querySelector(`.drill-option[data-choice="${q.kunci}"]`) : null;
       if (correctEl) correctEl.classList.add('correct');
-      nextDrillQuestion();
+
+      const proceedAfterTimeout = () => {
+        loseHeart();
+        if (survivalHearts > 0) {
+          nextDrillQuestion();
+        }
+      };
+
+      if (typeof window.showInAppAlert === 'function') {
+        window.showInAppAlert('Waktu Soal Habis!', `Waktu ${durText} untuk soal ini habis! Anda kehilangan 1 nyawa 💔`, 'warning', proceedAfterTimeout);
+      } else {
+        alert(`Waktu ${durText} untuk soal ini habis! Anda kehilangan 1 nyawa 💔`);
+        proceedAfterTimeout();
+      }
     }
   }, 1000);
 }

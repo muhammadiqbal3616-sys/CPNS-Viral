@@ -2177,9 +2177,9 @@ function showFinalPodium(payload) {
           isPodium: idx < 3,
           isWinner: idx === 0,
           score: p.score || 0,
-          totalQuestions: (roomConfig && roomConfig.totalQuestions) ? roomConfig.totalQuestions : 10,
+          totalQuestions: (roomConfig && (roomConfig.questionCount || roomConfig.totalQuestions)) ? (roomConfig.questionCount || roomConfig.totalQuestions) : 10,
           earnedExp: expEarned,
-          durationSeconds: ((roomConfig && roomConfig.totalQuestions) ? roomConfig.totalQuestions : 10) * 25
+          durationSeconds: ((roomConfig && (roomConfig.questionCount || roomConfig.totalQuestions)) ? (roomConfig.questionCount || roomConfig.totalQuestions) : 10) * 25
         };
         qHist.unshift(qEntry);
         if (qHist.length > 50) qHist = qHist.slice(0, 50);
