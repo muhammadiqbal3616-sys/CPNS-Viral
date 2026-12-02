@@ -537,7 +537,7 @@ async function loadCloudDataForUser(username) {
         level: Math.max(pData.level || 1, existingLocalProfile.level || 1),
         currentExp: pData.current_exp !== undefined ? pData.current_exp : (existingLocalProfile.currentExp || 0),
         nextLevelExp: pData.next_level_exp || existingLocalProfile.nextLevelExp || 150,
-        streakDays: Math.max(pData.streak_days || 1, existingLocalProfile.streakDays || 1),
+        streakDays: Math.max(Number(pData.streak_days) || 0, Number(existingLocalProfile.streakDays) || 0),
         totalQuestionsSolved: Math.max(pData.total_questions_solved || 0, existingLocalProfile.totalQuestionsSolved || 0),
         totalCorrect: Math.max(pData.total_correct || 0, existingLocalProfile.totalCorrect || 0),
         survivalBestStreak: Math.max(pData.survival_best_streak || 0, existingLocalProfile.survivalBestStreak || 0),

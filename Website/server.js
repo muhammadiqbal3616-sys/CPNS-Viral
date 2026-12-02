@@ -151,54 +151,71 @@ function loadMasterBank() {
   }
 }
 
+function hashString32(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function createSeededRng(seedStr) {
+  let a = hashString32(seedStr);
+  return function () {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normalizeQuestionSignature(html) {
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s*\(Paket\s*\d+[^)]*\)\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
 function getDeterministicDailyQuestions(dateStr) {
   if (!masterDrillQuestions || masterDrillQuestions.length === 0) {
     loadMasterBank();
   }
 
-  // Pastikan cache harian tidak mengandung soal verified lama
-  if (db.daily_questions[dateStr] && db.daily_questions[dateStr].length === 9) {
-    const allSafe = db.daily_questions[dateStr].every(q => q && q.isVerified === false);
-    if (allSafe) {
-      return db.daily_questions[dateStr];
-    }
-  }
-
-  // Hash date string
-  let seed = 0;
-  for (let i = 0; i < dateStr.length; i++) {
-    seed = ((seed << 5) - seed) + dateStr.charCodeAt(i);
-    seed |= 0;
-  }
-
-  const seeded = (offset) => {
-    const x = Math.sin(seed + offset) * 10000;
-    return x - Math.floor(x);
-  };
-
   const twk = masterDrillQuestions.filter(q => q.kategori === 'TWK');
   const tiu = masterDrillQuestions.filter(q => q.kategori === 'TIU');
   const tkp = masterDrillQuestions.filter(q => q.kategori === 'TKP');
 
-  const pick = (list, count, offset) => {
+  const pickUnique = (list, count, catSalt) => {
+    if (!list.length) return [];
+    const rng = createSeededRng(`DAILY_TASK_V2|${dateStr}|${catSalt}`);
+    const indices = list.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
     const res = [];
-    const used = new Set();
-    let idx = 0;
-    while (res.length < count && res.length < list.length) {
-      const pickIdx = Math.floor(seeded(offset + idx) * list.length);
-      if (!used.has(pickIdx)) {
-        used.add(pickIdx);
-        res.push(list[pickIdx]);
+    const usedSigs = new Set();
+    for (let i = 0; i < indices.length && res.length < count; i++) {
+      const item = list[indices[i]];
+      const sig = normalizeQuestionSignature(item.pertanyaan);
+      if (sig && !usedSigs.has(sig)) {
+        usedSigs.add(sig);
+        res.push(item);
       }
-      idx++;
     }
     return res;
   };
 
   const selected9 = [
-    ...pick(twk, 3, 101),
-    ...pick(tiu, 3, 203),
-    ...pick(tkp, 3, 307)
+    ...pickUnique(twk, 3, 'TWK'),
+    ...pickUnique(tiu, 3, 'TIU'),
+    ...pickUnique(tkp, 3, 'TKP')
   ];
 
   db.daily_questions[dateStr] = selected9;

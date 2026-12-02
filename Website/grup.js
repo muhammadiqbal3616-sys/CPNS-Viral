@@ -1322,10 +1322,13 @@ function renderBattleRoundQuestion() {
     });
   }
 
-  // KaTeX rendering jika ada
-  if (typeof renderMathInElement === "function") {
+  // KaTeX rendering menyeluruh (math-tex, $...$, $$...$$, \(...\), \[...\])
+  const battleContainer = document.getElementById("battleQuestionContainer");
+  if (typeof renderUniversalMath === "function" && battleContainer) {
+    renderUniversalMath(battleContainer);
+  } else if (typeof renderMathInElement === "function" && battleContainer) {
     try {
-      renderMathInElement(document.getElementById("battleQuestionContainer"), {
+      renderMathInElement(battleContainer, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false },
