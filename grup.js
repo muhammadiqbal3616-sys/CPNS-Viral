@@ -628,47 +628,12 @@ function renderApp() {
 }
 
 // ==========================================
-// 6. RENDER ONBOARDING / EXPLORE
+// 6. RENDER ONBOARDING (GRUP BELAJAR PRIVAT — HANYA VIA KODE UNDANGAN)
 // ==========================================
 function renderExploreGroups() {
-  const groups = getStoredGroups();
+  // Grup belajar bersifat privat; daftar rekomendasi publik ditiadakan agar kode akses tidak bocor.
   const listEl = document.getElementById("publicGroupsList") || document.getElementById("exploreGroupsList");
-  if (!listEl) return;
-
-  if (groups.length === 0) {
-    listEl.innerHTML = `<div class="empty-state">Belum ada grup belajar publik yang aktif. Buat kelompok pertamamu sekarang!</div>`;
-    return;
-  }
-
-  listEl.innerHTML = groups.map(g => {
-    const memberCount = g.members ? g.members.length : 0;
-    const isFull = memberCount >= (g.maxMembers || 30);
-    return `
-      <div class="explore-group-card">
-        <div class="explore-group-header">
-          <div>
-            <span class="explore-badge">Level ${g.level || 1}</span>
-            <h3 style="margin: 0.35rem 0 0.15rem 0; font-size: 1.15rem; color: var(--text-main);">${escapeHtml(g.name)}</h3>
-            ${g.equippedTitle ? `<span class="group-equipped-title-badge" style="font-size: 0.72rem; padding: 0.15rem 0.5rem; margin-bottom: 0.35rem; display: inline-flex;"><i class="fa-solid fa-award"></i> ${escapeHtml(g.equippedTitle)}</span>` : ""}
-            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(g.motto || "Grup Belajar Mandiri CPNS")}</p>
-          </div>
-          <div class="explore-streak">
-            🔥 ${g.streakDays || 0} Hari
-          </div>
-        </div>
-        <div class="explore-group-meta">
-          <span>👥 ${memberCount}/${g.maxMembers || 30} Anggota</span>
-          <span>⚡ ${g.exp || 0} EXP</span>
-          <span>🔑 Kode: <strong>${g.code}</strong></span>
-        </div>
-        <div style="margin-top: 1rem;">
-          <button class="btn-onboard ${isFull ? 'secondary' : 'primary'}" style="width: 100%; justify-content: center;" ${isFull ? 'disabled' : ''} onclick="joinGroupByCode('${g.code}')">
-            ${isFull ? 'Grup Penuh (Maks 30)' : 'Gabung Grup Ini'}
-          </button>
-        </div>
-      </div>
-    `;
-  }).join("");
+  if (listEl) listEl.innerHTML = "";
 }
 
 // ==========================================
