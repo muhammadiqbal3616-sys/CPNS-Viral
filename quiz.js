@@ -2194,10 +2194,45 @@ function showFinalPodium(payload) {
             score: qEntry.score,
             correctCount: Math.round((qEntry.score || 0) / 100),
             totalQuestions: qEntry.totalQuestions,
-            accuracy: 0,
+            accuracy: Math.min(100, Math.round((Math.round((qEntry.score || 0) / 100) / Math.max(1, qEntry.totalQuestions)) * 100)),
             durationSeconds: qEntry.durationSeconds,
-            meta: { rank: qEntry.rank, isWinner: qEntry.isWinner, earnedExp: expEarned }
+            meta: { clientSessionId: qEntry.id, rank: qEntry.rank, isWinner: qEntry.isWinner, earnedExp: expEarned }
           });
+        }
+
+        // Rekam Granular Question Attempts untuk Quiz Arena
+        if (typeof recordQuestionAttemptsToSupabase === 'function') {
+          try {
+            const totalQ = Math.max(1, Number(qEntry.totalQuestions) || 10);
+            const estCorrect = Math.min(totalQ, Math.max(0, Math.round((qEntry.score || 0) / 100)));
+            const avgSec = Math.max(5, Math.round((qEntry.durationSeconds || (totalQ * 20)) / totalQ));
+            const pillarsCycle = ['TWK', 'TIU', 'TKP'];
+            const quizRows = Array.from({ length: totalQ }, (_, i) => {
+              const qObj = (typeof quizQuestions !== 'undefined' && Array.isArray(quizQuestions) && quizQuestions[i]) ? quizQuestions[i] : null;
+              const isOk = i < estCorrect;
+              return {
+                username: currentUser.username,
+                source_type: 'QUIZ',
+                session_id: qEntry.id,
+                package_id: 'quiz_arena',
+                question_id: qObj && qObj.id !== undefined ? String(qObj.id) : `${qEntry.id}_Q${i + 1}`,
+                pillar: (qObj && qObj.kategori) ? qObj.kategori : pillarsCycle[i % 3],
+                sub_topic: (qObj && (qObj.subKategoriNama || qObj.subKategori)) ? (qObj.subKategoriNama || qObj.subKategori) : 'Quiz Arena',
+                difficulty: 'MEDIUM',
+                is_verified: false,
+                selected_answer: null,
+                correct_answer: null,
+                is_correct: isOk,
+                is_blank: false,
+                score_earned: isOk ? 5 : 0,
+                max_score: 5,
+                time_spent_seconds: avgSec,
+                was_doubtful: false,
+                answer_changed: false
+              };
+            });
+            recordQuestionAttemptsToSupabase(quizRows);
+          } catch (e) {}
         }
       } catch (e) {}
     }

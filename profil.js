@@ -153,6 +153,39 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderDiagnostics();
   renderBadges();
   renderRiwayatCards();
+
+  // Inisialisasi Super Analytics Engine (Multi-Filter, EWMA Predictor, 8 KPI, 7+ Grafik)
+  if (typeof window.SuperAnalytics !== 'undefined' && activeUser && activeUser.username) {
+    try {
+      const uname = activeUser.username;
+      const tryouts = JSON.parse(localStorage.getItem(`cpns_tryout_history_${uname}`) || '[]');
+      const latihan = JSON.parse(localStorage.getItem(`cpns_latihan_history_${uname}`) || '[]');
+      const quiz = JSON.parse(localStorage.getItem(`cpns_quiz_history_${uname}`) || '[]');
+      let dailyTasks = [];
+      if (typeof getSupabase === 'function' && getSupabase()) {
+        try {
+          const { data: dRows } = await getSupabase()
+            .from('daily_task_history')
+            .select('*')
+            .eq('username', uname.toLowerCase())
+            .order('task_date', { ascending: false })
+            .limit(60);
+          if (Array.isArray(dRows)) dailyTasks = dRows;
+        } catch (e) {}
+      }
+      await window.SuperAnalytics.init({
+        username: uname,
+        profile: userProfile,
+        tryouts,
+        latihan,
+        quiz,
+        dailyTasks
+      });
+    } catch (e) {
+      console.warn('[SuperAnalytics Init Warning]:', e);
+    }
+  }
+
   await renderSquadLeaderboard();
 });
 

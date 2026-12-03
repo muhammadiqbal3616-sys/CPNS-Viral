@@ -34,6 +34,7 @@
 
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="profil.css">
+  <link rel="stylesheet" href="analytics_super.css?v=1">
 </head>
 <body>
 
@@ -186,8 +187,11 @@
       </div>
     </section>
 
-    <!-- 1.5 MULTI-SOURCE ACTIVITY FILTER BAR -->
-    <section class="stats-filter-container">
+    <!-- 1.5 SUPER ANALYTICS DASHBOARD (MULTI-FILTER, EWMA PREDICTOR, 8 KPI & 7+ CHARTS) -->
+    <div id="superAnalyticsRoot" class="sa-root"></div>
+
+    <!-- Legacy Filter & Quick Stats (disembunyikan secara visual, dipertahankan untuk kompatibilitas elemen lama) -->
+    <section class="stats-filter-container" style="display:none !important;" aria-hidden="true">
       <div class="stats-filter-bar">
         <div class="filter-bar-header">
           <i class="fa-solid fa-filter" style="color: #0D9488;"></i>
@@ -228,8 +232,8 @@
       </div>
     </section>
 
-    <!-- 2. QUICK STATS HIGHLIGHT TILES (4 KOTAK) -->
-    <section class="quick-stats-grid">
+    <!-- 2. QUICK STATS HIGHLIGHT TILES (Legacy hidden; digantikan 8 Super KPI Tiles di atas) -->
+    <section class="quick-stats-grid" style="display:none !important;" aria-hidden="true">
       <!-- 1. Streak -->
       <div class="stat-tile">
         <div class="stat-tile-icon icon-streak">
@@ -586,10 +590,11 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_client.js?v=5"></script>
+  <script src="supabase_client.js?v=6"></script>
   <script src="topbar.js?v=3"></script>
   <script src="packages_catalog.js?v=2"></script>
   <script src="avatars_catalog.js"></script>
-  <script src="profil.js?v=3"></script>
+  <script src="analytics_engine.js?v=1"></script>
+  <script src="profil.js?v=4"></script>
 </body>
 </html>

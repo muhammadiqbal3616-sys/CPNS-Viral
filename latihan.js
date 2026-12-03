@@ -84,6 +84,8 @@ let timeAttackQuestionsAnswered = 0;
 let sessionQuestions = [];
 let sessionCurrentIndex = 0;
 let sessionCorrectCount = 0;
+let sessionAttemptsLog = [];
+let questionRenderedAtMs = Date.now();
 let sessionEarnedExp = 0;
 let isOptionLocked = false;
 
@@ -509,6 +511,7 @@ window.executeConfirmedLatihan = executeConfirmedLatihan;
 
 // 5. Start Mode Normal (Latihan Sub-Materi)
 function startNormalMode() {
+  sessionAttemptsLog = [];
   currentMode = 'NORMAL';
   const pool = getSubtopicPool(normalPilar, normalSubtopic, normalVerification);
   if (pool.length === 0) {
@@ -547,6 +550,7 @@ function startNormalMode() {
 
 // 6. Start Time Attack Mode (Speed Run: 3m, 5m, 10m)
 function startTimeAttackMode() {
+  sessionAttemptsLog = [];
   currentMode = 'TIME_ATTACK';
 
   let pool = [];
@@ -649,6 +653,7 @@ function startTimeAttackGlobalTimer() {
 
 // 7. Start Survival Mode (Endless Challenge)
 function startSurvivalMode() {
+  sessionAttemptsLog = [];
   currentMode = 'SURVIVAL';
 
   let pool = [];
@@ -789,6 +794,7 @@ function loadDrillQuestion(index) {
 
   const q = sessionQuestions[index];
   const qNum = index + 1;
+  questionRenderedAtMs = Date.now();
 
   // Header info
   const progressText = document.getElementById('sessionProgressText');
@@ -992,6 +998,35 @@ function handleOptionClick(selectedChoice, optionElement) {
   discussionContent.innerHTML = q.pembahasan || '<p>Tidak ada pembahasan tambahan.</p>';
   renderMathFormulas(discussionContent);
   feedbackBox.style.display = 'block';
+
+  // Catat telemetri butir soal untuk Super Analytics
+  try {
+    const spentSec = Math.max(1, Math.min(600, Math.round((Date.now() - (questionRenderedAtMs || Date.now())) / 1000)));
+    const lettersMap = ['A', 'B', 'C', 'D', 'E'];
+    const tkpScore = isTKP
+      ? (selectedChoice === q.kunci ? 5 : Math.max(1, 5 - Math.abs(selectedChoice - q.kunci)))
+      : (isCorrect ? 5 : 0);
+    const srcType = currentMode === 'TIME_ATTACK' ? 'TIME_ATTACK' : (currentMode === 'SURVIVAL' ? 'SURVIVAL' : 'LATIHAN');
+    sessionAttemptsLog.push({
+      username: (activeUser && activeUser.username) || '',
+      source_type: srcType,
+      package_id: q.packageId || (q.isVerified === false ? 'unverified_drill' : 'verified_drill'),
+      question_id: q.id !== undefined ? String(q.id) : `drill_${Date.now()}_${sessionCurrentIndex}`,
+      pillar: q.kategori || 'TIU',
+      sub_topic: q.subKategoriNama || q.subKategori || q.namaKategori || q.kategori || 'Umum',
+      difficulty: 'MEDIUM',
+      is_verified: q.isVerified !== false,
+      selected_answer: lettersMap[selectedChoice - 1] || String(selectedChoice),
+      correct_answer: q.kunci ? (lettersMap[q.kunci - 1] || String(q.kunci)) : null,
+      is_correct: isTKP ? (tkpScore >= 5) : Boolean(isCorrect),
+      is_blank: false,
+      score_earned: tkpScore,
+      max_score: 5,
+      time_spent_seconds: spentSec,
+      was_doubtful: false,
+      answer_changed: false
+    });
+  } catch (e) {}
 
   // Update button text jika soal terakhir
   const btnNext = document.getElementById('btnNextDrill');
@@ -1303,6 +1338,7 @@ function finishDrillSession() {
             accuracy: accuracy,
             durationSeconds: durSec,
             meta: {
+              clientSessionId: lEntry.id,
               earnedExp: sessionEarnedExp,
               pillar: activePilar,
               subtopic: activeSubtopic,
@@ -1312,6 +1348,16 @@ function finishDrillSession() {
               timeAttackAnswered: currentMode === 'TIME_ATTACK' ? timeAttackQuestionsAnswered : undefined
             }
           });
+        }
+
+        // Kirim granular question_attempts ke Supabase Super Analytics
+        if (typeof recordQuestionAttemptsToSupabase === 'function' && Array.isArray(sessionAttemptsLog) && sessionAttemptsLog.length > 0) {
+          const rowsToSend = sessionAttemptsLog.map(item => Object.assign({}, item, {
+            username: activeUser.username,
+            session_id: lEntry.id
+          }));
+          recordQuestionAttemptsToSupabase(rowsToSend);
+          sessionAttemptsLog = [];
         }
       } catch (e) {}
     }

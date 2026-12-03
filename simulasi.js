@@ -18,6 +18,7 @@ let questions = [];
 let currentIndex = 0;
 let userAnswers = {}; // { index: choiceNum } (1=A, 2=B, 3=C, 4=D, 5=E)
 let doubtStatus = {}; // { index: boolean }
+let answerChangedMap = {}; // { index: boolean } - Answer Change Telemetry
 let questionTimes = {}; // { index: secondsSpent } (Deteksi waktu pengerjaan per soal)
 let questionStartTime = null;
 let timeRemaining = TOTAL_EXAM_TIME_SECONDS;
@@ -918,6 +919,9 @@ function selectChoice(choiceNum) {
   if (userAnswers[currentIndex] === choiceNum) {
     delete userAnswers[currentIndex];
   } else {
+    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== choiceNum) {
+      answerChangedMap[currentIndex] = true;
+    }
     userAnswers[currentIndex] = choiceNum;
   }
 
@@ -1553,6 +1557,61 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
   if (typeof attackGroupBoss === 'function' && activeUser) {
     const bossDmg = Math.round((total || 0) / 4);
     attackGroupBoss(null, activeUser.username, activeUser.displayName, bossDmg, `Simulasi CAT (${titleWithPillar})`);
+  }
+
+  // Rekam Granular Question Attempts ke Supabase Super Analytics
+  if (typeof recordQuestionAttemptsToSupabase === 'function' && activeUser && Array.isArray(questions) && questions.length > 0) {
+    try {
+      const lettersMap = ['A', 'B', 'C', 'D', 'E'];
+      const isHotsPkg = /HOTS/i.test(String(currentPackage.id || '') + ' ' + String(currentPackage.title || ''));
+      const isVerPkg = Boolean(currentPackage.isVerified);
+      const sessRef = historyItem.receiptCode || historyItem.id;
+      const attemptRows = questions.map((q, idx) => {
+        const ans = userAnswers[idx];
+        const isBlank = (ans === undefined || ans === null);
+        const cat = String(q.kategori || 'TIU').toUpperCase();
+        const isTkp = cat === 'TKP';
+        let scoreEarned = 0;
+        let isCorrect = false;
+        if (!isBlank) {
+          if (isTkp) {
+            if (Array.isArray(q.bobot) && q.bobot[ans - 1] !== undefined) {
+              scoreEarned = Number(q.bobot[ans - 1]) || 1;
+            } else {
+              const dist = Math.abs(Number(ans) - Number(q.kunci || 1));
+              scoreEarned = Number(ans) === Number(q.kunci) ? 5 : Math.max(1, 5 - dist);
+            }
+            isCorrect = (scoreEarned >= 5);
+          } else {
+            isCorrect = (Number(ans) === Number(q.kunci));
+            scoreEarned = isCorrect ? 5 : 0;
+          }
+        }
+        return {
+          username: activeUser.username,
+          source_type: 'TO',
+          session_id: sessRef,
+          package_id: currentPackage.id,
+          question_id: q.id !== undefined ? String(q.id) : `${currentPackage.id}_Q${idx + 1}`,
+          pillar: cat,
+          sub_topic: q.subKategoriNama || q.subKategori || q.topik || q.namaKategori || (isTkp ? 'Karakteristik Pribadi' : (cat === 'TWK' ? 'Wawasan Kebangsaan' : 'Intelegensia Umum')),
+          difficulty: isHotsPkg ? 'HOTS' : 'MEDIUM',
+          is_verified: isVerPkg,
+          selected_answer: isBlank ? null : (lettersMap[Number(ans) - 1] || String(ans)),
+          correct_answer: q.kunci ? (lettersMap[Number(q.kunci) - 1] || String(q.kunci)) : null,
+          is_correct: isCorrect,
+          is_blank: isBlank,
+          score_earned: scoreEarned,
+          max_score: 5,
+          time_spent_seconds: Math.round(Number(questionTimes[idx]) || 0),
+          was_doubtful: Boolean(doubtStatus[idx]),
+          answer_changed: Boolean(answerChangedMap[idx])
+        };
+      });
+      recordQuestionAttemptsToSupabase(attemptRows);
+    } catch (e) {
+      console.warn('[TO Granular Telemetry Warning]:', e);
+    }
   }
 }
 
