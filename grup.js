@@ -1948,14 +1948,34 @@ function renderGroupMembers(g, searchQuery = "") {
   // 2. Render ke Tabel Top Kontributor Internal (#groupLeaderboardBody)
   const tableContainer = document.getElementById("groupLeaderboardBody");
   if (tableContainer) {
-    const sortedMembers = [...membersList].sort((a, b) => (b.damageContributed || 0) - (a.damageContributed || 0));
+    const bossState = typeof getTodayBossState === "function" ? getTodayBossState(g.id) : { contributions: {} };
+    const contribMap = {};
+    Object.entries(bossState.contributions || {}).forEach(([uname, c]) => {
+      contribMap[String(uname || "").toLowerCase()] = c;
+    });
+
+    const enrichedMembers = membersList.map(m => {
+      const uLower = String(m.username || "").toLowerCase();
+      const todayC = contribMap[uLower] || null;
+      const dmg = Math.max(
+        Number(m.damageContributed) || 0,
+        Number(m.totalDamage) || 0,
+        Number(m.bossDamage) || 0,
+        Number(todayC && todayC.damageDone) || 0
+      );
+      const qSolved = Math.max(
+        Number(m.questionsSolved) || 0,
+        Number(todayC && todayC.questionsAnswered) || 0
+      );
+      return Object.assign({}, m, { _resolvedDmg: dmg, _resolvedQ: qSolved });
+    });
+
+    const sortedMembers = enrichedMembers.sort((a, b) => (b._resolvedDmg - a._resolvedDmg) || ((Number(b.level) || 1) - (Number(a.level) || 1)));
     tableContainer.innerHTML = sortedMembers.map((m, idx) => {
       const rMeta = getRoleMeta(m.role);
       const isSelf = m.username.toLowerCase() === currentUser.username.toLowerCase();
-      const isTargetKepsek = rMeta.isOwner || (g.ownerUsername && g.ownerUsername.toLowerCase() === m.username.toLowerCase());
-      let canManage = false;
-      if (isKepsek && !isSelf) canManage = true;
-      if (isWakepsek && !isSelf && !isTargetKepsek) canManage = true;
+      const dmgVal = m._resolvedDmg || 0;
+      const lvlVal = Number(m.level) || 1;
 
       return `
         <tr>
@@ -1967,15 +1987,12 @@ function renderGroupMembers(g, searchQuery = "") {
           <td>
             <span class="role-chip ${rMeta.badgeClass}">${rMeta.icon} ${rMeta.label}</span>
           </td>
-          <td class="text-center">💥 ${(m.damageContributed || 0).toLocaleString("id-ID")} DMG</td>
+          <td class="text-center">
+            <span style="font-weight: 700; color: #475569;">Lv. ${lvlVal}</span>
+          </td>
           <td class="text-right">
-            ${canManage ? `
-              <button type="button" class="btn-role-mini-chip" onclick="openManageMemberModal('${escapeHtml(m.username)}')" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
-                <i class="fa-solid fa-user-gear"></i> Kelola
-              </button>
-            ` : `
-              <span style="font-size: 0.75rem; color: var(--text-muted);">-</span>
-            `}
+            <strong style="color: ${dmgVal > 0 ? '#EA580C' : 'var(--text-muted)'};">💥 ${dmgVal.toLocaleString("id-ID")} DMG</strong>
+            ${m._resolvedQ > 0 ? `<div style="font-size:0.72rem; color:var(--text-muted);">${m._resolvedQ} soal Boss</div>` : ''}
           </td>
         </tr>
       `;
