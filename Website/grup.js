@@ -1064,15 +1064,43 @@ function renderDailyBossUI(g) {
     quotaDisplay.textContent = `${userAttemptsLeft}/3 Kesempatan`;
   }
 
+  // Live countdown menuju reset 00:00 waktu lokal
+  const timerEl = document.getElementById("bossTimerDisplay");
+  if (timerEl) {
+    const updateBossResetCountdown = () => {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffMs = Math.max(0, midnight - now);
+      const hrs = Math.floor(diffMs / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      const secs = Math.floor((diffMs % 60000) / 1000);
+      timerEl.textContent = `Reset dalam ${hrs}j ${mins}m ${secs}d`;
+    };
+    updateBossResetCountdown();
+    if (!window._bossResetTimerInterval) {
+      window._bossResetTimerInterval = setInterval(updateBossResetCountdown, 1000);
+    }
+  }
+
   const btnBattle = document.getElementById("btnOpenDailyBossBattle") || document.getElementById("btnStartDailyBossBattle") || document.getElementById("btnStartBattleAction");
   if (btnBattle) {
     if (userAttemptsLeft === 0) {
       btnBattle.disabled = true;
-      btnBattle.innerHTML = `<i class="fa-solid fa-check"></i> Jatah 3 Soal Hari Ini Selesai (+${userContrib.damageDone} DMG)`;
+      btnBattle.innerHTML = `<i class="fa-solid fa-circle-check"></i> Jatah Kontribusi Hari Ini Sudah Digunakan (+${userContrib.damageDone} DMG)`;
       btnBattle.classList.add("disabled");
+      btnBattle.style.background = "linear-gradient(135deg, #10B981 0%, #059669 100%)";
+      btnBattle.style.color = "#FFFFFF";
+      btnBattle.style.borderColor = "#10B981";
+      btnBattle.style.boxShadow = "0 8px 20px rgba(16, 185, 129, 0.35)";
+      btnBattle.style.opacity = "1";
     } else {
       btnBattle.disabled = false;
       btnBattle.classList.remove("disabled");
+      btnBattle.style.background = "";
+      btnBattle.style.color = "";
+      btnBattle.style.borderColor = "";
+      btnBattle.style.boxShadow = "";
+      btnBattle.style.opacity = "";
       btnBattle.innerHTML = isDefeated
         ? `<i class="fa-solid fa-bolt"></i> Serang Overkill (${userAttemptsLeft} Soal Tersisa)`
         : `<i class="fa-solid fa-burst"></i> Tantang Boss Harian (${userAttemptsLeft} Soal)`;
