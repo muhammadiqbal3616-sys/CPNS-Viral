@@ -1586,6 +1586,17 @@ function finishDailyBattle() {
     document.getElementById("summaryBaseDmg").textContent = `+${correctCount * 100} DMG`;
     document.getElementById("summaryTotalDmg").textContent = `${totalDmg} DMG`;
   }
+
+  // Berikan EXP personal via Unified RPG XP Engine (Full-Screen Level Up Overlay + Daily Cap 400)
+  if (typeof RpgXpEngine !== "undefined" && currentUser && currentUser.username) {
+    const personalBossExp = Math.max(20, Math.min(80, Math.round(expReward * 0.4)));
+    RpgXpEngine.awardExp({
+      username: currentUser.username,
+      requestedExp: personalBossExp,
+      source: "BOSS_GRUP",
+      showOverlay: true
+    });
+  }
 }
 
 // ==========================================

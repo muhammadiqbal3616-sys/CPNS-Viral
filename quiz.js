@@ -2255,12 +2255,20 @@ function showFinalPodium(payload) {
 
 function awardExpToProfile(exp) {
   try {
+    if (typeof RpgXpEngine !== 'undefined' && currentUser && currentUser.username) {
+      RpgXpEngine.awardExp({
+        username: currentUser.username,
+        requestedExp: exp,
+        source: 'QUIZ',
+        showOverlay: true
+      });
+      return;
+    }
     const raw = localStorage.getItem('cpns_player_stats');
     let stats = raw ? JSON.parse(raw) : {};
     stats.currentExp = (stats.currentExp || 0) + exp;
     localStorage.setItem('cpns_player_stats', JSON.stringify(stats));
 
-    // Sinkronkan ke Supabase jika tersedia
     if (typeof syncProfileToSupabase === 'function') {
       syncProfileToSupabase({
         username: currentUser.username,

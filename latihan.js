@@ -1270,24 +1270,35 @@ function finishDrillSession() {
     } catch (e) {}
 
     const profileKey = `cpns_profile_${activeUser.username}`;
-    let profile = localStorage.getItem(profileKey);
-    if (profile) {
-      let pData = JSON.parse(profile);
-      pData.currentExp = (pData.currentExp || 0) + sessionEarnedExp;
-      pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + total;
-      pData.totalCorrect = (pData.totalCorrect || 0) + sessionCorrectCount;
-      if (currentMode === 'SURVIVAL' && typeof survivalStreak !== 'undefined') {
-        pData.survivalBestStreak = Math.max(pData.survivalBestStreak || 0, survivalStreak);
-      }
+    let pData = {};
+    try { pData = JSON.parse(localStorage.getItem(profileKey) || '{}'); } catch (e) {}
+    pData.username = activeUser.username;
+    pData.displayName = pData.displayName || activeUser.displayName;
+    pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + total;
+    pData.totalCorrect = (pData.totalCorrect || 0) + sessionCorrectCount;
+    if (currentMode === 'SURVIVAL' && typeof survivalStreak !== 'undefined') {
+      pData.survivalBestStreak = Math.max(pData.survivalBestStreak || 0, survivalStreak);
+    }
+    localStorage.setItem(profileKey, JSON.stringify(pData));
 
-      while (pData.currentExp >= (pData.nextLevelExp || 100)) {
+    if (typeof RpgXpEngine !== 'undefined') {
+      RpgXpEngine.awardExp({
+        username: activeUser.username,
+        requestedExp: sessionEarnedExp,
+        source: currentMode || 'LATIHAN',
+        showOverlay: true
+      });
+    } else {
+      pData.currentExp = (pData.currentExp || 0) + sessionEarnedExp;
+      while (pData.currentExp >= (pData.nextLevelExp || 120)) {
         pData.level = (pData.level || 1) + 1;
         pData.nextLevelExp = pData.level * 150;
       }
       localStorage.setItem(profileKey, JSON.stringify(pData));
-      if (typeof syncProfileToSupabase === 'function') {
-        syncProfileToSupabase(pData);
-      }
+      if (typeof syncProfileToSupabase === 'function') syncProfileToSupabase(pData);
+    }
+
+    if (true) {
 
       // Simpan riwayat sesi latihan untuk analitik profil multi-source (Local + Supabase Cloud)
       try {

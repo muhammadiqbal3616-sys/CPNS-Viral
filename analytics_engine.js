@@ -27,6 +27,7 @@
     toTierFilter: 'ALL',     // 'ALL' | 'VERIFIED' | 'UNVERIFIED' (special users only)
     timeframe: 'ALL',        // 'ALL' | '7D' | '30D' | '90D'
     subtopicSort: 'acc_asc', // 'acc_asc' | 'acc_desc' | 'vol_desc' | 'time_desc'
+    filterExpanded: false,   // Default tertutup agar halaman statistik bersih & tidak ramai
     rawContext: null,
     unifiedAttempts: [],
     lastSnapshotHash: ''
@@ -1131,9 +1132,16 @@
       return `<button type="button" class="sa-chip sm ${SuperAnalyticsState.timeframe === tf ? 'active' : ''}" onclick="SuperAnalytics.setTimeframe('${tf}')">${lbl}</button>`;
     }).join('');
 
+    const activeFilterCount =
+      SuperAnalyticsState.pillars.size +
+      SuperAnalyticsState.sources.size +
+      (SuperAnalyticsState.timeframe !== 'ALL' ? 1 : 0) +
+      (SuperAnalyticsState.toTierFilter !== 'ALL' ? 1 : 0);
+    const isExp = Boolean(SuperAnalyticsState.filterExpanded);
+
     root.innerHTML = `
-      <!-- A. MULTI-SELECT FILTER STUDIO -->
-      <section class="sa-card sa-filter-studio" id="saFilterStudio">
+      <!-- A. MULTI-SELECT FILTER STUDIO (COLLAPSIBLE BY DEFAULT) -->
+      <section class="sa-card sa-filter-studio ${isExp ? 'is-expanded' : 'is-collapsed'}" id="saFilterStudio">
         <div class="sa-filter-top">
           <div class="sa-filter-title">
             <i class="fa-solid fa-sliders" style="color:#0D9488;"></i>
@@ -1142,23 +1150,35 @@
               <p id="saActiveFilterSummary">Aktif: <strong>${escapeHtml(pDesc)}</strong> • <strong>${escapeHtml(sDesc)}</strong> • <strong>${tDesc}</strong> (${m.total} butir dari ${m.sessionCount} sesi)</p>
             </div>
           </div>
-          <button type="button" class="sa-btn-reset" id="saBtnResetFilter" onclick="SuperAnalytics.resetFilters()">
-            <i class="fa-solid fa-rotate-left"></i> Reset Filter
-          </button>
+          <div class="sa-filter-actions">
+            ${activeFilterCount > 0 ? `
+              <button type="button" class="sa-btn-reset" id="saBtnResetFilter" onclick="SuperAnalytics.resetFilters()">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+            ` : `<button type="button" class="sa-btn-reset" id="saBtnResetFilter" onclick="SuperAnalytics.resetFilters()" style="display:none;"><i class="fa-solid fa-rotate-left"></i> Reset</button>`}
+            <button type="button" class="sa-btn-toggle-filter ${isExp ? 'active' : ''}" id="saBtnToggleFilter" onclick="SuperAnalytics.toggleFilterPanel()" aria-expanded="${isExp}">
+              <i class="fa-solid fa-filter"></i>
+              <span>${isExp ? 'Tutup Filter' : 'Filter'}</span>
+              ${activeFilterCount > 0 ? `<span class="sa-filter-badge">${activeFilterCount}</span>` : ''}
+              <i class="fa-solid fa-chevron-${isExp ? 'up' : 'down'}" style="font-size:0.72rem; margin-left:2px;"></i>
+            </button>
+          </div>
         </div>
 
-        <div class="sa-filter-row">
-          <span class="sa-filter-label"><i class="fa-solid fa-layer-group"></i> Pilar (Multi-Pilih):</span>
-          <div class="sa-chip-group" id="saPillarChips">${pillarChipsHtml}</div>
-        </div>
-        <div class="sa-filter-row">
-          <span class="sa-filter-label"><i class="fa-solid fa-database"></i> Sumber (Multi-Pilih):</span>
-          <div class="sa-chip-group" id="saSourceChips">${sourceChipsHtml}</div>
-        </div>
-        ${toTierHtml}
-        <div class="sa-filter-row">
-          <span class="sa-filter-label"><i class="fa-regular fa-calendar"></i> Rentang Waktu:</span>
-          <div class="sa-chip-group" id="saTimeChips">${timeChipsHtml}</div>
+        <div class="sa-filter-collapsible" id="saFilterCollapsible" style="display:${isExp ? 'flex' : 'none'};">
+          <div class="sa-filter-row">
+            <span class="sa-filter-label"><i class="fa-solid fa-layer-group"></i> Pilar (Multi-Pilih):</span>
+            <div class="sa-chip-group" id="saPillarChips">${pillarChipsHtml}</div>
+          </div>
+          <div class="sa-filter-row">
+            <span class="sa-filter-label"><i class="fa-solid fa-database"></i> Sumber (Multi-Pilih):</span>
+            <div class="sa-chip-group" id="saSourceChips">${sourceChipsHtml}</div>
+          </div>
+          ${toTierHtml}
+          <div class="sa-filter-row">
+            <span class="sa-filter-label"><i class="fa-regular fa-calendar"></i> Rentang Waktu:</span>
+            <div class="sa-chip-group" id="saTimeChips">${timeChipsHtml}</div>
+          </div>
         </div>
       </section>
 
@@ -1400,6 +1420,11 @@
 
     setSubtopicSort(sortKey) {
       SuperAnalyticsState.subtopicSort = sortKey || 'acc_asc';
+      renderSuperAnalyticsDashboard();
+    },
+
+    toggleFilterPanel() {
+      SuperAnalyticsState.filterExpanded = !SuperAnalyticsState.filterExpanded;
       renderSuperAnalyticsDashboard();
     },
 
