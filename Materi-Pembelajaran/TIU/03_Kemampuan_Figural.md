@@ -16,7 +16,10 @@ Mencari hubungan perubahan bentuk dari gambar pertama ke gambar kedua, lalu mene
 
 ---
 
-## 2. Ketidaksamaan Gambar (Odd One Out)
+## 2. Ketidaksamaan Gambar *(⚠️ Arsip Kurikulum Lama 2024 — Dihapus di SKD 2026)*
+
+> [!WARNING]
+> **Status Kurikulum:** Berdasarkan **Kepmen PANRB No. 674 Tahun 2026**, submateri **Ketidaksamaan Gambar** telah **dihapus** dari SKD 2026 dan digantikan oleh **Penalaran Matriks 3×3**. Bagian ini disimpan sebagai arsip untuk paket TO *verified* versi lama.
 Memilih **satu** gambar di antara 5 pilihan yang memiliki karakteristik berbeda.
 
 ### Checklist Pengecekan Cepat:
@@ -37,3 +40,13 @@ Jika dalam satu kotak terdapat banyak objek (misal: panah, bintang, lingkaran hi
 2. Fokus pada **satu objek** dulu (misal: perhatikan hanya pergerakan panah).
 3. Eliminasi opsi jawaban yang posisi panahnya salah.
 4. Jika masih ada 2 opsi tersisa, perhatikan objek kedua (misal: warna bintang). Dengan trik ini Anda tidak akan pusing melihat gambar yang ramai.
+
+---
+
+## 4. Penalaran Matriks 3×3 *(BARU — Kurikulum Resmi SKD 2026)*
+Menggantikan Ketidaksamaan pada SKD 2026, disajikan matriks gambar berukuran $3 \times 3$ dengan satu kotak kosong (`?`) di pojok kanan bawah.
+
+### Pola Umum Penalaran Matriks 3×3:
+1. **Pola Distribusi Unik (*Latin Square*):** Setiap baris dan setiap kolom wajib memuat tepat satu dari tiap bentuk, jenis garis potong, atau posisi titik (cek apa yang belum muncul di baris ke-3 & kolom ke-3).
+2. **Pola Superposisi / XOR (Kolom 1 + Kolom 2 = Kolom 3):** Gabungkan elemen Kolom 1 dan Kolom 2 — garis/titik yang sama saling menghilangkan, sedangkan yang berbeda dipertahankan di Kolom 3.
+3. **Pola Rotasi & Penjumlahan Elemen:** Objek berotasi secara konsisten dari kiri ke kanan, sementara jumlah titik/garis pada Kolom 3 adalah hasil penjumlahan/pengurangan Kolom 1 dan Kolom 2.

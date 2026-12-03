@@ -200,5 +200,50 @@ const TRYOUT_PACKAGES = [
     "isVerified": false,
     "type": "unverified",
     "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_01",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 01",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_01.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_02",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 02",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_02.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_03",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 03",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_03.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
   }
 ];

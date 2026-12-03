@@ -71,6 +71,14 @@ flowchart TD
 3. **Pola Kombinasi Operasi (Kali & Kurang/Tambah):**
    - $9, 36, 26, 104, 84, 336, \dots$
    - Pola: $\times 4, -10, \times 4, -20, \times 4, -30 \to 336 - 30 = \mathbf{306}$.
+4. **Barisan Suku ke-$n$ (Tabel Vertikal 2 Kolom — HOTS 2026):**
+   - Cari kenaikan nilai per 1 langkah urutan: $\Delta = \frac{\text{Selisih Nilai}}{\text{Selisih Urutan}}$, lalu bentuk rumus linear $U_n = \Delta \cdot n \pm c$.
+5. **Pola Tabel Bilangan (Kuadrat Kecil $1^2$–$15^2$ — HOTS 2026):**
+   - Jika selisih antarkolom membesar cepat, uji pola kuadrat sederhana seperti $Y = X^2 + c$ atau $C = A^2 \pm B$.
+6. **Ekuivalensi Operasi Perkalian & Pembagian (HOTS 2026):**
+   - Uji rasio/faktorisasi cepat tanpa menghitung penuh (misal $24 \times 15 = 30 \times 12$ karena $24/30 = 12/15 = 4/5$).
+7. **Kecukupan Data Kontekstual — Pernyataan (1) & (2) (HOTS 2026):**
+   - Cek **Pernyataan (1) saja** (lupakan pernyataan 2 dulu), lalu cek **Pernyataan (2) saja**. Tidak perlu menghitung hasil akhir sampai tuntas jika sudah pasti cukup untuk menentukan 1 nilai tunggal.
 
 ---
 

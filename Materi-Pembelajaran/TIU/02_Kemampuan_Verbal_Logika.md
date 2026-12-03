@@ -4,7 +4,10 @@
 
 ---
 
-## 1. Analogi Kata (Hubungan 2 Kata & 3 Kata)
+## 1. Analogi Kata *(⚠️ Arsip Kurikulum Lama 2024 — Dihapus di SKD 2026)*
+
+> [!WARNING]
+> **Status Kurikulum:** Berdasarkan **Kepmen PANRB No. 674 Tahun 2026**, submateri **Analogi** telah **dihapus** dari SKD 2026 dan digantikan oleh **Penalaran Induktif**. Bagian ini tetap disimpan semata-mata sebagai arsip referensi untuk paket TO *verified* versi lama (Part 1–29).
 
 ### Kunci Sukses: "Buat Kalimat Penghubung yang Spesifik"
 Jangan membaca kata secara terpisah. Selalu sambungkan kedua kata menjadi satu kalimat utuh dengan arah panah yang sama:
@@ -76,10 +79,15 @@ $$\text{Kata A} \xrightarrow{\quad \text{Hubungan Kata} \quad} \text{Kata B}$$
 
 ---
 
-### C. Soal Memperlemah vs Memperkuat Argumen (Tipe HOTS)
-Pada bank soal CASN terbaru, sering disajikan teks opini argumentatif:
-- **Memperlemah Argumen:** Cari opsi yang membuktikan hubungan sebab-akibat pada teks tersebut tidak valid atau ada faktor eksternal lain yang membantahnya.
-- **Memperkuat Argumen:** Cari fakta atau premis tambahan yang mempertebal bukti kebenaran klaim wacana.
+### C. Penalaran Induktif *(BARU — Kurikulum Resmi SKD 2026)*
+Menggantikan Analogi pada SKD 2026, submateri ini menguji ketajaman evaluasi bukti dan argumen:
+1. **Memperlemah / Memperkuat Klaim Tunggal:**
+   - **Memperlemah:** Cari fakta yang mematahkan asumsi tersembunyi atau menunjukkan adanya faktor pengganggu lain di luar klaim.
+   - **Memperkuat:** Cari fakta/bukti empiris yang mempertebal hubungan sebab-akibat klaim.
+2. **Evaluasi Dua Argumen (Argumen 1 & Argumen 2 terhadap Fakta):**
+   - Cocokkan fakta lapangan secara ketat: apakah hanya mendukung Argumen 1, Argumen 2 saja, keduanya, memperlemah, atau tidak berkaitan.
+3. **Evaluasi Dua Kesimpulan (1) & (2):**
+   - Uji validitas masing-masing kesimpulan secara independen tanpa terbawa asumsi luar teks.
 
 ---
 

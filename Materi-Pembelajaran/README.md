@@ -1,6 +1,13 @@
-# 📚 Panduan & Silabus Materi Pembelajaran SKD CPNS
+# 📚 Panduan & Silabus Materi Pembelajaran SKD CPNS (Kurikulum 2026)
 
-Dokumen ini memetakan seluruh pokok materi pembelajaran SKD (Seleksi Kompetensi Dasar) CPNS yang telah disesuaikan dengan pola soal terbaru (CASN 2024–2027) dari hasil bedah Bank Soal.
+Dokumen ini memetakan seluruh pokok materi pembelajaran SKD (Seleksi Kompetensi Dasar) CPNS yang telah diselaraskan penuh dengan **Kepmen PANRB No. 674 Tahun 2026 (20 November 2026)** serta hasil audit 18 paket Bank Soal Verified (termasuk 6 paket HOTS terbaru).
+
+> [!IMPORTANT]
+> **Pembaruan Kurikulum 2026 vs Kurikulum Lama (2024):**
+> - **TIU Verbal:** *Analogi* **DIHAPUS** *(arsip kurikulum lama 2024)* → digantikan **Penalaran Induktif (BARU 2026)**; *Silogisme* & *Analitis* menjadi **lebih kompleks**.
+> - **TIU Figural:** *Ketaksamaan* **DIHAPUS** *(arsip kurikulum lama 2024)* → digantikan **Penalaran Matriks 3×3 (BARU 2026)**.
+> - **TWK:** *Pilar Negara* → **Empat Konsensus Kebangsaan**; *Bahasa Negara* → **Bahasa Indonesia**.
+> - **TKP:** *TIK* → **Adaptasi terhadap Perkembangan TIK**.
 
 ---
 
@@ -62,21 +69,22 @@ Fokus: **Penalaran Kasus Kontekstual (HOTS)**, bukan sekadar hafalan buta.
 
 ---
 
-## 2. 🔢 TIU / TPA (Tes Intelegensi Umum) - 35 Soal
-Fokus: **Kecepatan (< 50 detik/soal), Trik Cepat, dan Pola Logika**.
+## 2. 🔢 TIU (Tes Intelegensi Umum) - 35 Soal (Kurikulum 2026)
+Fokus: **Kecepatan (< 50 detik/soal), Angka Ramah Coret, dan Penalaran HOTS 2026**.
 
-1. **Kemampuan Verbal**:
-   - **Analogi Kata**: Pola 2 kata dan 3 kata (bahan baku : produk umum : produk khusus).
-   - **Silogisme**: Hubungan "Semua", "Sebagian/Beberapa", "Tidak ada", serta soal memperkuat/memperlemah argumen teks.
-   - **Analitis**: Menentukan posisi duduk, urutan jadwal, dan perbandingan kondisi bersyarat.
-2. **Kemampuan Numerik**:
-   - **Berhitung Cepat**: Operasi campuran pecahan biasa/campuran, desimal, persentase, serta estimasi hasil perhitungan besar (tanpa perpangkatan/akar, sesuai standar soal verified).
-   - **Deret Angka**: Pola bertingkat, larik Fibonacci, pola selang-seling/lompat, kombinasi operasi, serta bilangan negatif/pecahan (langsung barisan angka, tanpa deret huruf).
-   - **Tabel & Pola Kotak**: Hubungan matematis antar angka dalam baris/kolom.
-   - **Perbandingan Kuantitatif & Kecukupan Data**: Hubungan $X$ dan $Y$ (atau $A$ dan $B$), kecukupan pernyataan (1) dan (2), perbandingan senilai dan berbalik nilai.
-   - **Soal Cerita Aritmatika**: Untung/rugi, diskon bertingkat, kecepatan-jarak-waktu (papasan & susul), pekerja bersama, usia, dan diagram Venn.
-3. **Kemampuan Figural**:
-   - Analogi gambar, ketidaksamaan gambar (*odd one out*), serial perputaran rotasi & lipatan.
+1. **Kemampuan Verbal (3 Jenis Resmi 2026):**
+   - **Silogisme (Lebih Kompleks):** Hubungan "Semua", "Sebagian/Beberapa", "Tidak ada", silogisme 3 premis, serta Modus Tollens + Hukum De Morgan.
+   - **Penalaran Induktif *(BARU 2026)*:** Memperkuat/memperlemah klaim, evaluasi dua argumen terhadap fakta, serta evaluasi dua kesimpulan (1) & (2).
+   - **Analitis (Lebih Kompleks):** Posisi duduk melingkar dengan kursi kosong, rute/jalur graf dalam paragraf, serta urutan/pengelompokan 3 variabel.
+   - *~~Analogi Kata/Kalimat~~ → [Arsip Kurikulum Lama 2024 — Dihapus di SKD 2026].*
+2. **Kemampuan Numerik (4 Jenis Resmi 2026):**
+   - **Berhitung Cepat:** Operasi campuran pecahan biasa/campuran, desimal, persentase, **estimasi pecahan bilangan besar**, dan **ekuivalensi operasi perkalian/pembagian** (angka ramah coret, tanpa pangkat/akar rumit).
+   - **Deret Angka & Pola Bilangan:** Deret angka, **barisan suku ke-$n$ (tabel vertikal 2 kolom)**, serta **pola tabel & kotak bilangan** (termasuk kuadrat kecil $1^2$–$15^2$).
+   - **Perbandingan Kuantitatif & Kecukupan Data:** Hubungan $X$ vs $Y$ serta **Kecukupan Data Pernyataan (1) & (2)** berbasis tabel/konteks.
+   - **Soal Cerita Aritmatika:** Perbandingan senilai & berbalik nilai (proyek terhenti + pekerja tambahan), kecepatan-jarak-waktu + istirahat, diskon bertingkat, dan rata-rata.
+3. **Kemampuan Figural (3 Jenis Resmi 2026):**
+   - **Analogi Gambar**, **Serial Gambar**, dan **Penalaran Matriks 3×3 *(BARU 2026)*** (*shape* abstrak/organik, multi-elemen 4 simbol, poligon berlabel, Latin Square & XOR).
+   - *~~Ketidaksamaan Gambar~~ → [Arsip Kurikulum Lama 2024 — Dihapus di SKD 2026].*
 
 ---
 

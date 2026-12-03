@@ -214,7 +214,7 @@ function renderPackageSelection() {
         <div class="package-specs">
           <span class="pkg-spec-tag"><i class="fa-solid fa-list-check"></i> ${pkg.totalSoal} Butir</span>
           <span class="pkg-spec-tag"><i class="fa-regular fa-clock"></i> ${pkg.durationMinutes} Menit</span>
-          <span class="pkg-spec-tag"><i class="fa-solid fa-shield-halved"></i> TWK, TIU, TKP</span>
+          <span class="pkg-spec-tag"><i class="fa-solid fa-shield-halved"></i> ${(Array.isArray(pkg.availableModes) && pkg.availableModes.length === 1 && pkg.availableModes[0] === 'TIU') ? 'Fokus TIU (TWK & TKP Belum Tersedia)' : 'TWK, TIU, TKP'}</span>
         </div>
 
         <div class="package-history-status">
@@ -314,6 +314,10 @@ let selectedPillarMode = 'FULL'; // 'FULL', 'TWK', 'TIU', 'TKP'
 let currentExamTotalSeconds = 100 * 60;
 
 function selectPillarMode(mode) {
+  const pendingPkg = pendingPkgId ? TRYOUT_PACKAGES.find(p => p.id === pendingPkgId) : null;
+  if (pendingPkg && Array.isArray(pendingPkg.availableModes) && !pendingPkg.availableModes.includes(mode)) {
+    return;
+  }
   selectedPillarMode = mode;
   ['FULL', 'TWK', 'TIU', 'TKP'].forEach(m => {
     const el = document.getElementById(`modeCard_${m}`);
@@ -376,7 +380,35 @@ function openStartModal(pkgId) {
   pendingPkgId = pkgId;
   const displayTitle = getDisplayPackageTitle(pkg);
   document.getElementById('modalStartPkgTitle').innerText = `Mulai ${displayTitle}?`;
-  selectPillarMode('FULL');
+
+  // Atur ketersediaan mode (misal paket khusus Fokus TIU: FULL, TWK, TKP ditandai "Belum Tersedia")
+  const allowedModes = Array.isArray(pkg.availableModes) && pkg.availableModes.length > 0
+    ? pkg.availableModes
+    : ['FULL', 'TWK', 'TIU', 'TKP'];
+
+  ['FULL', 'TWK', 'TIU', 'TKP'].forEach(m => {
+    const el = document.getElementById(`modeCard_${m}`);
+    if (!el) return;
+    const isAllowed = allowedModes.includes(m);
+    el.style.opacity = isAllowed ? '' : '0.48';
+    el.style.pointerEvents = isAllowed ? '' : 'none';
+    el.style.filter = isAllowed ? '' : 'grayscale(0.6)';
+    let unavailTag = el.querySelector('.pmo-unavail-badge');
+    if (!isAllowed) {
+      if (!unavailTag) {
+        unavailTag = document.createElement('span');
+        unavailTag.className = 'pmo-unavail-badge';
+        unavailTag.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:700;';
+        unavailTag.innerText = 'Belum Tersedia';
+        const titleEl = el.querySelector('strong') || el.querySelector('.pmo-title') || el;
+        titleEl.appendChild(unavailTag);
+      }
+    } else if (unavailTag) {
+      unavailTag.remove();
+    }
+  });
+
+  selectPillarMode(allowedModes[0]);
   document.getElementById('confirmStartModal').style.display = 'flex';
   refreshSimulasiExpModal();
 }
