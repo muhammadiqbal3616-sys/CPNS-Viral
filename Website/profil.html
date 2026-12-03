@@ -172,6 +172,10 @@
       </div>
 
       <div class="profile-actions-col">
+        <button type="button" class="btn-action-hero history" id="btnHeroHistory" onclick="openHistoryModal()" title="Lihat Riwayat Try Out, Latihan & Pembahasan Lengkap" style="background: linear-gradient(135deg, #0D9488, #0F766E); color: #FFFFFF; border-color: #0D9488;">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Riwayat (<span id="heroHistoryCountBadge">0</span>)</span>
+        </button>
         <button type="button" class="btn-action-hero settings" onclick="openSettingsModal()" title="Ubah Nama, Username & Kata Sandi">
           <i class="fa-solid fa-gear"></i>
           <span>Pengaturan Akun</span>
@@ -377,57 +381,55 @@
       </div>
     </section>
 
+    <!-- Riwayat dipindahkan ke Pop-Up Modal #modalHistory (tombol di Panel Profil paling atas) -->
+    <!-- Klasemen Squad Belajar dihapus (gunakan Leaderboard Global resmi) -->
+
     <!-- =====================================================================
-         6. RIWAYAT SIMULASI TRY OUT & PEMBAHASAN DETAIL
+         MODAL 0: POP-UP RIWAYAT SIMULASI TRY OUT, LATIHAN & PEMBAHASAN
          ===================================================================== -->
-    <section class="riwayat-section" id="riwayatSection">
-      <div class="card-header-styled">
-        <div class="card-title-group">
-          <i class="fa-solid fa-clock-rotate-left" style="color: #0D9488;"></i>
-          <h3>Riwayat Simulasi Try Out & Pembahasan</h3>
+    <div class="modal-backdrop-custom" id="modalHistory" style="display: none; z-index: 10050;" onclick="if(event.target===this) closeHistoryModal();">
+      <div class="modal-card-custom" style="max-width: 860px; width: 95%; max-height: 88vh; display: flex; flex-direction: column;">
+        <div class="modal-card-header">
+          <div class="modal-title-group">
+            <div class="modal-icon-badge" style="background: rgba(13, 148, 136, 0.14); color: #0D9488;">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <h3>Riwayat Aktivitas & Pembahasan</h3>
+              <p>Lihat daftar Try Out, Latihan, dan Quiz Arena serta buka pembahasan lengkapnya.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-modal-close" onclick="closeHistoryModal()" title="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-        <div class="riwayat-header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
-          <span class="badge-tag-soft" id="riwayatCountBadge">0 Sesi Try Out</span>
-          <a href="simulasi.html" class="btn-sm-action-link" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 9999px; background: #0D9488; color: white; text-decoration: none; font-size: 0.78rem; font-weight: 700;">
-            <i class="fa-solid fa-play"></i> Mulai Try Out
-          </a>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.65rem; padding: 0.75rem 1.4rem; border-bottom: 1px solid #F1EAE3; background: #FCF9F5;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;" id="historyModalFilterTabs">
+            <button type="button" class="sa-chip sm active" data-hfilter="ALL" onclick="setHistoryModalFilter('ALL')">🌐 Semua</button>
+            <button type="button" class="sa-chip sm" data-hfilter="TO_ALL" onclick="setHistoryModalFilter('TO_ALL')">⏱️ Try Out</button>
+            <button type="button" class="sa-chip sm" data-hfilter="LATIHAN" onclick="setHistoryModalFilter('LATIHAN')">🎯 Latihan</button>
+            <button type="button" class="sa-chip sm" data-hfilter="QUIZ" onclick="setHistoryModalFilter('QUIZ')">⚔️ Quiz Arena</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.65rem;">
+            <span class="badge-tag-soft" id="riwayatCountBadge">0 Sesi</span>
+            <a href="simulasi.html" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.36rem 0.8rem; border-radius: 9999px; background: #0D9488; color: white; text-decoration: none; font-size: 0.75rem; font-weight: 700;">
+              <i class="fa-solid fa-play"></i> Mulai Try Out
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-card-body" style="overflow-y: auto; flex: 1; padding: 1.15rem 1.4rem;">
+          <div class="riwayat-cards-container" id="riwayatCardsContainer">
+            <!-- Rendered by JavaScript -->
+          </div>
+        </div>
+
+        <div class="modal-card-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeHistoryModal()">Tutup</button>
         </div>
       </div>
-
-      <!-- Container Riwayat Cards -->
-      <div class="riwayat-cards-container" id="riwayatCardsContainer">
-        <!-- Rendered by JavaScript -->
-      </div>
-    </section>
-
-    <!-- 7. SQUAD LEADERBOARD TABLE -->
-    <section class="squad-leaderboard-section">
-      <div class="card-header-styled">
-        <div class="card-title-group">
-          <i class="fa-solid fa-trophy" style="color: #EAB308;"></i>
-          <h3>Klasemen Squad Belajar (10 Pejuang)</h3>
-        </div>
-        <span class="badge-tag-soft">Realtime Ranking</span>
-      </div>
-
-      <div class="leaderboard-table-wrapper">
-        <table class="leaderboard-table">
-          <thead>
-            <tr>
-              <th style="width: 60px;">Peringkat</th>
-              <th>Nama Pejuang</th>
-              <th>Level RPG</th>
-              <th>Total EXP</th>
-              <th>Streak Hari</th>
-              <th>Rekor Survival</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardTbody">
-            <!-- Diisi otomatis oleh JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </div>
 
     <!-- =====================================================================
          MODAL 1: PENGATURAN AKUN (UBAH NAMA, USERNAME & PASSWORD)

@@ -504,74 +504,10 @@
           </div>
         </div>
 
-        <!-- Leaderboard Main Container -->
+        <!-- Leaderboard Main Container (Hanya Top Kontributor Internal Grup) -->
         <div class="guild-leaderboard-card">
-          <!-- Switcher Kategori Leaderboard: Antar Grup vs Internal -->
-          <div class="leaderboard-scope-toggle">
-            <button class="scope-btn active" id="btnScopeInterGroup">
-              <i class="fa-solid fa-trophy"></i> <span>Klasemen Liga Antar Grup</span>
-            </button>
-            <button class="scope-btn" id="btnScopeInternal">
-              <i class="fa-solid fa-user-group"></i> <span>Top Kontributor Internal</span>
-            </button>
-          </div>
-
-          <!-- SECTION 1: LIGA ANTAR GRUP BELAJAR (INTER-GROUP LEAGUE) -->
-          <div class="leaderboard-section-content" id="sectionInterGroupLeague">
-            <div class="leaderboard-header">
-              <div class="title-wrap">
-                <i class="fa-solid fa-crown" style="color: #FFB347;"></i>
-                <div>
-                  <h3>Klasemen Grup Belajar Nasional</h3>
-                  <span class="subtitle">Persaingan kelompok belajar terbaik dalam meraih NIP 2027</span>
-                </div>
-              </div>
-              
-              <!-- Metric Filter Buttons -->
-              <div class="metric-filter-chips" id="interGroupMetricFilters">
-                <button class="m-chip active" data-metric="exp">
-                  <i class="fa-solid fa-bolt"></i> Total EXP & Level
-                </button>
-                <button class="m-chip" data-metric="streak">
-                  <i class="fa-solid fa-fire"></i> Streak Hari 🔥
-                </button>
-                <button class="m-chip" data-metric="damage">
-                  <i class="fa-solid fa-burst"></i> Damage Titan 👾
-                </button>
-                <button class="m-chip" data-metric="score">
-                  <i class="fa-solid fa-chart-line"></i> Skor Tryout CAT
-                </button>
-              </div>
-            </div>
-
-            <!-- Visual Podium Top 3 Grup -->
-            <div class="group-podium-container" id="groupPodiumWrap">
-              <!-- Render via JS -->
-            </div>
-
-            <!-- Table Peringkat Lengkap Antar Grup -->
-            <div class="leaderboard-table-wrap">
-              <table class="leaderboard-table inter-group-table">
-                <thead>
-                  <tr>
-                    <th style="width: 55px;">Rank</th>
-                    <th>Kelompok Belajar</th>
-                    <th>Kepala Sekolah</th>
-                    <th>Anggota</th>
-                    <th>Guild Level</th>
-                    <th>Streak Belajar</th>
-                    <th style="text-align: right;" id="thActiveMetric">Total EXP</th>
-                  </tr>
-                </thead>
-                <tbody id="interGroupLeaderboardBody">
-                  <!-- Render via JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- SECTION 2: TOP KONTRIBUTOR INTERNAL ANGGOTA KELAS -->
-          <div class="leaderboard-section-content" id="sectionInternalMembers" style="display: none;">
+          <!-- TOP KONTRIBUTOR INTERNAL ANGGOTA KELAS -->
+          <div class="leaderboard-section-content" id="sectionInternalMembers" style="display: block;">
             <div class="leaderboard-header">
               <div class="title-wrap">
                 <i class="fa-solid fa-ranking-star" style="color: #FFAB00;"></i>

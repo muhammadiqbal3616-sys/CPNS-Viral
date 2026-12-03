@@ -185,9 +185,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.warn('[SuperAnalytics Init Warning]:', e);
     }
   }
-
-  await renderSquadLeaderboard();
 });
+
+// Pop-Up Modal Riwayat & Pembahasan (Tombol di Panel Profil Paling Atas)
+function openHistoryModal() {
+  const modal = document.getElementById('modalHistory');
+  if (!modal) return;
+  renderRiwayatCards();
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeHistoryModal() {
+  const modal = document.getElementById('modalHistory');
+  if (modal) modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function setHistoryModalFilter(filterId) {
+  currentStatsFilter = filterId || 'ALL';
+  document.querySelectorAll('#historyModalFilterTabs .sa-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.hfilter === currentStatsFilter);
+  });
+  renderRiwayatCards();
+}
+
+window.openHistoryModal = openHistoryModal;
+window.closeHistoryModal = closeHistoryModal;
+window.setHistoryModalFilter = setHistoryModalFilter;
 
 // 3. Load Auth
 function loadAuthUser() {
@@ -886,6 +911,10 @@ function renderRiwayatCards() {
   if (!container) return;
 
   const historyList = getFilteredSessions(currentStatsFilter);
+  const heroCountBadge = document.getElementById('heroHistoryCountBadge');
+  if (heroCountBadge) {
+    heroCountBadge.innerText = String(getFilteredSessions('ALL').length);
+  }
 
   if (countBadge) {
     let filterLabel = 'Semua Sesi';
