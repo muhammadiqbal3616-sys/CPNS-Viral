@@ -673,17 +673,21 @@ async function loadCloudDataForUser(username) {
         pracList.forEach(p => {
           const modeUp = String(p.mode || '').toUpperCase();
           const meta = p.meta || {};
+          const corrVal = Number(p.correct_count !== undefined ? p.correct_count : (p.correct !== undefined ? p.correct : p.correctCount)) || 0;
+          const totalVal = Number(p.total_questions !== undefined ? p.total_questions : (p.total !== undefined ? p.total : p.totalQuestions)) || 10;
+          const durVal = Number(p.duration_seconds !== undefined ? p.duration_seconds : p.durationSeconds) || 0;
           const normalized = {
             id: p.id,
             mode: modeUp || 'DRILL',
             title: p.title || (modeUp === 'QUIZ_ARENA' ? 'Quiz Arena Multiplayer' : 'Latihan Soal Adaptif'),
-            category: p.category || 'MIX',
+            category: p.category || (meta.pillar && meta.pillar !== 'ALL' ? meta.pillar : 'MIX'),
             date: p.created_at || p.date || new Date().toISOString(),
             score: Number(p.score) || 0,
-            correctCount: Number(p.correct_count) || 0,
-            totalQuestions: Number(p.total_questions) || 10,
-            accuracyPercent: Number(p.accuracy) || 0,
-            durationSeconds: Number(p.duration_seconds) || 0,
+            correctCount: corrVal,
+            wrongCount: Math.max(0, totalVal - corrVal),
+            totalQuestions: totalVal,
+            accuracyPercent: Number(p.accuracy) || (totalVal > 0 ? Math.round((corrVal / totalVal) * 100) : 0),
+            durationSeconds: durVal,
             earnedExp: Number(meta.earnedExp) || 0,
             rank: meta.rank || 1,
             isWinner: !!(meta.isWinner || meta.rank === 1),
@@ -1215,9 +1219,12 @@ async function fetchPracticeFromSupabase(username) {
       category: r.category,
       score: r.score,
       correct: r.correct_count,
+      correct_count: r.correct_count,
       total: r.total_questions,
+      total_questions: r.total_questions,
       accuracy: r.accuracy,
       durationSeconds: r.duration_seconds,
+      duration_seconds: r.duration_seconds,
       userAnswers: r.user_answers || {},
       questionTimes: r.question_times || {},
       meta: r.meta || {},
@@ -1928,7 +1935,9 @@ async function migrateAllRelationalTablesUsername(sb, oldU, newU, displayName) {
     sb.from('group_posts').update(displayName ? { author_username: newU, author_name: displayName } : { author_username: newU }).eq('author_username', oldU),
     sb.from('friendships').update({ requester: newU }).eq('requester', oldU),
     sb.from('friendships').update({ addressee: newU }).eq('addressee', oldU),
-    sb.from('social_activity_feed').update(displayName ? { username: newU, display_name: displayName } : { username: newU }).eq('username', oldU)
+    sb.from('social_activity_feed').update(displayName ? { username: newU, display_name: displayName } : { username: newU }).eq('username', oldU),
+    sb.from('question_attempts').update({ username: newU }).eq('username', oldU),
+    sb.from('user_analytics_snapshots').update({ username: newU }).eq('username', oldU)
   ];
   await Promise.allSettled(ops);
 }
@@ -2007,6 +2016,225 @@ if (typeof window !== 'undefined') {
   window.checkUsernameAvailabilityInSupabase = checkUsernameAvailabilityInSupabase;
   window.renameUsernameInSupabase = renameUsernameInSupabase;
 }
+
+// ==========================================================================
+// 11. SUPER ANALYTICS GRANULAR TELEMETRY (question_attempts & snapshots)
+// ==========================================================================
+
+function normalizeAnalyticsPillar(rawPillar, subTopic = '') {
+  const p = String(rawPillar || '').trim().toUpperCase();
+  const s = String(subTopic || '').trim().toUpperCase();
+  if (p === 'TWK' || p.includes('WAWASAN') || s.includes('PANCASILA') || s.includes('UUD') || s.includes('NASIONALISME') || s.includes('INTEGRITAS') || s.includes('BELA NEGARA') || s.includes('PILAR NEGARA')) return 'TWK';
+  if (p === 'TKP' || p.includes('KARAKTER') || s.includes('PELAYANAN') || s.includes('JEJARING') || s.includes('SOSIAL BUDAYA') || s.includes('PROFESIONALISME') || s.includes('ANTI RADIKAL')) return 'TKP';
+  if (p === 'DASAR' || p === 'MTK' || p === 'MATEMATIKA' || p.includes('DASAR') || p.includes('BERHITUNG')) return 'DASAR';
+  if (p === 'TIU' || p.includes('INTELEGEN') || p.includes('FIGURAL') || p.includes('SILOGISME') || p.includes('DERET') || p.includes('VERBAL') || p.includes('NUMERIK')) return 'TIU';
+  return 'TIU';
+}
+
+function cacheQuestionAttemptsLocally(username, rows) {
+  if (!username || !Array.isArray(rows) || rows.length === 0) return;
+  const u = String(username).trim().toLowerCase();
+  const key = `cpns_attempts_cache_${u}`;
+  try {
+    let existing = [];
+    try { existing = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+    if (!Array.isArray(existing)) existing = [];
+    const seen = new Set(existing.map(r => `${r.session_id || ''}|${r.question_id || ''}|${r.created_at || ''}`));
+    const merged = [...existing];
+    rows.forEach(r => {
+      const sig = `${r.session_id || ''}|${r.question_id || ''}|${r.created_at || ''}`;
+      if (!seen.has(sig)) {
+        seen.add(sig);
+        merged.unshift(r);
+      }
+    });
+    if (merged.length > 1800) merged.length = 1800;
+    localStorage.setItem(key, JSON.stringify(merged));
+  } catch (e) {
+    console.warn('[Local Attempts Cache Warning]:', e);
+  }
+}
+
+async function recordQuestionAttemptsToSupabase(attemptsArray) {
+  if (!Array.isArray(attemptsArray) || attemptsArray.length === 0) return { ok: false, count: 0 };
+  const nowIso = new Date().toISOString();
+  const cleanRows = attemptsArray
+    .filter(a => a && a.username)
+    .map(a => {
+      const pillar = normalizeAnalyticsPillar(a.pillar, a.sub_topic);
+      return {
+        username: String(a.username).trim().toLowerCase(),
+        source_type: String(a.source_type || 'LATIHAN').toUpperCase(),
+        session_id: a.session_id ? String(a.session_id) : null,
+        package_id: a.package_id ? String(a.package_id) : null,
+        question_id: a.question_id !== undefined && a.question_id !== null ? String(a.question_id) : null,
+        pillar,
+        sub_topic: String(a.sub_topic || 'Umum').trim().slice(0, 80),
+        difficulty: String(a.difficulty || 'MEDIUM').toUpperCase(),
+        is_verified: Boolean(a.is_verified),
+        selected_answer: a.selected_answer !== undefined && a.selected_answer !== null ? String(a.selected_answer) : null,
+        correct_answer: a.correct_answer !== undefined && a.correct_answer !== null ? String(a.correct_answer) : null,
+        is_correct: Boolean(a.is_correct),
+        is_blank: Boolean(a.is_blank),
+        score_earned: Number.isFinite(Number(a.score_earned)) ? Math.round(Number(a.score_earned)) : 0,
+        max_score: Number.isFinite(Number(a.max_score)) ? Math.round(Number(a.max_score)) : 5,
+        time_spent_seconds: Math.max(0, Math.min(3600, Math.round(Number(a.time_spent_seconds) || 0))),
+        was_doubtful: Boolean(a.was_doubtful),
+        answer_changed: Boolean(a.answer_changed),
+        created_at: a.created_at || nowIso
+      };
+    });
+
+  if (cleanRows.length === 0) return { ok: false, count: 0 };
+
+  // 1. Selalu simpan ke cache lokal segera (zero latency)
+  cacheQuestionAttemptsLocally(cleanRows[0].username, cleanRows);
+
+  // 2. Batch insert ke Supabase (chunks of 80)
+  const sb = getSupabase();
+  if (!sb) return { ok: true, offline: true, count: cleanRows.length };
+
+  try {
+    const chunkSize = 80;
+    for (let i = 0; i < cleanRows.length; i += chunkSize) {
+      const chunk = cleanRows.slice(i, i + chunkSize);
+      const { error } = await sb.from('question_attempts').insert(chunk);
+      if (error) {
+        console.warn('[Supabase question_attempts insert error]:', error.message);
+        return { ok: false, error: error.message, count: i };
+      }
+    }
+    return { ok: true, count: cleanRows.length };
+  } catch (e) {
+    console.warn('[Supabase question_attempts exception]:', e);
+    return { ok: false, error: e.message || String(e), count: 0 };
+  }
+}
+
+async function fetchQuestionAttemptsFromSupabase(username, limit = 2000) {
+  if (!username) return [];
+  const u = String(username).trim().toLowerCase();
+  const cacheKey = `cpns_attempts_cache_${u}`;
+  let localRows = [];
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    if (raw) localRows = JSON.parse(raw) || [];
+  } catch (e) {}
+
+  const sb = getSupabase();
+  if (!sb) return localRows;
+
+  try {
+    const { data, error } = await sb
+      .from('question_attempts')
+      .select('*')
+      .eq('username', u)
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (error || !Array.isArray(data)) {
+      console.warn('[Supabase fetchQuestionAttempts]:', error ? error.message : 'empty');
+      return localRows;
+    }
+
+    // Gabungkan cloud + local tanpa duplikasi (utamakan cloud)
+    const seen = new Set();
+    const merged = [];
+    const pushUnique = (row) => {
+      if (!row) return;
+      const key = row.id
+        ? `id:${row.id}`
+        : `sig:${row.session_id || ''}|${row.question_id || ''}|${String(row.created_at || '').slice(0, 19)}`;
+      const softKey = `soft:${row.session_id || ''}|${row.question_id || ''}|${row.source_type || ''}`;
+      if (seen.has(key) || (row.session_id && row.question_id && seen.has(softKey))) return;
+      seen.add(key);
+      if (row.session_id && row.question_id) seen.add(softKey);
+      merged.push(row);
+    };
+
+    data.forEach(pushUnique);
+    localRows.forEach(pushUnique);
+
+    // Perbarui cache lokal agar selalu fresh
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(merged.slice(0, 1800)));
+    } catch (e) {}
+
+    return merged;
+  } catch (e) {
+    console.warn('[Supabase fetchQuestionAttempts exception]:', e);
+    return localRows;
+  }
+}
+
+async function saveAnalyticsSnapshotToSupabase(username, snap) {
+  if (!username || !snap) return false;
+  const u = String(username).trim().toLowerCase();
+  const sb = getSupabase();
+  if (!sb) return false;
+
+  const d = new Date();
+  const localDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  try {
+    const payload = {
+      username: u,
+      snapshot_date: snap.snapshot_date || localDate,
+      predicted_twk: Math.round(Number(snap.predicted_twk) || 0),
+      predicted_tiu: Math.round(Number(snap.predicted_tiu) || 0),
+      predicted_tkp: Math.round(Number(snap.predicted_tkp) || 0),
+      predicted_total: Math.round(Number(snap.predicted_total) || 0),
+      pass_probability_pct: Number((Number(snap.pass_probability_pct) || 0).toFixed(2)),
+      overall_accuracy: Number((Number(snap.overall_accuracy) || 0).toFixed(2)),
+      avg_seconds_per_q: Number((Number(snap.avg_seconds_per_q) || 0).toFixed(2)),
+      total_questions_day: Math.round(Number(snap.total_questions_day) || 0),
+      total_study_seconds_day: Math.round(Number(snap.total_study_seconds_day) || 0),
+      metrics_json: snap.metrics_json || {},
+      updated_at: new Date().toISOString()
+    };
+
+    const { error } = await sb
+      .from('user_analytics_snapshots')
+      .upsert([payload], { onConflict: 'username,snapshot_date' });
+
+    if (error) {
+      console.warn('[Supabase saveAnalyticsSnapshot]:', error.message);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.warn('[Supabase saveAnalyticsSnapshot exception]:', e);
+    return false;
+  }
+}
+
+async function fetchAnalyticsSnapshotsFromSupabase(username, limit = 30) {
+  if (!username) return [];
+  const u = String(username).trim().toLowerCase();
+  const sb = getSupabase();
+  if (!sb) return [];
+  try {
+    const { data, error } = await sb
+      .from('user_analytics_snapshots')
+      .select('*')
+      .eq('username', u)
+      .order('snapshot_date', { ascending: true })
+      .limit(limit);
+    if (error || !Array.isArray(data)) return [];
+    return data;
+  } catch (e) {
+    return [];
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.normalizeAnalyticsPillar = normalizeAnalyticsPillar;
+  window.recordQuestionAttemptsToSupabase = recordQuestionAttemptsToSupabase;
+  window.fetchQuestionAttemptsFromSupabase = fetchQuestionAttemptsFromSupabase;
+  window.saveAnalyticsSnapshotToSupabase = saveAnalyticsSnapshotToSupabase;
+  window.fetchAnalyticsSnapshotsFromSupabase = fetchAnalyticsSnapshotsFromSupabase;
+}
+
 
 
 

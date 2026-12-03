@@ -1217,6 +1217,42 @@
         syncProfileToSupabase(pData);
       }
 
+      // 3b. Rekam Granular Question Attempts ke Supabase Super Analytics (Task Harian)
+      if (typeof recordQuestionAttemptsToSupabase === 'function' && Array.isArray(dailyQuestions) && dailyQuestions.length > 0) {
+        try {
+          const lettersMap = ['A', 'B', 'C', 'D', 'E'];
+          const dailyRows = dailyQuestions.map((q, idx) => {
+            const ans = userLockedAnswers[q.id] !== undefined ? userLockedAnswers[q.id] : userLockedAnswers[idx];
+            const isBlank = ans === undefined || ans === null;
+            const cat = String(q.kategori || 'TIU').toUpperCase();
+            const isTkp = cat === 'TKP';
+            const isCorrect = !isBlank && Number(ans) === Number(q.kunci);
+            const scoreEarned = isBlank ? 0 : (isTkp ? (isCorrect ? 5 : Math.max(1, 5 - Math.abs(Number(ans) - Number(q.kunci || 1)))) : (isCorrect ? 5 : 0));
+            return {
+              username,
+              source_type: 'DAILY_TASK',
+              session_id: `daily_${todayStr}`,
+              package_id: 'daily_task_unverified',
+              question_id: q.id !== undefined ? String(q.id) : `daily_${todayStr}_${idx + 1}`,
+              pillar: cat,
+              sub_topic: q.subKategoriNama || q.subKategori || cat,
+              difficulty: 'MEDIUM',
+              is_verified: false,
+              selected_answer: isBlank ? null : (lettersMap[Number(ans) - 1] || String(ans)),
+              correct_answer: q.kunci ? (lettersMap[Number(q.kunci) - 1] || String(q.kunci)) : null,
+              is_correct: isCorrect,
+              is_blank: isBlank,
+              score_earned: scoreEarned,
+              max_score: 5,
+              time_spent_seconds: 35,
+              was_doubtful: false,
+              answer_changed: false
+            };
+          });
+          recordQuestionAttemptsToSupabase(dailyRows);
+        } catch (e) {}
+      }
+
       // 4. Opsional: sinkron ke server lokal jika aktif
       try {
         const res = await fetch('/api/submit-daily-task', {
