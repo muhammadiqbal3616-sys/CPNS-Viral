@@ -1169,19 +1169,42 @@
         if (cIdx !== null && userLockedAnswers[i] === cIdx) correctDaily++;
       });
 
+      let dailyXpResult = null;
       if (pData) {
         const baseStreak = Math.max(Number(pData.streakDays) || 0, cloudStreak);
         const lastDailyDate = pData.lastDailyTaskDate || '';
         if (lastDailyDate !== todayStr) {
           pData.streakDays = baseStreak + 1;
-          pData.currentExp = (pData.currentExp || 0) + awardedExp;
           pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + (dailyQuestions.length || 9);
           pData.totalCorrect = (pData.totalCorrect || 0) + correctDaily;
           pData.lastDailyTaskDate = todayStr;
           pData.lastActiveDate = todayStr;
-          while (pData.currentExp >= (pData.nextLevelExp || 150)) {
-            pData.level = (pData.level || 1) + 1;
-            pData.nextLevelExp = pData.level * 150;
+          localStorage.setItem(profileKey, JSON.stringify(pData));
+
+          if (typeof RpgXpEngine !== 'undefined') {
+            dailyXpResult = await RpgXpEngine.awardExp({
+              username,
+              requestedExp: awardedExp,
+              source: 'DAILY_TASK',
+              showOverlay: false
+            });
+            if (dailyXpResult) {
+              awardedExp = dailyXpResult.awardedExp;
+              pData.currentExp = dailyXpResult.totalExpAfter;
+              pData.level = dailyXpResult.levelAfter;
+              pData.nextLevelExp = dailyXpResult.nextLevelExp;
+              pData.dailyExpEarned = dailyXpResult.dailyExpAfter;
+              pData.dailyExpDate = todayStr;
+              if (dailyXpResult.levelAfter > dailyXpResult.levelBefore) {
+                window._pendingDailyLevelUpResult = dailyXpResult;
+              }
+            }
+          } else {
+            pData.currentExp = (pData.currentExp || 0) + awardedExp;
+            while (pData.currentExp >= (pData.nextLevelExp || 150)) {
+              pData.level = (pData.level || 1) + 1;
+              pData.nextLevelExp = pData.level * 150;
+            }
           }
         } else {
           pData.streakDays = Math.max(baseStreak, 1);
@@ -1331,6 +1354,11 @@
       const overlay = document.getElementById('streakFireFullscreenOverlay');
       if (overlay) overlay.classList.remove('active');
       document.body.style.overflow = '';
+      if (window._pendingDailyLevelUpResult && typeof RpgXpEngine !== 'undefined') {
+        const res = window._pendingDailyLevelUpResult;
+        window._pendingDailyLevelUpResult = null;
+        setTimeout(() => RpgXpEngine.showCelebrationOverlay(res), 180);
+      }
     }
 
     // Export Pembahasan Task Harian ke PDF (A4 Vertikal Siap Print)
@@ -1587,6 +1615,7 @@
   </script>
   <!-- Supabase Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_client.js?v=4"></script>
+  <script src="supabase_client.js?v=7"></script>
+  <script src="rpg_xp_engine.js?v=1"></script>
 </body>
 </html>

@@ -197,8 +197,14 @@ async function syncProfileToSupabase(profile) {
     total_questions_solved: profile.totalQuestionsSolved || profile.total_questions_solved || 0,
     total_correct: profile.totalCorrect || profile.total_correct || 0,
     survival_best_streak: profile.survivalBestStreak || profile.survival_best_streak || 0,
+    daily_exp_earned: profile.dailyExpEarned !== undefined ? Number(profile.dailyExpEarned) : (profile.daily_exp_earned !== undefined ? Number(profile.daily_exp_earned) : undefined),
+    daily_exp_date: profile.dailyExpDate || profile.daily_exp_date || undefined,
+    unlocked_rewards: Array.isArray(profile.unlockedRewards) ? profile.unlockedRewards : (Array.isArray(profile.unlocked_rewards) ? profile.unlocked_rewards : undefined),
     last_active_date: new Date().toISOString().split('T')[0]
   };
+  if (payload.daily_exp_earned === undefined) delete payload.daily_exp_earned;
+  if (payload.daily_exp_date === undefined) delete payload.daily_exp_date;
+  if (payload.unlocked_rewards === undefined) delete payload.unlocked_rewards;
 
   try {
     const { data, error } = await sb

@@ -522,20 +522,35 @@ function renderHeroProfile() {
     titleText.innerText = userProfile.equippedTitle || 'Kandidat NIP';
   }
 
-  if (nameLabel) nameLabel.innerText = activeUser.displayName || 'Pejuang CPNS';
-  if (levelBadge) levelBadge.innerText = `Lv. ${userProfile.level}`;
+  const totalExpVal = Math.max(0, Number(userProfile.currentExp) || 0);
+  const lvlMeta = (typeof RpgXpEngine !== 'undefined' && typeof RpgXpEngine.calculateLevel === 'function')
+    ? RpgXpEngine.calculateLevel(totalExpVal)
+    : calculateProfilLevel(totalExpVal);
+  userProfile.level = lvlMeta.level;
+  userProfile.nextLevelExp = lvlMeta.nextLevelExp;
 
-  const tier = getRpgTier(userProfile.level);
+  if (nameLabel) nameLabel.innerText = activeUser.displayName || 'Pejuang CPNS';
+  if (levelBadge) levelBadge.innerText = lvlMeta.isMax ? 'Lv. 20 MAX' : `Lv. ${lvlMeta.level}`;
+
+  const tier = getRpgTier(lvlMeta.level);
   if (roleLabel) {
-    roleLabel.innerText = tier.title;
+    roleLabel.innerText = lvlMeta.tierName || tier.title;
   }
 
-  const curr = userProfile.currentExp || 0;
-  const max = userProfile.nextLevelExp || 100;
-  const percent = Math.min(100, Math.round((curr / max) * 100));
+  const percent = lvlMeta.isMax
+    ? 100
+    : Math.min(100, Math.round((lvlMeta.inLevelExp / Math.max(1, lvlMeta.nextLevelExp)) * 100));
 
-  if (expLabel) expLabel.innerText = `${curr} / ${max} EXP`;
-  if (expPercent) expPercent.innerText = `${percent}% Menuju Lv. ${userProfile.level + 1}`;
+  if (expLabel) {
+    expLabel.innerText = lvlMeta.isMax
+      ? `${totalExpVal.toLocaleString('id-ID')} / 6.000 EXP (MAX)`
+      : `${lvlMeta.inLevelExp} / ${lvlMeta.nextLevelExp} EXP (Total ${totalExpVal.toLocaleString('id-ID')})`;
+  }
+  if (expPercent) {
+    expPercent.innerText = lvlMeta.isMax
+      ? '100% LEVEL MAKSIMAL 👑'
+      : `${percent}% Menuju Lv. ${lvlMeta.level + 1}`;
+  }
   if (expFill) expFill.style.width = `${percent}%`;
 }
 

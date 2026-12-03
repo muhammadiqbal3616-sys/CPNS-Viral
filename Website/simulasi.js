@@ -1472,45 +1472,28 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     isPass: isPass
   };
 
-  // Berikan EXP (+200 EXP untuk Full, +80 EXP untuk single pillar)
+  // Berikan EXP terpusat via Unified RPG XP Engine (Kurva Lv 1-20 MAX = 6.000 EXP, Daily Cap 400 EXP + Full-Screen Level Up Overlay)
   const baseExp = (selectedPillarMode === 'FULL') ? 200 : 80;
   const bonusExp = isPass ? ((selectedPillarMode === 'FULL') ? 100 : 50) : 0;
-  pData.currentExp = (pData.currentExp || 0) + baseExp + bonusExp;
-
-  while (pData.currentExp >= (pData.nextLevelExp || 150)) {
-    pData.level = (pData.level || 1) + 1;
-    pData.nextLevelExp = pData.level * 150;
-  }
+  const requestedToExp = baseExp + bonusExp;
   pData.lastActiveDate = new Date().toISOString().split('T')[0];
-
   localStorage.setItem(profileKey, JSON.stringify(pData));
 
-  // Simpan reward EXP via Server Database API (Validasi Daily Cap 400 EXP)
-  if (activeUser) {
-    const actType = (selectedPillarMode === 'FULL') ? 'TO_FULL' : 'TO_PARTIAL';
-    try {
-      fetch('/api/award-exp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username: activeUser.username,
-          activityType: actType
-        })
-      }).then(res => res.json()).then(result => {
-        if (result && result.success) {
-          if (result.awardedExp > 0) {
-            console.log(`⚡ [Database Server] +${result.awardedExp} EXP diberikan! (Total: ${result.totalExp} EXP, Lv. ${result.level})`);
-          } else if (result.modeBelajarMurni) {
-            console.log(`ℹ️ [Database Server] Batas Daily Cap (400 EXP) hari ini telah tercapai. Masuk Mode Murni Belajar.`);
-          }
-        }
-      }).catch(err => console.warn('EXP award exception:', err));
-    } catch (e) {}
-  }
-
-  // Sinkronkan ke Supabase Cloud Database (Profil & Hasil Tryout)
-  if (typeof syncProfileToSupabase === 'function') {
-    syncProfileToSupabase(pData);
+  if (typeof RpgXpEngine !== 'undefined' && activeUser) {
+    RpgXpEngine.awardExp({
+      username: activeUser.username,
+      requestedExp: requestedToExp,
+      source: 'TRYOUT',
+      showOverlay: true
+    });
+  } else {
+    pData.currentExp = (pData.currentExp || 0) + requestedToExp;
+    while (pData.currentExp >= (pData.nextLevelExp || 150)) {
+      pData.level = (pData.level || 1) + 1;
+      pData.nextLevelExp = pData.level * 150;
+    }
+    localStorage.setItem(profileKey, JSON.stringify(pData));
+    if (typeof syncProfileToSupabase === 'function') syncProfileToSupabase(pData);
   }
 
   if (typeof recordTryoutToSupabase === 'function') {
