@@ -389,8 +389,8 @@
   }
 
   function computeEwmaForSeries(values, alpha = 0.55) {
-    // values ordered oldest -> newest, take up to last 5
-    const recent = values.slice(-5);
+    // values ordered oldest -> newest, take up to last 3 valid TO sessions per pillar
+    const recent = values.slice(-3);
     if (recent.length === 0) return { mean: null, se: 18, n: 0, delta: 0 };
     // Exponential recency weights: newest gets highest weight
     const n = recent.length;
@@ -410,13 +410,50 @@
       varSum += (weights[i] / (wSum || 1)) * Math.pow(recent[i] - mean, 2);
     }
     const std = Math.sqrt(varSum);
-    const samplePenalty = n === 1 ? 14 : (n === 2 ? 10 : (n === 3 ? 7 : 5));
+    const samplePenalty = n === 1 ? 14 : (n === 2 ? 9 : 6);
     const se = Math.max(6, Math.min(22, Math.round(std * 0.75 + samplePenalty)));
     const delta = n >= 2 ? Math.round(recent[n - 1] - recent[n - 2]) : 0;
     return { mean, se, n, delta };
   }
 
-  function computeEwmaScorePrediction(tryouts, allAttempts) {
+  function countAnsweredInPillar(tryout, pillar, mode) {
+    const ansObj = tryout.userAnswers || tryout.user_answers || null;
+    if (ansObj && typeof ansObj === 'object' && Object.keys(ansObj).length > 0) {
+      const keys = Object.keys(ansObj).filter(k => ansObj[k] !== undefined && ansObj[k] !== null && ansObj[k] !== '');
+      if (mode === pillar) {
+        return keys.length;
+      }
+      if (mode === 'FULL') {
+        // Standar CAT BKN: 0..29 TWK (30), 30..64 TIU (35), 65..109 TKP (45)
+        const minIdx = pillar === 'TWK' ? 0 : (pillar === 'TIU' ? 30 : 65);
+        const maxIdx = pillar === 'TWK' ? 29 : (pillar === 'TIU' ? 64 : 109);
+        return keys.filter(k => {
+          const idx = Number(k);
+          return Number.isFinite(idx) && idx >= minIdx && idx <= maxIdx;
+        }).length;
+      }
+    }
+    // Fallback untuk record TO lama tanpa user_answers detail
+    const totalAns = safeNum(tryout.totalAnswered !== undefined ? tryout.totalAnswered : tryout.total_answered, 0);
+    if (mode === pillar) return totalAns;
+    if (mode === 'FULL') {
+      if (totalAns >= 55) {
+        return pillar === 'TWK' ? 15 : (pillar === 'TIU' ? 18 : 23);
+      }
+      const sc = pillar === 'TWK'
+        ? safeNum(tryout.twkScore !== undefined ? tryout.twkScore : tryout.twk_score, 0)
+        : (pillar === 'TIU'
+          ? safeNum(tryout.tiuScore !== undefined ? tryout.tiuScore : tryout.tiu_score, 0)
+          : safeNum(tryout.tkpScore !== undefined ? tryout.tkpScore : tryout.tkp_score, 0));
+      // Jika skor jelas menunjukkan pengerjaan >= 50% pilar
+      if (pillar === 'TWK' && sc >= 45) return 15;
+      if (pillar === 'TIU' && sc >= 55) return 18;
+      if (pillar === 'TKP' && sc >= 90) return 23;
+    }
+    return 0;
+  }
+
+  function computeEwmaScorePrediction(tryouts) {
     const sortedTO = [...(tryouts || [])]
       .filter(t => t && (t.date || t.created_at))
       .sort((a, b) => new Date(a.date || a.created_at) - new Date(b.date || b.created_at));
@@ -424,65 +461,44 @@
     const twkSeries = [];
     const tiuSeries = [];
     const tkpSeries = [];
+    let ignoredCount = 0;
 
+    // Minimal 50% soal terjawab PER PILAR (TWK >= 15/30, TIU >= 18/35, TKP >= 23/45)
     sortedTO.forEach(t => {
       const mode = String(t.pillarMode || t.pillar_mode || 'FULL').toUpperCase();
       const twk = safeNum(t.twkScore !== undefined ? t.twkScore : t.twk_score, 0);
       const tiu = safeNum(t.tiuScore !== undefined ? t.tiuScore : t.tiu_score, 0);
       const tkp = safeNum(t.tkpScore !== undefined ? t.tkpScore : t.tkp_score, 0);
-      if (mode === 'FULL' || mode === 'TWK') twkSeries.push(Math.min(150, Math.max(0, twk)));
-      if (mode === 'FULL' || mode === 'TIU') tiuSeries.push(Math.min(175, Math.max(0, tiu)));
-      if (mode === 'FULL' || mode === 'TKP') tkpSeries.push(Math.min(225, Math.max(0, tkp)));
+
+      if (mode === 'FULL' || mode === 'TWK') {
+        if (countAnsweredInPillar(t, 'TWK', mode) >= 15) twkSeries.push(Math.min(150, Math.max(0, twk)));
+        else ignoredCount++;
+      }
+      if (mode === 'FULL' || mode === 'TIU') {
+        if (countAnsweredInPillar(t, 'TIU', mode) >= 18) tiuSeries.push(Math.min(175, Math.max(0, tiu)));
+        else ignoredCount++;
+      }
+      if (mode === 'FULL' || mode === 'TKP') {
+        if (countAnsweredInPillar(t, 'TKP', mode) >= 23) tkpSeries.push(Math.min(225, Math.max(0, tkp)));
+        else ignoredCount++;
+      }
     });
 
-    // Recent 14-day drill/practice signal per pillar
-    const cutoff14 = new Date(Date.now() - 14 * 86400000);
-    const recent14 = (allAttempts || []).filter(a => {
-      const dt = new Date(a.created_at);
-      return !isNaN(dt.getTime()) && dt >= cutoff14;
-    });
-
-    const calcPillarProj = (pillar, series, maxScore, qCount, pg) => {
+    const calcPillarProj = (pillar, series, maxScore, pg) => {
       const ewma = computeEwmaForSeries(series, 0.55);
-      const pilAttempts = recent14.filter(a => a.pillar === pillar);
-      let drillProj = null;
-      if (pilAttempts.length >= 3) {
-        if (pillar === 'TKP') {
-          const avgPts = pilAttempts.reduce((s, a) => s + safeNum(a.score_earned, 3), 0) / pilAttempts.length;
-          drillProj = Math.min(maxScore, Math.round(avgPts * qCount));
-        } else {
-          const acc = pilAttempts.filter(a => a.is_correct).length / pilAttempts.length;
-          drillProj = Math.min(maxScore, Math.round(acc * maxScore));
-        }
-      }
-
-      let projected = 0;
-      let se = ewma.se;
-      let hasData = false;
-      if (ewma.mean !== null && drillProj !== null) {
-        const drillWeight = ewma.n >= 3 ? 0.18 : (ewma.n === 2 ? 0.25 : 0.35);
-        projected = Math.round(ewma.mean * (1 - drillWeight) + drillProj * drillWeight);
-        hasData = true;
-      } else if (ewma.mean !== null) {
-        projected = Math.round(ewma.mean);
-        hasData = true;
-      } else if (drillProj !== null) {
-        projected = drillProj;
-        se = 20;
-        hasData = true;
-      }
-
-      projected = Math.max(0, Math.min(maxScore, projected));
-      const low = Math.max(0, projected - se);
-      const high = Math.min(maxScore, projected + se);
+      const hasData = ewma.mean !== null;
+      const projected = hasData ? Math.max(0, Math.min(maxScore, Math.round(ewma.mean))) : 0;
+      const se = ewma.se;
+      const low = hasData ? Math.max(0, projected - se) : 0;
+      const high = hasData ? Math.min(maxScore, projected + se) : 0;
       const passProb = hasData ? logisticPassProb(projected, pg, se) : 0;
       const gap = projected - pg;
-      return { pillar, projected, low, high, se, pg, maxScore, passProb, gap, delta: ewma.delta, toCount: ewma.n, drillCount: pilAttempts.length, hasData };
+      return { pillar, projected, low, high, se, pg, maxScore, passProb, gap, delta: ewma.delta, toCount: ewma.n, hasData };
     };
 
-    const twk = calcPillarProj('TWK', twkSeries, 150, 30, BKN_PG.TWK);
-    const tiu = calcPillarProj('TIU', tiuSeries, 175, 35, BKN_PG.TIU);
-    const tkp = calcPillarProj('TKP', tkpSeries, 225, 45, BKN_PG.TKP);
+    const twk = calcPillarProj('TWK', twkSeries, 150, BKN_PG.TWK);
+    const tiu = calcPillarProj('TIU', tiuSeries, 175, BKN_PG.TIU);
+    const tkp = calcPillarProj('TKP', tkpSeries, 225, BKN_PG.TKP);
 
     const total = twk.projected + tiu.projected + tkp.projected;
     const totalLow = twk.low + tiu.low + tkp.low;
@@ -490,20 +506,26 @@
     const combinedPassProbPct = Math.round((twk.passProb * tiu.passProb * tkp.passProb) * 100);
     const totalDelta = twk.delta + tiu.delta + tkp.delta;
     const totalSamples = twk.toCount + tiu.toCount + tkp.toCount;
-    const confidenceLabel = totalSamples >= 9 ? 'Tinggi' : (totalSamples >= 3 ? 'Sedang' : 'Awal (Estimasi)');
+    const confidenceLabel = (twk.toCount >= 3 && tiu.toCount >= 3 && tkp.toCount >= 3)
+      ? 'Tinggi'
+      : (totalSamples >= 3 ? 'Sedang' : 'Awal (Butuh TO Valid)');
 
-    // Rekomendasi prioritas paling berdampak
+    const basisNote = `Basis: maks. 3 TO valid terakhir per pilar (≥50% terjawab) • TWK: ${twk.toCount}/3 • TIU: ${tiu.toCount}/3 • TKP: ${tkp.toCount}/3${ignoredCount > 0 ? ` • ${ignoredCount} blok tidak tuntas diabaikan` : ''}`;
+
     const pillarsSortedByGap = [twk, tiu, tkp].sort((a, b) => a.gap - b.gap);
     const weakest = pillarsSortedByGap[0];
     let advice = '';
     if (!twk.hasData && !tiu.hasData && !tkp.hasData) {
-      advice = 'Kerjakan minimal 1 Try Out atau Latihan Soal agar mesin EWMA dapat memproyeksikan skor CAT BKN kamu.';
+      advice = 'Belum ada sesi Try Out dengan ≥50% soal terjawab per pilar. Selesaikan minimal 1 TO (Full atau Fokus Pilar) untuk melihat proyeksi akurat.';
+    } else if (!twk.hasData || !tiu.hasData || !tkp.hasData) {
+      const missing = [twk, tiu, tkp].filter(p => !p.hasData).map(p => p.pillar).join(', ');
+      advice = `Pilar ${missing} belum memiliki sesi TO valid (≥50% terjawab). Kerjakan TO Fokus ${missing} atau TO Full agar proyeksi 3 pilar lengkap!`;
     } else if (weakest.gap < 0) {
       advice = `Prioritas Utama: Dongkrak ${weakest.pillar} sebesar +${Math.abs(weakest.gap)} poin lagi untuk menembus ambang batas resmi PG ${weakest.pg}.`;
     } else if (combinedPassProbPct < 75) {
       advice = `Semua pilar sudah di atas PG, namun margin ${weakest.pillar} masih tipis (+${weakest.gap}). Tambah buffer +15 poin agar aman di hari H!`;
     } else {
-      advice = `Proyeksi sangat kuat! Pertahankan ritme drill 15–20 soal/hari dan jaga kecepatan rata-rata di bawah 54 detik/soal.`;
+      advice = `Proyeksi sangat kuat! Pertahankan konsistensi 3 TO terakhir dan jaga kecepatan rata-rata di bawah 54 detik/soal.`;
     }
 
     return {
@@ -512,6 +534,7 @@
       combinedPassProbPct,
       totalDelta,
       confidenceLabel,
+      basisNote,
       advice
     };
   }
@@ -1186,10 +1209,11 @@
       <section class="sa-card sa-predictor-card" id="saScorePredictor">
         <div class="sa-pred-header">
           <div>
-            <div class="sa-pred-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> PREDIKSI SKOR TES CAT BKN MENDATANG (MODEL EWMA RECENCY)</div>
-            <h3>Proyeksi Kemampuan Terkini — Bukan Rata-Rata Keseluruhan</h3>
+            <div class="sa-pred-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> PREDIKSI SKOR TES CAT BKN MENDATANG (3 TO VALID TERAKHIR PER PILAR)</div>
+            <h3>Proyeksi Kemampuan Terkini — Khusus Try Out (≥50% Terjawab / Pilar)</h3>
+            <p style="margin:0.25rem 0 0; font-size:0.74rem; color:#94A3B8;">${escapeHtml(pred.basisNote || '')}</p>
           </div>
-          <span class="sa-badge info" title="Bobot terbesar diberikan pada 5 Try Out terbaru (alpha=0.55) + sinyal latihan 14 hari terakhir agar skor lama saat baru belajar tidak merusak prediksi.">
+          <span class="sa-badge info" title="Dihitung murni dari maksimal 3 TO valid terakhir per pilar (TWK ≥15/30, TIU ≥18/35, TKP ≥23/45 terjawab) dengan pembobotan EWMA (terbaru paling besar).">
             <i class="fa-solid fa-circle-info"></i> Kepercayaan: ${pred.confidenceLabel}
           </span>
         </div>
