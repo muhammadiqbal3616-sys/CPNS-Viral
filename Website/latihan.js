@@ -85,6 +85,7 @@ let timeAttackVerification = 'ALL';
 let timeAttackTimer = 300;
 let timeAttackInterval = null;
 let timeAttackQuestionsAnswered = 0;
+let timeAttackReviewLog = [];
 
 // Active Drill Session State
 let sessionQuestions = [];
@@ -911,6 +912,7 @@ function startTimeAttackMode() {
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
   timeAttackQuestionsAnswered = 0;
+  timeAttackReviewLog = [];
   timeAttackDuration = hubDurationMin * 60;
   timeAttackTimer = timeAttackDuration;
 
@@ -1231,6 +1233,60 @@ function handleOptionClick(selectedChoice, optionElement) {
   if (currentMode === 'TIME_ATTACK') {
     timeAttackQuestionsAnswered++;
     updateTimeAttackCounterDisplay();
+
+    // Hitung skor & simpan ke rekap review (tanpa menampilkan pembahasan saat waktu berjalan)
+    let taScore = 0;
+    if (isTKP) {
+      const dist = Math.abs(selectedChoice - q.kunci);
+      taScore = (selectedChoice === q.kunci) ? 5 : Math.max(1, 5 - dist);
+      sessionCorrectCount++;
+      sessionEarnedExp += (taScore * 2);
+    } else if (isCorrect) {
+      taScore = 5;
+      sessionCorrectCount++;
+      sessionEarnedExp += 10;
+      if (typeof attackGroupBoss === 'function' && activeUser && activeUser.username) {
+        attackGroupBoss(null, activeUser.username, activeUser.displayName || activeUser.username, 25, `Time Attack ${q.kategori || 'SKD'}`);
+      }
+    }
+
+    timeAttackReviewLog.push({
+      num: timeAttackQuestionsAnswered,
+      q: q,
+      selectedChoice: selectedChoice,
+      isTKP: isTKP,
+      isCorrect: isCorrect,
+      score: taScore
+    });
+
+    // Catat telemetri butir soal
+    try {
+      const spentSec = Math.max(1, Math.min(600, Math.round((Date.now() - (questionRenderedAtMs || Date.now())) / 1000)));
+      const lettersMap = ['A', 'B', 'C', 'D', 'E'];
+      sessionAttemptsLog.push({
+        username: (activeUser && activeUser.username) || '',
+        source_type: 'TIME_ATTACK',
+        package_id: q.packageId || (q.isVerified === false ? 'unverified_drill' : 'verified_drill'),
+        question_id: q.id !== undefined ? String(q.id) : `drill_${Date.now()}_${sessionCurrentIndex}`,
+        pillar: q.kategori || 'TIU',
+        sub_topic: q.subKategoriNama || q.subKategori || q.namaKategori || q.kategori || 'Umum',
+        difficulty: 'MEDIUM',
+        is_verified: q.isVerified !== false,
+        selected_answer: lettersMap[selectedChoice - 1] || String(selectedChoice),
+        correct_answer: q.kunci ? (lettersMap[q.kunci - 1] || String(q.kunci)) : null,
+        is_correct: isTKP ? (taScore >= 5) : Boolean(isCorrect),
+        is_blank: false,
+        score_earned: taScore,
+        max_score: 5,
+        time_spent_seconds: spentSec,
+        was_doubtful: false,
+        answer_changed: false
+      });
+    } catch (e) {}
+
+    // Langsung lanjut ke soal berikutnya tanpa jeda pembahasan!
+    nextDrillQuestion();
+    return;
   }
 
   const feedbackBox = document.getElementById('drillFeedbackBox');
@@ -1464,6 +1520,66 @@ function updateHeartsUI() {
 }
 
 // 13. Selesai Sesi Latihan
+function renderTimeAttackReview() {
+  const section = document.getElementById('timeAttackReviewSection');
+  const listEl = document.getElementById('timeAttackReviewList');
+  const countBadge = document.getElementById('taReviewCountBadge');
+  if (!section || !listEl) return;
+
+  if (!timeAttackReviewLog || timeAttackReviewLog.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = 'block';
+  if (countBadge) countBadge.textContent = `${timeAttackReviewLog.length} Soal Dijawab`;
+
+  const getOptionText = (q, idx) => {
+    const letter = getLetter(idx);
+    if (q.opsi && q.opsi[letter]) return `${letter}. ${q.opsi[letter]}`;
+    if (Array.isArray(q.pilihan) && q.pilihan[idx - 1]) return `${letter}. ${q.pilihan[idx - 1]}`;
+    if (q[`opsi_${letter.toLowerCase()}`]) return `${letter}. ${q[`opsi_${letter.toLowerCase()}`]}`;
+    return `Opsi ${letter}`;
+  };
+
+  listEl.innerHTML = timeAttackReviewLog.map(item => {
+    const q = item.q;
+    const cardCls = item.isTKP ? 'rev-tkp' : (item.isCorrect ? 'rev-correct' : 'rev-wrong');
+    const statusCls = item.isTKP ? 'tkp' : (item.isCorrect ? 'ok' : 'bad');
+    const statusText = item.isTKP
+      ? `Poin TKP: ${item.score}/5`
+      : (item.isCorrect ? 'Benar ✓' : 'Salah ✗');
+    const subLabel = q.subKategoriNama || q.subKategori || q.kategori || 'SKD';
+    const userAnsText = getOptionText(q, item.selectedChoice);
+    const keyAnsText = getOptionText(q, q.kunci);
+    const qHtml = q.soal || q.pertanyaan || '';
+    const discHtml = q.pembahasan || '<p>Tidak ada pembahasan tambahan.</p>';
+
+    return `
+      <div class="ta-rev-card ${cardCls}">
+        <div class="ta-rev-top">
+          <div class="ta-rev-meta">
+            <span class="ta-rev-num">#${item.num}</span>
+            <span class="ta-rev-cat">${q.kategori || 'SKD'} • ${subLabel}</span>
+          </div>
+          <span class="ta-rev-status ${statusCls}">${statusText}</span>
+        </div>
+        <div class="ta-rev-question">${qHtml}</div>
+        <div class="ta-rev-answers">
+          <div class="ta-rev-ans-pill"><b>Jawabanmu:</b> ${userAnsText}</div>
+          <div class="ta-rev-ans-pill"><b>Kunci:</b> ${keyAnsText}</div>
+        </div>
+        <div class="ta-rev-discussion">
+          <strong class="disc-lbl">Pembahasan</strong>
+          ${discHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderMathFormulas(listEl);
+}
+
 function finishDrillSession() {
   clearInterval(survivalInterval);
   clearInterval(timeAttackInterval);
@@ -1522,7 +1638,12 @@ function finishDrillSession() {
       title.innerText = '⚡ Time Attack Selesai!';
       sub.innerHTML = `Dalam durasi <b>${durMinutes} menit</b> kamu berhasil menyelesaikan <b>${timeAttackQuestionsAnswered} butir soal</b> (${sessionCorrectCount} benar, akurasi ${accuracy}%)!`;
     }
+
+    // Render Rekap Jawaban & Pembahasan Time Attack (seperti Try Out)
+    renderTimeAttackReview();
   } else {
+    const revSection = document.getElementById('timeAttackReviewSection');
+    if (revSection) revSection.style.display = 'none';
     if (speedCard) speedCard.style.display = 'none';
     if (scoreLabel) scoreLabel.innerText = 'Skor Terjawab';
     if (resultIcon) {
