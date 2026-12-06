@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" style="max-width:100%;height:auto;background:#FAF8F5;border-radius:16px;border:1.5px solid #EFEAE6;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF7A45"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B8BE8"/>
+    </marker>
+  </defs>
+  <text x="320" y="28" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#2D2424">Simulasi Jalur Satu Arah: Gudang A → Gudang F (Total 5 Rute)</text>
+
+  <!-- Panah jalur -->
+  <!-- A -> B -->
+  <line x1="94" y1="125" x2="184" y2="82" stroke="#FF7A45" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <!-- A -> C -->
+  <line x1="94" y1="155" x2="184" y2="198" stroke="#9B8BE8" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <!-- B -> D -->
+  <line x1="234" y1="88" x2="324" y2="128" stroke="#FF7A45" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <!-- B -> E -->
+  <path d="M 236 72 Q 350 38 446 72" fill="none" stroke="#FF7A45" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <!-- C -> D -->
+  <line x1="234" y1="192" x2="324" y2="152" stroke="#9B8BE8" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <!-- D -> E -->
+  <line x1="374" y1="125" x2="448" y2="92" stroke="#FF7A45" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <!-- D -> F -->
+  <line x1="378" y1="140" x2="538" y2="140" stroke="#9B8BE8" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <!-- E -> F -->
+  <line x1="494" y1="90" x2="546" y2="124" stroke="#FF7A45" stroke-width="2.6" marker-end="url(#arrow)"/>
+
+  <!-- Nodes -->
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="15" text-anchor="middle">
+    <circle cx="70" cy="140" r="24" fill="#FF7A45"/><text x="70" y="145" fill="#fff">A</text>
+    <text x="70" y="180" font-size="11" fill="#7A6F6E">Start</text>
+
+    <circle cx="210" cy="76" r="24" fill="#FFF4EE" stroke="#FF7A45" stroke-width="2.5"/><text x="210" y="81" fill="#2D2424">B</text>
+    <circle cx="210" cy="204" r="24" fill="#F3F0FD" stroke="#9B8BE8" stroke-width="2.5"/><text x="210" y="209" fill="#2D2424">C</text>
+
+    <circle cx="350" cy="140" r="24" fill="#FFF6E7" stroke="#FFB347" stroke-width="2.5"/><text x="350" y="145" fill="#2D2424">D</text>
+    <circle cx="470" cy="76" r="24" fill="#E6FAF8" stroke="#2EC4B6" stroke-width="2.5"/><text x="470" y="81" fill="#2D2424">E</text>
+
+    <circle cx="570" cy="140" r="24" fill="#2EC4B6"/><text x="570" y="145" fill="#fff">F</text>
+    <text x="570" y="180" font-size="11" fill="#7A6F6E">Tujuan</text>
+  </g>
+
+  <!-- Legend bawah -->
+  <rect x="30" y="228" width="580" height="36" rx="10" fill="#FFFFFF" stroke="#EFEAE6"/>
+  <text x="320" y="250" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2D2424">
+    Via B (3 rute): A-B-D-F, A-B-D-E-F, A-B-E-F   |   Via C (2 rute): A-C-D-F, A-C-D-E-F
+  </text>
+</svg>
