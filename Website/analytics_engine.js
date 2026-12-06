@@ -1313,28 +1313,33 @@
         </div>
 
         <div class="sa-filter-collapsible" id="saFilterCollapsible" style="display:${isExp ? 'flex' : 'none'};">
-          <div class="sa-filter-row">
-            <span class="sa-filter-label"><i class="fa-solid fa-layer-group"></i> Pilar (Multi-Pilih):</span>
+          <div class="sa-filter-row sa-filter-divided">
+            <span class="sa-filter-label"><i class="fa-solid fa-layer-group"></i> Pilar (Multi-Pilih)</span>
             <div class="sa-chip-group" id="saPillarChips">${pillarChipsHtml}</div>
           </div>
-          <div class="sa-filter-row">
-            <span class="sa-filter-label"><i class="fa-solid fa-database"></i> Sumber (Multi-Pilih):</span>
+          <div class="sa-filter-row sa-filter-divided">
+            <span class="sa-filter-label"><i class="fa-solid fa-database"></i> Sumber Detail</span>
             <div class="sa-chip-group" id="saSourceChips">${sourceChipsHtml}</div>
           </div>
-          ${toTierHtml}
-          <div class="sa-filter-row">
-            <span class="sa-filter-label"><i class="fa-regular fa-calendar"></i> Rentang Waktu:</span>
-            <div class="sa-chip-group" id="saTimeChips">${timeChipsHtml}</div>
-          </div>
-          ${customRangeHtml}
+          ${toTierHtml ? `<div class="sa-filter-divided-wrap">${toTierHtml}</div>` : ''}
         </div>
 
-        <!-- Quick Timeframe Bar (Selalu Tampil agar Mudah Ganti Waktu) -->
-        <div class="sa-quick-time-bar">
-          <span class="sqt-label"><i class="fa-regular fa-clock"></i> Periode:</span>
-          <div class="sa-chip-group">${timeChipsHtml}</div>
+        <!-- Quick Filter Bar (2 Baris Rapi: Periode & Sumber Cepat TO / Latihan Drill) -->
+        <div class="sa-quick-filters-wrap">
+          <div class="sa-quick-row">
+            <span class="sqt-label"><i class="fa-regular fa-clock"></i> Periode</span>
+            <div class="sa-chip-group">${timeChipsHtml}</div>
+          </div>
+          ${customRangeHtml}
+          <div class="sa-quick-row">
+            <span class="sqt-label"><i class="fa-solid fa-bolt"></i> Sumber</span>
+            <div class="sa-chip-group">
+              <button type="button" class="sa-chip sm ${SuperAnalyticsState.sources.size === 0 ? 'active' : ''}" onclick="SuperAnalytics.setQuickSource('ALL')">Semua</button>
+              <button type="button" class="sa-chip sm ${SuperAnalyticsState.sources.size === 1 && SuperAnalyticsState.sources.has('TO') ? 'active' : ''}" onclick="SuperAnalytics.setQuickSource('TO')">⏱️ Try Out</button>
+              <button type="button" class="sa-chip sm ${SuperAnalyticsState.sources.has('LATIHAN') && !SuperAnalyticsState.sources.has('TO') ? 'active' : ''}" onclick="SuperAnalytics.setQuickSource('DRILL')">🎯 Latihan Drill</button>
+            </div>
+          </div>
         </div>
-        ${!isExp ? customRangeHtml : ''}
       </section>
 
       <!-- 4 MENU UTAMA STATISTIK (ALL | TWK | TIU | TKP) -->
@@ -1643,6 +1648,18 @@
         if (SuperAnalyticsState.sources.has(src)) SuperAnalyticsState.sources.delete(src);
         else SuperAnalyticsState.sources.add(src);
         if (SuperAnalyticsState.sources.size === SOURCE_LIST.length) SuperAnalyticsState.sources.clear();
+      }
+      renderSuperAnalyticsDashboard();
+    },
+
+    setQuickSource(mode) {
+      SuperAnalyticsState.sources.clear();
+      if (mode === 'TO') {
+        SuperAnalyticsState.sources.add('TO');
+      } else if (mode === 'DRILL') {
+        SuperAnalyticsState.sources.add('LATIHAN');
+        SuperAnalyticsState.sources.add('TIME_ATTACK');
+        SuperAnalyticsState.sources.add('SURVIVAL');
       }
       renderSuperAnalyticsDashboard();
     },
