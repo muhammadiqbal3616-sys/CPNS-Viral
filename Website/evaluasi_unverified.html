@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Evaluasi Soal Unverified — VIRAL CPNS SQUAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --peach: #FF7A45;
+      --peach-soft: #FFF4EE;
+      --lavender: #9B8BE8;
+      --lavender-soft: #F3F0FD;
+      --emerald: #2EC4B6;
+      --emerald-soft: #E6FAF8;
+      --text: #2D2424;
+      --muted: #7A6F6E;
+      --border: #EFEAE6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem 1rem 4rem;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #FFF4EE 0%, #FFE6D8 50%, #F3F0FD 100%);
+      border: 2px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 1.65rem 2rem;
+      box-shadow: 0 14px 34px rgba(92, 60, 52, 0.08);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero h1 { margin: 0 0 0.35rem; font-size: 1.55rem; font-weight: 800; }
+    .hero p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+    }
+    .controls {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0.75rem;
+      z-index: 20;
+      box-shadow: 0 10px 26px rgba(92, 60, 52, 0.07);
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FF7A45, #FF9466);
+      border-color: #FF7A45;
+      color: #FFFFFF;
+    }
+    .filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .summary-bar {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 8px 22px rgba(92, 60, 52, 0.05);
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .badge-num {
+      background: var(--text);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .badge-sub {
+      background: var(--lavender-soft);
+      color: #6252B8;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .badge-svg {
+      background: var(--emerald-soft);
+      color: #169C8F;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+    }
+    .q-body {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .q-body img { max-width: 100%; border-radius: 14px; margin-top: 0.5rem; }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+    .opt-item.is-key {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      font-weight: 700;
+    }
+    .opt-ltr {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .opt-item.is-key .opt-ltr {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .opt-text p { margin: 0; }
+    .opt-text img { max-height: 120px; border-radius: 8px; }
+    .disc-box {
+      background: #FFFBF8;
+      border: 1.5px solid #FFE2D4;
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .disc-box img { max-width: 100%; border-radius: 12px; display: block; margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>🔍 Halaman Evaluasi Soal Unverified (Q-Gen)</h1>
+        <p>Audit cepat soal, opsi, kunci jawaban, pembahasan 2 lapis, dan visualisasi SVG tanpa harus mengerjakan Try Out satu per satu.</p>
+      </div>
+      <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+    </header>
+
+    <div class="controls">
+      <div class="tab-group" id="pkgTabs">
+        <button class="tab-btn active" onclick="loadPackage('TO_UNVERIFIED_HOTS_TIU_01.json', this)">Part 1 (TIU HOTS)</button>
+        <button class="tab-btn" onclick="loadPackage('TO_UNVERIFIED_HOTS_TIU_02.json', this)">Part 2 (TIU HOTS)</button>
+        <button class="tab-btn" onclick="loadPackage('TO_UNVERIFIED_HOTS_TIU_03.json', this)">Part 3 (TIU HOTS)</button>
+        <button class="tab-btn" onclick="loadPackage('TO_UNVERIFIED_PAKET_01.json', this)">Paket 01 (Full SKD)</button>
+      </div>
+      <label class="filter-toggle">
+        <input type="checkbox" id="chkOnlySvg" onchange="renderList()">
+        <span>Hanya tampilkan soal bervisual SVG</span>
+      </label>
+    </div>
+
+    <div class="summary-bar" id="summaryBar">Memuat paket soal...</div>
+    <main id="questionsContainer"></main>
+  </div>
+
+  <script>
+    let currentQuestions = [];
+    let currentFile = 'TO_UNVERIFIED_HOTS_TIU_01.json';
+
+    async function loadPackage(fileName, btn) {
+      currentFile = fileName;
+      if (btn) {
+        document.querySelectorAll('#pkgTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const container = document.getElementById('questionsContainer');
+      const summary = document.getElementById('summaryBar');
+      summary.textContent = 'Memuat ' + fileName + '...';
+      container.innerHTML = '';
+
+      try {
+        const res = await fetch('data/' + fileName + '?v=' + Date.now());
+        const data = await res.json();
+        currentQuestions = Array.isArray(data) ? data : (data.questions || []);
+        renderList();
+      } catch (err) {
+        summary.textContent = 'Gagal memuat file: ' + err.message;
+      }
+    }
+
+    function renderList() {
+      const onlySvg = document.getElementById('chkOnlySvg').checked;
+      const container = document.getElementById('questionsContainer');
+      const summary = document.getElementById('summaryBar');
+
+      const withIdx = currentQuestions.map((q, idx) => ({ q, num: idx + 1 }));
+      const list = onlySvg
+        ? withIdx.filter(x => String(x.q.pembahasan || '').includes('<img'))
+        : withIdx;
+
+      const svgCount = withIdx.filter(x => String(x.q.pembahasan || '').includes('<img')).length;
+      summary.innerHTML = `Menampilkan <b>${list.length}</b> dari <b>${currentQuestions.length}</b> soal (${svgCount} soal memiliki visual SVG di pembahasan).`;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      container.innerHTML = list.map(({ q, num }) => {
+        const hasSvg = String(q.pembahasan || '').includes('<img');
+        const soalHtml = q.pertanyaan || q.soal || '';
+        const opts = Array.isArray(q.pilihan) ? q.pilihan : (Array.isArray(q.opsi) ? q.opsi : []);
+        const keyIdx = Number(q.kunci || 0);
+        const subLbl = q.subKategoriNama || q.subKategori || q.kategori || 'TIU';
+
+        const optsHtml = opts.map((opt, oi) => {
+          const isKey = (oi + 1) === keyIdx;
+          return `
+            <div class="opt-item ${isKey ? 'is-key' : ''}">
+              <span class="opt-ltr">${letters[oi] || (oi + 1)}</span>
+              <div class="opt-text">${opt} ${isKey ? '<span style="color:#169C8F;margin-left:6px;">✓ KUNCI</span>' : ''}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="q-card">
+            <div class="q-head">
+              <div class="q-badges">
+                <span class="badge-num">Nomor ${num}</span>
+                <span class="badge-sub">${q.kategori || 'TIU'} • ${subLbl}</span>
+                ${hasSvg ? '<span class="badge-svg"><i class="fa-solid fa-image"></i> Visual SVG</span>' : ''}
+              </div>
+              <span style="font-size:0.78rem;font-weight:700;color:#169C8F;">Kunci: ${letters[keyIdx - 1] || keyIdx}</span>
+            </div>
+            <div class="q-body">${soalHtml}</div>
+            <div class="opts">${optsHtml}</div>
+            <div class="disc-box">${q.pembahasan || '<i>Belum ada pembahasan.</i>'}</div>
+          </article>
+        `;
+      }).join('');
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPackage('TO_UNVERIFIED_HOTS_TIU_01.json');
+    });
+  </script>
+</body>
+</html>
