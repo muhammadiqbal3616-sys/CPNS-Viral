@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 155" style="max-width:100%;height:auto;background:#FAF8F5;border-radius:16px;border:1.5px solid #EFEAE6;">
+  <text x="330" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#2D2424">Pola Selang-Seling: ×3 lalu dikurangi kelipatan 4 (−4, −8, −12, −16)</text>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+    <rect x="14" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="41" y="88" fill="#2D2424">6</text>
+    <rect x="84" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="111" y="88" fill="#2D2424">18</text>
+    <rect x="154" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="181" y="88" fill="#2D2424">14</text>
+    <rect x="224" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="251" y="88" fill="#2D2424">42</text>
+    <rect x="294" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="321" y="88" fill="#2D2424">34</text>
+    <rect x="364" y="66" width="58" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="393" y="88" fill="#2D2424">102</text>
+    <rect x="438" y="66" width="54" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="465" y="88" fill="#2D2424">90</text>
+    <rect x="508" y="66" width="58" height="34" rx="10" fill="#fff" stroke="#E5DDD9"/><text x="537" y="88" fill="#2D2424">270</text>
+    <rect x="582" y="66" width="64" height="34" rx="10" fill="#FF7A45"/><text x="614" y="88" fill="#FFFFFF">254</text>
+  </g>
+  <!-- Lengkung atas (×3) -->
+  <g fill="none" stroke="#9B8BE8" stroke-width="2">
+    <path d="M 41 64 Q 76 36 111 64"/>
+    <path d="M 181 64 Q 216 36 251 64"/>
+    <path d="M 321 64 Q 357 36 393 64"/>
+    <path d="M 465 64 Q 501 36 537 64"/>
+  </g>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#6252B8" text-anchor="middle">
+    <text x="76" y="45">×3</text><text x="216" y="45">×3</text><text x="357" y="45">×3</text><text x="501" y="45">×3</text>
+  </g>
+  <!-- Lengkung bawah (−4, −8, −12, −16) -->
+  <g fill="none" stroke="#FF7A45" stroke-width="2">
+    <path d="M 111 102 Q 146 132 181 102"/>
+    <path d="M 251 102 Q 286 132 321 102"/>
+    <path d="M 393 102 Q 429 132 465 102"/>
+    <path d="M 537 102 Q 575 132 614 102"/>
+  </g>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FF7A45" text-anchor="middle">
+    <text x="146" y="138">−4</text><text x="286" y="138">−8</text><text x="429" y="138">−12</text><text x="575" y="138">−16</text>
+  </g>
+</svg>

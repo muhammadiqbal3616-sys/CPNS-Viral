@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 175" style="max-width:100%;height:auto;background:#FAF8F5;border-radius:16px;border:1.5px solid #EFEAE6;">
+  <text x="300" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#2D2424">Pembagian 6 Lukisan (K, L, M, N, O, P) ke 2 Ruang</text>
+  <!-- Ruang Barat -->
+  <rect x="28" y="44" width="252" height="106" rx="16" fill="#F3F0FD" stroke="#9B8BE8" stroke-width="2"/>
+  <text x="154" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#6252B8">Ruang Barat (Penuh 3)</text>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+    <circle cx="88" cy="110" r="22" fill="#FFFFFF" stroke="#9B8BE8" stroke-width="2"/><text x="88" y="116" fill="#2D2424">K</text>
+    <circle cx="154" cy="110" r="22" fill="#FFFFFF" stroke="#9B8BE8" stroke-width="2"/><text x="154" y="116" fill="#2D2424">L</text>
+    <circle cx="220" cy="110" r="22" fill="#FFFFFF" stroke="#9B8BE8" stroke-width="2"/><text x="220" y="116" fill="#2D2424">N</text>
+  </g>
+  <!-- Ruang Timur -->
+  <rect x="320" y="44" width="252" height="106" rx="16" fill="#E6FAF8" stroke="#2EC4B6" stroke-width="2.5"/>
+  <text x="446" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#169C8F">Ruang Timur (Sisa 3) ✓</text>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+    <circle cx="380" cy="110" r="22" fill="#2EC4B6"/><text x="380" y="116" fill="#FFFFFF">M</text>
+    <circle cx="446" cy="110" r="22" fill="#2EC4B6"/><text x="446" y="116" fill="#FFFFFF">O</text>
+    <circle cx="512" cy="110" r="22" fill="#2EC4B6"/><text x="512" y="116" fill="#FFFFFF">P</text>
+  </g>
+</svg>

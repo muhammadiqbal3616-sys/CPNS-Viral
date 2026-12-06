@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" style="max-width:100%;height:auto;background:#FAF8F5;border-radius:16px;border:1.5px solid #EFEAE6;">
+  <text x="320" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#2D2424">Simulasi Urutan Pemeriksaan 5 Berkas (1 → 5)</text>
+  <g font-family="Plus Jakarta Sans, Arial, sans-serif" text-anchor="middle">
+    <!-- Slot 1 -->
+    <rect x="20" y="46" width="108" height="76" rx="14" fill="#E6FAF8" stroke="#2EC4B6" stroke-width="2"/>
+    <text x="74" y="66" font-size="11" font-weight="700" fill="#169C8F">Urutan 1</text>
+    <text x="74" y="92" font-size="20" font-weight="800" fill="#2D2424">P</text>
+    <text x="74" y="111" font-size="10.5" font-weight="700" fill="#169C8F">Disetujui</text>
+    <!-- Slot 2 -->
+    <rect x="142" y="46" width="108" height="76" rx="14" fill="#FFF6E7" stroke="#FFB347" stroke-width="2"/>
+    <text x="196" y="66" font-size="11" font-weight="700" fill="#D97706">Urutan 2</text>
+    <text x="196" y="92" font-size="20" font-weight="800" fill="#2D2424">S</text>
+    <text x="196" y="111" font-size="10.5" font-weight="700" fill="#D97706">Perlu Revisi</text>
+    <!-- Slot 3 -->
+    <rect x="264" y="46" width="108" height="76" rx="14" fill="#F3F0FD" stroke="#9B8BE8" stroke-width="2"/>
+    <text x="318" y="66" font-size="11" font-weight="700" fill="#6252B8">Urutan 3</text>
+    <text x="318" y="92" font-size="20" font-weight="800" fill="#2D2424">Q</text>
+    <text x="318" y="111" font-size="10.5" font-weight="700" fill="#6252B8">Bukan Ditolak</text>
+    <!-- Slot 4 -->
+    <rect x="386" y="46" width="108" height="76" rx="14" fill="#F3F0FD" stroke="#9B8BE8" stroke-width="2"/>
+    <text x="440" y="66" font-size="11" font-weight="700" fill="#6252B8">Urutan 4</text>
+    <text x="440" y="92" font-size="20" font-weight="800" fill="#2D2424">R</text>
+    <text x="440" y="111" font-size="10.5" font-weight="700" fill="#6252B8">Tepat stlh Q</text>
+    <!-- Slot 5 -->
+    <rect x="508" y="46" width="112" height="76" rx="14" fill="#FFF4EE" stroke="#FF7A45" stroke-width="2.5"/>
+    <text x="564" y="66" font-size="11" font-weight="800" fill="#FF7A45">Urutan 5</text>
+    <text x="564" y="92" font-size="20" font-weight="800" fill="#FF7A45">T</text>
+    <text x="564" y="111" font-size="10.5" font-weight="800" fill="#FF7A45">DITOLAK ✓</text>
+  </g>
+  <text x="320" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7A6F6E">Karena Q–R harus berurutan &amp; tidak ditolak, maka Q–R di (3,4) dan T pasti di urutan 5 (Ditolak).</text>
+</svg>
