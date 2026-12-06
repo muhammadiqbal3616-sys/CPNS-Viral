@@ -2665,3 +2665,74 @@ body {
   .sa-main-tabs { grid-template-columns: repeat(2, 1fr); }
   .sa-pilar-jump-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Quick Filter 2 Baris (Periode & Sumber) + Garis Pemisah Presisi di Detail Filter */
+.sa-quick-filters-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px solid #EFEAE6;
+}
+
+.sa-quick-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.sa-quick-row .sqt-label {
+  min-width: 92px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #7A6F6E;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sa-filter-collapsible {
+  gap: 0 !important;
+  margin-top: 0.85rem;
+  padding-top: 0.35rem;
+  border-top: 1.5px solid #EFEAE6;
+}
+
+.sa-filter-divided,
+.sa-filter-divided-wrap .sa-filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #EFEAE6;
+}
+
+.sa-filter-collapsible > :last-child,
+.sa-filter-divided-wrap:last-child .sa-filter-row {
+  border-bottom: none;
+  padding-bottom: 0.35rem;
+}
+
+.sa-filter-collapsible .sa-filter-label {
+  min-width: 155px;
+  padding-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #5C5251;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .sa-filter-divided,
+  .sa-filter-divided-wrap .sa-filter-row {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .sa-filter-collapsible .sa-filter-label {
+    min-width: auto;
+    padding-top: 0;
+  }
+}
