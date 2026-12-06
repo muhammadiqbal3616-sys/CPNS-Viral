@@ -110,20 +110,18 @@ body {
   background-size: 20px 20px;
 }
 
-/* Floating Navigation Dock */
+/* Floating Navigation Dock (Disamakan 100% dengan home.css agar konsisten di semua menu) */
 .floating-dock {
   position: fixed;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: var(--radius-full);
+  z-index: 99;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 20px 40px -8px rgba(92, 60, 52, 0.16), 0 2px 8px rgba(0, 0, 0, 0.04);
-  padding: 0.6rem;
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (min-width: 769px) {
@@ -132,6 +130,9 @@ body {
     left: 1.5rem;
     transform: translateY(-50%);
     flex-direction: column;
+    padding: 0.75rem 0.5rem;
+    border-radius: var(--radius-xl);
+    gap: 0.65rem;
   }
 }
 
@@ -142,19 +143,24 @@ body {
     transform: translateX(-50%);
     width: calc(100% - 2rem);
     max-width: 420px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-full);
     justify-content: space-around;
+    gap: 0.35rem;
   }
 }
 
 .dock-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: var(--radius-full);
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
   color: var(--text-muted);
+  font-size: 1.15rem;
   text-decoration: none;
   background: transparent;
   border: none;
