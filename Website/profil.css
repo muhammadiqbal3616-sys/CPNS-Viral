@@ -2184,3 +2184,303 @@ body {
     padding-bottom: 0.25rem;
   }
 }
+
+
+/* =====================================================================
+   STATISTIK BARU: QUICK TIMEFRAME, AKURASI x KECEPATAN & PENGERJAAN TERBARU
+   (Tema Fun & Friendly: Peach, Lavender, Emerald, Amber)
+   ===================================================================== */
+.sa-quick-time-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px dashed #EFEAE6;
+}
+
+.sqt-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #7A6F6E;
+}
+
+.sa-custom-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #FFF4EE;
+  border: 1.5px solid #FFE2D4;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2D2424;
+}
+
+.sa-date-input {
+  margin-left: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid #E5DDD9;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2D2424;
+  background: #ffffff;
+}
+
+.sa-overview-deck {
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  padding: 1.5rem 1.65rem;
+  box-shadow: 0 18px 45px -10px rgba(92, 60, 52, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+.sa-overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.sa-overview-head h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #2D2424;
+}
+
+.sa-overview-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #7A6F6E;
+}
+
+.sa-overview-pill {
+  background: #FFF4EE;
+  color: #FF7A45;
+  border: 1.5px solid #FFE2D4;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+.sa-overview-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 0.95rem;
+}
+
+.sa-ov-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 1.1rem;
+  border-radius: 22px;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.sa-ov-card:hover {
+  transform: translateY(-2px);
+}
+
+.sa-ov-card.ov-peach { background: #FFF4EE; border-color: #FFE2D4; }
+.sa-ov-card.ov-lavender { background: #F3F0FD; border-color: #E2DCFA; }
+.sa-ov-card.ov-emerald { background: #E6FAF8; border-color: #C4F1EC; }
+.sa-ov-card.ov-amber { background: #FFF6E7; border-color: #FDE5BC; }
+
+.sa-ov-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.ov-peach .sa-ov-icon { background: linear-gradient(135deg, #FF7A45, #FF9466); }
+.ov-lavender .sa-ov-icon { background: linear-gradient(135deg, #9B8BE8, #7C6BE0); }
+.ov-emerald .sa-ov-icon { background: linear-gradient(135deg, #2EC4B6, #1FA396); }
+.ov-amber .sa-ov-icon { background: linear-gradient(135deg, #FFB347, #F59E0B); }
+
+.sa-ov-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sa-ov-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #7A6F6E;
+}
+
+.sa-ov-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #2D2424;
+  line-height: 1.2;
+}
+
+.sa-ov-val small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7A6F6E;
+}
+
+.sa-ov-sub {
+  font-size: 0.71rem;
+  color: #7A6F6E;
+  margin-top: 0.15rem;
+}
+
+.sa-achieve-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.sa-ach-card {
+  background: #FAF8F5;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 18px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sa-ach-card.ach-good { border-color: #C4F1EC; background: #F4FCFB; }
+.sa-ach-card.ach-warn { border-color: #FFE2D4; background: #FFF9F6; }
+
+.sa-ach-lbl {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #7A6F6E;
+}
+
+.sa-ach-card strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #2D2424;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sa-ach-card small {
+  font-size: 0.71rem;
+  color: #7A6F6E;
+}
+
+/* Recent Sessions Table */
+.sa-recent-box {
+  background: #FAF8F5;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+}
+
+.sa-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sa-recent-head h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #2D2424;
+}
+
+.sa-btn-link {
+  background: none;
+  border: none;
+  color: #FF7A45;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sa-recent-table-wrap {
+  overflow-x: auto;
+}
+
+.sa-recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.sa-recent-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #A39796;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1.5px solid #EFEAE6;
+}
+
+.sa-recent-table td {
+  padding: 0.6rem 0.65rem;
+  border-bottom: 1px solid #F2ECE8;
+  color: #2D2424;
+}
+
+.sa-recent-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sa-rec-date {
+  color: #7A6F6E;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sa-rec-pill {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.sa-rec-pill.good { background: #E6FAF8; color: #169C8F; }
+.sa-rec-pill.mid { background: #FFF6E7; color: #D97706; }
+.sa-rec-pill.low { background: #FEE2E2; color: #DC2626; }
+
+.sa-rec-speed {
+  font-weight: 700;
+  color: #6252B8;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .sa-overview-grid-4,
+  .sa-achieve-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .sa-overview-grid-4,
+  .sa-achieve-grid-4 { grid-template-columns: 1fr; }
+}

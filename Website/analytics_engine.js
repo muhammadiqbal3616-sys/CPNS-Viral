@@ -25,7 +25,9 @@
     pillars: new Set(),      // Empty = ALL pillars
     sources: new Set(),      // Empty = ALL sources
     toTierFilter: 'ALL',     // 'ALL' | 'VERIFIED' | 'UNVERIFIED' (special users only)
-    timeframe: 'ALL',        // 'ALL' | '7D' | '30D' | '90D'
+    timeframe: 'ALL',        // 'ALL' | 'TODAY' | 'WEEK' | 'MONTH' | 'CUSTOM'
+    customStartDate: '',     // YYYY-MM-DD
+    customEndDate: '',       // YYYY-MM-DD
     subtopicSort: 'acc_asc', // 'acc_asc' | 'acc_desc' | 'vol_desc' | 'time_desc'
     filterExpanded: false,   // Default tertutup agar halaman statistik bersih & tidak ramai
     rawContext: null,
@@ -352,16 +354,44 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. FILTER ENGINE (Multi-Select Pillars x Multi-Select Sources x Timeframe)
+  // 3. FILTER ENGINE (Multi-Select Pillars x Multi-Select Sources x Timeframe / Custom Range)
   // --------------------------------------------------------------------------
-  function getCutoffDate(timeframe) {
-    if (!timeframe || timeframe === 'ALL') return null;
+  function getDateBounds(timeframe) {
+    const now = new Date();
+    if (!timeframe || timeframe === 'ALL') return { start: null, end: null };
+    if (timeframe === 'TODAY') {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      return { start, end: null };
+    }
+    if (timeframe === 'WEEK') {
+      // Mulai dari Senin minggu ini (atau 7 hari terakhir)
+      const day = now.getDay(); // 0=Min, 1=Sen...
+      const diffToMon = (day === 0 ? 6 : day - 1);
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon, 0, 0, 0, 0);
+      return { start, end: null };
+    }
+    if (timeframe === 'MONTH') {
+      const start = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+      return { start, end: null };
+    }
+    if (timeframe === 'CUSTOM') {
+      const start = SuperAnalyticsState.customStartDate
+        ? new Date(SuperAnalyticsState.customStartDate + 'T00:00:00')
+        : null;
+      const end = SuperAnalyticsState.customEndDate
+        ? new Date(SuperAnalyticsState.customEndDate + 'T23:59:59.999')
+        : null;
+      return {
+        start: (start && !isNaN(start.getTime())) ? start : null,
+        end: (end && !isNaN(end.getTime())) ? end : null
+      };
+    }
     const days = timeframe === '7D' ? 7 : (timeframe === '30D' ? 30 : 90);
-    return new Date(Date.now() - days * 86400000);
+    return { start: new Date(Date.now() - days * 86400000), end: null };
   }
 
   function filterAttempts(allAttempts) {
-    const cutoff = getCutoffDate(SuperAnalyticsState.timeframe);
+    const { start, end } = getDateBounds(SuperAnalyticsState.timeframe);
     const activePillars = SuperAnalyticsState.pillars;
     const activeSources = SuperAnalyticsState.sources;
     const toTier = SuperAnalyticsState.toTierFilter;
@@ -371,9 +401,12 @@
       if (activeSources.size > 0 && !activeSources.has(a.source)) return false;
       if (a.source === 'TO' && toTier === 'VERIFIED' && !a.is_verified) return false;
       if (a.source === 'TO' && toTier === 'UNVERIFIED' && a.is_verified) return false;
-      if (cutoff) {
+      if (start || end) {
         const dt = new Date(a.created_at);
-        if (!isNaN(dt.getTime()) && dt < cutoff) return false;
+        if (!isNaN(dt.getTime())) {
+          if (start && dt < start) return false;
+          if (end && dt > end) return false;
+        }
       }
       return true;
     });
@@ -973,7 +1006,16 @@
       const found = SOURCE_LIST.find(x => x.id === id);
       return found ? found.label : id;
     }).join(' + ');
-    const tDesc = SuperAnalyticsState.timeframe === 'ALL' ? 'Semua Waktu' : (SuperAnalyticsState.timeframe === '7D' ? '7 Hari Terakhir' : (SuperAnalyticsState.timeframe === '30D' ? '30 Hari Terakhir' : '90 Hari Terakhir'));
+    const tfLabelMap = {
+      ALL: 'All Time',
+      TODAY: 'Hari Ini',
+      WEEK: 'Minggu Ini',
+      MONTH: 'Bulan Ini',
+      CUSTOM: (SuperAnalyticsState.customStartDate || SuperAnalyticsState.customEndDate)
+        ? `${SuperAnalyticsState.customStartDate || '...'} s/d ${SuperAnalyticsState.customEndDate || '...'}`
+        : 'Rentang Kustom'
+    };
+    const tDesc = tfLabelMap[SuperAnalyticsState.timeframe] || 'All Time';
 
     // Speed badge
     const speedBadge = m.avgSecPerQ === 0
@@ -1150,10 +1192,91 @@
       </div>
     ` : '';
 
-    const timeChipsHtml = ['ALL', '7D', '30D', '90D'].map(tf => {
-      const lbl = tf === 'ALL' ? 'Semua Waktu' : (tf === '7D' ? '7 Hari' : (tf === '30D' ? '30 Hari' : '90 Hari'));
-      return `<button type="button" class="sa-chip sm ${SuperAnalyticsState.timeframe === tf ? 'active' : ''}" onclick="SuperAnalytics.setTimeframe('${tf}')">${lbl}</button>`;
+    const timeChipsHtml = [
+      { id: 'ALL', lbl: 'All Time' },
+      { id: 'TODAY', lbl: 'Hari Ini' },
+      { id: 'WEEK', lbl: 'Minggu Ini' },
+      { id: 'MONTH', lbl: 'Bulan Ini' },
+      { id: 'CUSTOM', lbl: 'Pilih Tanggal' }
+    ].map(tf => {
+      return `<button type="button" class="sa-chip sm ${SuperAnalyticsState.timeframe === tf.id ? 'active' : ''}" onclick="SuperAnalytics.setTimeframe('${tf.id}')">${tf.lbl}</button>`;
     }).join('');
+
+    const customRangeHtml = SuperAnalyticsState.timeframe === 'CUSTOM' ? `
+      <div class="sa-custom-date-row">
+        <label>Dari: <input type="date" id="saDateStart" class="sa-date-input" value="${escapeHtml(SuperAnalyticsState.customStartDate)}" onchange="SuperAnalytics.setCustomDateRange(this.value, document.getElementById('saDateEnd')?.value || '')"></label>
+        <label>Sampai: <input type="date" id="saDateEnd" class="sa-date-input" value="${escapeHtml(SuperAnalyticsState.customEndDate)}" onchange="SuperAnalytics.setCustomDateRange(document.getElementById('saDateStart')?.value || '', this.value)"></label>
+      </div>
+    ` : '';
+
+    // Bangun Ringkasan Akurasi & Kecepatan + Submateri Terkuat/Terlemah
+    const sortedSubs = [...(m.subtopics || [])].filter(s => s.total >= 1);
+    const strongestSub = sortedSubs.length > 0
+      ? [...sortedSubs].sort((a, b) => (b.accuracyPct - a.accuracyPct) || (a.avgSec - b.avgSec))[0]
+      : null;
+    const weakestSub = sortedSubs.length > 0
+      ? [...sortedSubs].sort((a, b) => (a.accuracyPct - b.accuracyPct) || (b.avgSec - a.avgSec))[0]
+      : null;
+    const speedRatioPct = m.avgSecPerQ > 0 ? Math.min(100, Math.round((BKN_PG.TARGET_SEC / Math.max(10, m.avgSecPerQ)) * 100)) : 0;
+    const speedStatusText = m.avgSecPerQ === 0
+      ? 'Belum ada data waktu'
+      : (m.avgSecPerQ <= 45 ? 'Sangat Cepat ⚡' : (m.avgSecPerQ <= BKN_PG.TARGET_SEC ? 'Ideal Target SKD ✅' : 'Perlu Dipercepat ⏱️'));
+
+    // Bangun daftar 8 sesi pengerjaan terbaru (Multi-Source) terfilter rentang waktu
+    const { start: rStart, end: rEnd } = getDateBounds(SuperAnalyticsState.timeframe);
+    const recentSessionsMap = new Map();
+    filtered.forEach(a => {
+      const k = `${a.source}_${a.session_id}`;
+      if (!recentSessionsMap.has(k)) {
+        recentSessionsMap.set(k, {
+          source: a.source,
+          session_id: a.session_id,
+          package_id: a.package_id || '',
+          date: a.created_at,
+          total: 0,
+          correct: 0,
+          score: 0,
+          timeSec: 0
+        });
+      }
+      const s = recentSessionsMap.get(k);
+      s.total++;
+      if (a.is_correct) s.correct++;
+      s.score += safeNum(a.score_earned, 0);
+      s.timeSec += safeNum(a.time_spent_seconds, 0);
+      if (new Date(a.created_at) > new Date(s.date)) s.date = a.created_at;
+    });
+    const recentSessions = Array.from(recentSessionsMap.values())
+      .filter(s => {
+        const dt = new Date(s.date);
+        if (rStart && dt < rStart) return false;
+        if (rEnd && dt > rEnd) return false;
+        return true;
+      })
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 8);
+
+    const recentRowsHtml = recentSessions.length === 0
+      ? `<tr><td colspan="6" style="text-align:center; padding:1.25rem; color:#7A6F6E;">Belum ada riwayat pengerjaan pada filter &amp; rentang waktu ini.</td></tr>`
+      : recentSessions.map(s => {
+          const srcObj = SOURCE_LIST.find(x => x.id === s.source) || { icon: '📘', label: s.source };
+          const dtObj = new Date(s.date);
+          const dtStr = isNaN(dtObj.getTime()) ? '-' : dtObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+          const avgSpq = s.total > 0 ? Math.round(s.timeSec / s.total) : 0;
+          const accCls = acc >= 75 ? 'good' : (acc >= 50 ? 'mid' : 'low');
+          const titleStr = s.package_id ? `${srcObj.icon} ${srcObj.label} • ${escapeHtml(s.package_id)}` : `${srcObj.icon} ${srcObj.label}`;
+          return `
+            <tr>
+              <td><span class="sa-rec-date">${dtStr}</span></td>
+              <td><strong class="sa-rec-title">${titleStr}</strong></td>
+              <td>${s.total} soal</td>
+              <td><strong>${s.score}</strong></td>
+              <td><span class="sa-rec-pill ${accCls}">${acc}%</span></td>
+              <td><span class="sa-rec-speed">⏱️ ${avgSpq > 0 ? `${avgSpq}s/soal` : formatSec(s.timeSec)}</span></td>
+            </tr>
+          `;
+        }).join('');
 
     const activeFilterCount =
       SuperAnalyticsState.pillars.size +
@@ -1201,6 +1324,106 @@
           <div class="sa-filter-row">
             <span class="sa-filter-label"><i class="fa-regular fa-calendar"></i> Rentang Waktu:</span>
             <div class="sa-chip-group" id="saTimeChips">${timeChipsHtml}</div>
+          </div>
+          ${customRangeHtml}
+        </div>
+
+        <!-- Quick Timeframe Bar (Selalu Tampil agar Mudah Ganti Waktu) -->
+        <div class="sa-quick-time-bar">
+          <span class="sqt-label"><i class="fa-regular fa-clock"></i> Periode:</span>
+          <div class="sa-chip-group">${timeChipsHtml}</div>
+        </div>
+        ${!isExp ? customRangeHtml : ''}
+      </section>
+
+      <!-- A2. RINGKASAN HASIL BELAJAR & PENCAPAIAN (AKURASI × KECEPATAN) -->
+      <section class="sa-card sa-overview-deck">
+        <div class="sa-overview-head">
+          <div>
+            <h3>Ringkasan Hasil Belajar</h3>
+            <p>Perbandingan <b>Akurasi</b> &amp; <b>Kecepatan Kerja Soal</b> (${escapeHtml(tDesc)})</p>
+          </div>
+          <span class="sa-overview-pill">${speedStatusText}</span>
+        </div>
+
+        <div class="sa-overview-grid-4">
+          <div class="sa-ov-card ov-peach">
+            <div class="sa-ov-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="sa-ov-body">
+              <span class="sa-ov-lbl">Sesi Selesai</span>
+              <strong class="sa-ov-val">${m.sessionCount} <small>sesi</small></strong>
+              <span class="sa-ov-sub">${escapeHtml(sDesc)}</span>
+            </div>
+          </div>
+          <div class="sa-ov-card ov-lavender">
+            <div class="sa-ov-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+            <div class="sa-ov-body">
+              <span class="sa-ov-lbl">Soal Dikerjakan</span>
+              <strong class="sa-ov-val">${m.total} <small>butir</small></strong>
+              <span class="sa-ov-sub">✅ ${m.correct} Benar • ❌ ${m.wrong} Salah</span>
+            </div>
+          </div>
+          <div class="sa-ov-card ov-emerald">
+            <div class="sa-ov-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="sa-ov-body">
+              <span class="sa-ov-lbl">Akurasi Jawaban</span>
+              <strong class="sa-ov-val">${m.accuracyPct}%</strong>
+              <span class="sa-ov-sub">Target aman SKD ≥ 75%</span>
+            </div>
+          </div>
+          <div class="sa-ov-card ov-amber">
+            <div class="sa-ov-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <div class="sa-ov-body">
+              <span class="sa-ov-lbl">Kecepatan Kerja</span>
+              <strong class="sa-ov-val">${m.avgSecPerQ > 0 ? `${m.avgSecPerQ}s` : '--'} <small>/soal</small></strong>
+              <span class="sa-ov-sub">Target ideal BKN ≤ 54s/soal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sa-achieve-grid-4">
+          <div class="sa-ach-card">
+            <span class="sa-ach-lbl"><i class="fa-regular fa-clock"></i> Total Waktu Belajar</span>
+            <strong>${formatSec(m.totalTimeSec)}</strong>
+            <small>dari ${m.sessionCount} sesi tercatat</small>
+          </div>
+          <div class="sa-ach-card">
+            <span class="sa-ach-lbl"><i class="fa-solid fa-bolt"></i> Efisiensi Waktu</span>
+            <strong>${speedRatioPct}%</strong>
+            <small>${m.avgSecPerQ > 0 ? (m.avgSecPerQ <= 54 ? 'Lebih cepat dari batas BKN' : 'Masih di atas 54s/soal') : 'Mulai latihan untuk mengukur'}</small>
+          </div>
+          <div class="sa-ach-card ach-good">
+            <span class="sa-ach-lbl"><i class="fa-solid fa-medal"></i> Submateri Terkuat</span>
+            <strong>${strongestSub ? escapeHtml(strongestSub.name) : '-'}</strong>
+            <small>${strongestSub ? `Akurasi ${strongestSub.accuracyPct}% • ${strongestSub.avgSec}s/soal` : 'Belum ada data'}</small>
+          </div>
+          <div class="sa-ach-card ach-warn">
+            <span class="sa-ach-lbl"><i class="fa-solid fa-fire"></i> Prioritas Latihan</span>
+            <strong>${weakestSub ? escapeHtml(weakestSub.name) : '-'}</strong>
+            <small>${weakestSub ? `Akurasi ${weakestSub.accuracyPct}% • ${weakestSub.avgSec}s/soal` : 'Belum ada data'}</small>
+          </div>
+        </div>
+
+        <!-- Pengerjaan Terbaru (Multi-Source) -->
+        <div class="sa-recent-box">
+          <div class="sa-recent-head">
+            <h4><i class="fa-solid fa-clock-rotate-left"></i> Pengerjaan Terbaru</h4>
+            <button type="button" class="sa-btn-link" onclick="if(typeof openHistoryModal==='function') openHistoryModal()">Lihat semua riwayat →</button>
+          </div>
+          <div class="sa-recent-table-wrap">
+            <table class="sa-recent-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Aktivitas / Paket</th>
+                  <th>Soal</th>
+                  <th>Skor</th>
+                  <th>Akurasi</th>
+                  <th>Kecepatan</th>
+                </tr>
+              </thead>
+              <tbody>${recentRowsHtml}</tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1442,6 +1665,13 @@
       renderSuperAnalyticsDashboard();
     },
 
+    setCustomDateRange(startStr, endStr) {
+      SuperAnalyticsState.timeframe = 'CUSTOM';
+      SuperAnalyticsState.customStartDate = startStr || '';
+      SuperAnalyticsState.customEndDate = endStr || '';
+      renderSuperAnalyticsDashboard();
+    },
+
     setSubtopicSort(sortKey) {
       SuperAnalyticsState.subtopicSort = sortKey || 'acc_asc';
       renderSuperAnalyticsDashboard();
@@ -1457,6 +1687,8 @@
       SuperAnalyticsState.sources.clear();
       SuperAnalyticsState.toTierFilter = 'ALL';
       SuperAnalyticsState.timeframe = 'ALL';
+      SuperAnalyticsState.customStartDate = '';
+      SuperAnalyticsState.customEndDate = '';
       renderSuperAnalyticsDashboard();
     },
 
