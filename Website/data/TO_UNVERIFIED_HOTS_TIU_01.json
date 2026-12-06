@@ -13,7 +13,7 @@
       "<p style=\"text-align:justify\">Tidak ada mahasiswa semester akhir yang menjadi peserta magang di laboratorium kimia.</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Premis 1 universal negatif (tidak ada A yang B) dan premis 2 partikular afirmatif (sebagian A adalah C). Maka anggota C yang termasuk A pasti tidak memiliki sifat B: <strong>Sebagian mahasiswa semester akhir tidak diizinkan membawa minuman ke ruang uji</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Premis 1 universal negatif (tidak ada A yang B) dan premis 2 partikular afirmatif (sebagian A adalah C). Maka anggota C yang termasuk A pasti tidak memiliki sifat B: <strong>Sebagian mahasiswa semester akhir tidak diizinkan membawa minuman ke ruang uji</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kuantor \"Semua\" & \"Sebagian\"):</b><br>Anggap kata <b>\"Semua\"</b> itu menyeluruh (100%), sedangkan <b>\"Sebagian/Ada\"</b> itu minimal satu orang/benda saja. Kalau satu premis memakai <i>Semua</i> dan premis lain memakai <i>Sebagian</i>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian/Ada</b>—jangan pilih kesimpulan yang menggeneralisasi \"Semua\".\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -37,7 +37,7 @@
       "<p style=\"text-align:justify\">Tidak ada relawan kesehatan yang ditugaskan sebagai pengemudi unit darurat.</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Premis 2 menyatakan ada sebagian relawan kesehatan yang belum memiliki sertifikat mengemudi ambulans, dan premis 3 menegaskan mereka tidak ditugaskan sebagai pengemudi unit darurat. Kesimpulan sah: <strong>Opsi C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Premis 2 menyatakan ada sebagian relawan kesehatan yang belum memiliki sertifikat mengemudi ambulans, dan premis 3 menegaskan mereka tidak ditugaskan sebagai pengemudi unit darurat. Kesimpulan sah: <strong>Opsi C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kuantor \"Semua\" & \"Sebagian\"):</b><br>Anggap kata <b>\"Semua\"</b> itu menyeluruh (100%), sedangkan <b>\"Sebagian/Ada\"</b> itu minimal satu orang/benda saja. Kalau satu premis memakai <i>Semua</i> dan premis lain memakai <i>Sebagian</i>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian/Ada</b>—jangan pilih kesimpulan yang menggeneralisasi \"Semua\".\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -61,7 +61,7 @@
       "<p style=\"text-align:justify\">Operasional ruang server hanya bergantung pada pasokan listrik utama.</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Modus Tollens + Hukum De Morgan: negasi dari (P dan Q) adalah (bukan P ATAU bukan Q). Maka kesimpulan sahnya adalah <strong>Opsi C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Modus Tollens + Hukum De Morgan: negasi dari (P dan Q) adalah (bukan P ATAU bukan Q). Maka kesimpulan sahnya adalah <strong>Opsi C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Hukum De Morgan / Ingkaran Kalimat):</b><br>Kalau kamu ingin mencari <i>lawan/ingkaran</i> dari kalimat berpola \"DAN\" atau \"ATAU\", cukup balik semua bagiannya: kata <b>DAN</b> berubah jadi <b>ATAU</b> (begitu pula sebaliknya), lalu masing-masing pernyataan diberi kata <b>tidak/bukan</b>. Contoh gampangnya: lawan dari <i>\"Hujan DAN macet\"</i> adalah <i>\"Tidak hujan ATAU tidak macet\"</i>.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -85,7 +85,7 @@
       "<p style=\"text-align:justify\">Sebagian warga mengapresiasi kebersihan taman kota yang semakin terjaga.</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Argumen bergantung pada asumsi lampu sering redup. Opsi C langsung mematahkan asumsi itu karena keramaian kuliner malam membuat lampu terus menyala terang.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Argumen bergantung pada asumsi lampu sering redup. Opsi C langsung mematahkan asumsi itu karena keramaian kuliner malam membuat lampu terus menyala terang.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kuantor \"Semua\" & \"Sebagian\"):</b><br>Anggap kata <b>\"Semua\"</b> itu menyeluruh (100%), sedangkan <b>\"Sebagian/Ada\"</b> itu minimal satu orang/benda saja. Kalau satu premis memakai <i>Semua</i> dan premis lain memakai <i>Sebagian</i>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian/Ada</b>—jangan pilih kesimpulan yang menggeneralisasi \"Semua\".\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -109,7 +109,7 @@
       "<p style=\"text-align:justify\">Fakta tersebut tidak berkaitan dengan Argumen 1 maupun Argumen 2.</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Fakta lapangan secara langsung membuktikan peningkatan 2 kali lipat pekerja bersepeda setelah rak parkir aman dibangun di stasiun (mendukung Argumen 1), tanpa membahas jalur pejalan kaki menuju pasar.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Fakta lapangan secara langsung membuktikan peningkatan 2 kali lipat pekerja bersepeda setelah rak parkir aman dibangun di stasiun (mendukung Argumen 1), tanpa membahas jalur pejalan kaki menuju pasar.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kuantor \"Semua\" & \"Sebagian\"):</b><br>Anggap kata <b>\"Semua\"</b> itu menyeluruh (100%), sedangkan <b>\"Sebagian/Ada\"</b> itu minimal satu orang/benda saja. Kalau satu premis memakai <i>Semua</i> dan premis lain memakai <i>Sebagian</i>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian/Ada</b>—jangan pilih kesimpulan yang menggeneralisasi \"Semua\".\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -133,7 +133,7 @@
       "<p style=\"text-align:justify\">Kedua kesimpulan tidak dapat dinilai kebenarannya.</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Silogisme berantai menghasilkan Kesimpulan (1) benar. Kesimpulan (2) salah karena membalik arah himpunan secara tidak sah.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Silogisme berantai menghasilkan Kesimpulan (1) benar. Kesimpulan (2) salah karena membalik arah himpunan secara tidak sah.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kuantor \"Semua\" & \"Sebagian\"):</b><br>Anggap kata <b>\"Semua\"</b> itu menyeluruh (100%), sedangkan <b>\"Sebagian/Ada\"</b> itu minimal satu orang/benda saja. Kalau satu premis memakai <i>Semua</i> dan premis lain memakai <i>Sebagian</i>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian/Ada</b>—jangan pilih kesimpulan yang menggeneralisasi \"Semua\".\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -157,7 +157,7 @@
       "<p style=\"text-align:justify\">Eko</p>\n"
     ],
     "kunci": 5,
-    "pembahasan": "<p style=\"text-align:justify\">Pada 6 kursi melingkar (jam 12, 2, 4, 6, 8, 10): Adi (6), Dini (12), kiri Adi = Bela (8), hadapan Bela = Candra (2), kanan Adi = Eko (4). Kursi kosong di posisi 10 tepat berhadapan dengan posisi 4, yaitu <strong>Eko</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: E</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Pada 6 kursi melingkar (jam 12, 2, 4, 6, 8, 10): Adi (6), Dini (12), kiri Adi = Bela (8), hadapan Bela = Candra (2), kanan Adi = Eko (4). Kursi kosong di posisi 10 tepat berhadapan dengan posisi 4, yaitu <strong>Eko</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: E</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -181,7 +181,7 @@
       "<p style=\"text-align:justify\">7 rute</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Rute via B: A-B-D-F, A-B-D-E-F, A-B-E-F (3 rute). Rute via C: A-C-D-F, A-C-D-E-F (2 rute). Total = <strong>5 rute</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal (Dengan Simulasi Gambar):</strong><br>\n    <div style=\"margin:0.65rem 0;\">\n      <img src=\"assets/images/soal/hots_tiu_p1_no8_rute.svg\" alt=\"Diagram Simulasi Rute Gudang A ke F\" style=\"max-width:100%; border-radius:12px;\">\n    </div>\n    Agar tidak ada rute yang terlewat, kita pecah perjalanan berdasarkan cabang pertama dari Gudang A:<br>\n    1. <b>Jika lewat Gudang B (ada 3 rute):</b><br>\n       &nbsp;&nbsp;• A → B → D → F<br>\n       &nbsp;&nbsp;• A → B → D → E → F<br>\n       &nbsp;&nbsp;• A → B → E → F<br>\n    2. <b>Jika lewat Gudang C (ada 2 rute):</b><br>\n       &nbsp;&nbsp;• A → C → D → F<br>\n       &nbsp;&nbsp;• A → C → D → E → F<br>\n    Total semua rute berbeda = 3 + 2 = <b>5 rute</b>.<br>\n    <b>Jawaban: C (5 rute)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Cara Cepat Menghitung Banyak Rute / Graf Berarah):</b><br>\n    Untuk soal jalur satu arah, biasakan menggambar titik-titik pos dan panahnya secara cepat di kertas buram. Lalu hitung rute dari cabang awal satu per satu dan <b>jumlahkan</b>. Cara visual ini jauh lebih cepat dan anti-lupa dibanding membayangkan rute di kepala.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -205,7 +205,7 @@
       "<p style=\"text-align:justify\">Berkas T memiliki status yang sama dengan berkas S.</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Urutan pasti: (1) P [disetujui], (2) S [perlu revisi]. Tersisa urutan 3, 4, 5 untuk Q, R, T. Karena R tepat setelah Q dan tidak ada yang ditolak, Q-R harus di urutan (3,4) agar urutan terakhir (5) yang berstatus ditolak ditempati oleh <strong>T</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Urutan pasti: (1) P [disetujui], (2) S [perlu revisi]. Tersisa urutan 3, 4, 5 untuk Q, R, T. Karena R tepat setelah Q dan tidak ada yang ditolak, Q-R harus di urutan (3,4) agar urutan terakhir (5) yang berstatus ditolak ditempati oleh <strong>T</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -229,7 +229,7 @@
       "<p style=\"text-align:justify\">K, M, dan O</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Karena K di Ruang Barat, maka L wajib ikut di Ruang Barat (bersama N). Ruang Barat sudah penuh: K, L, N (3 lukisan). Maka Ruang Timur pasti berisi 3 lukisan tersisa, yaitu <strong>M, O, dan P</strong> (Opsi A).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Karena K di Ruang Barat, maka L wajib ikut di Ruang Barat (bersama N). Ruang Barat sudah penuh: K, L, N (3 lukisan). Maka Ruang Timur pasti berisi 3 lukisan tersisa, yaitu <strong>M, O, dan P</strong> (Opsi A).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -253,7 +253,7 @@
       "<p style=\"text-align:justify\">C – B – A – D</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Dari syarat: B &gt; A &gt; C dan C &gt; D. Maka urutan tunggal dari tertinggi ke terendah adalah <strong>B – A – C – D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dari syarat: B &gt; A &gt; C dan C &gt; D. Maka urutan tunggal dari tertinggi ke terendah adalah <strong>B – A – C – D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -277,7 +277,7 @@
       "<p>3,5</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">\\(1,75 + 2,25 = 4\\), lalu \\(\\frac{3}{5} \\times 2,5 = 1,5\\). Hasil: \\(4 - 1,5 = \\mathbf{2,5}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">\\(1,75 + 2,25 = 4\\), lalu \\(\\frac{3}{5} \\times 2,5 = 1,5\\). Hasil: \\(4 - 1,5 = \\mathbf{2,5}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -301,7 +301,7 @@
       "<p>3,5</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">\\(\\frac{7}{8} \\times 3,2 = 7 \\times 0,4 = 2,8\\); \\(\\frac{3}{4} \\div 1,5 = 0,75 \\div 1,5 = 0,5\\). Maka \\(2,8 - 0,5 + 0,7 = \\mathbf{3,0}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">\\(\\frac{7}{8} \\times 3,2 = 7 \\times 0,4 = 2,8\\); \\(\\frac{3}{4} \\div 1,5 = 0,75 \\div 1,5 = 0,5\\). Maka \\(2,8 - 0,5 + 0,7 = \\mathbf{3,0}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -325,7 +325,7 @@
       "<p>3.060</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">\\(76 \\div 19 = 4\\) persis, sehingga \\(612 \\times 4 = 2.448\\). Estimasi terdekatnya adalah <strong>2.450</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">\\(76 \\div 19 = 4\\) persis, sehingga \\(612 \\times 4 = 2.448\\). Estimasi terdekatnya adalah <strong>2.450</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -349,7 +349,7 @@
       "<p>1.890</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">\\(52 \\div 26 = 2\\) persis, sehingga \\(846 \\times 2 = 1.692\\). Estimasi terdekatnya adalah <strong>1.690</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">\\(52 \\div 26 = 2\\) persis, sehingga \\(846 \\times 2 = 1.692\\). Estimasi terdekatnya adalah <strong>1.690</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -373,7 +373,7 @@
       "<p>156 &divide; 12 dan 196 &divide; 14</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Opsi B: \\(168 \\div 14 = 12\\) dan \\(192 \\div 16 = 12\\) (keduanya menghasilkan 12 donat per kotak).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Opsi B: \\(168 \\div 14 = 12\\) dan \\(192 \\div 16 = 12\\) (keduanya menghasilkan 12 donat per kotak).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -397,7 +397,7 @@
       "<p>22 &times; 15 dan 25 &times; 13</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Opsi B: \\(24 \\times 15 = 360\\) dan \\(30 \\times 12 = 360\\) (sama).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Opsi B: \\(24 \\times 15 = 360\\) dan \\(30 \\times 12 = 360\\) (sama).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -414,14 +414,14 @@
     "namaKategori": "Tes Intelegensi Umum",
     "pertanyaan": "<p style=\"text-align:justify\">6&nbsp;&nbsp;&nbsp;18&nbsp;&nbsp;&nbsp;14&nbsp;&nbsp;&nbsp;42&nbsp;&nbsp;&nbsp;34&nbsp;&nbsp;&nbsp;102&nbsp;&nbsp;&nbsp;&hellip;</p>\n",
     "pilihan": [
-      "<p>86</p>\n",
-      "<p>90</p>\n",
-      "<p>94</p>\n",
-      "<p>98</p>\n",
-      "<p>110</p>\n"
+      "248",
+      "254",
+      "258",
+      "262",
+      "266"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Pola: &times;3, &minus;4, &times;3, &minus;8, &times;3, &minus;12 &rarr; \\(102 - 12 = \\mathbf{90}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Perhatikan pola operasi yang berjalan selang-seling (kali 3, lalu dikurangi kelipatan 4 secara berurutan):<br>\n    • 6 <b>× 3</b> = 18<br>\n    • 18 <b>− 4</b> = 14<br>\n    • 14 <b>× 3</b> = 42<br>\n    • 42 <b>− 8</b> = 34<br>\n    • 34 <b>× 3</b> = 102<br>\n    • 102 <b>− 12</b> = 90 <i>(di sini jelas pengurangannya bertambah 4 tiap langkah: −4, −8, −12, bukan dikali 2)</i><br>\n    • 90 <b>× 3</b> = 270<br>\n    • Langkah selanjutnya: 270 <b>− 16</b> = <b>254</b>.<br>\n    <b>Jawaban: B (254)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Kombinasi & Cara Menghindari Jebakan Pola):</b><br>\n    Jika angka dalam deret terlihat melonjak tajam lalu turun sedikit (seperti 6 → 18 → 14 → 42), hampir pasti polanya adalah <b>kombinasi perkalian dan pengurangan</b>. Selalu cek minimal 3 langkah pengurangan (−4, −8, −12) agar yakin apakah pengurangnya bertambah tetap (+4) atau berlipat ganda (×2).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -429,7 +429,8 @@
     "tiuKelompok": "perhitungan",
     "tiuKelompokNama": "Perhitungan (Numerik)",
     "subKategori": "deret_angka",
-    "subKategoriNama": "Deret Angka"
+    "subKategoriNama": "Deret Angka",
+    "soal": "6, 18, 14, 42, 34, 102, 90, 270, ..."
   },
   {
     "id": 920119,
@@ -445,7 +446,7 @@
       "<p>71</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Setiap naik 3 urutan, nilai naik 12 (+4 per urutan). Rumus: \\(4n - 1\\). Untuk \\(n = 17\\): \\(4(17) - 1 = \\mathbf{67}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Setiap naik 3 urutan, nilai naik 12 (+4 per urutan). Rumus: \\(4n - 1\\). Untuk \\(n = 17\\): \\(4(17) - 1 = \\mathbf{67}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -469,7 +470,7 @@
       "<p>80</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Polanya adalah \\(5 \\times n\\). Maka untuk urutan ke-14: \\(5 \\times 14 = \\mathbf{70}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Polanya adalah \\(5 \\times n\\). Maka untuk urutan ke-14: \\(5 \\times 14 = \\mathbf{70}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Cepat Penalaran Analitis):</b><br>Kunci soal urutan/posisi adalah <b>mulai dari syarat yang paling pasti</b> (misalnya \"A duduk paling ujung\" atau \"B tepat di sebelah C\"). Tulis simbol singkat 1 huruf (A, B, C) dalam kotak/garis, lalu coret opsi jawaban yang melanggar syarat satu per satu—biasanya sisa 1 jawaban benar dalam hitungan detik.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -493,7 +494,7 @@
       "<p>90</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Pola: \\(Y = X^2 + 5\\). Untuk \\(X = 9\\): \\(9^2 + 5 = 81 + 5 = \\mathbf{86}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Pola: \\(Y = X^2 + 5\\). Untuk \\(X = 9\\): \\(9^2 + 5 = 81 + 5 = \\mathbf{86}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Cara Cepat Membaca Deret Angka):</b><br>Saat melihat deret angka, cek 3 pola paling sering muncul: (1) <b>selisih antar angka berdekatan</b> (+, -, ×, ÷), (2) <b>pola lompat 1 atau 2 angka</b> (selang-seling) jika angkanya naik-turun, dan (3) <b>pola bertingkat</b> jika selisih pertamanya belum sama. Biasakan tulis selisih di atas/bawah angka agar polanya langsung terlihat.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -517,7 +518,7 @@
       "<p>44</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Pola setiap baris: \\(C = A^2 + B\\). Baris 1: \\(4^2 + 5 = 21\\); Baris 2: \\(5^2 + 7 = 32\\); Baris 3: \\(6^2 + 4 = 36 + 4 = \\mathbf{40}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Pola setiap baris: \\(C = A^2 + B\\). Baris 1: \\(4^2 + 5 = 21\\); Baris 2: \\(5^2 + 7 = 32\\); Baris 3: \\(6^2 + 4 = 36 + 4 = \\mathbf{40}\\).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Cara Cepat Membaca Deret Angka):</b><br>Saat melihat deret angka, cek 3 pola paling sering muncul: (1) <b>selisih antar angka berdekatan</b> (+, -, ×, ÷), (2) <b>pola lompat 1 atau 2 angka</b> (selang-seling) jika angkanya naik-turun, dan (3) <b>pola bertingkat</b> jika selisih pertamanya belum sama. Biasakan tulis selisih di atas/bawah angka agar polanya langsung terlihat.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -541,7 +542,7 @@
       "<p>Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Dari (1): kecepatan Pompa B = \\(1,5 \\times 16 = 24\\) liter/menit, sehingga waktu = \\(600 \\div 24 = 25\\) menit (cukup). Pernyataan (2) tidak berkaitan dengan kecepatan Pompa B (tidak cukup).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dari (1): kecepatan Pompa B = \\(1,5 \\times 16 = 24\\) liter/menit, sehingga waktu = \\(600 \\div 24 = 25\\) menit (cukup). Pernyataan (2) tidak berkaitan dengan kecepatan Pompa B (tidak cukup).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Membedakan Perbandingan Senilai vs Berbalik Nilai):</b><br>Tanya ke diri sendiri: <i>\"Kalau yang satu makin besar, pasangannya ikut besar atau malah makin kecil?\"</i><br>• Ikut besar (misal makin banyak barang → makin mahal) = <b>Senilai</b> (kali silang).<br>• Makin kecil (misal makin banyak pekerja → waktu selesai makin cepat) = <b>Berbalik Nilai</b> (kali lurus sejajar).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -565,7 +566,7 @@
       "<p>Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Dengan pernyataan (1), berlaku perbandingan berbalik nilai: \\(12 \\times 6 = 18 \\times t \\Rightarrow t = 4\\) hari (cukup). Pernyataan (2) tidak memengaruhi kecepatan kerja (tidak cukup).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dengan pernyataan (1), berlaku perbandingan berbalik nilai: \\(12 \\times 6 = 18 \\times t \\Rightarrow t = 4\\) hari (cukup). Pernyataan (2) tidak memengaruhi kecepatan kerja (tidak cukup).</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Perbandingan Kuantitatif & Kecukupan Data):</b><br>Kamu <b>tidak selalu harus menghitung sampai tuntas</b>! Sering kali cukup bandingkan besar-kecilnya lewat penyederhanaan pecahan atau uji angka sederhana (misal angka positif, 0, dan negatif). Jika hasilnya bisa berubah-ubah tergantung angka yang dimasukkan, berarti hubungan tidak dapat ditentukan.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -589,7 +590,7 @@
       "<p>6 orang</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Sisa hari rencana = 15 hari, sisa efektif = 12 hari. Tambahan penjahit = \\(\\frac{3 \\times 16}{12} = \\mathbf{4}\\) orang.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Sisa hari rencana = 15 hari, sisa efektif = 12 hari. Tambahan penjahit = \\(\\frac{3 \\times 16}{12} = \\mathbf{4}\\) orang.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Membedakan Perbandingan Senilai vs Berbalik Nilai):</b><br>Tanya ke diri sendiri: <i>\"Kalau yang satu makin besar, pasangannya ikut besar atau malah makin kecil?\"</i><br>• Ikut besar (misal makin banyak barang → makin mahal) = <b>Senilai</b> (kali silang).<br>• Makin kecil (misal makin banyak pekerja → waktu selesai makin cepat) = <b>Berbalik Nilai</b> (kali lurus sejajar).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -613,7 +614,7 @@
       "<p>5 jam 30 menit</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Jarak 2 jam pertama = 120 km; sisa jarak = 150 km ditempuh dalam \\(150 \\div 75 = 2\\) jam. Total = 2 jam + 30 menit + 2 jam = <strong>4 jam 30 menit</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Jarak 2 jam pertama = 120 km; sisa jarak = 150 km ditempuh dalam \\(150 \\div 75 = 2\\) jam. Total = 2 jam + 30 menit + 2 jam = <strong>4 jam 30 menit</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Membedakan Perbandingan Senilai vs Berbalik Nilai):</b><br>Tanya ke diri sendiri: <i>\"Kalau yang satu makin besar, pasangannya ikut besar atau malah makin kecil?\"</i><br>• Ikut besar (misal makin banyak barang → makin mahal) = <b>Senilai</b> (kali silang).<br>• Makin kecil (misal makin banyak pekerja → waktu selesai makin cepat) = <b>Berbalik Nilai</b> (kali lurus sejajar).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -637,7 +638,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Dari gambar (1) ke (2), bangun organik besar menyusut dan bergeser menumpuk bangun garis tipis kecil, sedangkan bangun hitam pekat tetap di posisinya. Pola yang sama diterapkan pada gambar (3) sehingga menghasilkan opsi <strong>B</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dari gambar (1) ke (2), bangun organik besar menyusut dan bergeser menumpuk bangun garis tipis kecil, sedangkan bangun hitam pekat tetap di posisinya. Pola yang sama diterapkan pada gambar (3) sehingga menghasilkan opsi <strong>B</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -661,7 +662,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 4,
-    "pembahasan": "<p style=\"text-align:justify\">Aturan pergeseran searah jarum jam pada segidelapan A–H: garis solid (+1,+1), garis putus-putus (+2,+2), garis pita ganda (+1,+1), dan garis abu-abu (tetap, +1). Diterapkan pada gambar (3) menghasilkan opsi <strong>D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: D</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Aturan pergeseran searah jarum jam pada segidelapan A–H: garis solid (+1,+1), garis putus-putus (+2,+2), garis pita ganda (+1,+1), dan garis abu-abu (tetap, +1). Diterapkan pada gambar (3) menghasilkan opsi <strong>D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: D</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -685,7 +686,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Dari (1) ke (2), seluruh bangun berotasi 90&deg; searah jarum jam, warna bentuk tetesan terinversi (hitam &harr; putih), dan jumlah titik bertambah 1. Diterapkan pada (3) menghasilkan opsi <strong>A</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dari (1) ke (2), seluruh bangun berotasi 90&deg; searah jarum jam, warna bentuk tetesan terinversi (hitam &harr; putih), dan jumlah titik bertambah 1. Diterapkan pada (3) menghasilkan opsi <strong>A</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -709,7 +710,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Siku-L hitam bergerak 1 langkah searah jarum jam di tepi sekaligus berotasi 90&deg;, botol putih selalu berada berlawanan (4 langkah di belakang) di tepi, sedangkan silang (&times;) dan segienam abu-abu saling bertukar siklus 4 posisi. Posisi pada langkah (5) adalah opsi <strong>C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Siku-L hitam bergerak 1 langkah searah jarum jam di tepi sekaligus berotasi 90&deg;, botol putih selalu berada berlawanan (4 langkah di belakang) di tepi, sedangkan silang (&times;) dan segienam abu-abu saling bertukar siklus 4 posisi. Posisi pada langkah (5) adalah opsi <strong>C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -733,7 +734,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 5,
-    "pembahasan": "<p style=\"text-align:justify\">Garis gelombang berotasi 90&deg; searah jarum jam tiap langkah, tetesan hitam berpindah kuadran berlawanan jarum jam, dan puncak garis zig-zag bertambah 1 (1 &rarr; 2 &rarr; 3 &rarr; 4). Maka jawaban langkah (4) adalah opsi <strong>E</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: E</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Garis gelombang berotasi 90&deg; searah jarum jam tiap langkah, tetesan hitam berpindah kuadran berlawanan jarum jam, dan puncak garis zig-zag bertambah 1 (1 &rarr; 2 &rarr; 3 &rarr; 4). Maka jawaban langkah (4) adalah opsi <strong>E</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: E</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -757,7 +758,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 2,
-    "pembahasan": "<p style=\"text-align:justify\">Spiral berotasi 90&deg; searah jarum jam, titik hitam berpindah 90&deg; searah jarum jam mengelilingi tepi, dan garis diagonal abu-abu bergantian arah tiap langkah. Gambar yang tepat untuk posisi (4) adalah opsi <strong>B</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Spiral berotasi 90&deg; searah jarum jam, titik hitam berpindah 90&deg; searah jarum jam mengelilingi tepi, dan garis diagonal abu-abu bergantian arah tiap langkah. Gambar yang tepat untuk posisi (4) adalah opsi <strong>B</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: B</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -781,7 +782,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 1,
-    "pembahasan": "<p style=\"text-align:justify\">Setiap baris dan kolom pada matriks 3&times;3 memuat tepat satu dari tiap bentuk organik luar, jenis garis potong, dan posisi titik hitam. Elemen yang melengkapi baris ke-3 dan kolom ke-3 adalah opsi <strong>A</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Setiap baris dan kolom pada matriks 3&times;3 memuat tepat satu dari tiap bentuk organik luar, jenis garis potong, dan posisi titik hitam. Elemen yang melengkapi baris ke-3 dan kolom ke-3 adalah opsi <strong>A</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: A</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Penalaran Matriks 3×3):</b><br>Pada kotak 3×3, baca pola <b>per baris (kiri ke kanan)</b> atau <b>per kolom (atas ke bawah)</b>. Pola paling umum: tiap baris harus memuat 3 bentuk/warna berbeda tanpa berulang, atau kotak ke-3 adalah gabungan/pengurangan dari kotak 1 dan kotak 2.\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -805,7 +806,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 4,
-    "pembahasan": "<p style=\"text-align:justify\">Setiap baris mengikuti aturan superposisi XOR (Kolom 1 + Kolom 2 = Kolom 3): elemen garis/titik yang sama pada Kolom 1 dan Kolom 2 saling menghilangkan, sedangkan yang berbeda tetap dipertahankan. Hasil baris ke-3 adalah opsi <strong>D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: D</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Setiap baris mengikuti aturan superposisi XOR (Kolom 1 + Kolom 2 = Kolom 3): elemen garis/titik yang sama pada Kolom 1 dan Kolom 2 saling menghilangkan, sedangkan yang berbeda tetap dipertahankan. Hasil baris ke-3 adalah opsi <strong>D</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: D</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
@@ -829,7 +830,7 @@
       "<p>E</p>\n"
     ],
     "kunci": 3,
-    "pembahasan": "<p style=\"text-align:justify\">Dari kiri ke kanan pada setiap baris, panah abu-abu berotasi 90&deg; searah jarum jam dan jumlah titik hitam pada Kolom 3 merupakan penjumlahan titik Kolom 1 + Kolom 2 (2 + 2 = 4 titik). Maka jawabannya adalah opsi <strong>C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n",
+    "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.75rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <p style=\"text-align:justify\">Dari kiri ke kanan pada setiap baris, panah abu-abu berotasi 90&deg; searah jarum jam dan jumlah titik hitam pada Kolom 3 merupakan penjumlahan titik Kolom 1 + Kolom 2 (2 + 2 = 4 titik). Maka jawabannya adalah opsi <strong>C</strong>.</p>\n<p style=\"text-align:justify\"><strong>Jawaban: C</strong></p>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi:</b><br>Biasakan membaca inti pertanyaan terlebih dahulu, catat informasi penting secara ringkas, lalu eliminasi opsi yang paling tidak masuk akal agar waktu pengerjaan tetap efisien (target ≤ 54 detik/soal).\n  </div>\n</div>",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
