@@ -2484,3 +2484,184 @@ body {
   .sa-overview-grid-4,
   .sa-achieve-grid-4 { grid-template-columns: 1fr; }
 }
+
+
+/* =====================================================================
+   4 MENU UTAMA STATISTIK (ALL | TWK | TIU | TKP) — ON-POINT & FRIENDLY
+   ===================================================================== */
+.sa-main-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+.sa-main-tab {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #EFEAE6;
+  border-radius: 20px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #7A6F6E;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: inherit;
+  box-shadow: 0 6px 16px rgba(92, 60, 52, 0.04);
+}
+
+.sa-main-tab:hover {
+  border-color: #FF9466;
+  color: #2D2424;
+  transform: translateY(-2px);
+}
+
+.sa-main-tab.active {
+  background: linear-gradient(135deg, #FF7A45, #FF9466);
+  border-color: #FF7A45;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(255, 122, 69, 0.28);
+}
+
+.sa-pilar-jump-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.sa-pilar-jump-card {
+  text-align: left;
+  background: #FAF8F5;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 20px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.sa-pilar-jump-card:hover {
+  border-color: #FF9466;
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(92, 60, 52, 0.08);
+}
+
+.spj-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.spj-badge {
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.spj-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #2D2424;
+  flex: 1;
+}
+
+.spj-arrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #FF7A45;
+}
+
+.spj-bar-track {
+  height: 10px;
+  background: #EFEAE6;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+}
+
+.spj-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.spj-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #7A6F6E;
+}
+
+.sa-tkp-dist-card,
+.sa-sub-win-card {
+  background: #FAF8F5;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 22px;
+  padding: 1.15rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.sa-tkp-dist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.sa-tkp-dist-head h4,
+.sa-sub-win-card h4 {
+  margin: 0 0 0.85rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #2D2424;
+}
+
+.sa-tkp-dist-head h4 {
+  margin-bottom: 0;
+}
+
+.sa-sub-win-list,
+.sa-tkp-dist-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sa-sub-win-row {
+  background: #ffffff;
+  border: 1px solid #EFEAE6;
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+}
+
+.ssw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ssw-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #2D2424;
+}
+
+.ssw-stats {
+  font-size: 0.78rem;
+  color: #7A6F6E;
+}
+
+@media (max-width: 900px) {
+  .sa-main-tabs { grid-template-columns: repeat(2, 1fr); }
+  .sa-pilar-jump-grid { grid-template-columns: 1fr; }
+}

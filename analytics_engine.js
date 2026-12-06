@@ -22,6 +22,7 @@
   ];
 
   const SuperAnalyticsState = {
+    activeTab: 'ALL',        // 'ALL' | 'TWK' | 'TIU' | 'TKP'
     pillars: new Set(),      // Empty = ALL pillars
     sources: new Set(),      // Empty = ALL sources
     toTierFilter: 'ALL',     // 'ALL' | 'VERIFIED' | 'UNVERIFIED' (special users only)
@@ -1336,265 +1337,256 @@
         ${!isExp ? customRangeHtml : ''}
       </section>
 
-      <!-- A2. RINGKASAN HASIL BELAJAR & PENCAPAIAN (AKURASI × KECEPATAN) -->
-      <section class="sa-card sa-overview-deck">
-        <div class="sa-overview-head">
-          <div>
-            <h3>Ringkasan Hasil Belajar</h3>
-            <p>Perbandingan <b>Akurasi</b> &amp; <b>Kecepatan Kerja Soal</b> (${escapeHtml(tDesc)})</p>
-          </div>
-          <span class="sa-overview-pill">${speedStatusText}</span>
-        </div>
+      <!-- 4 MENU UTAMA STATISTIK (ALL | TWK | TIU | TKP) -->
+      <nav class="sa-main-tabs" role="tablist">
+        <button type="button" class="sa-main-tab ${SuperAnalyticsState.activeTab === 'ALL' ? 'active' : ''}" onclick="SuperAnalytics.setActiveTab('ALL')">🌐 All (Semua)</button>
+        <button type="button" class="sa-main-tab ${SuperAnalyticsState.activeTab === 'TWK' ? 'active' : ''}" onclick="SuperAnalytics.setActiveTab('TWK')">🛡️ TWK (5 Materi)</button>
+        <button type="button" class="sa-main-tab ${SuperAnalyticsState.activeTab === 'TIU' ? 'active' : ''}" onclick="SuperAnalytics.setActiveTab('TIU')">🧠 TIU (10 Materi)</button>
+        <button type="button" class="sa-main-tab ${SuperAnalyticsState.activeTab === 'TKP' ? 'active' : ''}" onclick="SuperAnalytics.setActiveTab('TKP')">❤️ TKP (6 Materi)</button>
+      </nav>
 
-        <div class="sa-overview-grid-4">
-          <div class="sa-ov-card ov-peach">
-            <div class="sa-ov-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="sa-ov-body">
-              <span class="sa-ov-lbl">Sesi Selesai</span>
-              <strong class="sa-ov-val">${m.sessionCount} <small>sesi</small></strong>
-              <span class="sa-ov-sub">${escapeHtml(sDesc)}</span>
+      ${(() => {
+        const tab = SuperAnalyticsState.activeTab || 'ALL';
+        const OFFICIAL_SUBS = {
+          TWK: [
+            { id: 'twk_nasionalisme', name: 'Nasionalisme', match: ['nasionalisme'] },
+            { id: 'twk_bela_negara', name: 'Bela Negara', match: ['bela negara', 'bela_negara'] },
+            { id: 'twk_integritas', name: 'Integritas', match: ['integritas'] },
+            { id: 'twk_empat_konsensus', name: 'Empat Konsensus Kebangsaan', match: ['konsensus', 'pilar negara', 'pilar_negara', 'pancasila', 'uud', 'sejarah'] },
+            { id: 'twk_bahasa_indonesia', name: 'Bahasa Indonesia', match: ['bahasa indonesia', 'bahasa_indonesia'] }
+          ],
+          TIU: [
+            { id: 'tiu_verbal_silogisme', name: 'Verbal (Silogisme)', match: ['silogisme', 'kuantor'] },
+            { id: 'tiu_verbal_analitis', name: 'Verbal (Analitis)', match: ['analitis'] },
+            { id: 'tiu_verbal_induktif', name: 'Verbal (Penalaran Induktif)', match: ['induktif'] },
+            { id: 'tiu_numerik_berhitung', name: 'Numerik (Berhitung)', match: ['berhitung', 'pecahan', 'aljabar'] },
+            { id: 'tiu_numerik_deret', name: 'Numerik (Deret Angka)', match: ['deret'] },
+            { id: 'tiu_numerik_perbandingan', name: 'Numerik (Perbandingan Kuantitatif)', match: ['perbandingan', 'kecukupan'] },
+            { id: 'tiu_numerik_cerita', name: 'Numerik (Soal Cerita)', match: ['cerita'] },
+            { id: 'tiu_figural_analogi', name: 'Figural (Analogi)', match: ['figural_analogi', 'figural (analogi)'] },
+            { id: 'tiu_figural_serial', name: 'Figural (Serial)', match: ['figural_serial', 'figural (serial)', 'figural'] },
+            { id: 'tiu_figural_matriks', name: 'Figural (Penalaran Matriks)', match: ['matriks'] }
+          ],
+          TKP: [
+            { id: 'tkp_pelayanan_publik', name: 'Pelayanan Publik', match: ['pelayanan'] },
+            { id: 'tkp_jejaring_kerja', name: 'Jejaring Kerja', match: ['jejaring'] },
+            { id: 'tkp_profesionalisme', name: 'Profesionalisme', match: ['profesionalisme'] },
+            { id: 'tkp_sosial_budaya', name: 'Sosial Budaya', match: ['sosial', 'budaya'] },
+            { id: 'tkp_tik', name: 'Teknologi Informasi & Komunikasi (TIK)', match: ['tik', 'teknologi'] },
+            { id: 'tkp_anti_radikalisme', name: 'Anti Radikalisme', match: ['radikalisme'] }
+          ]
+        };
+
+        if (tab === 'ALL') {
+          const pCards = ['TWK', 'TIU', 'TKP'].map(p => {
+            const d = m.byPillar[p] || { total: 0, correct: 0, wrong: 0, timeSec: 0 };
+            const acc = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+            const avgS = d.total > 0 ? Math.round(d.timeSec / d.total) : 0;
+            const cMap = { TWK: '#FF7A45', TIU: '#9B8BE8', TKP: '#2EC4B6' };
+            const lMap = { TWK: 'Tes Wawasan Kebangsaan', TIU: 'Tes Intelegensi Umum', TKP: 'Tes Karakteristik Pribadi' };
+            return `
+              <button type="button" class="sa-pilar-jump-card" onclick="SuperAnalytics.setActiveTab('${p}')">
+                <div class="spj-top">
+                  <span class="spj-badge" style="background:${cMap[p]};">${p}</span>
+                  <span class="spj-name">${lMap[p]}</span>
+                  <span class="spj-arrow">Detail →</span>
+                </div>
+                <div class="spj-bar-track"><div class="spj-bar-fill" style="width:${d.total > 0 ? Math.max(4, acc) : 0}%; background:${cMap[p]};"></div></div>
+                <div class="spj-meta">
+                  <span>Win Rate: <strong>${acc}%</strong> (${d.correct}/${d.total} soal)</span>
+                  <span>⏱️ <strong>${avgS > 0 ? avgS + 's/soal' : '--'}</strong></span>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <section class="sa-card sa-overview-deck">
+              <div class="sa-overview-head">
+                <div>
+                  <h3>Ringkasan Keseluruhan</h3>
+                  <p>Akurasi &amp; Kecepatan Kerja Soal (${escapeHtml(tDesc)})</p>
+                </div>
+                <span class="sa-overview-pill">${speedStatusText}</span>
+              </div>
+              <div class="sa-overview-grid-4">
+                <div class="sa-ov-card ov-peach">
+                  <div class="sa-ov-icon"><i class="fa-solid fa-layer-group"></i></div>
+                  <div class="sa-ov-body">
+                    <span class="sa-ov-lbl">Sesi Selesai</span>
+                    <strong class="sa-ov-val">${m.sessionCount} <small>sesi</small></strong>
+                    <span class="sa-ov-sub">Total waktu ${formatSec(m.totalTimeSec)}</span>
+                  </div>
+                </div>
+                <div class="sa-ov-card ov-lavender">
+                  <div class="sa-ov-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                  <div class="sa-ov-body">
+                    <span class="sa-ov-lbl">Soal Dikerjakan</span>
+                    <strong class="sa-ov-val">${m.total} <small>butir</small></strong>
+                    <span class="sa-ov-sub">✅ ${m.correct} Benar • ❌ ${m.wrong} Salah</span>
+                  </div>
+                </div>
+                <div class="sa-ov-card ov-emerald">
+                  <div class="sa-ov-icon"><i class="fa-solid fa-bullseye"></i></div>
+                  <div class="sa-ov-body">
+                    <span class="sa-ov-lbl">Win Rate / Akurasi</span>
+                    <strong class="sa-ov-val">${m.accuracyPct}%</strong>
+                    <span class="sa-ov-sub">Target aman SKD ≥ 75%</span>
+                  </div>
+                </div>
+                <div class="sa-ov-card ov-amber">
+                  <div class="sa-ov-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                  <div class="sa-ov-body">
+                    <span class="sa-ov-lbl">Kecepatan Kerja</span>
+                    <strong class="sa-ov-val">${m.avgSecPerQ > 0 ? m.avgSecPerQ + 's' : '--'} <small>/soal</small></strong>
+                    <span class="sa-ov-sub">Target BKN ≤ 54s/soal</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sa-pilar-jump-grid">${pCards}</div>
+
+              <div class="sa-recent-box" style="margin-top:1.15rem;">
+                <div class="sa-recent-head">
+                  <h4><i class="fa-solid fa-clock-rotate-left"></i> Pengerjaan Terbaru</h4>
+                  <button type="button" class="sa-btn-link" onclick="if(typeof openHistoryModal==='function') openHistoryModal()">Lihat semua riwayat →</button>
+                </div>
+                <div class="sa-recent-table-wrap">
+                  <table class="sa-recent-table">
+                    <thead><tr><th>Tanggal</th><th>Aktivitas / Paket</th><th>Soal</th><th>Skor</th><th>Akurasi</th><th>Kecepatan</th></tr></thead>
+                    <tbody>${recentRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        // TAB SPESIFIK: TWK / TIU / TKP
+        const pItems = filtered.filter(a => a.pillar === tab);
+        const pTotal = pItems.length;
+        const pCorrect = pItems.filter(a => a.is_correct).length;
+        const pAcc = pTotal > 0 ? Math.round((pCorrect / pTotal) * 100) : 0;
+        const pTime = pItems.reduce((acc, a) => acc + safeNum(a.time_spent_seconds, 0), 0);
+        const pAvgS = pTotal > 0 ? Math.round(pTime / pTotal) : 0;
+        const subDefs = OFFICIAL_SUBS[tab] || [];
+
+        const subStats = subDefs.map(sd => {
+          const matched = pItems.filter(a => {
+            const raw = String(a.sub_topic || '').toLowerCase();
+            if (raw === sd.id) return true;
+            return sd.match.some(kw => raw.includes(kw));
+          });
+          const tot = matched.length;
+          const cor = matched.filter(a => a.is_correct).length;
+          const wr = tot > 0 ? Math.round((cor / tot) * 100) : 0;
+          const tm = matched.reduce((acc, a) => acc + safeNum(a.time_spent_seconds, 0), 0);
+          const spq = tot > 0 ? Math.round(tm / tot) : 0;
+          const avgPt = tot > 0 ? (matched.reduce((acc, a) => acc + safeNum(a.score_earned, 0), 0) / tot).toFixed(1) : '0.0';
+          return { name: sd.name, total: tot, correct: cor, winRate: wr, avgSec: spq, avgPt };
+        });
+
+        const barColor = tab === 'TWK' ? '#FF7A45' : (tab === 'TIU' ? '#9B8BE8' : '#2EC4B6');
+        const subRowsHtml = subStats.map(st => `
+          <div class="sa-sub-win-row">
+            <div class="ssw-top">
+              <strong class="ssw-name">${escapeHtml(st.name)}</strong>
+              <span class="ssw-stats">
+                ${tab === 'TKP'
+                  ? `Rata-rata <strong>${st.avgPt}/5</strong> • Poin 5: <strong>${st.winRate}%</strong>`
+                  : `Win Rate: <strong>${st.winRate}%</strong> (${st.correct}/${st.total})`}
+                &nbsp;•&nbsp; ⏱️ ${st.avgSec > 0 ? st.avgSec + 's/soal' : '--'}
+              </span>
             </div>
+            <div class="spj-bar-track"><div class="spj-bar-fill" style="width:${st.total > 0 ? Math.max(4, st.winRate) : 0}%; background:${barColor};"></div></div>
           </div>
-          <div class="sa-ov-card ov-lavender">
-            <div class="sa-ov-icon"><i class="fa-solid fa-pen-to-square"></i></div>
-            <div class="sa-ov-body">
-              <span class="sa-ov-lbl">Soal Dikerjakan</span>
-              <strong class="sa-ov-val">${m.total} <small>butir</small></strong>
-              <span class="sa-ov-sub">✅ ${m.correct} Benar • ❌ ${m.wrong} Salah</span>
+        `).join('');
+
+        let tkpDistBlock = '';
+        if (tab === 'TKP') {
+          const dist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+          let sumPt = 0;
+          pItems.forEach(a => {
+            const pt = Math.max(1, Math.min(5, Math.round(safeNum(a.score_earned, a.is_correct ? 5 : 3))));
+            dist[pt]++;
+            sumPt += pt;
+          });
+          const avgTkpPt = pTotal > 0 ? (sumPt / pTotal).toFixed(2) : '0.00';
+          const cTkp = { 5: '#2EC4B6', 4: '#9B8BE8', 3: '#FFB347', 2: '#FF9466', 1: '#EF4444' };
+          tkpDistBlock = `
+            <div class="sa-tkp-dist-card">
+              <div class="sa-tkp-dist-head">
+                <h4><i class="fa-solid fa-star" style="color:#FFB347;"></i> Distribusi Poin TKP (Skala 1–5)</h4>
+                <span class="sa-overview-pill">Rata-rata: ${avgTkpPt} / 5.00</span>
+              </div>
+              <div class="sa-tkp-dist-bars">
+                ${[5, 4, 3, 2, 1].map(pt => {
+                  const cnt = dist[pt];
+                  const pct = pTotal > 0 ? Math.round((cnt / pTotal) * 100) : 0;
+                  return `
+                    <div class="sa-sub-win-row">
+                      <div class="ssw-top">
+                        <strong class="ssw-name">Poin ${pt} ${pt === 5 ? '(Sempurna)' : ''}</strong>
+                        <span class="ssw-stats"><strong>${cnt} soal</strong> (${pct}%)</span>
+                      </div>
+                      <div class="spj-bar-track"><div class="spj-bar-fill" style="width:${cnt > 0 ? Math.max(4, pct) : 0}%; background:${cTkp[pt]};"></div></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
             </div>
-          </div>
-          <div class="sa-ov-card ov-emerald">
-            <div class="sa-ov-icon"><i class="fa-solid fa-bullseye"></i></div>
-            <div class="sa-ov-body">
-              <span class="sa-ov-lbl">Akurasi Jawaban</span>
-              <strong class="sa-ov-val">${m.accuracyPct}%</strong>
-              <span class="sa-ov-sub">Target aman SKD ≥ 75%</span>
+          `;
+        }
+
+        return `
+          <section class="sa-card sa-overview-deck">
+            <div class="sa-overview-head">
+              <div>
+                <h3>Statistik Fokus ${tab}</h3>
+                <p>Rincian ${subDefs.length} submateri resmi ${tab} (${escapeHtml(tDesc)})</p>
+              </div>
+              <span class="sa-overview-pill">${pTotal} Soal Tercatat</span>
             </div>
-          </div>
-          <div class="sa-ov-card ov-amber">
-            <div class="sa-ov-icon"><i class="fa-solid fa-gauge-high"></i></div>
-            <div class="sa-ov-body">
-              <span class="sa-ov-lbl">Kecepatan Kerja</span>
-              <strong class="sa-ov-val">${m.avgSecPerQ > 0 ? `${m.avgSecPerQ}s` : '--'} <small>/soal</small></strong>
-              <span class="sa-ov-sub">Target ideal BKN ≤ 54s/soal</span>
+            <div class="sa-overview-grid-4">
+              <div class="sa-ov-card ov-peach">
+                <div class="sa-ov-icon"><i class="fa-solid fa-list-check"></i></div>
+                <div class="sa-ov-body">
+                  <span class="sa-ov-lbl">Total Soal ${tab}</span>
+                  <strong class="sa-ov-val">${pTotal} <small>butir</small></strong>
+                </div>
+              </div>
+              <div class="sa-ov-card ov-emerald">
+                <div class="sa-ov-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="sa-ov-body">
+                  <span class="sa-ov-lbl">${tab === 'TKP' ? 'Persentase Poin 5' : 'Win Rate Benar'}</span>
+                  <strong class="sa-ov-val">${pAcc}%</strong>
+                </div>
+              </div>
+              <div class="sa-ov-card ov-amber">
+                <div class="sa-ov-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <div class="sa-ov-body">
+                  <span class="sa-ov-lbl">Kecepatan ${tab}</span>
+                  <strong class="sa-ov-val">${pAvgS > 0 ? pAvgS + 's' : '--'} <small>/soal</small></strong>
+                </div>
+              </div>
+              <div class="sa-ov-card ov-lavender">
+                <div class="sa-ov-icon"><i class="fa-regular fa-clock"></i></div>
+                <div class="sa-ov-body">
+                  <span class="sa-ov-lbl">Total Waktu ${tab}</span>
+                  <strong class="sa-ov-val">${formatSec(pTime)}</strong>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <div class="sa-achieve-grid-4">
-          <div class="sa-ach-card">
-            <span class="sa-ach-lbl"><i class="fa-regular fa-clock"></i> Total Waktu Belajar</span>
-            <strong>${formatSec(m.totalTimeSec)}</strong>
-            <small>dari ${m.sessionCount} sesi tercatat</small>
-          </div>
-          <div class="sa-ach-card">
-            <span class="sa-ach-lbl"><i class="fa-solid fa-bolt"></i> Efisiensi Waktu</span>
-            <strong>${speedRatioPct}%</strong>
-            <small>${m.avgSecPerQ > 0 ? (m.avgSecPerQ <= 54 ? 'Lebih cepat dari batas BKN' : 'Masih di atas 54s/soal') : 'Mulai latihan untuk mengukur'}</small>
-          </div>
-          <div class="sa-ach-card ach-good">
-            <span class="sa-ach-lbl"><i class="fa-solid fa-medal"></i> Submateri Terkuat</span>
-            <strong>${strongestSub ? escapeHtml(strongestSub.name) : '-'}</strong>
-            <small>${strongestSub ? `Akurasi ${strongestSub.accuracyPct}% • ${strongestSub.avgSec}s/soal` : 'Belum ada data'}</small>
-          </div>
-          <div class="sa-ach-card ach-warn">
-            <span class="sa-ach-lbl"><i class="fa-solid fa-fire"></i> Prioritas Latihan</span>
-            <strong>${weakestSub ? escapeHtml(weakestSub.name) : '-'}</strong>
-            <small>${weakestSub ? `Akurasi ${weakestSub.accuracyPct}% • ${weakestSub.avgSec}s/soal` : 'Belum ada data'}</small>
-          </div>
-        </div>
+            ${tkpDistBlock}
 
-        <!-- Pengerjaan Terbaru (Multi-Source) -->
-        <div class="sa-recent-box">
-          <div class="sa-recent-head">
-            <h4><i class="fa-solid fa-clock-rotate-left"></i> Pengerjaan Terbaru</h4>
-            <button type="button" class="sa-btn-link" onclick="if(typeof openHistoryModal==='function') openHistoryModal()">Lihat semua riwayat →</button>
-          </div>
-          <div class="sa-recent-table-wrap">
-            <table class="sa-recent-table">
-              <thead>
-                <tr>
-                  <th>Tanggal</th>
-                  <th>Aktivitas / Paket</th>
-                  <th>Soal</th>
-                  <th>Skor</th>
-                  <th>Akurasi</th>
-                  <th>Kecepatan</th>
-                </tr>
-              </thead>
-              <tbody>${recentRowsHtml}</tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- B. PREDIKSI SKOR CAT BKN (EWMA RECENCY MODEL) -->
-      <section class="sa-card sa-predictor-card" id="saScorePredictor">
-        <div class="sa-pred-header">
-          <div>
-            <div class="sa-pred-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> PREDIKSI SKOR TES CAT BKN MENDATANG (3 TO VALID TERAKHIR PER PILAR)</div>
-            <h3>Proyeksi Kemampuan Terkini — Khusus Try Out (≥50% Terjawab / Pilar)</h3>
-            <p style="margin:0.25rem 0 0; font-size:0.74rem; color:#94A3B8;">${escapeHtml(pred.basisNote || '')}</p>
-          </div>
-          <span class="sa-badge info" title="Dihitung murni dari maksimal 3 TO valid terakhir per pilar (TWK ≥15/30, TIU ≥18/35, TKP ≥23/45 terjawab) dengan pembobotan EWMA (terbaru paling besar).">
-            <i class="fa-solid fa-circle-info"></i> Kepercayaan: ${pred.confidenceLabel}
-          </span>
-        </div>
-
-        <div class="sa-pred-hero-grid">
-          <div class="sa-pred-total-box">
-            <span class="sa-pred-lbl">Proyeksi Total SKD</span>
-            <div class="sa-pred-big-num" id="saPredictedTotal">${pred.total} <small>/ 550</small></div>
-            <div class="sa-pred-range">Rentang Realistis: <strong>${pred.totalLow} – ${pred.totalHigh}</strong> ${pred.totalDelta !== 0 ? `<span class="sa-delta ${pred.totalDelta > 0 ? 'up' : 'down'}">${pred.totalDelta > 0 ? '▲ +' : '▼ '}${pred.totalDelta}</span>` : ''}</div>
-            <div class="sa-pred-pass-box">
-              <span>Probabilitas Lulus 3 Passing Grade BKN:</span>
-              <strong id="saPassProbPct" class="${pred.combinedPassProbPct >= 70 ? 'good-txt' : (pred.combinedPassProbPct >= 40 ? 'warn-txt' : 'bad-txt')}">${pred.combinedPassProbPct}%</strong>
+            <div class="sa-sub-win-card">
+              <h4><i class="fa-solid fa-chart-simple" style="color:${barColor};"></i> ${tab === 'TKP' ? 'Performa per 6 Submateri TKP' : 'Win Rate per ' + subDefs.length + ' Submateri Resmi ' + tab}</h4>
+              <div class="sa-sub-win-list">${subRowsHtml}</div>
             </div>
-          </div>
-          <div class="sa-pred-pillars-grid">
-            ${renderPredPillar(pred.twk)}
-            ${renderPredPillar(pred.tiu)}
-            ${renderPredPillar(pred.tkp)}
-          </div>
-        </div>
-        <div class="sa-pred-advice">
-          <i class="fa-solid fa-lightbulb"></i>
-          <span>${escapeHtml(pred.advice)}</span>
-        </div>
-      </section>
-
-      <!-- C. 8 SUPER KPI TILES (LENGKAP DENGAN SUB-DETAIL BENAR / SALAH / KOSONG) -->
-      <section class="sa-kpi-grid" id="saKpiGrid">
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Akurasi Terfilter</span><i class="fa-solid fa-bullseye" style="color:#0D9488;"></i></div>
-          <div class="sa-kpi-val" id="saKpiAccuracy">${m.accuracyPct}%</div>
-          <div class="sa-kpi-sub" id="saKpiAccuracyBreakdown">✅ ${m.correct} Benar • ❌ ${m.wrong} Salah • ⚪ ${m.blank} Kosong</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Total Soal Dikerjakan</span><i class="fa-solid fa-list-check" style="color:#2563EB;"></i></div>
-          <div class="sa-kpi-val" id="saKpiTotalQuestions">${m.total.toLocaleString('id-ID')} <small>Butir</small></div>
-          <div class="sa-kpi-sub">TO: ${m.bySource.TO.total} • Latihan: ${m.bySource.LATIHAN.total + m.bySource.TIME_ATTACK.total + m.bySource.SURVIVAL.total} • Quiz: ${m.bySource.QUIZ.total} • Harian: ${m.bySource.DAILY_TASK.total}</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Rata-Rata Waktu / Soal</span><i class="fa-solid fa-stopwatch" style="color:#F59E0B;"></i></div>
-          <div class="sa-kpi-val" id="saKpiAvgTime">${m.avgSecPerQ} <small>detik</small> ${speedBadge}</div>
-          <div class="sa-kpi-sub">Target CAT: 54s • Benar: ${m.avgSecCorrect}s vs Salah: ${m.avgSecWrong}s</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Total Waktu & Sesi</span><i class="fa-solid fa-clock" style="color:#7C3AED;"></i></div>
-          <div class="sa-kpi-val" id="saKpiStudyTime">${formatSec(m.totalTimeSec)}</div>
-          <div class="sa-kpi-sub">${m.sessionCount} Sesi Terfilter • ${m.activeDays30Count} Hari Aktif (30H)</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Kelulusan PG Try Out</span><i class="fa-solid fa-shield-halved" style="color:#10B981;"></i></div>
-          <div class="sa-kpi-val">${m.passRateTO}% <small>(${m.passTOCount}/${m.fullTOCount} TO)</small></div>
-          <div class="sa-kpi-sub">Rekor Skor TO Tertinggi: <strong>${m.bestTOScore}</strong> Poin</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Indeks Kesiapan SKD</span><i class="fa-solid fa-gauge-high" style="color:#FF7A45;"></i></div>
-          <div class="sa-kpi-val">${m.readinessScore} <small>/ 100</small></div>
-          <div class="sa-kpi-sub">Gabungan Peluang PG, Akurasi, Kecepatan & Konsistensi</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Ragu-Ragu & Revisi</span><i class="fa-solid fa-circle-question" style="color:#EC4899;"></i></div>
-          <div class="sa-kpi-val">${m.doubtAccPct !== null ? m.doubtAccPct + '%' : '-'} <small>(${m.doubtTotal} soal)</small></div>
-          <div class="sa-kpi-sub">Ganti Jawaban: ${m.changedTotal}x${m.changedAccPct !== null ? ` (${m.changedAccPct}% benar)` : ''} • Kosong: ${m.blank}</div>
-        </div>
-
-        <div class="sa-kpi-tile">
-          <div class="sa-kpi-head"><span>Streak & Rekor Survival</span><i class="fa-solid fa-fire" style="color:#EF4444;"></i></div>
-          <div class="sa-kpi-val">${safeNum(ctx.profile && ctx.profile.streakDays, 0)} <small>Hari</small></div>
-          <div class="sa-kpi-sub">Rekor Survival: <strong>${safeNum(ctx.profile && ctx.profile.survivalBestStreak, 0)} Soal</strong> • Jam Terbaik: ${bestHr && bestHr.total > 0 ? bestHr.label.split(' ')[0] : '-'}</div>
-        </div>
-      </section>
-
-      <!-- D. GRAFIK ROW 1: TREN HISTORIS + DONUT KOMPOSISI -->
-      <section class="sa-charts-grid-2">
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-chart-line" style="color:#0D9488;"></i> Tren Akurasi Sesi dari Waktu ke Waktu</h3>
-            <span class="sa-badge neutral">Garis putus-putus = Target 70%</span>
-          </div>
-          <div id="saTrendChartBox">${buildTrendSvg(m.trendSessions)}</div>
-        </div>
-
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-chart-pie" style="color:#10B981;"></i> Komposisi Jawaban & Sumber Aktivitas</h3>
-            <span class="sa-badge neutral">${m.total} Butir</span>
-          </div>
-          <div id="saDonutChartBox">${buildDonutSvg(m.correct, m.wrong, m.blank)}</div>
-          <div class="sa-divider"></div>
-          <div class="sa-src-list">${sourceBarsHtml}</div>
-        </div>
-      </section>
-
-      <!-- E. GRAFIK ROW 2: BAR PILAR + KUADRAN KECEPATAN VS AKURASI -->
-      <section class="sa-charts-grid-2">
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-chart-bar" style="color:#2563EB;"></i> Komparasi Akurasi & Kecepatan per Pilar</h3>
-            <span class="sa-badge neutral">TWK / TIU / TKP / Dasar</span>
-          </div>
-          <div id="saPillarBarBox" class="sa-pillar-list">${pillarBarsHtml}</div>
-        </div>
-
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-crosshairs" style="color:#7C3AED;"></i> Kuadran Kecepatan vs Akurasi (2×2)</h3>
-            <span class="sa-badge neutral">Target ≤54s & ≥70%</span>
-          </div>
-          <div id="saQuadrantChartBox">${buildQuadrantSvg(m.byPillar, m.subtopics)}</div>
-        </div>
-      </section>
-
-      <!-- F. GRAFIK ROW 3: DISTRIBUSI POIN TKP + JAM BELAJAR PRODUKTIF -->
-      <section class="sa-charts-grid-2">
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-star" style="color:#F59E0B;"></i> Distribusi Poin TKP (Skala 1 – 5)</h3>
-            <span class="sa-badge neutral">${m.tkpTotal} Soal TKP</span>
-          </div>
-          <div id="saTkpDistBox" class="sa-src-list">${tkpBarsHtml}</div>
-        </div>
-
-        <div class="sa-card">
-          <div class="sa-card-head">
-            <h3><i class="fa-solid fa-sun" style="color:#FF7A45;"></i> Jam Belajar Paling Produktif (00–23)</h3>
-            <span class="sa-badge neutral">Waktu Lokal</span>
-          </div>
-          <div id="saPeakHoursBox" class="sa-src-list">${hourBarsHtml}</div>
-        </div>
-      </section>
-
-      <!-- G. PETA PENGUASAAN SUB-TOPIK -->
-      <section class="sa-card" id="saSubtopicSection">
-        <div class="sa-card-head">
-          <h3><i class="fa-solid fa-sitemap" style="color:#0D9488;"></i> Peta Penguasaan Sub-Topik SKD (${m.subtopics.length} Topik)</h3>
-          <div class="sa-sort-group">
-            <button type="button" class="sa-chip sm ${SuperAnalyticsState.subtopicSort === 'acc_asc' ? 'active' : ''}" onclick="SuperAnalytics.setSubtopicSort('acc_asc')">Terlemah</button>
-            <button type="button" class="sa-chip sm ${SuperAnalyticsState.subtopicSort === 'acc_desc' ? 'active' : ''}" onclick="SuperAnalytics.setSubtopicSort('acc_desc')">Terkuat</button>
-            <button type="button" class="sa-chip sm ${SuperAnalyticsState.subtopicSort === 'vol_desc' ? 'active' : ''}" onclick="SuperAnalytics.setSubtopicSort('vol_desc')">Terbanyak</button>
-            <button type="button" class="sa-chip sm ${SuperAnalyticsState.subtopicSort === 'time_desc' ? 'active' : ''}" onclick="SuperAnalytics.setSubtopicSort('time_desc')">Terlama</button>
-          </div>
-        </div>
-        <div class="sa-subtopic-list" id="saSubtopicList">${subtopicHtml}</div>
-      </section>
-
-      <!-- H. KALENDER HEATMAP AKTIVITAS (84 HARI) -->
-      <section class="sa-card" id="saHeatmapSection">
-        <div class="sa-card-head">
-          <h3><i class="fa-solid fa-calendar-days" style="color:#10B981;"></i> Kalender Heatmap Konsistensi Belajar (12 Minggu)</h3>
-          <span class="sa-badge good">${m.activeDays30Count} Hari Aktif / 30H</span>
-        </div>
-        <div id="saHeatmapBox">${buildHeatmapHtml(m.heatmapCounts)}</div>
-      </section>
+          </section>
+        `;
+      })()}
     `;
 
     // Sinkronkan juga Quick Stats & Radar/Mastery lama agar 100% selaras dengan angka terfilter!
@@ -1657,6 +1649,11 @@
 
     setToTier(tier) {
       SuperAnalyticsState.toTierFilter = tier || 'ALL';
+      renderSuperAnalyticsDashboard();
+    },
+
+    setActiveTab(tab) {
+      SuperAnalyticsState.activeTab = tab || 'ALL';
       renderSuperAnalyticsDashboard();
     },
 
