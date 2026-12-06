@@ -17,16 +17,16 @@ const SUBTOPICS_BY_PILAR = {
     { id: 'twk_bahasa_indonesia', name: 'Bahasa Indonesia', desc: 'EYD/PUEBI, kalimat efektif, ide pokok paragraf, dan tata bahasa' }
   ],
   TIU: [
-    { id: 'tiu_verbal_silogisme', name: 'Kemampuan Verbal (Silogisme)', kelompok: 'penalaran', desc: 'Penarikan kesimpulan deduktif, kuantor, modus ponens/tollens' },
-    { id: 'tiu_verbal_analitis', name: 'Kemampuan Verbal (Analitis)', kelompok: 'penalaran', desc: 'Urutan posisi, jadwal, rute jalur, dan pengelompokan bersyarat' },
-    { id: 'tiu_verbal_induktif', name: 'Kemampuan Verbal (Penalaran Induktif)', kelompok: 'penalaran', desc: 'Evaluasi argumen, sebab-akibat, generalisasi, dan penguatan/pelemahan' },
-    { id: 'tiu_numerik_berhitung', name: 'Kemampuan Numerik (Berhitung)', kelompok: 'perhitungan', desc: 'Operasi hitung pecahan, desimal, persen, estimasi, dan aljabar cepat' },
-    { id: 'tiu_numerik_deret', name: 'Kemampuan Numerik (Deret Angka)', kelompok: 'perhitungan', desc: 'Barisan angka bertingkat, selang-seling, fibonaci, dan pola bilangan' },
-    { id: 'tiu_numerik_perbandingan', name: 'Kemampuan Numerik (Perbandingan Kuantitatif)', kelompok: 'perhitungan', desc: 'Hubungan kuantitas X vs Y dan kecukupan data pernyataan' },
-    { id: 'tiu_numerik_cerita', name: 'Kemampuan Numerik (Soal Cerita)', kelompok: 'perhitungan', desc: 'Perbandingan senilai/berbalik nilai, JKW, proyek pekerja, dan aritmetika sosial' },
-    { id: 'tiu_figural_analogi', name: 'Kemampuan Figural (Analogi)', kelompok: 'penalaran', desc: 'Padanan hubungan perubahan antar gambar (rotasi, cermin, elemen)' },
-    { id: 'tiu_figural_serial', name: 'Kemampuan Figural (Serial)', kelompok: 'penalaran', desc: 'Kelanjutan pola urutan gambar berikutnya secara beruntun' },
-    { id: 'tiu_figural_matriks', name: 'Kemampuan Figural (Penalaran Matriks)', kelompok: 'penalaran', desc: 'Pola gambar dalam kisi matriks 3x3 (baris, kolom, diagonal)' }
+    { id: 'tiu_verbal_silogisme', name: 'Verbal (Silogisme)', kelompok: 'penalaran', desc: 'Penarikan kesimpulan deduktif, kuantor, modus ponens/tollens' },
+    { id: 'tiu_verbal_analitis', name: 'Verbal (Analitis)', kelompok: 'penalaran', desc: 'Urutan posisi, jadwal, rute jalur, dan pengelompokan bersyarat' },
+    { id: 'tiu_verbal_induktif', name: 'Verbal (Penalaran Induktif)', kelompok: 'penalaran', desc: 'Evaluasi argumen, sebab-akibat, generalisasi, dan penguatan/pelemahan' },
+    { id: 'tiu_numerik_berhitung', name: 'Numerik (Berhitung)', kelompok: 'perhitungan', desc: 'Operasi hitung pecahan, desimal, persen, estimasi, dan aljabar cepat' },
+    { id: 'tiu_numerik_deret', name: 'Numerik (Deret Angka)', kelompok: 'perhitungan', desc: 'Barisan angka bertingkat, selang-seling, fibonaci, dan pola bilangan' },
+    { id: 'tiu_numerik_perbandingan', name: 'Numerik (Perbandingan Kuantitatif)', kelompok: 'perhitungan', desc: 'Hubungan kuantitas X vs Y dan kecukupan data pernyataan' },
+    { id: 'tiu_numerik_cerita', name: 'Numerik (Soal Cerita)', kelompok: 'perhitungan', desc: 'Perbandingan senilai/berbalik nilai, JKW, proyek pekerja, dan aritmetika sosial' },
+    { id: 'tiu_figural_analogi', name: 'Figural (Analogi)', kelompok: 'penalaran', desc: 'Padanan hubungan perubahan antar gambar (rotasi, cermin, elemen)' },
+    { id: 'tiu_figural_serial', name: 'Figural (Serial)', kelompok: 'penalaran', desc: 'Kelanjutan pola urutan gambar berikutnya secara beruntun' },
+    { id: 'tiu_figural_matriks', name: 'Figural (Penalaran Matriks)', kelompok: 'penalaran', desc: 'Pola gambar dalam kisi matriks 3x3 (baris, kolom, diagonal)' }
   ],
   TKP: [
     { id: 'tkp_pelayanan_publik', name: 'Pelayanan Publik', desc: 'Orientasi kepuasan masyarakat, ramah, solutif, dan bertanggung jawab' },
