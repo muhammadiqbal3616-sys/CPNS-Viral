@@ -1283,20 +1283,22 @@ body.state-drill-active #drillSessionView {
 
 
 /* =====================================================================
-   DRILLING SOAL 2026 — 3-STEP REDESIGN UI
+   DRILLING SOAL 2026 — VIRAL CPNS SQUAD FUN & FRIENDLY UI
+   (Mengikuti penuh palette & shape lembut: Peach, Lavender, Emerald, Amber)
    ===================================================================== */
 .drill-hero-banner {
   position: relative;
-  background: linear-gradient(135deg, #c61326 0%, #8f0d1b 55%, #5c0812 100%);
-  border-radius: 22px;
+  background: linear-gradient(135deg, #FFF4EE 0%, #FFE6D8 45%, #F3F0FD 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-xl);
   padding: 2rem 2.25rem;
-  color: #ffffff;
+  color: var(--text-main);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  box-shadow: 0 14px 34px rgba(198, 19, 38, 0.22);
+  box-shadow: var(--shadow-card);
   margin-bottom: 1.25rem;
 }
 
@@ -1310,14 +1312,15 @@ body.state-drill-active #drillSessionView {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  background: rgba(255, 122, 69, 0.14);
+  border: 1.5px solid rgba(255, 122, 69, 0.25);
+  color: var(--peach-500);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 800;
   letter-spacing: 0.04em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .drill-hero-banner h2 {
@@ -1325,91 +1328,102 @@ body.state-drill-active #drillSessionView {
   font-weight: 800;
   margin: 0 0 0.5rem;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .drill-hero-banner p {
   font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.92);
-  margin: 0 0 1.15rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 1.2rem;
 }
 
 .drill-hero-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .dh-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
   font-size: 0.8rem;
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  font-weight: 800;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(92, 60, 52, 0.06);
 }
 
-.dh-twk { background: #ffe4e8; color: #b4132b; }
-.dh-tiu { background: #fef3c7; color: #b45309; }
-.dh-tkp { background: #d1fae5; color: #047857; }
+.dh-twk { background: var(--peach-100); color: var(--peach-500); }
+.dh-tiu { background: var(--lavender-100); color: var(--lavender-500); }
+.dh-tkp { background: var(--emerald-100); color: #169C8F; }
 
 .drill-hero-deco {
   position: relative;
   z-index: 1;
-  font-size: 5.5rem;
-  color: rgba(255, 255, 255, 0.14);
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #FF9466, #FF7A45);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
   flex-shrink: 0;
-  padding-right: 0.75rem;
+  transform: rotate(-8deg);
+  box-shadow: 0 14px 30px rgba(255, 122, 69, 0.28);
 }
 
 /* Info Box: Sebelum Memulai */
 .drill-info-box {
-  background: #ffffff;
-  border: 1px solid #eceef2;
-  border-radius: 16px;
-  padding: 1.1rem 1.35rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.4rem;
   display: flex;
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.75rem;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .drill-info-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ffe4e8, #fde68a, #a7f3d0);
-  color: #b4132b;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--peach-100), var(--lavender-100));
+  color: var(--peach-500);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
 }
 
 .drill-info-body h4 {
   margin: 0 0 0.35rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .drill-info-body ul {
   margin: 0;
   padding-left: 1.15rem;
-  font-size: 0.84rem;
-  color: #475569;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
 }
 
 .drill-info-body li {
   margin-bottom: 0.2rem;
 }
 
-/* Step Card Container with Red Folder Tab */
+/* Step Card Container — Soft Rounded Glassmorphic Card with Pill Step Badge */
 .drill-step-card {
   position: relative;
   margin-bottom: 1.75rem;
@@ -1419,41 +1433,43 @@ body.state-drill-active #drillSessionView {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: #c61326;
+  background: linear-gradient(135deg, var(--peach-500), var(--peach-400));
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.95rem;
-  padding: 0.55rem 1.25rem 0.65rem 0.85rem;
-  border-radius: 14px 14px 0 0;
-  box-shadow: 0 -2px 8px rgba(198, 19, 38, 0.12);
+  padding: 0.6rem 1.35rem 0.65rem 0.8rem;
+  border-radius: 20px 20px 0 0;
+  margin-left: 1.25rem;
+  box-shadow: 0 -4px 16px rgba(255, 122, 69, 0.16);
 }
 
 .drill-step-tab .step-num {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
   background: #ffffff;
-  color: #c61326;
+  color: var(--peach-500);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
 }
 
 .drill-step-body {
-  background: #ffffff;
-  border: 1.5px solid #e5e7eb;
-  border-top: 3px solid #c61326;
-  border-radius: 0 18px 18px 18px;
-  padding: 1.4rem 1.5rem 1.5rem;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid var(--bg-card-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.65rem 1.65rem;
+  box-shadow: var(--shadow-card);
 }
 
 .drill-step-hint {
-  margin: 0 0 1.1rem;
-  font-size: 0.86rem;
-  color: #64748b;
+  margin: 0 0 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 /* STEP 1: Mode Selector Cards */
@@ -1465,80 +1481,81 @@ body.state-drill-active #drillSessionView {
 
 .dms-card {
   text-align: left;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 1.15rem 1.2rem;
+  background: #FAF8F5;
+  border: 2px solid rgba(92, 60, 52, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.3rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family: inherit;
 }
 
 .dms-card:hover {
-  border-color: #fda4af;
-  background: #fffafb;
-  transform: translateY(-2px);
+  border-color: var(--peach-400);
+  background: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .dms-card.active {
-  background: #fff5f6;
-  border-color: #c61326;
-  box-shadow: 0 6px 18px rgba(198, 19, 38, 0.12);
+  background: linear-gradient(135deg, #FFF4EE, #FFFFFF);
+  border-color: var(--peach-500);
+  box-shadow: 0 12px 28px -8px rgba(255, 122, 69, 0.24);
 }
 
 .dms-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .dms-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
-.dms-icon-normal { background: #ede9fe; color: #6d28d9; }
-.dms-icon-ta { background: #e0f2fe; color: #0284c7; }
-.dms-icon-surv { background: #fef3c7; color: #d97706; }
+.dms-icon-normal { background: var(--lavender-100); color: var(--lavender-500); }
+.dms-icon-ta { background: var(--emerald-100); color: var(--emerald-500); }
+.dms-icon-surv { background: var(--amber-100); color: #E8901C; }
 
 .dms-check {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  border: 1.5px solid #cbd5e1;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  border: 2px solid #E5DDD9;
   display: flex;
   align-items: center;
   justify-content: center;
   color: transparent;
   font-size: 0.75rem;
   background: #ffffff;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
 
 .dms-card.active .dms-check {
-  background: #c61326;
-  border-color: #c61326;
+  background: var(--peach-500);
+  border-color: var(--peach-500);
   color: #ffffff;
 }
 
 .dms-card h4 {
-  margin: 0 0 0.3rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1e293b;
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .dms-card p {
   margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 /* STEP 2: Pilih Materi Multi-Select */
@@ -1547,55 +1564,57 @@ body.state-drill-active #drillSessionView {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border: 1.5px dashed #cbd5e1;
-  background: #f8fafc;
-  border-radius: 14px;
-  padding: 1rem 1.2rem;
+  border: 2px dashed var(--peach-200);
+  background: var(--peach-100);
+  border-radius: 20px;
+  padding: 1.05rem 1.3rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .materi-all-box.checked {
   border-style: solid;
-  border-color: #c61326;
-  background: #fff5f6;
+  border-color: var(--peach-500);
+  background: linear-gradient(135deg, #FFF4EE, #FFFFFF);
+  box-shadow: 0 8px 20px -6px rgba(255, 122, 69, 0.18);
 }
 
 .mab-text strong {
   display: block;
-  font-size: 0.95rem;
-  color: #1e293b;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .mab-text span {
-  font-size: 0.8rem;
-  color: #64748b;
+  font-size: 0.81rem;
+  color: var(--text-muted);
 }
 
 .materi-divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.15rem 0;
-  color: #94a3b8;
-  font-size: 0.78rem;
-  font-weight: 600;
+  margin: 1.25rem 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .materi-divider::before,
 .materi-divider::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: #e2e8f0;
+  height: 1.5px;
+  background: #EFEAE6;
 }
 
 .materi-group-card {
-  background: #fafafa;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 1.1rem 1.2rem;
-  margin-bottom: 1rem;
+  background: #FAF8F5;
+  border: 1.5px solid rgba(92, 60, 52, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.3rem;
+  margin-bottom: 1.05rem;
 }
 
 .materi-group-card:last-child {
@@ -1607,44 +1626,45 @@ body.state-drill-active #drillSessionView {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
 }
 
 .mg-title-wrap {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
 .mg-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  height: 30px;
-  padding: 0 0.55rem;
-  border-radius: 9px;
-  font-size: 0.75rem;
+  min-width: 52px;
+  height: 34px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.mg-badge-twk { background: linear-gradient(135deg, #e11d48, #be123c); }
-.mg-badge-tiu { background: linear-gradient(135deg, #f59e0b, #d97706); }
-.mg-badge-tkp { background: linear-gradient(135deg, #10b981, #059669); }
-.mg-badge-dasar { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.mg-badge-twk { background: linear-gradient(135deg, #FF7A45, #FF9466); }
+.mg-badge-tiu { background: linear-gradient(135deg, #9B8BE8, #7C6BE0); }
+.mg-badge-tkp { background: linear-gradient(135deg, #2EC4B6, #1FA396); }
+.mg-badge-dasar { background: linear-gradient(135deg, #FFB347, #F59E0B); }
 
 .mg-title-wrap h4 {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .mg-sub {
-  font-size: 0.76rem;
-  color: #64748b;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .mg-select-all {
@@ -1652,8 +1672,12 @@ body.state-drill-active #drillSessionView {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.84rem;
-  font-weight: 600;
-  color: #475569;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: #ffffff;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid #EFEAE6;
   cursor: pointer;
 }
 
@@ -1664,17 +1688,17 @@ body.state-drill-active #drillSessionView {
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  border-radius: 12px;
-  padding: 0.65rem 0.9rem;
-  margin-bottom: 0.9rem;
+  background: var(--lavender-100);
+  border: 1.5px solid rgba(155, 139, 232, 0.28);
+  border-radius: 18px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .trb-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #6252B8;
 }
 
 .trb-chips {
@@ -1684,33 +1708,35 @@ body.state-drill-active #drillSessionView {
 }
 
 .trb-chip {
-  border: 1.5px solid #f59e0b;
+  border: 1.5px solid var(--lavender-400);
   background: #ffffff;
-  color: #92400e;
-  border-radius: 999px;
-  padding: 0.35rem 0.8rem;
+  color: #6252B8;
+  border-radius: var(--radius-full);
+  padding: 0.38rem 0.95rem;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
   font-family: inherit;
 }
 
 .trb-chip:hover {
-  background: #fef3c7;
+  background: #EAE5FC;
+  transform: translateY(-1px);
 }
 
 .trb-chip.active {
-  background: #d97706;
-  border-color: #d97706;
+  background: linear-gradient(135deg, var(--lavender-500), #7C6BE0);
+  border-color: var(--lavender-500);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(155, 139, 232, 0.32);
 }
 
 /* 4-column Submateri Grid */
 .mg-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .submateri-item {
@@ -1719,46 +1745,47 @@ body.state-drill-active #drillSessionView {
   justify-content: space-between;
   gap: 0.6rem;
   background: #ffffff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 0.7rem 0.85rem;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 16px;
+  padding: 0.75rem 0.9rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
 
 .submateri-item:hover {
-  border-color: #fda4af;
-  background: #fffafb;
+  border-color: var(--peach-400);
+  transform: translateY(-1px);
 }
 
 .submateri-item.checked {
-  border-color: #c61326;
-  background: #fff5f6;
+  border-color: var(--peach-500);
+  background: var(--peach-100);
+  box-shadow: 0 4px 12px rgba(255, 122, 69, 0.12);
 }
 
 .submateri-text {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.18rem;
   min-width: 0;
 }
 
 .submateri-name {
   font-size: 0.82rem;
-  font-weight: 600;
-  color: #1e293b;
+  font-weight: 700;
+  color: var(--text-main);
   line-height: 1.3;
 }
 
 .submateri-meta {
-  font-size: 0.7rem;
-  color: #64748b;
+  font-size: 0.71rem;
+  color: var(--text-muted);
 }
 
 .drill-checkbox {
   width: 20px;
   height: 20px;
-  accent-color: #c61326;
+  accent-color: var(--peach-500);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1766,7 +1793,7 @@ body.state-drill-active #drillSessionView {
 .drill-checkbox-sm {
   width: 16px;
   height: 16px;
-  accent-color: #c61326;
+  accent-color: var(--peach-500);
   cursor: pointer;
 }
 
@@ -1774,31 +1801,31 @@ body.state-drill-active #drillSessionView {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.8rem;
-  font-size: 0.78rem;
-  color: #64748b;
+  margin-top: 0.85rem;
+  font-size: 0.79rem;
+  color: var(--text-muted);
   cursor: pointer;
 }
 
 /* STEP 3: Dynamic Settings Subcards */
 .setting-subcard {
-  background: #fafafa;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 1.1rem 1.25rem;
-  margin-bottom: 1rem;
+  background: #FAF8F5;
+  border: 1.5px solid rgba(92, 60, 52, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.35rem;
+  margin-bottom: 1.05rem;
 }
 
 .ssc-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin-bottom: 0.8rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
 }
 
 .ssc-radio-grid {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
 .ssc-grid-3 {
@@ -1812,42 +1839,45 @@ body.state-drill-active #drillSessionView {
   gap: 0.75rem;
   text-align: left;
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
+  border: 1.5px solid #EFEAE6;
+  border-radius: 18px;
+  padding: 0.9rem 1.05rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
   font-family: inherit;
 }
 
 .ssc-radio-card:hover {
-  border-color: #fda4af;
+  border-color: var(--peach-400);
+  transform: translateY(-1px);
 }
 
 .ssc-radio-card.active {
-  background: #fff5f6;
-  border-color: #c61326;
+  background: var(--peach-100);
+  border-color: var(--peach-500);
+  box-shadow: 0 6px 16px rgba(255, 122, 69, 0.14);
 }
 
 .src-info strong {
   display: block;
-  font-size: 0.86rem;
-  color: #1e293b;
-  margin-bottom: 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.18rem;
 }
 
 .src-info span {
   display: block;
-  font-size: 0.74rem;
-  color: #64748b;
-  line-height: 1.35;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.38;
 }
 
 .src-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  border: 1.5px solid #cbd5e1;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  border: 2px solid #E5DDD9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1858,79 +1888,80 @@ body.state-drill-active #drillSessionView {
 }
 
 .ssc-radio-card.active .src-check {
-  background: #c61326;
-  border-color: #c61326;
+  background: var(--peach-500);
+  border-color: var(--peach-500);
   color: #ffffff;
 }
 
 .ssc-pill-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 0.85rem;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
 }
 
 .ssc-pill {
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  color: #334155;
-  border-radius: 999px;
-  padding: 0.45rem 1.05rem;
-  font-size: 0.84rem;
-  font-weight: 700;
+  border: 1.5px solid #EFEAE6;
+  color: var(--text-main);
+  border-radius: var(--radius-full);
+  padding: 0.48rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
   font-family: inherit;
 }
 
 .ssc-pill:hover {
-  border-color: #fda4af;
+  border-color: var(--peach-400);
+  transform: translateY(-1px);
 }
 
 .ssc-pill.active {
-  background: #c61326;
-  border-color: #c61326;
+  background: linear-gradient(135deg, var(--peach-500), var(--peach-400));
+  border-color: var(--peach-500);
   color: #ffffff;
-  box-shadow: 0 4px 10px rgba(198, 19, 38, 0.22);
+  box-shadow: 0 6px 14px rgba(255, 122, 69, 0.28);
 }
 
 .ssc-custom-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
-  border-top: 1px solid #e5e7eb;
-  font-size: 0.84rem;
-  color: #475569;
-  font-weight: 600;
+  padding-top: 0.8rem;
+  border-top: 1.5px solid #EFEAE6;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
 }
 
 .ssc-num-input {
-  width: 84px;
-  padding: 0.45rem 0.65rem;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  width: 88px;
+  padding: 0.48rem 0.7rem;
+  border: 1.5px solid #E5DDD9;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
   text-align: center;
-  color: #1e293b;
+  color: var(--text-main);
   background: #ffffff;
   font-family: inherit;
 }
 
 .ssc-num-input:focus {
   outline: none;
-  border-color: #c61326;
+  border-color: var(--peach-500);
 }
 
 .ssc-record-hint {
-  margin-top: 0.75rem;
-  font-size: 0.8rem;
-  color: #475569;
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
   background: #ffffff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 10px;
-  padding: 0.5rem 0.85rem;
+  border: 1.5px dashed var(--peach-200);
+  border-radius: 14px;
+  padding: 0.55rem 0.95rem;
 }
 
 /* Launch Bar */
@@ -1939,10 +1970,10 @@ body.state-drill-active #drillSessionView {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  background: linear-gradient(135deg, #fff5f6, #ffffff);
-  border: 1.5px solid #fecdd3;
-  border-radius: 16px;
-  padding: 1.1rem 1.35rem;
+  background: linear-gradient(135deg, #FFF4EE, #F3F0FD);
+  border: 2px solid rgba(255, 122, 69, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.45rem;
   margin-top: 1.25rem;
 }
 
@@ -1952,43 +1983,43 @@ body.state-drill-active #drillSessionView {
 
 .dlb-badge {
   display: inline-block;
-  background: #c61326;
+  background: var(--peach-500);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  margin-bottom: 0.35rem;
+  padding: 0.26rem 0.75rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.4rem;
 }
 
 .dlb-summary p {
   margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
 }
 
 .btn-hub-start {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  background: linear-gradient(135deg, #c61326, #991b1b);
+  background: linear-gradient(135deg, var(--peach-500), var(--peach-400));
   color: #ffffff;
   border: none;
-  border-radius: 14px;
-  padding: 0.85rem 1.65rem;
-  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  padding: 0.9rem 1.8rem;
+  font-size: 0.96rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(198, 19, 38, 0.28);
-  transition: all 0.2s ease;
+  box-shadow: 0 10px 24px rgba(255, 122, 69, 0.32);
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family: inherit;
   flex-shrink: 0;
 }
 
 .btn-hub-start:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(198, 19, 38, 0.34);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 14px 28px rgba(255, 122, 69, 0.4);
 }
 
 /* Responsive */
