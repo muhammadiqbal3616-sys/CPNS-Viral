@@ -1280,3 +1280,729 @@ body.state-drill-active #drillSessionView {
 
 
 
+
+
+/* =====================================================================
+   DRILLING SOAL 2026 — 3-STEP REDESIGN UI
+   ===================================================================== */
+.drill-hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, #c61326 0%, #8f0d1b 55%, #5c0812 100%);
+  border-radius: 22px;
+  padding: 2rem 2.25rem;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 14px 34px rgba(198, 19, 38, 0.22);
+  margin-bottom: 1.25rem;
+}
+
+.drill-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.drill-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.drill-hero-banner h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.drill-hero-banner p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 1.15rem;
+}
+
+.drill-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.dh-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.dh-twk { background: #ffe4e8; color: #b4132b; }
+.dh-tiu { background: #fef3c7; color: #b45309; }
+.dh-tkp { background: #d1fae5; color: #047857; }
+
+.drill-hero-deco {
+  position: relative;
+  z-index: 1;
+  font-size: 5.5rem;
+  color: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  padding-right: 0.75rem;
+}
+
+/* Info Box: Sebelum Memulai */
+.drill-info-box {
+  background: #ffffff;
+  border: 1px solid #eceef2;
+  border-radius: 16px;
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.drill-info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe4e8, #fde68a, #a7f3d0);
+  color: #b4132b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.drill-info-body h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.drill-info-body ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.drill-info-body li {
+  margin-bottom: 0.2rem;
+}
+
+/* Step Card Container with Red Folder Tab */
+.drill-step-card {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.drill-step-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #c61326;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.25rem 0.65rem 0.85rem;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -2px 8px rgba(198, 19, 38, 0.12);
+}
+
+.drill-step-tab .step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #c61326;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.drill-step-body {
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-top: 3px solid #c61326;
+  border-radius: 0 18px 18px 18px;
+  padding: 1.4rem 1.5rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.drill-step-hint {
+  margin: 0 0 1.1rem;
+  font-size: 0.86rem;
+  color: #64748b;
+}
+
+/* STEP 1: Mode Selector Cards */
+.drill-mode-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.dms-card {
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.dms-card:hover {
+  border-color: #fda4af;
+  background: #fffafb;
+  transform: translateY(-2px);
+}
+
+.dms-card.active {
+  background: #fff5f6;
+  border-color: #c61326;
+  box-shadow: 0 6px 18px rgba(198, 19, 38, 0.12);
+}
+
+.dms-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.dms-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.dms-icon-normal { background: #ede9fe; color: #6d28d9; }
+.dms-icon-ta { background: #e0f2fe; color: #0284c7; }
+.dms-icon-surv { background: #fef3c7; color: #d97706; }
+
+.dms-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 0.75rem;
+  background: #ffffff;
+  transition: all 0.15s ease;
+}
+
+.dms-card.active .dms-check {
+  background: #c61326;
+  border-color: #c61326;
+  color: #ffffff;
+}
+
+.dms-card h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.dms-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+/* STEP 2: Pilih Materi Multi-Select */
+.materi-all-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1.5px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.materi-all-box.checked {
+  border-style: solid;
+  border-color: #c61326;
+  background: #fff5f6;
+}
+
+.mab-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.mab-text span {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.materi-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.15rem 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.materi-divider::before,
+.materi-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.materi-group-card {
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.materi-group-card:last-child {
+  margin-bottom: 0;
+}
+
+.mg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.mg-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 30px;
+  padding: 0 0.55rem;
+  border-radius: 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.mg-badge-twk { background: linear-gradient(135deg, #e11d48, #be123c); }
+.mg-badge-tiu { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.mg-badge-tkp { background: linear-gradient(135deg, #10b981, #059669); }
+.mg-badge-dasar { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+
+.mg-title-wrap h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mg-sub {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.mg-select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* TIU Rumpun Quick Filter Bar */
+.tiu-rumpun-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.trb-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.trb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trb-chip {
+  border: 1.5px solid #f59e0b;
+  background: #ffffff;
+  color: #92400e;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.trb-chip:hover {
+  background: #fef3c7;
+}
+
+.trb-chip.active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+/* 4-column Submateri Grid */
+.mg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.submateri-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.submateri-item:hover {
+  border-color: #fda4af;
+  background: #fffafb;
+}
+
+.submateri-item.checked {
+  border-color: #c61326;
+  background: #fff5f6;
+}
+
+.submateri-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.submateri-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.submateri-meta {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.drill-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #c61326;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drill-checkbox-sm {
+  width: 16px;
+  height: 16px;
+  accent-color: #c61326;
+  cursor: pointer;
+}
+
+.tiu-archive-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* STEP 3: Dynamic Settings Subcards */
+.setting-subcard {
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.ssc-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.8rem;
+}
+
+.ssc-radio-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ssc-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ssc-radio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.ssc-radio-card:hover {
+  border-color: #fda4af;
+}
+
+.ssc-radio-card.active {
+  background: #fff5f6;
+  border-color: #c61326;
+}
+
+.src-info strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #1e293b;
+  margin-bottom: 0.15rem;
+}
+
+.src-info span {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.src-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.ssc-radio-card.active .src-check {
+  background: #c61326;
+  border-color: #c61326;
+  color: #ffffff;
+}
+
+.ssc-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.ssc-pill {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.ssc-pill:hover {
+  border-color: #fda4af;
+}
+
+.ssc-pill.active {
+  background: #c61326;
+  border-color: #c61326;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(198, 19, 38, 0.22);
+}
+
+.ssc-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.84rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ssc-num-input {
+  width: 84px;
+  padding: 0.45rem 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1e293b;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.ssc-num-input:focus {
+  outline: none;
+  border-color: #c61326;
+}
+
+.ssc-record-hint {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #475569;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+}
+
+/* Launch Bar */
+.drill-launch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, #fff5f6, #ffffff);
+  border: 1.5px solid #fecdd3;
+  border-radius: 16px;
+  padding: 1.1rem 1.35rem;
+  margin-top: 1.25rem;
+}
+
+.dlb-summary {
+  flex: 1;
+}
+
+.dlb-badge {
+  display: inline-block;
+  background: #c61326;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.dlb-summary p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.btn-hub-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #c61326, #991b1b);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 0.85rem 1.65rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(198, 19, 38, 0.28);
+  transition: all 0.2s ease;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.btn-hub-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(198, 19, 38, 0.34);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mg-grid { grid-template-columns: repeat(2, 1fr); }
+  .drill-mode-selector-grid { grid-template-columns: 1fr; }
+  .ssc-grid-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .drill-hero-banner { padding: 1.5rem; }
+  .drill-hero-banner h2 { font-size: 1.55rem; }
+  .drill-hero-deco { display: none; }
+  .mg-grid { grid-template-columns: 1fr; }
+  .drill-launch-bar { flex-direction: column; align-items: stretch; }
+  .btn-hub-start { justify-content: center; }
+}

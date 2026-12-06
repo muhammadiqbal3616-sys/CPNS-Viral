@@ -127,295 +127,352 @@
       </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="hero-banner">
-      <div class="hero-text">
-        <div class="badge-welcome">
+    <!-- Hero Banner (Drilling Soal 2026) -->
+    <section class="drill-hero-banner">
+      <div class="drill-hero-content">
+        <div class="drill-hero-badge">
           <i class="fa-solid fa-bolt"></i>
-          <span>PILIH GAYA LATIHANMU</span>
+          <span>STANDAR KEPMEN PANRB 674/2026</span>
         </div>
-        <h2>3 Mode Latihan Adaptif</h2>
-        <p>Latihan terarah sesuai target belajarmu. Pilih <b>Latihan Sub-Materi</b> untuk membedah konsep materi secara terstruktur, pacu kecepatan di <b>Time Attack ⚡</b> (3, 5, 10 menit), atau tantang dirimu di <b>Survival Mode 🔥</b> dengan 3 nyawa!</p>
+        <h2>Drilling Soal</h2>
+        <p>Latihan SKD lebih fleksibel! Pilih mode latihan, centang submateri yang ingin dikuasai, lalu atur jumlah soal, waktu, atau batas nyawa sesukamu.</p>
+        <div class="drill-hero-pills">
+          <span class="dh-pill dh-twk">TWK &bull; 5 submateri</span>
+          <span class="dh-pill dh-tiu">TIU &bull; 10 submateri</span>
+          <span class="dh-pill dh-tkp">TKP &bull; 6 submateri</span>
+        </div>
       </div>
+      <div class="drill-hero-deco" aria-hidden="true">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+    </section>
 
-      <div class="hero-mascot-box">
-        <div class="mascot-avatar-hero">
-          <svg viewBox="0 0 120 100" style="width: 100%; height: 100%; overflow: visible;">
-            <defs>
-              <linearGradient id="cloudGradHeroLatihan" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="60%" stop-color="#FFF2E8" />
-                <stop offset="100%" stop-color="#F2D5FD" />
-              </linearGradient>
-              <linearGradient id="blushGradHeroLatihan" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FF9E79" stop-opacity="0.6" />
-                <stop offset="100%" stop-color="#FF7A45" stop-opacity="0.3" />
-              </linearGradient>
-            </defs>
-            <path d="M 30,70 A 20,20 0 0,1 25,40 A 24,24 0 0,1 55,25 A 28,28 0 0,1 92,35 A 22,22 0 0,1 95,70 Z" fill="url(#cloudGradHeroLatihan)" filter="drop-shadow(0px 8px 16px rgba(255, 138, 80, 0.2))" />
-            <g transform="translate(56, 14) rotate(-10) scale(0.7)">
-              <polygon points="0,15 20,5 40,15 20,25" fill="#4A3E3D" />
-              <rect x="12" y="20" width="16" height="8" rx="3" fill="#362B2A" />
-              <circle cx="20" cy="15" r="2.5" fill="#FFB238" />
-              <path d="M 20,15 Q 32,20 34,28" stroke="#FFB238" stroke-width="2" fill="none" />
-              <circle cx="34" cy="28" r="2.5" fill="#FFB238" />
-            </g>
-            <circle cx="48" cy="50" r="3.5" fill="#3D3130" />
-            <circle cx="72" cy="50" r="3.5" fill="#3D3130" />
-            <circle cx="49.5" cy="48.5" r="1.2" fill="#FFFFFF" />
-            <circle cx="73.5" cy="48.5" r="1.2" fill="#FFFFFF" />
-            <circle cx="40" cy="58" r="6" fill="url(#blushGradHeroLatihan)" />
-            <circle cx="80" cy="58" r="6" fill="url(#blushGradHeroLatihan)" />
-            <path d="M 54,54 Q 60,66 66,54" stroke="#3D3130" stroke-width="2.5" stroke-linecap="round" fill="none" />
-          </svg>
-        </div>
-        <div class="hero-speech">
-          <span>Siap asah skill hari ini? 🎯</span>
+    <!-- Info Box: Sebelum Memulai -->
+    <section class="drill-info-box">
+      <div class="drill-info-icon">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+      <div class="drill-info-body">
+        <h4>Sebelum Memulai</h4>
+        <ul>
+          <li>Kamu bisa mencentang <b>lebih dari satu submateri</b> sekaligus (TWK, TIU, TKP, maupun Matematika Dasar).</li>
+          <li>Khusus <b>TIU</b>, tersedia filter cepat <b>Soal Penalaran</b> &amp; <b>Soal Perhitungan</b> serta pengelompokan 10 submateri resmi 2026.</li>
+          <li>Kunci jawaban dan pembahasan lengkap langsung tampil untuk membantu evaluasi belajarmu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 1: PILIH MODE LATIHAN (CARD PALING ATAS)
+         ========================================================= -->
+    <section class="drill-step-card" id="stepCardMode">
+      <div class="drill-step-tab">
+        <span class="step-num">1</span>
+        <span>Pilih mode latihan</span>
+      </div>
+      <div class="drill-step-body">
+        <p class="drill-step-hint">Pilih gaya latihan yang sesuai targetmu. Pengaturan di Langkah 3 akan menyesuaikan otomatis dengan mode yang dipilih.</p>
+        <div class="drill-mode-selector-grid">
+          <button type="button" class="dms-card active" id="dmsNormal" onclick="selectDrillHubMode('NORMAL')">
+            <div class="dms-top">
+              <div class="dms-icon dms-icon-normal"><i class="fa-solid fa-book-open"></i></div>
+              <span class="dms-check"><i class="fa-solid fa-check"></i></span>
+            </div>
+            <h4>Drill Soal Biasa</h4>
+            <p>Atur jumlah soal (5–30+) &amp; pilihan waktu fleksibel (tanpa batas, batas total, atau batas tiap soal).</p>
+          </button>
+
+          <button type="button" class="dms-card" id="dmsTimeAttack" onclick="selectDrillHubMode('TIME_ATTACK')">
+            <div class="dms-top">
+              <div class="dms-icon dms-icon-ta"><i class="fa-solid fa-bolt-lightning"></i></div>
+              <span class="dms-check"><i class="fa-solid fa-check"></i></span>
+            </div>
+            <h4>Time Attack ⚡</h4>
+            <p>Pacu kecepatan berpikirmu! Jawab soal sebanyak mungkin dalam durasi waktu terbatas (1–10+ menit).</p>
+          </button>
+
+          <button type="button" class="dms-card" id="dmsSurvival" onclick="selectDrillHubMode('SURVIVAL')">
+            <div class="dms-top">
+              <div class="dms-icon dms-icon-surv"><i class="fa-solid fa-heart-pulse"></i></div>
+              <span class="dms-check"><i class="fa-solid fa-check"></i></span>
+            </div>
+            <h4>Survival Mode 🔥</h4>
+            <p>Uji ketahanan mental tanpa batas jumlah soal! Pilih batas nyawa (1–3 ❤️) &amp; durasi waktu per soal.</p>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2 Mode Cards Grid -->
-    <div class="modes-grid">
-      
-      <!-- MODE 1: LATIHAN SUB-MATERI TERARAH -->
-      <div class="mode-card" id="cardModeNormal">
-        <div class="mode-card-top">
-          <div class="mode-icon icon-normal">
-            <i class="fa-solid fa-book-open"></i>
-          </div>
-          <span class="mode-badge badge-lavender">Pilihan 3, 10, 30 Soal</span>
-        </div>
-        <h3>1. Latihan Sub-Materi Terarah</h3>
-        <p>Latihan fokus per sub-bab materi tanpa timer ketat. Lengkap dengan pembahasan instan dan pilihan 3, 10, atau 30 butir soal.</p>
-
-        <!-- Step 1: Pilar Materi -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-layer-group"></i> 1. Pilih Pilar Materi:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnPilarALL" onclick="setNormalPilar('ALL', this)">🎲 Semua Pilar</button>
-            <button type="button" class="btn-sub-pill" id="btnPilarDASAR" onclick="setNormalPilar('DASAR', this)">📐 DASAR</button>
-            <button type="button" class="btn-sub-pill" id="btnPilarTIU" onclick="setNormalPilar('TIU', this)">🧠 TIU</button>
-            <button type="button" class="btn-sub-pill" id="btnPilarTWK" onclick="setNormalPilar('TWK', this)">🛡️ TWK</button>
-            <button type="button" class="btn-sub-pill" id="btnPilarTKP" onclick="setNormalPilar('TKP', this)">❤️ TKP</button>
-          </div>
-        </div>
-
-        <!-- Step 2: Filter Status Bank Soal (Verified, Unverified, atau Keduanya) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnNormalVerALL" onclick="setNormalVerification('ALL', this)">🎲 Keduanya (Semua)</button>
-            <button type="button" class="btn-sub-pill" id="btnNormalVerVERIFIED" onclick="setNormalVerification('VERIFIED', this)">
-              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
-            </button>
-            <button type="button" class="btn-sub-pill" id="btnNormalVerUNVERIFIED" onclick="setNormalVerification('UNVERIFIED', this)">
-              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 3: Sub-Materi (Default: SEMUA) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 3. Pilih Pembahasan / Sub-Materi:</label>
-          <div class="subtopic-select-wrapper">
-            <select id="normalSubtopicSelect" class="subtopic-select-input" onchange="onSubtopicSelectChange()">
-              <!-- Diisi otomatis oleh JavaScript -->
-            </select>
-          </div>
-          <div class="subtopic-chip-desc" id="subtopicChipDesc">
-            Kombinasi acak butir soal dari seluruh paket bank soal
-          </div>
-        </div>
-
-        <!-- Step 4: Jumlah Butir Soal (3, 10, 30) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-list-ol"></i> 4. Jumlah Butir Soal:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill" id="btnCount3" onclick="setNormalCount(3, this)">⚡ 3 Nomor</button>
-            <button type="button" class="btn-sub-pill active" id="btnCount10" onclick="setNormalCount(10, this)">🎯 10 Nomor</button>
-            <button type="button" class="btn-sub-pill" id="btnCount30" onclick="setNormalCount(30, this)">🏆 30 Nomor</button>
-          </div>
-        </div>
-
-        <!-- Selection Summary Badge -->
-        <div class="drill-selection-preview" id="drillSelectionPreview">
-          <i class="fa-solid fa-circle-check"></i>
-          <span id="drillSelectionPreviewText">Semua Pilar • Semua Sub-Materi • Keduanya • 10 Nomor</span>
-        </div>
-
-        <button type="button" class="btn-start-mode btn-normal" onclick="openConfirmLatihanModal('NORMAL')">
-          <span>Mulai Latihan Sub-Materi</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+    <!-- =========================================================
+         STEP 2: PILIH MATERI (MULTI-SELECT 21 SUBMATERI RESMI)
+         ========================================================= -->
+    <section class="drill-step-card" id="stepCardMateri">
+      <div class="drill-step-tab">
+        <span class="step-num">2</span>
+        <span>Pilih materi</span>
       </div>
+      <div class="drill-step-body">
+        <p class="drill-step-hint">Centang tes atau submateri yang ingin dilatih. Boleh lebih dari satu.</p>
 
-      <!-- MODE 2: TIME ATTACK SPEED CHALLENGE -->
-      <div class="mode-card" id="cardModeTimeAttack">
-        <div class="mode-card-top">
-          <div class="mode-icon icon-timeattack">
-            <i class="fa-solid fa-bolt-lightning"></i>
+        <!-- Semua Materi Toggle -->
+        <label class="materi-all-box" id="lblAllMateri">
+          <div class="mab-text">
+            <strong>Semua materi</strong>
+            <span>Soal diambil acak dari seluruh 21 submateri resmi SKD (TWK, TIU, TKP)</span>
           </div>
-          <span class="mode-badge badge-cyan">3, 5, 10 Menit • Speed Challenge</span>
-        </div>
-        <h3>2. Time Attack ⚡</h3>
-        <p>Pacu kecepatan berpikirmu! Selesaikan soal sebanyak mungkin dalam kurun waktu 3, 5, atau 10 menit. Uji refleks dan insting hitung cepatmu!</p>
+          <input type="checkbox" id="chkAllMateri" class="drill-checkbox" onchange="onToggleAllMateri(this.checked)">
+        </label>
 
-        <!-- Step 1: Durasi Waktu (3m, 5m, 10m) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-stopwatch"></i> 1. Pilih Durasi Waktu:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill" id="btnTimeAttack3m" onclick="setTimeAttackDuration(180, this)">⚡ 3 Menit</button>
-            <button type="button" class="btn-sub-pill active" id="btnTimeAttack5m" onclick="setTimeAttackDuration(300, this)">🎯 5 Menit</button>
-            <button type="button" class="btn-sub-pill" id="btnTimeAttack10m" onclick="setTimeAttackDuration(600, this)">🏆 10 Menit</button>
-          </div>
-        </div>
+        <div class="materi-divider"><span>atau pilih tesnya di bawah ini</span></div>
 
-        <!-- Step 2: Filter Status Soal -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-shield-halved"></i> 2. Filter Status Bank Soal:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnTAVerALL" onclick="setTimeAttackVerification('ALL', this)">🎲 Keduanya (Semua)</button>
-            <button type="button" class="btn-sub-pill" id="btnTAVerVERIFIED" onclick="setTimeAttackVerification('VERIFIED', this)">
-              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
-            </button>
-            <button type="button" class="btn-sub-pill" id="btnTAVerUNVERIFIED" onclick="setTimeAttackVerification('UNVERIFIED', this)">
-              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
-            </button>
+        <!-- GROUP: TWK (5 materi) -->
+        <div class="materi-group-card">
+          <div class="mg-header">
+            <div class="mg-title-wrap">
+              <span class="mg-badge mg-badge-twk">TWK</span>
+              <div>
+                <h4>Tes Wawasan Kebangsaan</h4>
+                <span class="mg-sub">5 materi</span>
+              </div>
+            </div>
+            <label class="mg-select-all">
+              <span>Semua</span>
+              <input type="checkbox" id="chkGroupTWK" class="drill-checkbox" onchange="onToggleGroup('TWK', this.checked)">
+            </label>
           </div>
+          <div class="mg-grid" id="gridMateriTWK"></div>
         </div>
 
-        <!-- Step 3: Fokus Pilar Materi -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-layer-group"></i> 3. Fokus Pilar:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnTAPilarALL" onclick="setTimeAttackPilar('ALL', this)">🎲 Semua Pilar</button>
-            <button type="button" class="btn-sub-pill" id="btnTAPilarDASAR" onclick="setTimeAttackPilar('DASAR', this)">📐 DASAR</button>
-            <button type="button" class="btn-sub-pill" id="btnTAPilarTIU" onclick="setTimeAttackPilar('TIU', this)">🧠 TIU</button>
-            <button type="button" class="btn-sub-pill" id="btnTAPilarTWK" onclick="setTimeAttackPilar('TWK', this)">🛡️ TWK</button>
-            <button type="button" class="btn-sub-pill" id="btnTAPilarTKP" onclick="setTimeAttackPilar('TKP', this)">❤️ TKP</button>
+        <!-- GROUP: TIU (10 materi + 2 Rumpun Cepat) -->
+        <div class="materi-group-card">
+          <div class="mg-header">
+            <div class="mg-title-wrap">
+              <span class="mg-badge mg-badge-tiu">TIU</span>
+              <div>
+                <h4>Tes Intelegensi Umum</h4>
+                <span class="mg-sub">10 materi resmi 2026</span>
+              </div>
+            </div>
+            <label class="mg-select-all">
+              <span>Semua</span>
+              <input type="checkbox" id="chkGroupTIU" class="drill-checkbox" onchange="onToggleGroup('TIU', this.checked)">
+            </label>
           </div>
+
+          <!-- Filter Rumpun TIU (Kategori Per Soal: Penalaran vs Perhitungan) -->
+          <div class="tiu-rumpun-bar">
+            <span class="trb-label"><i class="fa-solid fa-layer-group"></i> Pilih cepat per kategori TIU:</span>
+            <div class="trb-chips">
+              <button type="button" class="trb-chip" id="btnRumpunPenalaran" onclick="onToggleTiuRumpun('penalaran')">
+                <i class="fa-solid fa-brain"></i> 1. Soal Penalaran (Verbal &amp; Figural)
+              </button>
+              <button type="button" class="trb-chip" id="btnRumpunPerhitungan" onclick="onToggleTiuRumpun('perhitungan')">
+                <i class="fa-solid fa-calculator"></i> 2. Soal Perhitungan (Numerik)
+              </button>
+            </div>
+          </div>
+
+          <div class="mg-grid" id="gridMateriTIU"></div>
+
+          <!-- Optional Arsip 2024 Toggle -->
+          <label class="tiu-archive-toggle">
+            <input type="checkbox" id="chkIncludeArchive2024" class="drill-checkbox-sm" onchange="onToggleArchive2024(this.checked)">
+            <span>Sertakan soal Arsip 2024 (Analogi Verbal &amp; Figural Ketidaksamaan — tidak masuk 10 submateri 2026)</span>
+          </label>
         </div>
 
-        <!-- Step 4: Sub-Materi Tantangan (Default: SEMUA) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 4. Sub-Materi Tantangan:</label>
-          <div class="subtopic-select-wrapper">
-            <select id="timeAttackSubtopicSelect" class="subtopic-select-input" onchange="onTimeAttackSubtopicChange()">
-              <!-- Diisi otomatis oleh JavaScript -->
-            </select>
+        <!-- GROUP: TKP (6 materi) -->
+        <div class="materi-group-card">
+          <div class="mg-header">
+            <div class="mg-title-wrap">
+              <span class="mg-badge mg-badge-tkp">TKP</span>
+              <div>
+                <h4>Tes Karakteristik Pribadi</h4>
+                <span class="mg-sub">6 materi</span>
+              </div>
+            </div>
+            <label class="mg-select-all">
+              <span>Semua</span>
+              <input type="checkbox" id="chkGroupTKP" class="drill-checkbox" onchange="onToggleGroup('TKP', this.checked)">
+            </label>
           </div>
+          <div class="mg-grid" id="gridMateriTKP"></div>
         </div>
 
-        <!-- Rekor Pribadi Time Attack -->
-        <div class="timeattack-status-box" style="margin-top: 0.85rem; margin-bottom: 0.85rem;">
-          <div class="ta-duration-preview">
-            <i class="fa-solid fa-gauge-high"></i>
-            <span id="taDurationLabel">5 Menit (300 Detik)</span>
+        <!-- GROUP: MATEMATIKA DASAR (Opsional) -->
+        <div class="materi-group-card">
+          <div class="mg-header">
+            <div class="mg-title-wrap">
+              <span class="mg-badge mg-badge-dasar">DASAR</span>
+              <div>
+                <h4>Matematika Dasar (Penguatan Hitung Cepat)</h4>
+                <span class="mg-sub">5 materi pondasi</span>
+              </div>
+            </div>
+            <label class="mg-select-all">
+              <span>Semua</span>
+              <input type="checkbox" id="chkGroupDASAR" class="drill-checkbox" onchange="onToggleGroup('DASAR', this.checked)">
+            </label>
           </div>
-          <div class="best-streak-record" id="timeAttackRecordLabel">
-            Rekor Terbaik: <b>0 Soal Terjawab</b>
-          </div>
+          <div class="mg-grid" id="gridMateriDASAR"></div>
         </div>
-
-        <!-- Selection Summary Badge -->
-        <div class="drill-selection-preview" id="timeAttackSelectionPreview" style="background: rgba(0, 194, 255, 0.1); border-color: rgba(0, 194, 255, 0.35); color: #0077B6;">
-          <i class="fa-solid fa-bolt" style="color: #00B4D8;"></i>
-          <span id="timeAttackSelectionPreviewText">5 Menit • Campuran Semua Pilar • Keduanya • 2.150+ Soal Tersedia</span>
-        </div>
-
-        <button type="button" class="btn-start-mode btn-timeattack" onclick="openConfirmLatihanModal('TIME_ATTACK')">
-          <span>Mulai Time Attack ⚡</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
       </div>
+    </section>
 
-      <!-- MODE 3: SURVIVAL MODE -->
-      <div class="mode-card" id="cardModeSurvival">
-        <div class="mode-card-top">
-          <div class="mode-icon icon-survival">
-            <i class="fa-solid fa-heart-pulse"></i>
-          </div>
-          <span class="mode-badge badge-amber" id="survivalBadgeHeader">3 Nyawa • 45s / Soal</span>
-        </div>
-        <h3>3. Survival Mode 🔥</h3>
-        <p>Uji ketahanan mental! Soal berjalan tanpa batas dengan pilihan durasi per soal (15s – 3m). Pilih fokus pilar atau sub-materi tertentu, atau uji diri di mode campuran!</p>
-
-        <!-- Step 1: Pilihan Durasi Waktu Per Soal -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-stopwatch"></i> 1. Durasi Waktu Per Soal:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill" id="btnSurvTime15s" onclick="setSurvivalDuration(15, this)">⚡ 15 Detik</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvTime30s" onclick="setSurvivalDuration(30, this)">⏱️ 30 Detik</button>
-            <button type="button" class="btn-sub-pill active" id="btnSurvTime45s" onclick="setSurvivalDuration(45, this)">🎯 45 Detik</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvTime60s" onclick="setSurvivalDuration(60, this)">⏳ 1 Menit</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvTime120s" onclick="setSurvivalDuration(120, this)">🕰️ 2 Menit</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvTime180s" onclick="setSurvivalDuration(180, this)">🏆 3 Menit</button>
-          </div>
-        </div>
-
-        <!-- Step 2: Pilar Materi Survival -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-layer-group"></i> 2. Fokus Pilar:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnSurvPilarALL" onclick="setSurvivalPilar('ALL', this)">🎲 Semua Pilar</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvPilarDASAR" onclick="setSurvivalPilar('DASAR', this)">📐 DASAR</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvPilarTIU" onclick="setSurvivalPilar('TIU', this)">🧠 TIU</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvPilarTWK" onclick="setSurvivalPilar('TWK', this)">🛡️ TWK</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvPilarTKP" onclick="setSurvivalPilar('TKP', this)">❤️ TKP</button>
-          </div>
-        </div>
-
-        <!-- Step 3: Filter Status Soal -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-shield-halved"></i> 3. Filter Status Bank Soal:</label>
-          <div class="pill-selector">
-            <button type="button" class="btn-sub-pill active" id="btnSurvVerALL" onclick="setSurvivalVerification('ALL', this)">🎲 Keduanya (Semua)</button>
-            <button type="button" class="btn-sub-pill" id="btnSurvVerVERIFIED" onclick="setSurvivalVerification('VERIFIED', this)">
-              <i class="fa-solid fa-circle-check" style="color: #2EC4B6;"></i> Verified Resmi
-            </button>
-            <button type="button" class="btn-sub-pill" id="btnSurvVerUNVERIFIED" onclick="setSurvivalVerification('UNVERIFIED', this)">
-              <i class="fa-solid fa-flask" style="color: #F59E0B;"></i> Unverified / Draft
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 4: Sub-Materi Survival (Default: SEMUA) -->
-        <div class="mode-filter-box">
-          <label><i class="fa-solid fa-bullseye"></i> 4. Sub-Materi Tantangan:</label>
-          <div class="subtopic-select-wrapper">
-            <select id="survivalSubtopicSelect" class="subtopic-select-input" onchange="onSurvivalSubtopicChange()">
-              <!-- Diisi otomatis oleh JavaScript -->
-            </select>
-          </div>
-        </div>
-
-        <!-- Status Nyawa & Rekor -->
-        <div class="survival-status-box" style="margin-top: 0.85rem; margin-bottom: 0.85rem;">
-          <div class="hearts-preview">
-            <i class="fa-solid fa-heart"></i>
-            <i class="fa-solid fa-heart"></i>
-            <i class="fa-solid fa-heart"></i>
-            <span>3 Nyawa</span>
-          </div>
-          <div class="best-streak-record" id="survivalRecordLabel">
-            Rekor Terbaik: <b>0 Soal Beruntun</b>
-          </div>
-        </div>
-
-        <!-- Survival Selection Summary Badge -->
-        <div class="drill-selection-preview" id="survivalSelectionPreview" style="background: rgba(255, 178, 56, 0.12); border-color: rgba(255, 178, 56, 0.4); color: #B36800;">
-          <i class="fa-solid fa-fire" style="color: #FF9E1A;"></i>
-          <span id="survivalSelectionPreviewText">Campuran Semua Pilar (DASAR, TIU, TWK, TKP) • 1.050 Soal Tersedia</span>
-        </div>
-
-        <button type="button" class="btn-start-mode btn-survival" onclick="openConfirmLatihanModal('SURVIVAL')">
-          <span>Mulai Survival Mode 🔥</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+    <!-- =========================================================
+         STEP 3: PENGATURAN DINAMIS (MENYESUAIKAN MODE DI STEP 1)
+         ========================================================= -->
+    <section class="drill-step-card" id="stepCardSettings">
+      <div class="drill-step-tab">
+        <span class="step-num">3</span>
+        <span id="step3TitleText">Jumlah soal dan waktu</span>
       </div>
+      <div class="drill-step-body">
+        <p class="drill-step-hint" id="step3HintText">Tekan salah satu pilihan. Bisa juga diatur sendiri pada kolom input.</p>
 
-    </div>
+        <!-- Subcard: Sumber Bank Soal (Hanya tampil untuk Pelajar Spesial / Admin) -->
+        <div class="setting-subcard" id="hubSourceCard">
+          <div class="ssc-label">Soal dari mana?</div>
+          <div class="ssc-radio-grid ssc-grid-3">
+            <button type="button" class="ssc-radio-card active" id="btnSrcALL" onclick="setHubVerification('ALL')">
+              <div class="src-info">
+                <strong>Gabungan (Semua)</strong>
+                <span>Verified Resmi + Unverified / HOTS</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card" id="btnSrcVERIFIED" onclick="setHubVerification('VERIFIED')">
+              <div class="src-info">
+                <strong>Bank Soal Verified Resmi</strong>
+                <span>18 paket bank soal terkurasi</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card" id="btnSrcUNVERIFIED" onclick="setHubVerification('UNVERIFIED')">
+              <div class="src-info">
+                <strong>Unverified / HOTS Baru</strong>
+                <span>Paket latihan &amp; HOTS TIU 2026</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subcard: Mau berapa soal? (Tampil di Mode NORMAL) -->
+        <div class="setting-subcard" id="hubCountCard">
+          <div class="ssc-label">Mau berapa soal?</div>
+          <div class="ssc-pill-row">
+            <button type="button" class="ssc-pill" id="btnHubCount5" onclick="setHubCount(5)">5 soal</button>
+            <button type="button" class="ssc-pill active" id="btnHubCount10" onclick="setHubCount(10)">10 soal</button>
+            <button type="button" class="ssc-pill" id="btnHubCount20" onclick="setHubCount(20)">20 soal</button>
+            <button type="button" class="ssc-pill" id="btnHubCount30" onclick="setHubCount(30)">30 soal</button>
+          </div>
+          <div class="ssc-custom-row">
+            <span>Atur sendiri</span>
+            <input type="number" id="inputHubCount" class="ssc-num-input" min="1" max="110" value="10" oninput="onCustomCountInput(this.value)">
+          </div>
+        </div>
+
+        <!-- Subcard: Bagaimana waktunya? (Tampil di Mode NORMAL) -->
+        <div class="setting-subcard" id="hubTimerModeCard">
+          <div class="ssc-label">Bagaimana waktunya?</div>
+          <div class="ssc-radio-grid ssc-grid-3">
+            <button type="button" class="ssc-radio-card active" id="btnTimerNONE" onclick="setHubTimerMode('NONE')">
+              <div class="src-info">
+                <strong>Tanpa batas waktu</strong>
+                <span>Belajar santai sambil pahami konsep &amp; pembahasan.</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card" id="btnTimerGLOBAL" onclick="setHubTimerMode('GLOBAL')">
+              <div class="src-info">
+                <strong>Batas waktu keseluruhan</strong>
+                <span>Contoh: 20 menit untuk semua soal.</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card" id="btnTimerPERQ" onclick="setHubTimerMode('PER_QUESTION')">
+              <div class="src-info">
+                <strong>Batas waktu tiap soal</strong>
+                <span>Waktu berjalan per nomor. Jika habis, lanjut otomatis.</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subcard: Mau berapa menit? (Tampil di Mode NORMAL-GLOBAL & TIME_ATTACK) -->
+        <div class="setting-subcard" id="hubDurationCard" style="display: none;">
+          <div class="ssc-label" id="hubDurationLabel">Mau berapa menit?</div>
+          <div class="ssc-pill-row" id="hubDurationPills">
+            <!-- Diisi dinamis oleh JS sesuai mode (Normal vs Time Attack) -->
+          </div>
+          <div class="ssc-custom-row">
+            <span>Atur sendiri (menit)</span>
+            <input type="number" id="inputHubDuration" class="ssc-num-input" min="1" max="180" value="10" oninput="onCustomDurationInput(this.value)">
+          </div>
+          <div class="ssc-record-hint" id="timeAttackRecordLabel" style="display: none;">
+            Rekor Terbaik Time Attack: <b>0 Soal Terjawab</b>
+          </div>
+        </div>
+
+        <!-- Subcard: Durasi per soal (detik) (Tampil di Mode NORMAL-PER_QUESTION & SURVIVAL) -->
+        <div class="setting-subcard" id="hubPerQuestionCard" style="display: none;">
+          <div class="ssc-label">Durasi waktu tiap soal?</div>
+          <div class="ssc-pill-row">
+            <button type="button" class="ssc-pill" id="btnPerQ15" onclick="setHubPerQuestionSec(15)">15 detik</button>
+            <button type="button" class="ssc-pill" id="btnPerQ30" onclick="setHubPerQuestionSec(30)">30 detik</button>
+            <button type="button" class="ssc-pill active" id="btnPerQ45" onclick="setHubPerQuestionSec(45)">45 detik</button>
+            <button type="button" class="ssc-pill" id="btnPerQ60" onclick="setHubPerQuestionSec(60)">1 menit</button>
+            <button type="button" class="ssc-pill" id="btnPerQ120" onclick="setHubPerQuestionSec(120)">2 menit</button>
+            <button type="button" class="ssc-pill" id="btnPerQ180" onclick="setHubPerQuestionSec(180)">3 menit</button>
+          </div>
+        </div>
+
+        <!-- Subcard: Pilih Batas Nyawa 1–3 (Khusus Mode SURVIVAL) -->
+        <div class="setting-subcard" id="hubLivesCard" style="display: none;">
+          <div class="ssc-label">Pilih batas nyawa (1–3 Nyawa)</div>
+          <div class="ssc-radio-grid ssc-grid-3">
+            <button type="button" class="ssc-radio-card" id="btnLives1" onclick="setHubSurvivalLives(1)">
+              <div class="src-info">
+                <strong>❤️ 1 Nyawa (Hardcore)</strong>
+                <span>Sekali salah langsung selesai!</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card" id="btnLives2" onclick="setHubSurvivalLives(2)">
+              <div class="src-info">
+                <strong>❤️❤️ 2 Nyawa (Menantang)</strong>
+                <span>Maksimal 1 kali kesalahan.</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+            <button type="button" class="ssc-radio-card active" id="btnLives3" onclick="setHubSurvivalLives(3)">
+              <div class="src-info">
+                <strong>❤️❤️❤️ 3 Nyawa (Standar)</strong>
+                <span>Batas toleransi 3 nyawa penuh.</span>
+              </div>
+              <span class="src-check"><i class="fa-solid fa-check"></i></span>
+            </button>
+          </div>
+          <div class="ssc-record-hint" id="survivalRecordLabel">
+            Rekor Terbaik Survival: <b>0 Soal Beruntun</b>
+          </div>
+        </div>
+
+        <!-- Launch Bar -->
+        <div class="drill-launch-bar" id="drillLaunchBar">
+          <div class="dlb-summary">
+            <span class="dlb-badge" id="hubSummaryModeBadge">Drill Soal Biasa</span>
+            <p id="hubSummaryText">Memuat ringkasan latihan...</p>
+          </div>
+          <button type="button" class="btn-hub-start" id="btnHubStart" onclick="launchDrillFromHub()">
+            <span id="btnHubStartText">Mulai Drilling Soal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
 
   </div>
 

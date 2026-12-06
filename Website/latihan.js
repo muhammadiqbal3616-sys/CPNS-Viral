@@ -7,75 +7,81 @@
 let activeUser = null;
 let currentMode = 'CEPAT'; // 'CEPAT', 'NORMAL', 'SURVIVAL'
 
-// Subtopics Metadata per Pilar (Default pertama selalu "ALL" / SEMUA)
+// Subtopics Metadata per Pilar — Standar Resmi Kepmen PANRB No. 674 Tahun 2026 (21 Submateri SKD + 5 Dasar)
 const SUBTOPICS_BY_PILAR = {
-  ALL: [
-    { id: 'ALL', name: '🎲 Semua Pilar & Sub-Materi (Campuran)', desc: 'Kombinasi acak butir soal dari seluruh pilar materi (DASAR, TIU, TWK, TKP)' }
-  ],
-  DASAR: [
-    { id: 'ALL', name: '🎲 Semua Operasi Dasar (Campuran)', desc: 'Kombinasi acak latihan seluruh operasi dasar matematika' },
-    { id: 'pecahan_dasar', name: '🍰 Operasi Pecahan Murni', desc: 'Murni Hitungan Pecahan Biasa, Campuran, KPK Penyebut, dan Bentuk Desimal (30 Soal)' },
-    { id: 'penjumlahan', name: '➕ Penjumlahan Bersusun', desc: 'Operasi Penjumlahan Bersusun ke Bawah & Teknik Menyimpan (Carrying)' },
-    { id: 'pengurangan', name: '➖ Pengurangan Bersusun', desc: 'Operasi Pengurangan Bersusun ke Bawah & Teknik Meminjam (Borrowing)' },
-    { id: 'perkalian', name: '✖️ Perkalian Bersusun', desc: 'Operasi Perkalian Bersusun ke Bawah per Digit & Pergeseran Puluhan' },
-    { id: 'pembagian', name: '➗ Pembagian Bersusun (Porogapit)', desc: 'Pembagian Bersusun ke Bawah (Bagi, Kali, Kurang, Turunkan Angka)' }
+  TWK: [
+    { id: 'twk_nasionalisme', name: 'Nasionalisme', desc: 'Cinta tanah air, persatuan bangsa, dan semangat kebangsaan' },
+    { id: 'twk_bela_negara', name: 'Bela Negara', desc: 'Hak & kewajiban warga negara, pertahanan, dan penanganan ancaman' },
+    { id: 'twk_integritas', name: 'Integritas', desc: 'Kejujuran ASN, kode etik, transparansi, dan antikorupsi' },
+    { id: 'twk_empat_konsensus', name: 'Empat Konsensus Kebangsaan', desc: 'Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika' },
+    { id: 'twk_bahasa_indonesia', name: 'Bahasa Indonesia', desc: 'EYD/PUEBI, kalimat efektif, ide pokok paragraf, dan tata bahasa' }
   ],
   TIU: [
-    { id: 'ALL', name: '🎲 Semua Sub-Materi TIU (Campuran)', desc: 'Kombinasi acak butir soal TIU (Penalaran & Perhitungan) dari seluruh paket bank soal' },
-    { id: 'tiu_penalaran', name: '🧠 1. Soal Penalaran (Logika) — Semua', desc: 'Seluruh soal Penalaran/Logika TIU: Analogi, Silogisme & Argumen, Analitis, dan Figural' },
-    { id: 'tiu_perhitungan', name: '🧮 2. Soal Perhitungan (Numerik) — Semua', desc: 'Seluruh soal Perhitungan TIU: Pecahan, Berhitung Cepat/Estimasi, Deret/Pola, Kecukupan Data, dan Soal Cerita' },
-    { id: 'analogi_kata', name: '🔗 [Penalaran] Analogi Kata & Kalimat', desc: 'Hubungan makna 2 kata, 3 kata, dan padanan hubungan kalimat logis' },
-    { id: 'silogisme_kuantor', name: '⚖️ [Penalaran] Silogisme, Kuantor & Argumen', desc: 'Hukum kuantor, penarikan kesimpulan, modus ponens/tollens, serta evaluasi argumen & kesimpulan' },
-    { id: 'analitis', name: '🧩 [Penalaran] Penalaran Analitis & Urutan Posisi', desc: 'Urutan posisi duduk, meja bundar, jadwal, rute jalur, dan pengelompokan bersyarat' },
-    { id: 'figural', name: '🔲 [Penalaran] Kemampuan Figural', desc: 'Analogi gambar, ketidaksamaan pola (odd one out), dan serial gambar' },
-    { id: 'operasi_pecahan', name: '🍰 [Perhitungan] Operasi Pecahan, Desimal & Persen', desc: 'Operasi hitung pecahan biasa, campuran, desimal, dan persentase' },
-    { id: 'hitung_aljabar', name: '🔢 [Perhitungan] Berhitung Cepat, Estimasi & Ekuivalensi', desc: 'Estimasi pecahan bilangan besar, ekuivalensi perkalian/pembagian, dan hitung cepat' },
-    { id: 'deret_angka', name: '📈 [Perhitungan] Deret Angka & Pola Bilangan', desc: 'Barisan angka bertingkat, selang-seling, suku ke-n, serta pola tabel/kotak bilangan' },
-    { id: 'kecukupan_data', name: '⚖️ [Perhitungan] Perbandingan Kuantitatif & Kecukupan Data', desc: 'Hubungan kuantitas X vs Y dan kecukupan pernyataan (1) & (2)' },
-    { id: 'soal_cerita', name: '📊 [Perhitungan] Soal Cerita & Perbandingan', desc: 'Perbandingan senilai & berbalik nilai, kecepatan-jarak-waktu, proyek pekerja, dan aritmetika sosial' }
-  ],
-  TWK: [
-    { id: 'ALL', name: '🎲 Semua Sub-Materi TWK (Campuran)', desc: 'Kombinasi acak butir soal TWK dari seluruh paket bank soal' },
-    { id: 'pilar_negara', name: '🏛️ Pilar Negara (Pancasila & UUD 1945)', desc: 'Pengamalan 5 Sila Pancasila, Butir Konstitusi, NKRI, Bhinneka Tunggal Ika' },
-    { id: 'nasionalisme', name: '🇮🇩 Nasionalisme & Persatuan Bangsa', desc: 'Cinta Tanah Air, Integrasi Nasional, Semangat Kebangsaan' },
-    { id: 'bela_negara', name: '🛡️ Bela Negara & Pertahanan', desc: 'Hak & Kewajiban Warga Negara, Sikap Bela Negara, Penanganan Ancaman' },
-    { id: 'integritas', name: '⚖️ Integritas & Anti-Korupsi', desc: 'Kejujuran ASN, Kode Etik, Transparansi & Nilai Integritas KPK' },
-    { id: 'bahasa_indonesia', name: '📖 Bahasa Indonesia', desc: 'EYD/PUEBI, Kalimat Efektif, Ide Pokok Paragraf & Struktur Makna' },
-    { id: 'sejarah_kebangsaan', name: '📜 Sejarah & Tokoh Perjuangan', desc: 'Peristiwa BPUPKI, PPKI, Sumpah Pemuda & Tokoh Kemerdekaan' }
+    { id: 'tiu_verbal_silogisme', name: 'Kemampuan Verbal (Silogisme)', kelompok: 'penalaran', desc: 'Penarikan kesimpulan deduktif, kuantor, modus ponens/tollens' },
+    { id: 'tiu_verbal_analitis', name: 'Kemampuan Verbal (Analitis)', kelompok: 'penalaran', desc: 'Urutan posisi, jadwal, rute jalur, dan pengelompokan bersyarat' },
+    { id: 'tiu_verbal_induktif', name: 'Kemampuan Verbal (Penalaran Induktif)', kelompok: 'penalaran', desc: 'Evaluasi argumen, sebab-akibat, generalisasi, dan penguatan/pelemahan' },
+    { id: 'tiu_numerik_berhitung', name: 'Kemampuan Numerik (Berhitung)', kelompok: 'perhitungan', desc: 'Operasi hitung pecahan, desimal, persen, estimasi, dan aljabar cepat' },
+    { id: 'tiu_numerik_deret', name: 'Kemampuan Numerik (Deret Angka)', kelompok: 'perhitungan', desc: 'Barisan angka bertingkat, selang-seling, fibonaci, dan pola bilangan' },
+    { id: 'tiu_numerik_perbandingan', name: 'Kemampuan Numerik (Perbandingan Kuantitatif)', kelompok: 'perhitungan', desc: 'Hubungan kuantitas X vs Y dan kecukupan data pernyataan' },
+    { id: 'tiu_numerik_cerita', name: 'Kemampuan Numerik (Soal Cerita)', kelompok: 'perhitungan', desc: 'Perbandingan senilai/berbalik nilai, JKW, proyek pekerja, dan aritmetika sosial' },
+    { id: 'tiu_figural_analogi', name: 'Kemampuan Figural (Analogi)', kelompok: 'penalaran', desc: 'Padanan hubungan perubahan antar gambar (rotasi, cermin, elemen)' },
+    { id: 'tiu_figural_serial', name: 'Kemampuan Figural (Serial)', kelompok: 'penalaran', desc: 'Kelanjutan pola urutan gambar berikutnya secara beruntun' },
+    { id: 'tiu_figural_matriks', name: 'Kemampuan Figural (Penalaran Matriks)', kelompok: 'penalaran', desc: 'Pola gambar dalam kisi matriks 3x3 (baris, kolom, diagonal)' }
   ],
   TKP: [
-    { id: 'ALL', name: '🎲 Semua Sub-Materi TKP (Campuran)', desc: 'Kombinasi acak butir soal TKP dari seluruh paket bank soal' },
-    { id: 'pelayanan_publik', name: '🤝 Pelayanan Publik', desc: 'Orientasi Kepuasan Masyarakat, Solutif, Ramah & Bertanggung Jawab' },
-    { id: 'jejaring_kerja', name: '🌐 Jejaring Kerja & Kolaborasi', desc: 'Kerja Sama Tim, Komunikasi Efektif, Sinergi & Koordinasi' },
-    { id: 'anti_radikalisme', name: '🛡️ Anti Radikalisme', desc: 'Pencegahan Intoleransi, Deteksi Dini Ekstremisme & Moderasi Beragama' },
-    { id: 'tik', name: '💻 TIK (Teknologi Informasi & Komunikasi)', desc: 'Adaptasi Teknologi Digital, Efisiensi Kerja & Inovasi Sistem' },
-    { id: 'sosial_budaya', name: '👥 Sosial Budaya & Keberagaman', desc: 'Toleransi Multikultural, Adaptasi Lingkungan & Penghormatan Adat' },
-    { id: 'profesionalisme', name: '💼 Profesionalisme & Kinerja', desc: 'Integritas Jabatan, Disiplin Kerja & Kinerja Unggul ASN' }
+    { id: 'tkp_pelayanan_publik', name: 'Pelayanan Publik', desc: 'Orientasi kepuasan masyarakat, ramah, solutif, dan bertanggung jawab' },
+    { id: 'tkp_jejaring_kerja', name: 'Jejaring Kerja', desc: 'Kerja sama tim, komunikasi efektif, sinergi, dan koordinasi' },
+    { id: 'tkp_profesionalisme', name: 'Profesionalisme', desc: 'Disiplin kerja, tanggung jawab jabatan, dan kinerja unggul ASN' },
+    { id: 'tkp_sosial_budaya', name: 'Sosial Budaya', desc: 'Toleransi multikultural, adaptasi lingkungan, dan penghormatan adat' },
+    { id: 'tkp_tik', name: 'Teknologi Informasi & Komunikasi (TIK)', desc: 'Adaptasi teknologi digital, efisiensi kerja, dan inovasi sistem' },
+    { id: 'tkp_anti_radikalisme', name: 'Anti Radikalisme', desc: 'Pencegahan intoleransi, deteksi dini ekstremisme, dan moderasi beragama' }
+  ],
+  DASAR: [
+    { id: 'pecahan_dasar', name: 'Operasi Pecahan Murni', desc: 'Pecahan biasa, campuran, KPK penyebut, dan desimal' },
+    { id: 'penjumlahan', name: 'Penjumlahan Bersusun', desc: 'Penjumlahan bersusun ke bawah & teknik menyimpan' },
+    { id: 'pengurangan', name: 'Pengurangan Bersusun', desc: 'Pengurangan bersusun ke bawah & teknik meminjam' },
+    { id: 'perkalian', name: 'Perkalian Bersusun', desc: 'Perkalian bersusun ke bawah per digit' },
+    { id: 'pembagian', name: 'Pembagian Bersusun (Porogapit)', desc: 'Pembagian bersusun ke bawah (porogapit)' }
   ]
 };
 
-// Normal Mode (Sub-Materi) Config (Default submateri: SEMUA / ALL)
+const TIU_ARCHIVE_2024_IDS = ['tiu_arsip_analogi', 'tiu_arsip_ketaksamaan'];
+const ALL_OFFICIAL_SKD_IDS = [
+  ...SUBTOPICS_BY_PILAR.TWK.map(s => s.id),
+  ...SUBTOPICS_BY_PILAR.TIU.map(s => s.id),
+  ...SUBTOPICS_BY_PILAR.TKP.map(s => s.id)
+];
+
+// State Hub 3-Step Drilling Soal
+let hubMode = 'NORMAL'; // 'NORMAL', 'TIME_ATTACK', 'SURVIVAL'
+let hubAllMateri = true;
+let hubSelectedSubtopics = new Set(ALL_OFFICIAL_SKD_IDS);
+let hubIncludeArchive2024 = false;
+let hubVerification = 'ALL'; // 'ALL', 'VERIFIED', 'UNVERIFIED'
+let hubCount = 10;
+let hubTimerMode = 'NONE'; // 'NONE', 'GLOBAL', 'PER_QUESTION'
+let hubDurationMin = 10; // menit (Normal GLOBAL atau Time Attack)
+let hubPerQuestionSec = 45; // detik (Normal PER_QUESTION atau Survival)
+let hubSurvivalLives = 3; // 1, 2, atau 3 nyawa
+
+// Legacy compatibility variables
 let normalPilar = 'ALL';
 let normalSubtopic = 'ALL';
-let normalVerification = 'ALL'; // 'ALL', 'VERIFIED', 'UNVERIFIED'
+let normalVerification = 'ALL';
 let normalCount = 10;
-
-// Survival Mode Config (Default submateri: SEMUA / ALL)
 let survivalPilar = 'ALL';
 let survivalSubtopic = 'ALL';
-let survivalVerification = 'ALL'; // 'ALL', 'VERIFIED', 'UNVERIFIED'
-const SURVIVAL_MAX_HEARTS = 3;
-let survivalTimePerQuestion = 45; // 15, 30, 45, 60 (1m), 120 (2m), 180 (3m)
-let survivalHearts = SURVIVAL_MAX_HEARTS;
-let survivalTimer = survivalTimePerQuestion;
+let survivalVerification = 'ALL';
+let SURVIVAL_MAX_HEARTS = 3;
+let survivalTimePerQuestion = 45;
+let survivalHearts = 3;
+let survivalTimer = 45;
 let survivalInterval = null;
 let survivalStreak = 0;
-
-// Time Attack Mode Config (3m, 5m, 10m) (Default submateri: SEMUA / ALL)
-let timeAttackDuration = 300; // in seconds: 180 (3m), 300 (5m), 600 (10m)
+let timeAttackDuration = 300;
 let timeAttackPilar = 'ALL';
 let timeAttackSubtopic = 'ALL';
-let timeAttackVerification = 'ALL'; // 'ALL', 'VERIFIED', 'UNVERIFIED'
+let timeAttackVerification = 'ALL';
 let timeAttackTimer = 300;
 let timeAttackInterval = null;
 let timeAttackQuestionsAnswered = 0;
@@ -100,17 +106,13 @@ function applyLatihanRoleRestrictions() {
   if (isLatihanSpecialUser()) return;
 
   // Pelajar Biasa: tidak dapat memilih filter verified/unverified & tidak melihat badge status
+  hubVerification = 'UNVERIFIED';
   normalVerification = 'UNVERIFIED';
   survivalVerification = 'UNVERIFIED';
   timeAttackVerification = 'UNVERIFIED';
 
-  ['btnNormalVerVERIFIED', 'btnTAVerVERIFIED', 'btnSurvVerVERIFIED'].forEach(btnId => {
-    const btn = document.getElementById(btnId);
-    if (btn) {
-      const container = btn.closest('.sub-filter-group') || btn.closest('.config-group') || (btn.parentElement && btn.parentElement.parentElement);
-      if (container) container.style.display = 'none';
-    }
-  });
+  const sourceCard = document.getElementById('hubSourceCard');
+  if (sourceCard) sourceCard.style.display = 'none';
 
   const statusBadge = document.getElementById('drillStatusBadge');
   if (statusBadge) statusBadge.style.display = 'none';
@@ -118,7 +120,6 @@ function applyLatihanRoleRestrictions() {
 
 // 2. Inisialisasi DOM
 document.addEventListener('DOMContentLoaded', () => {
-  // Load Auth User
   const rawAuth = localStorage.getItem('cpns_auth_user');
   if (rawAuth) {
     activeUser = JSON.parse(rawAuth);
@@ -129,21 +130,363 @@ document.addEventListener('DOMContentLoaded', () => {
       avatarCircle.innerText = activeUser.displayName.charAt(0).toUpperCase();
       if (activeUser.avatarColor) avatarCircle.style.background = activeUser.avatarColor;
     }
-
-    // Load survival & time attack records
     loadSurvivalRecord();
     loadTimeAttackRecord();
   }
 
-  // Terapkan pembatasan UI & data berdasarkan Role Level (Pelajar Biasa vs Pelajar Spesial)
   applyLatihanRoleRestrictions();
-
-  // Populate sub-materi selector awal (Default SEMUA / ALL)
-  populateSubtopicOptions(normalPilar);
-  populateSurvivalSubtopicOptions('ALL');
-  populateTimeAttackSubtopicOptions('ALL');
-  loadTimeAttackRecord();
+  initDrillHub();
 });
+
+// =========================================================================
+// 3. HUB DRILLING SOAL 3-STEP (MODE -> MATERI MULTI-SELECT -> PENGATURAN)
+// =========================================================================
+function initDrillHub() {
+  const chkAll = document.getElementById('chkAllMateri');
+  if (chkAll) chkAll.checked = hubAllMateri;
+  renderMateriGrids();
+  selectDrillHubMode('NORMAL');
+  loadSurvivalRecord();
+  loadTimeAttackRecord();
+}
+
+function selectDrillHubMode(mode) {
+  hubMode = mode;
+  ['dmsNormal', 'dmsTimeAttack', 'dmsSurvival'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  const activeId = mode === 'NORMAL' ? 'dmsNormal' : (mode === 'TIME_ATTACK' ? 'dmsTimeAttack' : 'dmsSurvival');
+  const activeEl = document.getElementById(activeId);
+  if (activeEl) activeEl.classList.add('active');
+
+  const step3Title = document.getElementById('step3TitleText');
+  const step3Hint = document.getElementById('step3HintText');
+  const countCard = document.getElementById('hubCountCard');
+  const timerModeCard = document.getElementById('hubTimerModeCard');
+  const durationCard = document.getElementById('hubDurationCard');
+  const perQCard = document.getElementById('hubPerQuestionCard');
+  const livesCard = document.getElementById('hubLivesCard');
+  const taRecord = document.getElementById('timeAttackRecordLabel');
+  const durLabel = document.getElementById('hubDurationLabel');
+  const btnStartText = document.getElementById('btnHubStartText');
+
+  if (mode === 'NORMAL') {
+    if (step3Title) step3Title.textContent = 'Jumlah soal dan waktu';
+    if (step3Hint) step3Hint.textContent = 'Atur jumlah soal dan jenis batas waktu untuk Drill Soal Biasa.';
+    if (countCard) countCard.style.display = 'block';
+    if (timerModeCard) timerModeCard.style.display = 'block';
+    if (livesCard) livesCard.style.display = 'none';
+    if (taRecord) taRecord.style.display = 'none';
+    if (durLabel) durLabel.textContent = 'Mau berapa menit?';
+    if (btnStartText) btnStartText.textContent = 'Mulai Drill Soal Biasa';
+    renderDurationPills([10, 20, 30, 60]);
+    if (durationCard) durationCard.style.display = (hubTimerMode === 'GLOBAL') ? 'block' : 'none';
+    if (perQCard) perQCard.style.display = (hubTimerMode === 'PER_QUESTION') ? 'block' : 'none';
+  } else if (mode === 'TIME_ATTACK') {
+    if (step3Title) step3Title.textContent = 'Durasi Time Attack';
+    if (step3Hint) step3Hint.textContent = 'Pilih durasi waktu untuk menjawab soal sebanyak mungkin!';
+    if (countCard) countCard.style.display = 'none';
+    if (timerModeCard) timerModeCard.style.display = 'none';
+    if (durationCard) durationCard.style.display = 'block';
+    if (perQCard) perQCard.style.display = 'none';
+    if (livesCard) livesCard.style.display = 'none';
+    if (taRecord) taRecord.style.display = 'block';
+    if (durLabel) durLabel.textContent = 'Mau berapa menit? (Time Attack)';
+    if (btnStartText) btnStartText.textContent = 'Mulai Time Attack ⚡';
+    if (![1, 3, 5, 10].includes(hubDurationMin)) hubDurationMin = 5;
+    timeAttackDuration = hubDurationMin * 60;
+    renderDurationPills([1, 3, 5, 10]);
+    loadTimeAttackRecord();
+  } else if (mode === 'SURVIVAL') {
+    if (step3Title) step3Title.textContent = 'Batas nyawa & waktu tiap soal';
+    if (step3Hint) step3Hint.textContent = 'Pilih batas nyawa (1–3) dan durasi waktu per soal untuk Survival Mode.';
+    if (countCard) countCard.style.display = 'none';
+    if (timerModeCard) timerModeCard.style.display = 'none';
+    if (durationCard) durationCard.style.display = 'none';
+    if (perQCard) perQCard.style.display = 'block';
+    if (livesCard) livesCard.style.display = 'block';
+    if (taRecord) taRecord.style.display = 'none';
+    if (btnStartText) btnStartText.textContent = 'Mulai Survival Mode 🔥';
+    loadSurvivalRecord();
+  }
+  updateHubPreview();
+}
+window.selectDrillHubMode = selectDrillHubMode;
+
+function renderDurationPills(presets) {
+  const row = document.getElementById('hubDurationPills');
+  if (!row) return;
+  row.innerHTML = presets.map(m =>
+    `<button type="button" class="ssc-pill ${hubDurationMin === m ? 'active' : ''}" onclick="setHubDuration(${m})">${m} menit</button>`
+  ).join('');
+  const inp = document.getElementById('inputHubDuration');
+  if (inp) inp.value = hubDurationMin;
+}
+
+function renderMateriGrids() {
+  const master = getMasterPool(hubVerification);
+  const countMap = {};
+  master.forEach(q => {
+    const sk = q.subKategori || '';
+    countMap[sk] = (countMap[sk] || 0) + 1;
+  });
+
+  ['TWK', 'TIU', 'TKP', 'DASAR'].forEach(pilar => {
+    const grid = document.getElementById(`gridMateri${pilar}`);
+    if (!grid) return;
+    const list = SUBTOPICS_BY_PILAR[pilar] || [];
+    grid.innerHTML = list.map(sub => {
+      const checked = hubSelectedSubtopics.has(sub.id);
+      const cnt = countMap[sub.id] || 0;
+      const rumpunTag = sub.kelompok === 'penalaran'
+        ? ' • Penalaran'
+        : (sub.kelompok === 'perhitungan' ? ' • Perhitungan' : '');
+      return `
+        <label class="submateri-item ${checked ? 'checked' : ''}">
+          <div class="submateri-text">
+            <span class="submateri-name">${sub.name}</span>
+            <span class="submateri-meta">${cnt} soal${rumpunTag}</span>
+          </div>
+          <input type="checkbox" class="drill-checkbox" ${checked ? 'checked' : ''} onchange="onToggleSubtopic('${sub.id}', this.checked)">
+        </label>
+      `;
+    }).join('');
+  });
+
+  syncGroupCheckboxesUI();
+  updateHubPreview();
+}
+
+function syncGroupCheckboxesUI() {
+  ['TWK', 'TIU', 'TKP', 'DASAR'].forEach(pilar => {
+    const ids = (SUBTOPICS_BY_PILAR[pilar] || []).map(s => s.id);
+    const allChecked = ids.length > 0 && ids.every(id => hubSelectedSubtopics.has(id));
+    const chk = document.getElementById(`chkGroup${pilar}`);
+    if (chk) chk.checked = allChecked;
+  });
+
+  // Sync TIU Rumpun buttons
+  const penIds = SUBTOPICS_BY_PILAR.TIU.filter(s => s.kelompok === 'penalaran').map(s => s.id);
+  const hitIds = SUBTOPICS_BY_PILAR.TIU.filter(s => s.kelompok === 'perhitungan').map(s => s.id);
+  const btnPen = document.getElementById('btnRumpunPenalaran');
+  const btnHit = document.getElementById('btnRumpunPerhitungan');
+  if (btnPen) btnPen.classList.toggle('active', penIds.every(id => hubSelectedSubtopics.has(id)));
+  if (btnHit) btnHit.classList.toggle('active', hitIds.every(id => hubSelectedSubtopics.has(id)));
+
+  // Sync Semua Materi
+  const allSkdChecked = ALL_OFFICIAL_SKD_IDS.every(id => hubSelectedSubtopics.has(id));
+  hubAllMateri = allSkdChecked;
+  const chkAll = document.getElementById('chkAllMateri');
+  const lblAll = document.getElementById('lblAllMateri');
+  if (chkAll) chkAll.checked = allSkdChecked;
+  if (lblAll) lblAll.classList.toggle('checked', allSkdChecked);
+}
+
+function onToggleAllMateri(checked) {
+  hubAllMateri = checked;
+  if (checked) {
+    ALL_OFFICIAL_SKD_IDS.forEach(id => hubSelectedSubtopics.add(id));
+  } else {
+    ALL_OFFICIAL_SKD_IDS.forEach(id => hubSelectedSubtopics.delete(id));
+  }
+  renderMateriGrids();
+}
+window.onToggleAllMateri = onToggleAllMateri;
+
+function onToggleGroup(pilar, checked) {
+  const ids = (SUBTOPICS_BY_PILAR[pilar] || []).map(s => s.id);
+  ids.forEach(id => {
+    if (checked) hubSelectedSubtopics.add(id);
+    else hubSelectedSubtopics.delete(id);
+  });
+  renderMateriGrids();
+}
+window.onToggleGroup = onToggleGroup;
+
+function onToggleSubtopic(subId, checked) {
+  if (checked) hubSelectedSubtopics.add(subId);
+  else hubSelectedSubtopics.delete(subId);
+  renderMateriGrids();
+}
+window.onToggleSubtopic = onToggleSubtopic;
+
+function onToggleTiuRumpun(kelompok) {
+  const ids = SUBTOPICS_BY_PILAR.TIU.filter(s => s.kelompok === kelompok).map(s => s.id);
+  const allOn = ids.every(id => hubSelectedSubtopics.has(id));
+  ids.forEach(id => {
+    if (allOn) hubSelectedSubtopics.delete(id);
+    else hubSelectedSubtopics.add(id);
+  });
+  renderMateriGrids();
+}
+window.onToggleTiuRumpun = onToggleTiuRumpun;
+
+function onToggleArchive2024(checked) {
+  hubIncludeArchive2024 = checked;
+  updateHubPreview();
+}
+window.onToggleArchive2024 = onToggleArchive2024;
+
+function setHubVerification(status) {
+  if (!isLatihanSpecialUser()) status = 'UNVERIFIED';
+  hubVerification = status;
+  normalVerification = status;
+  survivalVerification = status;
+  timeAttackVerification = status;
+  ['btnSrcALL', 'btnSrcVERIFIED', 'btnSrcUNVERIFIED'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  const active = document.getElementById(`btnSrc${status}`);
+  if (active) active.classList.add('active');
+  renderMateriGrids();
+}
+window.setHubVerification = setHubVerification;
+
+function setHubCount(n) {
+  hubCount = Math.max(1, Math.min(110, parseInt(n, 10) || 10));
+  normalCount = hubCount;
+  [5, 10, 20, 30].forEach(v => {
+    const b = document.getElementById(`btnHubCount${v}`);
+    if (b) b.classList.toggle('active', hubCount === v);
+  });
+  const inp = document.getElementById('inputHubCount');
+  if (inp) inp.value = hubCount;
+  updateHubPreview();
+}
+window.setHubCount = setHubCount;
+
+function onCustomCountInput(val) {
+  const n = parseInt(val, 10);
+  if (!isNaN(n) && n >= 1) {
+    hubCount = Math.min(110, n);
+    normalCount = hubCount;
+    [5, 10, 20, 30].forEach(v => {
+      const b = document.getElementById(`btnHubCount${v}`);
+      if (b) b.classList.toggle('active', hubCount === v);
+    });
+    updateHubPreview();
+  }
+}
+window.onCustomCountInput = onCustomCountInput;
+
+function setHubTimerMode(tMode) {
+  hubTimerMode = tMode;
+  ['btnTimerNONE', 'btnTimerGLOBAL', 'btnTimerPERQ'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  const idMap = { NONE: 'btnTimerNONE', GLOBAL: 'btnTimerGLOBAL', PER_QUESTION: 'btnTimerPERQ' };
+  const activeEl = document.getElementById(idMap[tMode]);
+  if (activeEl) activeEl.classList.add('active');
+
+  const durationCard = document.getElementById('hubDurationCard');
+  const perQCard = document.getElementById('hubPerQuestionCard');
+  if (durationCard) durationCard.style.display = (tMode === 'GLOBAL') ? 'block' : 'none';
+  if (perQCard) perQCard.style.display = (tMode === 'PER_QUESTION') ? 'block' : 'none';
+  updateHubPreview();
+}
+window.setHubTimerMode = setHubTimerMode;
+
+function setHubDuration(minutes) {
+  hubDurationMin = Math.max(1, Math.min(180, parseInt(minutes, 10) || 10));
+  timeAttackDuration = hubDurationMin * 60;
+  const presets = hubMode === 'TIME_ATTACK' ? [1, 3, 5, 10] : [10, 20, 30, 60];
+  renderDurationPills(presets);
+  if (hubMode === 'TIME_ATTACK') loadTimeAttackRecord();
+  updateHubPreview();
+}
+window.setHubDuration = setHubDuration;
+
+function onCustomDurationInput(val) {
+  const m = parseInt(val, 10);
+  if (!isNaN(m) && m >= 1) {
+    hubDurationMin = Math.min(180, m);
+    timeAttackDuration = hubDurationMin * 60;
+    const presets = hubMode === 'TIME_ATTACK' ? [1, 3, 5, 10] : [10, 20, 30, 60];
+    document.querySelectorAll('#hubDurationPills .ssc-pill').forEach((btn, idx) => {
+      btn.classList.toggle('active', presets[idx] === hubDurationMin);
+    });
+    if (hubMode === 'TIME_ATTACK') loadTimeAttackRecord();
+    updateHubPreview();
+  }
+}
+window.onCustomDurationInput = onCustomDurationInput;
+
+function setHubPerQuestionSec(sec) {
+  hubPerQuestionSec = sec;
+  survivalTimePerQuestion = sec;
+  [15, 30, 45, 60, 120, 180].forEach(v => {
+    const b = document.getElementById(`btnPerQ${v}`);
+    if (b) b.classList.toggle('active', sec === v);
+  });
+  updateHubPreview();
+}
+window.setHubPerQuestionSec = setHubPerQuestionSec;
+
+function setHubSurvivalLives(lives) {
+  hubSurvivalLives = Math.max(1, Math.min(3, parseInt(lives, 10) || 3));
+  SURVIVAL_MAX_HEARTS = hubSurvivalLives;
+  [1, 2, 3].forEach(v => {
+    const b = document.getElementById(`btnLives${v}`);
+    if (b) b.classList.toggle('active', hubSurvivalLives === v);
+  });
+  updateHubPreview();
+}
+window.setHubSurvivalLives = setHubSurvivalLives;
+
+function getHubSelectedPool() {
+  const master = getMasterPool(hubVerification);
+  const selected = new Set(hubSelectedSubtopics);
+  if (hubIncludeArchive2024) {
+    TIU_ARCHIVE_2024_IDS.forEach(id => selected.add(id));
+  }
+  if (selected.size === 0) return [];
+  return master.filter(q => selected.has(q.subKategori));
+}
+
+function updateHubPreview() {
+  const pool = getHubSelectedPool();
+  const modeBadge = document.getElementById('hubSummaryModeBadge');
+  const summaryEl = document.getElementById('hubSummaryText');
+  const selectedCount = hubSelectedSubtopics.size;
+
+  const materiText = selectedCount === 0
+    ? 'Belum ada materi dipilih'
+    : (hubAllMateri && selectedCount === ALL_OFFICIAL_SKD_IDS.length
+      ? 'Semua 21 Submateri Resmi SKD'
+      : `${selectedCount} submateri dipilih`);
+
+  if (hubMode === 'NORMAL') {
+    if (modeBadge) modeBadge.textContent = 'Drill Soal Biasa';
+    const timeText = hubTimerMode === 'NONE'
+      ? 'Tanpa batas waktu'
+      : (hubTimerMode === 'GLOBAL' ? `Batas total ${hubDurationMin} menit` : `${hubPerQuestionSec} detik/soal`);
+    if (summaryEl) summaryEl.textContent = `${materiText} • ${hubCount} Soal • ${timeText} (Tersedia ${pool.length} soal)`;
+  } else if (hubMode === 'TIME_ATTACK') {
+    if (modeBadge) modeBadge.textContent = 'Time Attack ⚡';
+    if (summaryEl) summaryEl.textContent = `${materiText} • Durasi ${hubDurationMin} Menit (Tersedia ${pool.length} soal)`;
+  } else if (hubMode === 'SURVIVAL') {
+    if (modeBadge) modeBadge.textContent = 'Survival Mode 🔥';
+    const durLabel = hubPerQuestionSec < 60 ? `${hubPerQuestionSec}s` : `${hubPerQuestionSec / 60}m`;
+    if (summaryEl) summaryEl.textContent = `${materiText} • ${hubSurvivalLives} Nyawa ❤️ • ${durLabel}/soal (Tersedia ${pool.length} soal)`;
+  }
+}
+
+function launchDrillFromHub() {
+  if (hubSelectedSubtopics.size === 0) {
+    alert('Silakan centang minimal 1 submateri di Langkah 2 terlebih dahulu.');
+    return;
+  }
+  const pool = getHubSelectedPool();
+  if (pool.length === 0) {
+    alert('Tidak ada butir soal tersedia untuk kombinasi submateri dan sumber bank soal yang dipilih.');
+    return;
+  }
+  openConfirmLatihanModal(hubMode);
+}
+window.launchDrillFromHub = launchDrillFromHub;
 
 function loadSurvivalRecord() {
   if (!activeUser) return;
@@ -448,19 +791,19 @@ function openConfirmLatihanModal(mode) {
 
   let baseReward = 25;
   if (mode === 'NORMAL') {
-    if (normalCount >= 20) baseReward = 40;
-    else if (normalCount >= 10) baseReward = 25;
+    if (hubCount >= 20) baseReward = 40;
+    else if (hubCount >= 10) baseReward = 25;
     else baseReward = 15;
-    if (title) title.innerText = 'Mulai Latihan Sub-Materi?';
-    if (desc) desc.innerText = `Kamu akan mengerjakan ${normalCount} butir soal latihan terarah.`;
+    if (title) title.innerText = 'Mulai Drill Soal Biasa?';
+    if (desc) desc.innerText = `Kamu akan mengerjakan ${hubCount} butir soal dari ${hubSelectedSubtopics.size} submateri pilihan.`;
   } else if (mode === 'TIME_ATTACK') {
     baseReward = 15;
     if (title) title.innerText = 'Mulai Time Attack Challenge?';
-    if (desc) desc.innerText = `Selesaikan sebanyak mungkin soal dalam waktu ${Math.round(timeAttackDuration / 60)} menit!`;
+    if (desc) desc.innerText = `Selesaikan sebanyak mungkin soal dalam waktu ${hubDurationMin} menit!`;
   } else if (mode === 'SURVIVAL') {
     baseReward = 15;
     if (title) title.innerText = 'Mulai Survival Mode?';
-    if (desc) desc.innerText = `Uji ketahanan! Jawab benar tanpa henti dengan 3 nyawa.`;
+    if (desc) desc.innerText = `Uji ketahanan! Jawab benar tanpa henti dengan ${hubSurvivalLives} nyawa ❤️ (${hubPerQuestionSec}s/soal).`;
   }
 
   if (rewardLabel) rewardLabel.innerText = `+${baseReward} EXP`;
@@ -509,96 +852,78 @@ function executeConfirmedLatihan() {
 }
 window.executeConfirmedLatihan = executeConfirmedLatihan;
 
-// 5. Start Mode Normal (Latihan Sub-Materi)
+// 5. Start Mode Normal (Drill Soal Biasa — Multi-Select & Timer Opsional)
 function startNormalMode() {
   sessionAttemptsLog = [];
   currentMode = 'NORMAL';
-  const pool = getSubtopicPool(normalPilar, normalSubtopic, normalVerification);
+  const pool = getHubSelectedPool();
   if (pool.length === 0) {
-    alert('Tidak ada butir soal tersedia untuk kombinasi filter ini.');
+    alert('Tidak ada butir soal tersedia untuk kombinasi submateri ini.');
     return;
   }
 
-  // Ambil N butir soal (3, 10, atau 30)
-  const targetCount = Math.min(normalCount, pool.length);
+  const targetCount = Math.min(hubCount, pool.length);
   sessionQuestions = shuffleArray(pool).slice(0, targetCount);
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
 
-  const subtopics = SUBTOPICS_BY_PILAR[normalPilar] || [];
-  const curSub = subtopics.find(s => s.id === normalSubtopic);
-  const subName = (normalSubtopic === 'ALL')
-    ? 'SEMUA SUB-MATERI'
-    : (curSub ? curSub.name.replace(/^[^\s]+\s/, '').toUpperCase() : 'SUB-MATERI');
-
-  const verBadge = (!isLatihanSpecialUser() || normalVerification === 'ALL') ? '' : (normalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
-  const pilarName = normalPilar === 'ALL' ? 'SEMUA PILAR' : normalPilar;
+  const materiTag = (hubAllMateri && hubSelectedSubtopics.size === ALL_OFFICIAL_SKD_IDS.length)
+    ? 'SEMUA 21 SUBMATERI'
+    : `${hubSelectedSubtopics.size} SUBMATERI`;
+  const verBadge = (!isLatihanSpecialUser() || hubVerification === 'ALL') ? '' : (hubVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
 
   const badge = document.getElementById('sessionModeBadge');
   badge.className = 'drill-mode-badge';
   badge.style.background = '';
   badge.style.color = '';
-  badge.innerText = `LATIHAN: ${pilarName} • ${subName}${verBadge}`;
+  badge.innerText = `DRILL BIASA: ${materiTag}${verBadge}`;
 
   document.getElementById('survivalIndicators').style.display = 'none';
-  document.getElementById('timeAttackIndicators').style.display = 'none';
-
-  enterDrillView();
+  if (hubTimerMode === 'GLOBAL') {
+    timeAttackTimer = hubDurationMin * 60;
+    document.getElementById('timeAttackIndicators').style.display = 'flex';
+    const counterEl = document.getElementById('taAnsweredCountDisplay');
+    if (counterEl) counterEl.innerText = `${targetCount} Soal`;
+    updateTimeAttackTimerDisplay();
+    enterDrillView();
+    startTimeAttackGlobalTimer();
+  } else {
+    document.getElementById('timeAttackIndicators').style.display = 'none';
+    enterDrillView();
+  }
   loadDrillQuestion(0);
 }
 
-// 6. Start Time Attack Mode (Speed Run: 3m, 5m, 10m)
+// 6. Start Time Attack Mode (Speed Run — Multi-Select)
 function startTimeAttackMode() {
   sessionAttemptsLog = [];
   currentMode = 'TIME_ATTACK';
 
-  let pool = [];
-  if (timeAttackPilar === 'ALL') {
-    pool = getMasterPool(timeAttackVerification);
-  } else if (timeAttackSubtopic === 'ALL') {
-    pool = getSubtopicPool(timeAttackPilar, 'ALL', timeAttackVerification);
-  } else {
-    pool = getSubtopicPool(timeAttackPilar, timeAttackSubtopic, timeAttackVerification);
-  }
-
+  const pool = getHubSelectedPool();
   if (pool.length === 0) {
     alert('Tidak ada butir soal tersedia untuk filter Time Attack ini.');
     return;
   }
 
-  sessionQuestions = shuffleArray(pool); // Endless randomized queue
-  sessionCurrentIndex = 0;
-  sessionCorrectCount = 0;
-  sessionEarnedExp = 0;
-  sessionQuestions = shuffleArray(pool); // Endless randomized queue
+  sessionQuestions = shuffleArray(pool);
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
   timeAttackQuestionsAnswered = 0;
+  timeAttackDuration = hubDurationMin * 60;
   timeAttackTimer = timeAttackDuration;
 
-  const durMinutes = Math.round(timeAttackDuration / 60);
-  let badgeTitle = `TIME ATTACK ⚡ (${durMinutes} MENIT)`;
-  if (timeAttackPilar === 'ALL') {
-    badgeTitle += ' • CAMPURAN';
-  } else if (timeAttackSubtopic === 'ALL') {
-    badgeTitle += ` • ${timeAttackPilar}`;
-  } else {
-    const subtopics = SUBTOPICS_BY_PILAR[timeAttackPilar] || [];
-    const cur = subtopics.find(s => s.id === timeAttackSubtopic);
-    const sName = cur ? cur.name.replace(/^[^\s]+\s/, '') : timeAttackSubtopic;
-    badgeTitle += ` • ${timeAttackPilar} (${sName.toUpperCase()})`;
-  }
-
-  const verBadge = (!isLatihanSpecialUser() || timeAttackVerification === 'ALL') ? '' : (timeAttackVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
-  badgeTitle += verBadge;
+  const materiTag = (hubAllMateri && hubSelectedSubtopics.size === ALL_OFFICIAL_SKD_IDS.length)
+    ? 'CAMPURAN'
+    : `${hubSelectedSubtopics.size} SUBMATERI`;
+  const verBadge = (!isLatihanSpecialUser() || hubVerification === 'ALL') ? '' : (hubVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
 
   const badge = document.getElementById('sessionModeBadge');
   badge.className = 'drill-mode-badge';
   badge.style.background = 'rgba(0, 180, 216, 0.15)';
   badge.style.color = '#0077B6';
-  badge.innerText = badgeTitle;
+  badge.innerText = `TIME ATTACK ⚡ (${hubDurationMin} MENIT) • ${materiTag}${verBadge}`;
 
   document.getElementById('survivalIndicators').style.display = 'none';
   document.getElementById('timeAttackIndicators').style.display = 'flex';
@@ -651,53 +976,37 @@ function startTimeAttackGlobalTimer() {
   }, 1000);
 }
 
-// 7. Start Survival Mode (Endless Challenge)
+// 7. Start Survival Mode (Endless Challenge — 1–3 Nyawa Pilihan)
 function startSurvivalMode() {
   sessionAttemptsLog = [];
   currentMode = 'SURVIVAL';
 
-  let pool = [];
-  if (survivalPilar === 'ALL') {
-    pool = getMasterPool(survivalVerification);
-  } else if (survivalSubtopic === 'ALL') {
-    pool = getSubtopicPool(survivalPilar, 'ALL', survivalVerification);
-  } else {
-    pool = getSubtopicPool(survivalPilar, survivalSubtopic, survivalVerification);
-  }
-
+  const pool = getHubSelectedPool();
   if (pool.length === 0) {
     alert('Tidak ada butir soal tersedia untuk kombinasi materi survival ini.');
     return;
   }
 
-  sessionQuestions = shuffleArray(pool); // Endless randomized queue
+  sessionQuestions = shuffleArray(pool);
   sessionCurrentIndex = 0;
   sessionCorrectCount = 0;
   sessionEarnedExp = 0;
-  survivalHearts = SURVIVAL_MAX_HEARTS;
+  SURVIVAL_MAX_HEARTS = hubSurvivalLives;
+  survivalHearts = hubSurvivalLives;
+  survivalTimePerQuestion = hubPerQuestionSec;
   survivalStreak = 0;
 
   const durLabel = survivalTimePerQuestion < 60 ? `${survivalTimePerQuestion}s` : `${survivalTimePerQuestion / 60}m`;
-  let badgeTitle = `SURVIVAL MODE 🔥 (${durLabel}/SOAL)`;
-  if (survivalPilar === 'ALL') {
-    badgeTitle += ' (SEMUA PILAR)';
-  } else if (survivalSubtopic === 'ALL') {
-    badgeTitle += ` (${survivalPilar} • CAMPURAN)`;
-  } else {
-    const subtopics = SUBTOPICS_BY_PILAR[survivalPilar] || [];
-    const cur = subtopics.find(s => s.id === survivalSubtopic);
-    const sName = cur ? cur.name.replace(/^[^\s]+\s/, '') : survivalSubtopic;
-    badgeTitle += ` (${survivalPilar} • ${sName.toUpperCase()})`;
-  }
-
-  const verBadge = (!isLatihanSpecialUser() || survivalVerification === 'ALL') ? '' : (survivalVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
-  badgeTitle += verBadge;
+  const materiTag = (hubAllMateri && hubSelectedSubtopics.size === ALL_OFFICIAL_SKD_IDS.length)
+    ? 'SEMUA SUBMATERI'
+    : `${hubSelectedSubtopics.size} SUBMATERI`;
+  const verBadge = (!isLatihanSpecialUser() || hubVerification === 'ALL') ? '' : (hubVerification === 'VERIFIED' ? ' • VERIFIED' : ' • UNVERIFIED');
 
   const badge = document.getElementById('sessionModeBadge');
   badge.className = 'drill-mode-badge';
   badge.style.background = '';
   badge.style.color = '';
-  badge.innerText = badgeTitle;
+  badge.innerText = `SURVIVAL 🔥 (${hubSurvivalLives} NYAWA • ${durLabel}/SOAL) • ${materiTag}${verBadge}`;
 
   document.getElementById('survivalIndicators').style.display = 'flex';
   document.getElementById('timeAttackIndicators').style.display = 'none';
@@ -1140,10 +1449,15 @@ function updateHeartsUI() {
   for (let i = 1; i <= 3; i++) {
     const el = document.getElementById(`heart${i}`);
     if (el) {
-      if (i <= survivalHearts) {
-        el.className = 'fa-solid fa-heart heart-active';
+      if (i > SURVIVAL_MAX_HEARTS) {
+        el.style.display = 'none';
       } else {
-        el.className = 'fa-solid fa-heart heart-lost';
+        el.style.display = 'inline-block';
+        if (i <= survivalHearts) {
+          el.className = 'fa-solid fa-heart heart-active';
+        } else {
+          el.className = 'fa-solid fa-heart heart-lost';
+        }
       }
     }
   }
