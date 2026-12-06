@@ -1210,12 +1210,12 @@
     ` : '';
 
     // Bangun Ringkasan Akurasi & Kecepatan + Submateri Terkuat/Terlemah
-    const sortedSubs = [...(m.subtopics || [])].filter(s => s.total >= 1);
-    const strongestSub = sortedSubs.length > 0
-      ? [...sortedSubs].sort((a, b) => (b.accuracyPct - a.accuracyPct) || (a.avgSec - b.avgSec))[0]
+    const overviewSubs = [...(m.subtopics || [])].filter(s => s.total >= 1);
+    const strongestSub = overviewSubs.length > 0
+      ? [...overviewSubs].sort((a, b) => (b.accuracyPct - a.accuracyPct) || (a.avgSec - b.avgSec))[0]
       : null;
-    const weakestSub = sortedSubs.length > 0
-      ? [...sortedSubs].sort((a, b) => (a.accuracyPct - b.accuracyPct) || (b.avgSec - a.avgSec))[0]
+    const weakestSub = overviewSubs.length > 0
+      ? [...overviewSubs].sort((a, b) => (a.accuracyPct - b.accuracyPct) || (b.avgSec - a.avgSec))[0]
       : null;
     const speedRatioPct = m.avgSecPerQ > 0 ? Math.min(100, Math.round((BKN_PG.TARGET_SEC / Math.max(10, m.avgSecPerQ)) * 100)) : 0;
     const speedStatusText = m.avgSecPerQ === 0
