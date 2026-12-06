@@ -240,14 +240,11 @@ function renderMateriGrids() {
     grid.innerHTML = list.map(sub => {
       const checked = hubSelectedSubtopics.has(sub.id);
       const cnt = countMap[sub.id] || 0;
-      const rumpunTag = sub.kelompok === 'penalaran'
-        ? ' • Penalaran'
-        : (sub.kelompok === 'perhitungan' ? ' • Perhitungan' : '');
       return `
         <label class="submateri-item ${checked ? 'checked' : ''}">
           <div class="submateri-text">
             <span class="submateri-name">${sub.name}</span>
-            <span class="submateri-meta">${cnt} soal${rumpunTag}</span>
+            <span class="submateri-meta">${cnt} soal</span>
           </div>
           <input type="checkbox" class="drill-checkbox" ${checked ? 'checked' : ''} onchange="onToggleSubtopic('${sub.id}', this.checked)">
         </label>
