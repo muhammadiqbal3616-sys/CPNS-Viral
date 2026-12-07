@@ -1,0 +1,566 @@
+{
+  "id": "TO_UNVERIFIED_HOTS_TIU_08",
+  "title": "TRY OUT TIU HOTS 2026 - PAKET 08",
+  "questions": [
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q01",
+      "nomor": 1,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_silogisme",
+      "pertanyaan": "<p style=\"text-align:justify\">Semua petugas lapangan pada sektor Teknologi & Pusat Data wajib membawa kartu identitas. Sebagian petugas lapangan tersebut adalah pegawai kontrak.<br />Kesimpulan yang paling tepat adalah &hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Sebagian pegawai kontrak wajib membawa kartu identitas.</p>",
+        "<p style=\"text-align:justify\">Semua pegawai kontrak wajib membawa kartu identitas.</p>",
+        "<p style=\"text-align:justify\">Tidak ada pegawai kontrak yang membawa kartu identitas.</p>",
+        "<p style=\"text-align:justify\">Semua petugas lapangan yang membawa kartu identitas adalah pegawai kontrak.</p>",
+        "<p style=\"text-align:justify\">Sebagian petugas lapangan tidak wajib membawa kartu identitas.</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Mari baca 2 fakta dari soal secara sederhana:<br>• <b>Fakta 1:</b> Semua petugas lapangan <b>wajib membawa kartu identitas</b>.<br>• <b>Fakta 2:</b> Sebagian petugas lapangan adalah <b>pegawai kontrak</b>.<br>Maka pegawai kontrak yang termasuk petugas lapangan otomatis ikut wajib membawa kartu identitas → <b>Opsi A</b>.<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi yang memakai kata <i>\"Semua pegawai kontrak\"</i> terlalu melebar (yang terkena aturan hanya yang menjadi petugas lapangan).<br>• Opsi yang menyebut <i>\"Tidak ada\"</i> atau <i>\"tidak wajib\"</i> langsung bertentangan dengan fakta soal.<br>• Opsi yang membalik urutan subjek keliru karena belum tentu semua petugas lapangan adalah pegawai kontrak.<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kata \"Semua\" &amp; \"Sebagian\"):</b><br>Jika ada kalimat menyeluruh (<b>Semua</b>) digabung dengan kalimat <b>Sebagian</b>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian</b>—jangan pilih yang melebar menjadi \"Semua\".\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q02",
+      "nomor": 2,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_silogisme",
+      "pertanyaan": "<p style=\"text-align:justify\">Semua peserta diklat pada sektor Teknologi & Pusat Data wajib lulus ujian praktik. Sebagian peserta diklat tersebut adalah lulusan baru.<br />Kesimpulan yang paling tepat adalah &hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Semua lulusan baru wajib lulus ujian praktik.</p>",
+        "<p style=\"text-align:justify\">Sebagian lulusan baru wajib lulus ujian praktik.</p>",
+        "<p style=\"text-align:justify\">Tidak ada lulusan baru yang lulus ujian praktik.</p>",
+        "<p style=\"text-align:justify\">Semua peserta diklat yang lulus ujian praktik adalah lulusan baru.</p>",
+        "<p style=\"text-align:justify\">Sebagian peserta diklat tidak wajib lulus ujian praktik.</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Mari baca 2 fakta dari soal secara sederhana:<br>• <b>Fakta 1:</b> Semua peserta diklat <b>wajib lulus ujian praktik</b>.<br>• <b>Fakta 2:</b> Sebagian peserta diklat adalah <b>lulusan baru</b>.<br>Maka lulusan baru yang termasuk peserta diklat otomatis ikut wajib lulus ujian praktik → <b>Opsi B</b>.<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi yang memakai kata <i>\"Semua lulusan baru\"</i> terlalu melebar (yang terkena aturan hanya yang menjadi peserta diklat).<br>• Opsi yang menyebut <i>\"Tidak ada\"</i> atau <i>\"tidak wajib\"</i> langsung bertentangan dengan fakta soal.<br>• Opsi yang membalik urutan subjek keliru karena belum tentu semua peserta diklat adalah lulusan baru.<br><b>Jawaban: B</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kata \"Semua\" &amp; \"Sebagian\"):</b><br>Jika ada kalimat menyeluruh (<b>Semua</b>) digabung dengan kalimat <b>Sebagian</b>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian</b>—jangan pilih yang melebar menjadi \"Semua\".\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q03",
+      "nomor": 3,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_silogisme",
+      "pertanyaan": "<p style=\"text-align:justify\">Semua operator sistem pada sektor Teknologi & Pusat Data wajib memakai autentikasi ganda. Sebagian operator sistem tersebut adalah staf junior.<br />Kesimpulan yang paling tepat adalah &hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Semua staf junior wajib memakai autentikasi ganda.</p>",
+        "<p style=\"text-align:justify\">Tidak ada staf junior yang memakai autentikasi ganda.</p>",
+        "<p style=\"text-align:justify\">Sebagian staf junior wajib memakai autentikasi ganda.</p>",
+        "<p style=\"text-align:justify\">Semua operator sistem yang memakai autentikasi ganda adalah staf junior.</p>",
+        "<p style=\"text-align:justify\">Sebagian operator sistem tidak wajib memakai autentikasi ganda.</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Mari baca 2 fakta dari soal secara sederhana:<br>• <b>Fakta 1:</b> Semua operator sistem <b>wajib memakai autentikasi ganda</b>.<br>• <b>Fakta 2:</b> Sebagian operator sistem adalah <b>staf junior</b>.<br>Maka staf junior yang termasuk operator sistem otomatis ikut wajib memakai autentikasi ganda → <b>Opsi C</b>.<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi yang memakai kata <i>\"Semua staf junior\"</i> terlalu melebar (yang terkena aturan hanya yang menjadi operator sistem).<br>• Opsi yang menyebut <i>\"Tidak ada\"</i> atau <i>\"tidak wajib\"</i> langsung bertentangan dengan fakta soal.<br>• Opsi yang membalik urutan subjek keliru karena belum tentu semua operator sistem adalah staf junior.<br><b>Jawaban: C</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Aturan Kata \"Semua\" &amp; \"Sebagian\"):</b><br>Jika ada kalimat menyeluruh (<b>Semua</b>) digabung dengan kalimat <b>Sebagian</b>, maka kesimpulan yang sah <b>pasti memakai kata Sebagian</b>—jangan pilih yang melebar menjadi \"Semua\".\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q04",
+      "nomor": 4,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_induktif",
+      "pertanyaan": "<p style=\"text-align:justify\">Sebuah laporan evaluasi (Teknologi & Pusat Data) menyatakan bahwa sistem antrean digital memangkas waktu tunggu hingga 40%. Oleh karena itu, kebijakan tersebut akan diperluas ke seluruh unit kerja.<br />Manakah pernyataan yang paling <strong>memperlemah</strong> argumen tersebut?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Sebagian besar pengguna merasa tampilan aplikasinya cukup menarik.</p>",
+        "<p style=\"text-align:justify\">Program serupa telah diterapkan di beberapa kota lain tahun lalu.</p>",
+        "<p style=\"text-align:justify\">Di lapangan, jaringan internet di loket sering terputus sehingga petugas kembali mencatat manual.</p>",
+        "<p style=\"text-align:justify\">Anggaran pengadaan fasilitas kantor mengalami penyesuaian ringan.</p>",
+        "<p style=\"text-align:justify\">Pimpinan instansi memberikan apresiasi atas inovasi tim kerja.</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Klaim utama soal adalah bahwa <b>sistem antrean digital memangkas waktu tunggu hingga 40%</b>.<br>Untuk <b>memperlemah</b> klaim tersebut, cari fakta lapangan yang langsung mematahkan efektivitasnya—yaitu <b>Opsi C</b> (karena jaringan internet di loket sering terputus sehingga petugas kembali mencatat manual).<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi lain hanya membahas tampilan, kota lain, anggaran umum, atau apresiasi pimpinan—semuanya tidak mematahkan klaim efektivitas utama.<br><b>Jawaban: C</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Memperlemah Argumen):</b><br>Fokus cari <b>celah nyata</b> yang mematahkan alasan utama penulis. Abaikan opsi yang hanya memberi komentar umum di luar inti argumen.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q05",
+      "nomor": 5,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_induktif",
+      "pertanyaan": "<p style=\"text-align:justify\">Sebuah laporan evaluasi (Teknologi & Pusat Data) menyatakan bahwa jam kerja fleksibel meningkatkan produktivitas tim sebesar 25%. Oleh karena itu, kebijakan tersebut akan diperluas ke seluruh unit kerja.<br />Manakah pernyataan yang paling <strong>memperlemah</strong> argumen tersebut?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Sebagian besar pengguna merasa tampilan aplikasinya cukup menarik.</p>",
+        "<p style=\"text-align:justify\">Program serupa telah diterapkan di beberapa kota lain tahun lalu.</p>",
+        "<p style=\"text-align:justify\">Anggaran pengadaan fasilitas kantor mengalami penyesuaian ringan.</p>",
+        "<p style=\"text-align:justify\">Di lapangan, koordinasi antar-divisi melambat karena jadwal rapat sulit disamakan.</p>",
+        "<p style=\"text-align:justify\">Pimpinan instansi memberikan apresiasi atas inovasi tim kerja.</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Klaim utama soal adalah bahwa <b>jam kerja fleksibel meningkatkan produktivitas tim sebesar 25%</b>.<br>Untuk <b>memperlemah</b> klaim tersebut, cari fakta lapangan yang langsung mematahkan efektivitasnya—yaitu <b>Opsi D</b> (karena koordinasi antar-divisi melambat karena jadwal rapat sulit disamakan).<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi lain hanya membahas tampilan, kota lain, anggaran umum, atau apresiasi pimpinan—semuanya tidak mematahkan klaim efektivitas utama.<br><b>Jawaban: D</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Memperlemah Argumen):</b><br>Fokus cari <b>celah nyata</b> yang mematahkan alasan utama penulis. Abaikan opsi yang hanya memberi komentar umum di luar inti argumen.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q06",
+      "nomor": 6,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_induktif",
+      "pertanyaan": "<p style=\"text-align:justify\">Sebuah laporan evaluasi (Teknologi & Pusat Data) menyatakan bahwa program pelatihan daring menghemat biaya operasional pelatihan. Oleh karena itu, kebijakan tersebut akan diperluas ke seluruh unit kerja.<br />Manakah pernyataan yang paling <strong>memperlemah</strong> argumen tersebut?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Sebagian besar pengguna merasa tampilan aplikasinya cukup menarik.</p>",
+        "<p style=\"text-align:justify\">Program serupa telah diterapkan di beberapa kota lain tahun lalu.</p>",
+        "<p style=\"text-align:justify\">Anggaran pengadaan fasilitas kantor mengalami penyesuaian ringan.</p>",
+        "<p style=\"text-align:justify\">Pimpinan instansi memberikan apresiasi atas inovasi tim kerja.</p>",
+        "<p style=\"text-align:justify\">Di lapangan, banyak peserta mengalami kendala perangkat sehingga harus diulang secara tatap muka.</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Klaim utama soal adalah bahwa <b>program pelatihan daring menghemat biaya operasional pelatihan</b>.<br>Untuk <b>memperlemah</b> klaim tersebut, cari fakta lapangan yang langsung mematahkan efektivitasnya—yaitu <b>Opsi E</b> (karena banyak peserta mengalami kendala perangkat sehingga harus diulang secara tatap muka).<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• Opsi lain hanya membahas tampilan, kota lain, anggaran umum, atau apresiasi pimpinan—semuanya tidak mematahkan klaim efektivitas utama.<br><b>Jawaban: E</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Memperlemah Argumen):</b><br>Fokus cari <b>celah nyata</b> yang mematahkan alasan utama penulis. Abaikan opsi yang hanya memberi komentar umum di luar inti argumen.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q07",
+      "nomor": 7,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_analitis",
+      "pertanyaan": "<p style=\"text-align:justify\">Lima analis (Arif, Budi, Citra, Dina, Eka) dijadwalkan presentasi berurutan dari urutan ke-1 hingga ke-5 pada sesi Teknologi & Pusat Data:<br />&bull; Dina tampil pertama dan Eka tepat setelahnya.<br />&bull; Budi tampil tepat setelah Arif, dan keduanya bukan urutan terakhir.<br />Siapakah yang tampil pada urutan terakhir (ke-5)?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Citra</p>",
+        "<p style=\"text-align:justify\">Dina</p>",
+        "<p style=\"text-align:justify\">Eka</p>",
+        "<p style=\"text-align:justify\">Arif</p>",
+        "<p style=\"text-align:justify\">Budi</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita susun urutan dari syarat yang paling pasti (1 sampai 5):<br><b>Langkah 1:</b> Posisi (1) ditempati <b>Dina</b> dan posisi (2) ditempati <b>Eka</b>.<br><b>Langkah 2:</b> <b>Budi</b> tepat setelah <b>Arif</b>, sehingga pasangan ini mengisi posisi (3) dan (4).<br><b>Langkah 3:</b> Satu-satunya posisi tersisa, yaitu urutan terakhir (5), pasti ditempati <b>Citra</b>.<br><b>Jawaban: A (Citra)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Penalaran Analitis):</b><br>Buat 5 kotak kosong [1][2][3][4][5] di kertas buram, isi dulu syarat yang paling pasti, lalu masukkan pasangan yang harus berdekatan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q08",
+      "nomor": 8,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_analitis",
+      "pertanyaan": "<p style=\"text-align:justify\">Lima analis (Arif, Budi, Citra, Dina, Eka) dijadwalkan presentasi berurutan dari urutan ke-1 hingga ke-5 pada sesi Teknologi & Pusat Data:<br />&bull; Eka tampil pertama dan Arif tepat setelahnya.<br />&bull; Citra tampil tepat setelah Budi, dan keduanya bukan urutan terakhir.<br />Siapakah yang tampil pada urutan terakhir (ke-5)?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Eka</p>",
+        "<p style=\"text-align:justify\">Dina</p>",
+        "<p style=\"text-align:justify\">Arif</p>",
+        "<p style=\"text-align:justify\">Budi</p>",
+        "<p style=\"text-align:justify\">Citra</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita susun urutan dari syarat yang paling pasti (1 sampai 5):<br><b>Langkah 1:</b> Posisi (1) ditempati <b>Eka</b> dan posisi (2) ditempati <b>Arif</b>.<br><b>Langkah 2:</b> <b>Citra</b> tepat setelah <b>Budi</b>, sehingga pasangan ini mengisi posisi (3) dan (4).<br><b>Langkah 3:</b> Satu-satunya posisi tersisa, yaitu urutan terakhir (5), pasti ditempati <b>Dina</b>.<br><b>Jawaban: B (Dina)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Penalaran Analitis):</b><br>Buat 5 kotak kosong [1][2][3][4][5] di kertas buram, isi dulu syarat yang paling pasti, lalu masukkan pasangan yang harus berdekatan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q09",
+      "nomor": 9,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_analitis",
+      "pertanyaan": "<p style=\"text-align:justify\">Lima analis (Arif, Budi, Citra, Dina, Eka) dijadwalkan presentasi berurutan dari urutan ke-1 hingga ke-5 pada sesi Teknologi & Pusat Data:<br />&bull; Arif tampil pertama dan Budi tepat setelahnya.<br />&bull; Dina tampil tepat setelah Citra, dan keduanya bukan urutan terakhir.<br />Siapakah yang tampil pada urutan terakhir (ke-5)?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Arif</p>",
+        "<p style=\"text-align:justify\">Budi</p>",
+        "<p style=\"text-align:justify\">Eka</p>",
+        "<p style=\"text-align:justify\">Citra</p>",
+        "<p style=\"text-align:justify\">Dina</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita susun urutan dari syarat yang paling pasti (1 sampai 5):<br><b>Langkah 1:</b> Posisi (1) ditempati <b>Arif</b> dan posisi (2) ditempati <b>Budi</b>.<br><b>Langkah 2:</b> <b>Dina</b> tepat setelah <b>Citra</b>, sehingga pasangan ini mengisi posisi (3) dan (4).<br><b>Langkah 3:</b> Satu-satunya posisi tersisa, yaitu urutan terakhir (5), pasti ditempati <b>Eka</b>.<br><b>Jawaban: C (Eka)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Penalaran Analitis):</b><br>Buat 5 kotak kosong [1][2][3][4][5] di kertas buram, isi dulu syarat yang paling pasti, lalu masukkan pasangan yang harus berdekatan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q10",
+      "nomor": 10,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_analitis",
+      "pertanyaan": "<p style=\"text-align:justify\">Lima analis (Arif, Budi, Citra, Dina, Eka) dijadwalkan presentasi berurutan dari urutan ke-1 hingga ke-5 pada sesi Teknologi & Pusat Data:<br />&bull; Budi tampil pertama dan Citra tepat setelahnya.<br />&bull; Eka tampil tepat setelah Dina, dan keduanya bukan urutan terakhir.<br />Siapakah yang tampil pada urutan terakhir (ke-5)?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Budi</p>",
+        "<p style=\"text-align:justify\">Citra</p>",
+        "<p style=\"text-align:justify\">Dina</p>",
+        "<p style=\"text-align:justify\">Arif</p>",
+        "<p style=\"text-align:justify\">Eka</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita susun urutan dari syarat yang paling pasti (1 sampai 5):<br><b>Langkah 1:</b> Posisi (1) ditempati <b>Budi</b> dan posisi (2) ditempati <b>Citra</b>.<br><b>Langkah 2:</b> <b>Eka</b> tepat setelah <b>Dina</b>, sehingga pasangan ini mengisi posisi (3) dan (4).<br><b>Langkah 3:</b> Satu-satunya posisi tersisa, yaitu urutan terakhir (5), pasti ditempati <b>Arif</b>.<br><b>Jawaban: D (Arif)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Penalaran Analitis):</b><br>Buat 5 kotak kosong [1][2][3][4][5] di kertas buram, isi dulu syarat yang paling pasti, lalu masukkan pasangan yang harus berdekatan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q11",
+      "nomor": 11,
+      "kategori": "TIU",
+      "subKategori": "tiu_verbal_analitis",
+      "pertanyaan": "<p style=\"text-align:justify\">Lima analis (Arif, Budi, Citra, Dina, Eka) dijadwalkan presentasi berurutan dari urutan ke-1 hingga ke-5 pada sesi Teknologi & Pusat Data:<br />&bull; Citra tampil pertama dan Dina tepat setelahnya.<br />&bull; Arif tampil tepat setelah Eka, dan keduanya bukan urutan terakhir.<br />Siapakah yang tampil pada urutan terakhir (ke-5)?</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Citra</p>",
+        "<p style=\"text-align:justify\">Dina</p>",
+        "<p style=\"text-align:justify\">Eka</p>",
+        "<p style=\"text-align:justify\">Arif</p>",
+        "<p style=\"text-align:justify\">Budi</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita susun urutan dari syarat yang paling pasti (1 sampai 5):<br><b>Langkah 1:</b> Posisi (1) ditempati <b>Citra</b> dan posisi (2) ditempati <b>Dina</b>.<br><b>Langkah 2:</b> <b>Arif</b> tepat setelah <b>Eka</b>, sehingga pasangan ini mengisi posisi (3) dan (4).<br><b>Langkah 3:</b> Satu-satunya posisi tersisa, yaitu urutan terakhir (5), pasti ditempati <b>Budi</b>.<br><b>Jawaban: E (Budi)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Trik Penalaran Analitis):</b><br>Buat 5 kotak kosong [1][2][3][4][5] di kertas buram, isi dulu syarat yang paling pasti, lalu masukkan pasangan yang harus berdekatan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q12",
+      "nomor": 12,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(325\\% + 3\\frac{1}{2} - \\frac{2}{5} \\times 2 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">4,95</p>",
+        "<p style=\"text-align:justify\">5,95</p>",
+        "<p style=\"text-align:justify\">5,45</p>",
+        "<p style=\"text-align:justify\">6,45</p>",
+        "<p style=\"text-align:justify\">6,95</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(325\\% = 3,25\\)<br>• \\(3\\frac{1}{2} = 3,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 2 = 0,80\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(3,25 + 3,50 = 6,75\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(6,75 - 0,80 = \\mathbf{5,95}\\)<br><b>Jawaban: B</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q13",
+      "nomor": 13,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(350\\% + 1\\frac{1}{2} - \\frac{2}{5} \\times 3 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">2,80</p>",
+        "<p style=\"text-align:justify\">3,30</p>",
+        "<p style=\"text-align:justify\">3,80</p>",
+        "<p style=\"text-align:justify\">4,30</p>",
+        "<p style=\"text-align:justify\">4,80</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(350\\% = 3,50\\)<br>• \\(1\\frac{1}{2} = 1,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 3 = 1,20\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(3,50 + 1,50 = 5,00\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(5,00 - 1,20 = \\mathbf{3,80}\\)<br><b>Jawaban: C</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q14",
+      "nomor": 14,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(375\\% + 2\\frac{1}{2} - \\frac{2}{5} \\times 4 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">3,65</p>",
+        "<p style=\"text-align:justify\">4,15</p>",
+        "<p style=\"text-align:justify\">5,15</p>",
+        "<p style=\"text-align:justify\">4,65</p>",
+        "<p style=\"text-align:justify\">5,65</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(375\\% = 3,75\\)<br>• \\(2\\frac{1}{2} = 2,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 4 = 1,60\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(3,75 + 2,50 = 6,25\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(6,25 - 1,60 = \\mathbf{4,65}\\)<br><b>Jawaban: D</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q15",
+      "nomor": 15,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(400\\% + 3\\frac{1}{2} - \\frac{2}{5} \\times 2 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">5,70</p>",
+        "<p style=\"text-align:justify\">6,20</p>",
+        "<p style=\"text-align:justify\">7,20</p>",
+        "<p style=\"text-align:justify\">7,70</p>",
+        "<p style=\"text-align:justify\">6,70</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(400\\% = 4,00\\)<br>• \\(3\\frac{1}{2} = 3,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 2 = 0,80\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(4,00 + 3,50 = 7,50\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(7,50 - 0,80 = \\mathbf{6,70}\\)<br><b>Jawaban: E</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q16",
+      "nomor": 16,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(425\\% + 1\\frac{1}{2} - \\frac{2}{5} \\times 3 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">4,55</p>",
+        "<p style=\"text-align:justify\">3,55</p>",
+        "<p style=\"text-align:justify\">4,05</p>",
+        "<p style=\"text-align:justify\">5,05</p>",
+        "<p style=\"text-align:justify\">5,55</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(425\\% = 4,25\\)<br>• \\(1\\frac{1}{2} = 1,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 3 = 1,20\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(4,25 + 1,50 = 5,75\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(5,75 - 1,20 = \\mathbf{4,55}\\)<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q17",
+      "nomor": 17,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_berhitung",
+      "pertanyaan": "<p style=\"text-align:justify\">Hasil dari \\(450\\% + 2\\frac{1}{2} - \\frac{2}{5} \\times 4 = \\ldots\\)</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">4,40</p>",
+        "<p style=\"text-align:justify\">5,40</p>",
+        "<p style=\"text-align:justify\">4,90</p>",
+        "<p style=\"text-align:justify\">5,90</p>",
+        "<p style=\"text-align:justify\">6,40</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita kerjakan satu per satu operasinya per baris:<br><br><b>Langkah 1 — Ubah ke bentuk desimal:</b><br>• \\(450\\% = 4,50\\)<br>• \\(2\\frac{1}{2} = 2,50\\)<br>• \\(\\frac{2}{5} = 0{,}4\\)<br><br><b>Langkah 2 — Dahulukan perkalian (KABATAKU):</b><br>• \\(0{,}4 \\times 4 = 1,60\\)<br><br><b>Langkah 3 — Jumlahkan dua bilangan depan:</b><br>• \\(4,50 + 2,50 = 7,00\\)<br><br><b>Langkah 4 — Kurangkan dengan hasil perkalian:</b><br>• \\(7,00 - 1,60 = \\mathbf{5,40}\\)<br><b>Jawaban: B</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Urutan Operasi KABATAKU):</b><br>Selalu kerjakan <b>Perkalian/Pembagian dulu</b> sebelum Penjumlahan/Pengurangan, dan seragamkan ke bentuk desimal agar mudah dihitung.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q18",
+      "nomor": 18,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_deret",
+      "pertanyaan": "<p style=\"text-align:justify\">12&nbsp;&nbsp;&nbsp;15&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;27&nbsp;&nbsp;&nbsp;36&nbsp;&nbsp;&nbsp;47&nbsp;&nbsp;&nbsp;&hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">56</p>",
+        "<p style=\"text-align:justify\">58</p>",
+        "<p style=\"text-align:justify\">60</p>",
+        "<p style=\"text-align:justify\">62</p>",
+        "<p style=\"text-align:justify\">64</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita cek selisih antar angka yang berdekatan:<br>• Selisih berurutan: <b>+3, +5, +7, +9, +11</b>.<br>• Terlihat jelas selisihnya selalu <b>bertambah +2</b> di setiap langkah (pola bertingkat tetap).<br>• Maka selisih berikutnya adalah \\(+11 + 2 = +13\\).<br>• Hasil akhir: \\(47 + 13 = \\mathbf{60}\\).<br><b>Jawaban: C (60)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Bertingkat):</b><br>Jika selisih tingkat pertama belum sama, cek selisih dari selisihnya (tingkat kedua). Minimal 4 selisih yang konsisten memastikan polanya tunggal dan bebas ambigu.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q19",
+      "nomor": 19,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_deret",
+      "pertanyaan": "<p style=\"text-align:justify\">13&nbsp;&nbsp;&nbsp;17&nbsp;&nbsp;&nbsp;24&nbsp;&nbsp;&nbsp;34&nbsp;&nbsp;&nbsp;47&nbsp;&nbsp;&nbsp;63&nbsp;&nbsp;&nbsp;&hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">78</p>",
+        "<p style=\"text-align:justify\">80</p>",
+        "<p style=\"text-align:justify\">84</p>",
+        "<p style=\"text-align:justify\">82</p>",
+        "<p style=\"text-align:justify\">86</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita cek selisih antar angka yang berdekatan:<br>• Selisih berurutan: <b>+4, +7, +10, +13, +16</b>.<br>• Terlihat jelas selisihnya selalu <b>bertambah +3</b> di setiap langkah (pola bertingkat tetap).<br>• Maka selisih berikutnya adalah \\(+16 + 3 = +19\\).<br>• Hasil akhir: \\(63 + 19 = \\mathbf{82}\\).<br><b>Jawaban: D (82)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Bertingkat):</b><br>Jika selisih tingkat pertama belum sama, cek selisih dari selisihnya (tingkat kedua). Minimal 4 selisih yang konsisten memastikan polanya tunggal dan bebas ambigu.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q20",
+      "nomor": 20,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_deret",
+      "pertanyaan": "<p style=\"text-align:justify\">14&nbsp;&nbsp;&nbsp;19&nbsp;&nbsp;&nbsp;28&nbsp;&nbsp;&nbsp;41&nbsp;&nbsp;&nbsp;58&nbsp;&nbsp;&nbsp;79&nbsp;&nbsp;&nbsp;&hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">100</p>",
+        "<p style=\"text-align:justify\">102</p>",
+        "<p style=\"text-align:justify\">106</p>",
+        "<p style=\"text-align:justify\">108</p>",
+        "<p style=\"text-align:justify\">104</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita cek selisih antar angka yang berdekatan:<br>• Selisih berurutan: <b>+5, +9, +13, +17, +21</b>.<br>• Terlihat jelas selisihnya selalu <b>bertambah +4</b> di setiap langkah (pola bertingkat tetap).<br>• Maka selisih berikutnya adalah \\(+21 + 4 = +25\\).<br>• Hasil akhir: \\(79 + 25 = \\mathbf{104}\\).<br><b>Jawaban: E (104)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Bertingkat):</b><br>Jika selisih tingkat pertama belum sama, cek selisih dari selisihnya (tingkat kedua). Minimal 4 selisih yang konsisten memastikan polanya tunggal dan bebas ambigu.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q21",
+      "nomor": 21,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_deret",
+      "pertanyaan": "<p style=\"text-align:justify\">15&nbsp;&nbsp;&nbsp;21&nbsp;&nbsp;&nbsp;29&nbsp;&nbsp;&nbsp;39&nbsp;&nbsp;&nbsp;51&nbsp;&nbsp;&nbsp;65&nbsp;&nbsp;&nbsp;&hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">81</p>",
+        "<p style=\"text-align:justify\">77</p>",
+        "<p style=\"text-align:justify\">79</p>",
+        "<p style=\"text-align:justify\">83</p>",
+        "<p style=\"text-align:justify\">85</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita cek selisih antar angka yang berdekatan:<br>• Selisih berurutan: <b>+6, +8, +10, +12, +14</b>.<br>• Terlihat jelas selisihnya selalu <b>bertambah +2</b> di setiap langkah (pola bertingkat tetap).<br>• Maka selisih berikutnya adalah \\(+14 + 2 = +16\\).<br>• Hasil akhir: \\(65 + 16 = \\mathbf{81}\\).<br><b>Jawaban: A (81)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Bertingkat):</b><br>Jika selisih tingkat pertama belum sama, cek selisih dari selisihnya (tingkat kedua). Minimal 4 selisih yang konsisten memastikan polanya tunggal dan bebas ambigu.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q22",
+      "nomor": 22,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_deret",
+      "pertanyaan": "<p style=\"text-align:justify\">16&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;33&nbsp;&nbsp;&nbsp;46&nbsp;&nbsp;&nbsp;62&nbsp;&nbsp;&nbsp;81&nbsp;&nbsp;&nbsp;&hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">99</p>",
+        "<p style=\"text-align:justify\">103</p>",
+        "<p style=\"text-align:justify\">101</p>",
+        "<p style=\"text-align:justify\">105</p>",
+        "<p style=\"text-align:justify\">107</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Kita cek selisih antar angka yang berdekatan:<br>• Selisih berurutan: <b>+7, +10, +13, +16, +19</b>.<br>• Terlihat jelas selisihnya selalu <b>bertambah +3</b> di setiap langkah (pola bertingkat tetap).<br>• Maka selisih berikutnya adalah \\(+19 + 3 = +22\\).<br>• Hasil akhir: \\(81 + 22 = \\mathbf{103}\\).<br><b>Jawaban: B (103)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Deret Bertingkat):</b><br>Jika selisih tingkat pertama belum sama, cek selisih dari selisihnya (tingkat kedua). Minimal 4 selisih yang konsisten memastikan polanya tunggal dan bebas ambigu.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q23",
+      "nomor": 23,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_perbandingan",
+      "pertanyaan": "<p style=\"text-align:justify\">Unit A memproses 620 berkas dengan kecepatan tetap 18 berkas/menit. Unit B harus memproses 740 berkas. Berapa menit Unit B selesai?<br />(1) Kecepatan Unit B adalah 2 kali kecepatan Unit A.<br />(2) Unit A mulai bekerja pukul 08.30 WIB.</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Untuk menghitung waktu Unit B (\\(\\text{Volume} \\div \\text{Kecepatan}\\)), kita butuh mengetahui <b>kecepatan Unit B</b>.<br><br><b>Uji Pernyataan (1) saja:</b><br>• Kecepatan Unit B = \\(2 \\times 18 = 36\\) unit/menit → waktu bisa langsung dihitung (<b>CUKUP</b>).<br><br><b>Uji Pernyataan (2) saja:</b><br>• Info jam mulai operasi tidak memberi angka kecepatan Unit B (<b>TIDAK CUKUP</b>).<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• <b>B salah:</b> Terbalik—justru (1) yang cukup, bukan (2).<br>• <b>C salah:</b> Tidak perlu menggabungkan keduanya karena (1) sendirian sudah cukup.<br>• <b>D salah:</b> Pernyataan (2) tidak cukup menjawab.<br>• <b>E salah:</b> Pernyataan (1) sudah menghasilkan jawaban pasti.<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Kecukupan Data):</b><br>Uji Pernyataan (1) sendirian dulu, lalu uji Pernyataan (2) sendirian. Gabungkan keduanya hanya jika masing-masing gagal menjawab sendirian.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q24",
+      "nomor": 24,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_perbandingan",
+      "pertanyaan": "<p style=\"text-align:justify\">Unit A memproses 680 berkas dengan kecepatan tetap 18 berkas/menit. Unit B harus memproses 800 berkas. Berapa menit Unit B selesai?<br />(1) Kecepatan Unit B adalah 2 kali kecepatan Unit A.<br />(2) Unit A mulai bekerja pukul 08.30 WIB.</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</p>",
+        "<p style=\"text-align:justify\">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    Untuk menghitung waktu Unit B (\\(\\text{Volume} \\div \\text{Kecepatan}\\)), kita butuh mengetahui <b>kecepatan Unit B</b>.<br><br><b>Uji Pernyataan (1) saja:</b><br>• Kecepatan Unit B = \\(2 \\times 18 = 36\\) unit/menit → waktu bisa langsung dihitung (<b>CUKUP</b>).<br><br><b>Uji Pernyataan (2) saja:</b><br>• Info jam mulai operasi tidak memberi angka kecepatan Unit B (<b>TIDAK CUKUP</b>).<br><br><strong>🔎 Kenapa Opsi Lain Salah?</strong><br>• <b>B salah:</b> Terbalik—justru (1) yang cukup, bukan (2).<br>• <b>C salah:</b> Tidak perlu menggabungkan keduanya karena (1) sendirian sudah cukup.<br>• <b>D salah:</b> Pernyataan (2) tidak cukup menjawab.<br>• <b>E salah:</b> Pernyataan (1) sudah menghasilkan jawaban pasti.<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Kecukupan Data):</b><br>Uji Pernyataan (1) sendirian dulu, lalu uji Pernyataan (2) sendirian. Gabungkan keduanya hanya jika masing-masing gagal menjawab sendirian.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q25",
+      "nomor": 25,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_cerita",
+      "pertanyaan": "<p style=\"text-align:justify\">Sebuah proyek Teknologi & Pusat Data ditargetkan selesai dalam 28 hari oleh 32 analis. Setelah berjalan 8 hari, pekerjaan terhenti 4 hari karena kendala teknis. Agar selesai tepat waktu, banyak analis tambahan yang dibutuhkan adalah &hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">6 orang</p>",
+        "<p style=\"text-align:justify\">7 orang</p>",
+        "<p style=\"text-align:justify\">8 orang</p>",
+        "<p style=\"text-align:justify\">9 orang</p>",
+        "<p style=\"text-align:justify\">10 orang</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <b>Langkah 1 — Hitung Sisa Hari Rencana:</b><br>• \\(28 - 8 = \\mathbf{20\\text{ hari}}\\).<br><br><b>Langkah 2 — Hitung Sisa Hari Efektif:</b><br>• Karena libur 4 hari sementara tenggat tetap, waktu kerja efektif tersisa:<br>• \\(20 - 4 = \\mathbf{16\\text{ hari}}\\).<br><br><b>Langkah 3 — Hitung Tambahan Pekerja (Berbalik Nilai):</b><br>• \\(\\text{Tambahan} = \\dfrac{\\text{Hari Libur} \\times \\text{Pekerja Awal}}{\\text{Sisa Hari Efektif}} = \\dfrac{4 \\times 32}{16} = \\mathbf{8\\text{ orang}}\\).<br><b>Jawaban: C (8 orang)</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Proyek Pekerja):</b><br>Kurangi dulu hari yang sudah berjalan, lalu kurangi hari terhenti untuk mendapatkan <b>sisa hari efektif</b>. Semakin sedikit sisa hari, semakin banyak pekerja yang dibutuhkan.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q26",
+      "nomor": 26,
+      "kategori": "TIU",
+      "subKategori": "tiu_numerik_cerita",
+      "pertanyaan": "<p style=\"text-align:justify\">Sebuah kurir menempuh perjalanan dari Kantor Pusat ke Data Center sejauh 320 km. Selama 2 jam pertama kecepatannya 70 km/jam, lalu berhenti istirahat 30 menit. Sisa jarak ditempuh dengan kecepatan 90 km/jam. Total waktu perjalanan hingga tiba adalah &hellip;</p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">3 jam 30 menit</p>",
+        "<p style=\"text-align:justify\">4 jam 00 menit</p>",
+        "<p style=\"text-align:justify\">4 jam 30 menit</p>",
+        "<p style=\"text-align:justify\">5 jam 00 menit</p>",
+        "<p style=\"text-align:justify\">5 jam 30 menit</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <b>Langkah 1 — Hitung jarak 2 jam pertama:</b><br>• \\(70 \\times 2 = \\mathbf{140\\text{ km}}\\).<br><br><b>Langkah 2 — Hitung sisa jarak &amp; waktu tempuhnya:</b><br>• Sisa jarak = \\(320 - 140 = 180\\text{ km}\\).<br>• Waktu sisa = \\(180 \\div 90 = \\mathbf{2\\text{ jam}}\\).<br><br><b>Langkah 3 — Jumlahkan semua waktu (termasuk istirahat):</b><br>• \\(2\\text{ jam} + 30\\text{ menit} + 2\\text{ jam} = \\mathbf{4\\text{ jam } 30\\text{ menit}}\\).<br><b>Jawaban: C</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Jarak–Kecepatan–Waktu):</b><br>Pecah perjalanan per segmen: hitung jarak awal dulu, cari sisa jarak, bagi dengan kecepatan baru, lalu jangan lupa tambahkan waktu istirahat!\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q27",
+      "nomor": 27,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_analogi",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q27\" src=\"assets/images/soal/unver_hots_p08_q27.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no27_figural.svg\" alt=\"Visual Pola Figural No.27\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi D</b>.<br><b>Jawaban: D</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q28",
+      "nomor": 28,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_analogi",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q28\" src=\"assets/images/soal/unver_hots_p08_q28.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no28_figural.svg\" alt=\"Visual Pola Figural No.28\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi E</b>.<br><b>Jawaban: E</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q29",
+      "nomor": 29,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_serial",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q29\" src=\"assets/images/soal/unver_hots_p08_q29.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no29_figural.svg\" alt=\"Visual Pola Figural No.29\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi A</b>.<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q30",
+      "nomor": 30,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_serial",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q30\" src=\"assets/images/soal/unver_hots_p08_q30.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no30_figural.svg\" alt=\"Visual Pola Figural No.30\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi B</b>.<br><b>Jawaban: B</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q31",
+      "nomor": 31,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_serial",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q31\" src=\"assets/images/soal/unver_hots_p08_q31.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 3,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no31_figural.svg\" alt=\"Visual Pola Figural No.31\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi C</b>.<br><b>Jawaban: C</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q32",
+      "nomor": 32,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_serial",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q32\" src=\"assets/images/soal/unver_hots_p08_q32.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 4,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no32_figural.svg\" alt=\"Visual Pola Figural No.32\" style=\"max-width:100%; border-radius:12px;\"></div>Perhatikan panah oranye di atas gambar: setiap langkah bangun berputar <b>90° searah jarum jam</b>, warna isiannya <b>berganti (hitam ↔ putih)</b>, dan jumlah titik bertambah <b>+1</b>. Pola ini menghasilkan <b>Opsi D</b>.<br><b>Jawaban: D</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Rotasi &amp; Perubahan Elemen):</b><br>Lacak 1 elemen saja dulu (arah putaran atau warna) untuk langsung mencoret 3–4 opsi salah dalam hitungan detik.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q33",
+      "nomor": 33,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_matriks",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q33\" src=\"assets/images/soal/unver_hots_p08_q33.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 5,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no33_figural.svg\" alt=\"Visual Pola Figural No.33\" style=\"max-width:100%; border-radius:12px;\"></div>Setiap baris dan kolom pada matriks 3×3 wajib memuat 3 bentuk luar, 3 jenis garis potong, dan 3 posisi titik hitam yang berbeda. Elemen yang melengkapi baris ke-3 dan kolom ke-3 adalah <b>Opsi E</b>.<br><b>Jawaban: E</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Matriks 3×3):</b><br>Cek baris ke-3 dari kiri ke kanan dan kolom ke-3 dari atas ke bawah—elemen yang belum muncul itulah jawaban yang tepat.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q34",
+      "nomor": 34,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_matriks",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q34\" src=\"assets/images/soal/unver_hots_p08_q34.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 1,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no34_figural.svg\" alt=\"Visual Pola Figural No.34\" style=\"max-width:100%; border-radius:12px;\"></div>Setiap baris dan kolom pada matriks 3×3 wajib memuat 3 bentuk luar, 3 jenis garis potong, dan 3 posisi titik hitam yang berbeda. Elemen yang melengkapi baris ke-3 dan kolom ke-3 adalah <b>Opsi A</b>.<br><b>Jawaban: A</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Matriks 3×3):</b><br>Cek baris ke-3 dari kiri ke kanan dan kolom ke-3 dari atas ke bawah—elemen yang belum muncul itulah jawaban yang tepat.\n  </div>\n</div>"
+    },
+    {
+      "id": "UNVER_HOTS_TIU_P08_Q35",
+      "nomor": 35,
+      "kategori": "TIU",
+      "subKategori": "tiu_figural_matriks",
+      "pertanyaan": "<p>Perhatikan gambar berikut!</p><p><img alt=\"Figural HOTS P08 Q35\" src=\"assets/images/soal/unver_hots_p08_q35.svg\" style=\"height:auto; width:100%; max-width:540px;\" /></p>",
+      "pilihan": [
+        "<p style=\"text-align:justify\">A</p>",
+        "<p style=\"text-align:justify\">B</p>",
+        "<p style=\"text-align:justify\">C</p>",
+        "<p style=\"text-align:justify\">D</p>",
+        "<p style=\"text-align:justify\">E</p>"
+      ],
+      "kunci": 2,
+      "pembahasan": "<div class=\"pembahasan-2lapis\">\n  <div style=\"margin-bottom:0.8rem;\">\n    <strong>📌 Pembahasan Soal:</strong><br>\n    <div style=\"margin:0.65rem 0;\"><img src=\"assets/images/soal/hots_tiu_p8_no35_figural.svg\" alt=\"Visual Pola Figural No.35\" style=\"max-width:100%; border-radius:12px;\"></div>Setiap baris dan kolom pada matriks 3×3 wajib memuat 3 bentuk luar, 3 jenis garis potong, dan 3 posisi titik hitam yang berbeda. Elemen yang melengkapi baris ke-3 dan kolom ke-3 adalah <b>Opsi B</b>.<br><b>Jawaban: B</b>\n  </div>\n  <div style=\"background:#FFF8F3; border-left:4px solid #FF7A45; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.9em; line-height:1.55; color:#4A3E3D;\">\n    💡 <b>Pondasi Materi (Figural Matriks 3×3):</b><br>Cek baris ke-3 dari kiri ke kanan dan kolom ke-3 dari atas ke bawah—elemen yang belum muncul itulah jawaban yang tepat.\n  </div>\n</div>"
+    }
+  ]
+}

@@ -192,16 +192,6 @@ const TRYOUT_PACKAGES = [
     "source": "Paket Resmi Scrapping BKN (HOTS)"
   },
   {
-    "id": "TO_UNVERIFIED_PAKET_01",
-    "title": "TRY OUT SKD SQUAD - UNVERIFIED PAKET 01",
-    "totalSoal": 110,
-    "durationMinutes": 100,
-    "file": "data/TO_UNVERIFIED_PAKET_01.json",
-    "isVerified": false,
-    "type": "unverified",
-    "source": "AI Q-Gen Engine (Draft Karantina & Kurasi)"
-  },
-  {
     "id": "TO_UNVERIFIED_HOTS_TIU_01",
     "title": "TRY OUT TIU HOTS 2026 - PAKET 01",
     "totalSoal": 35,
@@ -237,6 +227,81 @@ const TRYOUT_PACKAGES = [
     "totalSoal": 35,
     "durationMinutes": 35,
     "file": "data/TO_UNVERIFIED_HOTS_TIU_03.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_04",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 04",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_04.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_05",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 05",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_05.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_06",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 06",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_06.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_07",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 07",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_07.json",
+    "isVerified": false,
+    "isHots": true,
+    "level": "HOTS",
+    "availableModes": [
+      "TIU"
+    ],
+    "type": "unverified",
+    "source": "AI Q-Gen Engine (Khusus Fokus TIU HOTS 2026)"
+  },
+  {
+    "id": "TO_UNVERIFIED_HOTS_TIU_08",
+    "title": "TRY OUT TIU HOTS 2026 - PAKET 08",
+    "totalSoal": 35,
+    "durationMinutes": 35,
+    "file": "data/TO_UNVERIFIED_HOTS_TIU_08.json",
     "isVerified": false,
     "isHots": true,
     "level": "HOTS",
