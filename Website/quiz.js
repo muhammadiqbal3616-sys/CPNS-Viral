@@ -578,6 +578,12 @@ async function handleCreateRoom(e) {
   pushRoomHistoryGuard();
 
   modalCreate.classList.remove('active');
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('QUIZ_CREATE', `Membuat Room Quiz #${currentRoomCode} (${kategori}, ${questionCount} soal)`, {
+      category: 'QUIZ',
+      metadata: { roomCode: currentRoomCode, gameMode, kategori, questionSource, questionCount }
+    });
+  }
   await connectToRealtimeRoom(currentRoomCode, true);
   showLobbyView();
 }
@@ -600,6 +606,12 @@ async function handleJoinRoom(e) {
   pushRoomHistoryGuard();
 
   modalJoin.classList.remove('active');
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('QUIZ_JOIN', `Bergabung ke Room Quiz #${currentRoomCode}`, {
+      category: 'QUIZ',
+      metadata: { roomCode: currentRoomCode }
+    });
+  }
   await connectToRealtimeRoom(currentRoomCode, false);
   showLobbyView();
 }

@@ -435,6 +435,14 @@ async function executeStartExam() {
   currentPackage = pkg;
   closeStartModal();
 
+  // Catat Log Mulai Sesi Try Out
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('TRYOUT_START', `Memulai sesi Try Out "${pkg.title}" (Mode: ${selectedPillarMode})`, {
+      category: 'TRYOUT',
+      metadata: { packageId: pkg.id, packageTitle: pkg.title, pillarMode: selectedPillarMode }
+    });
+  }
+
   // Tampilkan loading sebentar
   document.getElementById('simulasiBody').className = 'mode-exam-running';
   document.getElementById('activeExamTitle').innerText = pkg.title;
@@ -1526,6 +1534,14 @@ function saveTryoutRecord(total, twk, tiu, tkp, isPass, twkCorrect, twkWrong, ti
     }
     localStorage.setItem(profileKey, JSON.stringify(pData));
     if (typeof syncProfileToSupabase === 'function') syncProfileToSupabase(pData);
+  }
+
+  if (typeof logUserActivity === 'function') {
+    const finalScore = (selectedPillarMode === 'FULL') ? total : (selectedPillarMode === 'TWK' ? twk : (selectedPillarMode === 'TIU' ? tiu : tkp));
+    logUserActivity('TRYOUT_FINISH', `Menyelesaikan Try Out "${titleWithPillar}" • Skor: ${finalScore} (${isPass ? 'Lulus PG' : 'Belum Lulus'})`, {
+      category: 'TRYOUT',
+      metadata: { packageId: currentPackage.id, packageTitle: titleWithPillar, pillarMode: selectedPillarMode, twk, tiu, tkp, total: finalScore, isPass, durationSeconds: durationUsed }
+    });
   }
 
   if (typeof recordTryoutToSupabase === 'function') {

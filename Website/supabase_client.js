@@ -2241,6 +2241,193 @@ if (typeof window !== 'undefined') {
   window.fetchAnalyticsSnapshotsFromSupabase = fetchAnalyticsSnapshotsFromSupabase;
 }
 
+// ==========================================================================
+// 11. ACTIVITY LOGGER & MULTI-DEVICE DETECTOR (AUDIT TRAIL PENGGUNA)
+// ==========================================================================
+
+function getOrCreateDeviceId() {
+  const KEY = 'cpns_device_uid';
+  try {
+    let existing = localStorage.getItem(KEY);
+    if (existing && existing.length >= 6) return existing;
+    const part1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const part2 = Date.now().toString(36).slice(-4).toUpperCase();
+    const generated = `DEV-${part1}-${part2}`;
+    localStorage.setItem(KEY, generated);
+    return generated;
+  } catch (e) {
+    return 'DEV-UNKNOWN';
+  }
+}
+
+function getDeviceFingerprintInfo() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+  const uaLow = ua.toLowerCase();
+
+  // Deteksi OS
+  let deviceOs = 'Unknown OS';
+  if (/android/i.test(ua)) deviceOs = 'Android';
+  else if (/iphone|ipad|ipod/i.test(ua)) deviceOs = 'iOS';
+  else if (/windows nt 10\.0/i.test(ua)) deviceOs = 'Windows 10/11';
+  else if (/windows/i.test(ua)) deviceOs = 'Windows';
+  else if (/mac os x|macintosh/i.test(ua)) deviceOs = 'macOS';
+  else if (/cros/i.test(ua)) deviceOs = 'ChromeOS';
+  else if (/linux/i.test(ua)) deviceOs = 'Linux';
+
+  // Deteksi Browser
+  let deviceBrowser = 'Browser';
+  if (/edg\//i.test(ua)) deviceBrowser = 'Edge';
+  else if (/opr\/|opera/i.test(ua)) deviceBrowser = 'Opera';
+  else if (/samsungbrowser/i.test(ua)) deviceBrowser = 'Samsung Internet';
+  else if (/firefox|fxios/i.test(ua)) deviceBrowser = 'Firefox';
+  else if (/chrome|crios/i.test(ua)) deviceBrowser = 'Chrome';
+  else if (/safari/i.test(ua)) deviceBrowser = 'Safari';
+
+  // Deteksi Tipe Perangkat
+  let deviceType = 'Desktop';
+  if (/ipad|tablet|playbook|silk/i.test(ua) || (deviceOs === 'Android' && !/mobile/i.test(uaLow))) {
+    deviceType = 'Tablet';
+  } else if (/mobi|iphone|ipod|android/i.test(ua)) {
+    deviceType = 'Mobile';
+  }
+
+  const screenRes = (typeof window !== 'undefined' && window.screen)
+    ? `${window.screen.width}x${window.screen.height}`
+    : '';
+  const pageUrl = (typeof window !== 'undefined' && window.location)
+    ? (window.location.pathname.split('/').pop() || 'index.html')
+    : '';
+  const deviceId = getOrCreateDeviceId();
+  const deviceLabel = `${deviceOs} • ${deviceBrowser} (${deviceType})`;
+
+  return {
+    deviceId,
+    deviceType,
+    deviceOs,
+    deviceBrowser,
+    deviceLabel,
+    screenRes,
+    userAgent: ua.slice(0, 300),
+    pageUrl
+  };
+}
+
+function inferActivityCategory(eventType) {
+  const ev = String(eventType || '').toUpperCase();
+  if (ev.startsWith('LOGIN') || ev.startsWith('LOGOUT')) return 'AUTH';
+  if (ev.startsWith('TRYOUT')) return 'TRYOUT';
+  if (ev.startsWith('LATIHAN')) return 'LATIHAN';
+  if (ev.startsWith('QUIZ')) return 'QUIZ';
+  if (ev.startsWith('DAILY')) return 'DAILY';
+  if (ev.startsWith('GROUP')) return 'GRUP';
+  if (ev.startsWith('PROFILE') || ev.startsWith('BIO') || ev.startsWith('PASSWORD') || ev.startsWith('AVATAR') || ev.startsWith('TITLE')) return 'PROFIL';
+  if (ev.startsWith('ADMIN')) return 'ADMIN';
+  return 'GENERAL';
+}
+
+async function logUserActivity(eventType, description, options = {}) {
+  try {
+    let authUser = null;
+    try {
+      const raw = localStorage.getItem('cpns_auth_user');
+      if (raw) authUser = JSON.parse(raw);
+    } catch (e) {}
+
+    const username = String(options.username || (authUser && authUser.username) || '').trim().toLowerCase();
+    if (!username) return false;
+
+    const displayName = options.displayName || (authUser && (authUser.displayName || authUser.name)) || username;
+    const dev = getDeviceFingerprintInfo();
+    const category = options.category || inferActivityCategory(eventType);
+
+    const record = {
+      username: username,
+      display_name: displayName,
+      event_type: String(eventType || 'ACTIVITY').toUpperCase(),
+      category: String(category).toUpperCase(),
+      description: String(description || eventType),
+      metadata: options.metadata || {},
+      device_id: dev.deviceId,
+      device_type: dev.deviceType,
+      device_os: dev.deviceOs,
+      device_browser: dev.deviceBrowser,
+      device_label: dev.deviceLabel,
+      screen_res: dev.screenRes,
+      user_agent: dev.userAgent,
+      page_url: options.pageUrl || dev.pageUrl
+    };
+
+    // 1. Simpan ke cache lokal agar tetap terlihat meski offline
+    try {
+      const cacheKey = 'cpns_activity_logs_cache';
+      let cache = JSON.parse(localStorage.getItem(cacheKey) || '[]');
+      if (!Array.isArray(cache)) cache = [];
+      cache.unshift({
+        ...record,
+        id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        created_at: new Date().toISOString()
+      });
+      if (cache.length > 250) cache = cache.slice(0, 250);
+      localStorage.setItem(cacheKey, JSON.stringify(cache));
+    } catch (e) {}
+
+    // 2. Kirim ke Supabase Cloud (tabel activity_logs)
+    const sb = getSupabase();
+    if (sb) {
+      const { error } = await sb.from('activity_logs').insert([record]);
+      if (error) {
+        console.warn('[ActivityLog Supabase Insert Notice]:', error.message);
+        return false;
+      }
+      return true;
+    }
+    return false;
+  } catch (e) {
+    console.warn('[ActivityLog Exception]:', e);
+    return false;
+  }
+}
+
+async function fetchActivityLogsFromSupabase(opts = {}) {
+  const sb = getSupabase();
+  if (!sb) return null;
+  try {
+    const limit = opts.limit || 500;
+    let query = sb
+      .from('activity_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (opts.username) {
+      query = query.ilike('username', String(opts.username).trim().toLowerCase());
+    }
+    if (opts.category && opts.category !== 'ALL') {
+      query = query.eq('category', String(opts.category).toUpperCase());
+    }
+    if (opts.eventType && opts.eventType !== 'ALL') {
+      query = query.eq('event_type', String(opts.eventType).toUpperCase());
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      console.warn('[ActivityLog Fetch Error]:', error.message);
+      return null;
+    }
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.warn('[ActivityLog Fetch Exception]:', e);
+    return null;
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.getOrCreateDeviceId = getOrCreateDeviceId;
+  window.getDeviceFingerprintInfo = getDeviceFingerprintInfo;
+  window.logUserActivity = logUserActivity;
+  window.fetchActivityLogsFromSupabase = fetchActivityLogsFromSupabase;
+}
+
 
 
 

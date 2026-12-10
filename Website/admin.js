@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderQuestionsTable();
   syncMembersFromDatabase();
   syncStudyGroupsFromDatabase();
+  refreshActivityLogsFromCloud(false);
 });
 
 function checkAdminAuth() {
@@ -227,6 +228,11 @@ function switchAdminTab(tabKey) {
     document.getElementById('tabBtnUsers').classList.add('active');
     document.getElementById('paneUsers').classList.add('active');
     renderUsersTable();
+  } else if (tabKey === 'logs') {
+    document.getElementById('tabBtnLogs').classList.add('active');
+    document.getElementById('paneLogs').classList.add('active');
+    renderActivityLogsTable();
+    refreshActivityLogsFromCloud(false);
   } else if (tabKey === 'groups') {
     document.getElementById('tabBtnGroups').classList.add('active');
     document.getElementById('paneGroups').classList.add('active');
@@ -372,6 +378,14 @@ async function toggleUserBanStatus(username, displayName) {
   const successMsg = currentlyBanned
     ? `✅ Akun @${username} (${displayName}) berhasil diaktifkan kembali (Unban)!`
     : `⛔ Akun @${username} (${displayName}) berhasil di-banned (dibekukan)! Akses login akun ini telah dinonaktifkan.`;
+  if (typeof logUserActivity === 'function') {
+    logUserActivity(currentlyBanned ? 'ADMIN_UNBAN_USER' : 'ADMIN_BAN_USER', `Admin ${currentlyBanned ? 'mengaktifkan kembali (Unban)' : 'membekukan (Ban)'} akun @${username} (${displayName})`, {
+      category: 'ADMIN',
+      username: u,
+      displayName: displayName,
+      metadata: { changedBy: 'admin', banned: !currentlyBanned }
+    });
+  }
   alert(successMsg);
 
   renderUsersTable();
@@ -412,6 +426,14 @@ async function toggleUserAccountTier(username, displayName) {
   }
 
   const label = (nextTier === 'spesial') ? '⭐ Pelajar Spesial' : '🎓 Pelajar Biasa';
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('ADMIN_CHANGE_TIER', `Admin mengubah role @${username} (${displayName}) menjadi ${label}`, {
+      category: 'ADMIN',
+      username: u,
+      displayName: displayName,
+      metadata: { changedBy: 'admin', newTier: nextTier }
+    });
+  }
   alert(`✅ Role akun "${displayName}" (@${username}) berhasil diubah menjadi ${label}!`);
   renderUsersTable();
   updateTopStatsOverview();
@@ -627,6 +649,10 @@ function renderUsersTable() {
 
   filtered.forEach(item => {
     const { mem, isBanned, isSpecial, level, exp, solved, acc, groupName, isCustomPwd } = item;
+    const devMap = getUserDeviceSummaryMap(adminActivityLogsCache);
+    const userDevs = devMap.get(String(mem.username || '').toLowerCase());
+    const deviceCount = userDevs ? userDevs.size : 0;
+    const isMultiDevice = deviceCount >= 2;
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -674,6 +700,9 @@ function renderUsersTable() {
       </td>
       <td>
         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+          <button type="button" class="btn-action-sm ${isMultiDevice ? 'btn-sm-log-warn' : 'btn-sm-log'}" onclick="openUserActivityLogModal('${mem.username}', '${mem.displayName}')" title="${isMultiDevice ? `PERINGATAN: Terdeteksi ${deviceCount} perangkat berbeda! Klik untuk cek log akun ini` : `Lihat riwayat log & perangkat akun ${mem.displayName}`}">
+            <i class="fa-solid ${isMultiDevice ? 'fa-triangle-exclamation' : 'fa-clock-rotate-left'}"></i> ${isMultiDevice ? `Log (${deviceCount} Dev)` : 'Log'}
+          </button>
           ${isSpecial ? `
             <button type="button" class="btn-action-sm btn-sm-tier-down" onclick="toggleUserAccountTier('${mem.username}', '${mem.displayName}')" title="Turunkan role menjadi Pelajar Biasa">
               <i class="fa-solid fa-arrow-down"></i> Jadi Biasa
@@ -1105,6 +1134,13 @@ async function handleAdminSavePassword(e) {
     }
   }
 
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('ADMIN_CHANGE_PASSWORD', `Admin mengubah kata sandi akun @${username}`, {
+      category: 'ADMIN',
+      username: username.toLowerCase(),
+      metadata: { changedBy: 'admin' }
+    });
+  }
   alert(`✅ Berhasil! Kata sandi untuk akun @${username} telah berhasil diperbarui menjadi "${newPassword}".\n\nPengguna dapat langsung menggunakannya saat login.`);
   closeAdminPasswordModal();
   renderUsersTable();
@@ -1197,6 +1233,14 @@ async function toggleGroupBanStatus(groupIdOrCode, groupName) {
   const successMsg = currentlyBanned
     ? `✅ Kelompok belajar "${groupName}" berhasil diaktifkan kembali (Buka Ban)!`
     : `⛔ Kelompok belajar "${groupName}" berhasil di-banned (dibekukan)!`;
+  if (typeof logUserActivity === 'function') {
+    logUserActivity(currentlyBanned ? 'ADMIN_UNBAN_GROUP' : 'ADMIN_BAN_GROUP', `Admin ${currentlyBanned ? 'mengaktifkan kembali (Unban)' : 'membekukan (Ban)'} grup belajar "${groupName}"`, {
+      category: 'ADMIN',
+      username: 'admin',
+      displayName: 'Administrator CPNS',
+      metadata: { groupId, groupCode, groupName, banned: !currentlyBanned }
+    });
+  }
   alert(successMsg);
 
   renderGroupsTable();
@@ -2039,6 +2083,471 @@ async function testSupabaseConnectionStatus() {
       btn.innerHTML = originalHtml || `<i class="fa-solid fa-satellite-dish"></i> <span>Uji Koneksi & Izin Cloud Supabase</span>`;
     }
   }
+}
+
+// ==========================================================================
+// 11. LOG AKTIVITAS GLOBAL, DETEKSI MULTI-DEVICE & LOG PER AKUN
+// ==========================================================================
+
+let adminActivityLogsCache = [];
+let currentModalLogUsername = null;
+let currentModalLogDisplayName = null;
+
+function formatLogTimestamp(isoStr) {
+  if (!isoStr) return '-';
+  try {
+    const d = new Date(isoStr);
+    const dd = String(d.getDate()).padStart(2, '0');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const mon = months[d.getMonth()];
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    return `${dd} ${mon} ${hh}:${mm}:${ss}`;
+  } catch (e) {
+    return String(isoStr);
+  }
+}
+
+function escapeLogHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getDeviceIconHtml(deviceType) {
+  const t = String(deviceType || '').toLowerCase();
+  if (t === 'mobile') return '<i class="fa-solid fa-mobile-screen-button"></i>';
+  if (t === 'tablet') return '<i class="fa-solid fa-tablet-screen-button"></i>';
+  return '<i class="fa-solid fa-laptop"></i>';
+}
+
+function getCategoryBadgeHtml(category, eventType) {
+  const cat = String(category || 'GENERAL').toUpperCase();
+  const labels = {
+    AUTH: '🔐 Auth',
+    TRYOUT: '⏱️ Try Out',
+    PROFIL: '👤 Profil',
+    LATIHAN: '🎯 Latihan',
+    QUIZ: '🎮 Quiz',
+    DAILY: '🔥 Harian',
+    GRUP: '🏫 Grup',
+    ADMIN: '🛡️ Admin',
+    GENERAL: '📌 Umum'
+  };
+  const label = labels[cat] || cat;
+  return `
+    <span class="log-cat-badge log-cat-${cat}">${label}</span>
+    <div style="font-size: 0.68rem; color: #64748B; margin-top: 2px; font-family: 'JetBrains Mono', monospace;">${escapeLogHtml(eventType || '')}</div>
+  `;
+}
+
+// Bangun peta perangkat unik per username untuk deteksi Multi-Device (>= 2 device_id)
+function getUserDeviceSummaryMap(logs) {
+  const map = new Map();
+  if (!Array.isArray(logs)) return map;
+
+  logs.forEach(log => {
+    const u = String(log.username || '').trim().toLowerCase();
+    const devId = String(log.device_id || '').trim();
+    if (!u || !devId || devId === 'DEV-UNKNOWN') return;
+
+    if (!map.has(u)) map.set(u, new Map());
+    const userDevices = map.get(u);
+
+    if (!userDevices.has(devId)) {
+      userDevices.set(devId, {
+        deviceId: devId,
+        deviceLabel: log.device_label || `${log.device_os || 'OS'} • ${log.device_browser || 'Browser'}`,
+        deviceType: log.device_type || 'Desktop',
+        deviceOs: log.device_os || 'Unknown',
+        deviceBrowser: log.device_browser || 'Browser',
+        screenRes: log.screen_res || '-',
+        count: 1,
+        lastSeen: log.created_at,
+        firstSeen: log.created_at
+      });
+    } else {
+      const rec = userDevices.get(devId);
+      rec.count += 1;
+      if (log.created_at && (!rec.lastSeen || new Date(log.created_at) > new Date(rec.lastSeen))) {
+        rec.lastSeen = log.created_at;
+      }
+      if (log.created_at && (!rec.firstSeen || new Date(log.created_at) < new Date(rec.firstSeen))) {
+        rec.firstSeen = log.created_at;
+      }
+    }
+  });
+
+  return map;
+}
+
+async function refreshActivityLogsFromCloud(showFeedback = false) {
+  const btn = document.getElementById('btnRefreshLogs');
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn && showFeedback) {
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Memuat...</span>`;
+  }
+
+  try {
+    let cloudLogs = null;
+    if (typeof fetchActivityLogsFromSupabase === 'function') {
+      cloudLogs = await fetchActivityLogsFromSupabase({ limit: 500 });
+    }
+
+    if (Array.isArray(cloudLogs)) {
+      adminActivityLogsCache = cloudLogs;
+    } else {
+      // Fallback ke cache lokal jika offline
+      try {
+        adminActivityLogsCache = JSON.parse(localStorage.getItem('cpns_activity_logs_cache') || '[]');
+      } catch (e) {
+        adminActivityLogsCache = [];
+      }
+    }
+
+    populateLogUserDropdown();
+    renderMultiDeviceAlertBanner();
+    renderActivityLogsTable();
+    renderUsersTable();
+  } catch (e) {
+    console.warn('Refresh activity logs error:', e);
+  } finally {
+    if (btn && showFeedback) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml || `<i class="fa-solid fa-arrows-rotate"></i> <span>Segarkan Log Cloud</span>`;
+    }
+  }
+}
+
+function populateLogUserDropdown() {
+  const sel = document.getElementById('filterLogUser');
+  if (!sel) return;
+  const currentVal = sel.value || 'ALL';
+
+  const userMap = new Map();
+  getAllSquadMembers().forEach(m => {
+    if (m && m.username) userMap.set(m.username.toLowerCase(), m.displayName || m.username);
+  });
+  adminActivityLogsCache.forEach(log => {
+    if (log && log.username) {
+      const u = log.username.toLowerCase();
+      if (!userMap.has(u)) userMap.set(u, log.display_name || u);
+    }
+  });
+
+  const sorted = Array.from(userMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  sel.innerHTML = `<option value="ALL">Semua Akun (${sorted.length})</option>` +
+    sorted.map(([u, disp]) => `<option value="${escapeLogHtml(u)}">${escapeLogHtml(disp)} (@${escapeLogHtml(u)})</option>`).join('');
+
+  if (Array.from(sel.options).some(o => o.value === currentVal)) {
+    sel.value = currentVal;
+  }
+}
+
+function renderMultiDeviceAlertBanner() {
+  const box = document.getElementById('multiDeviceAlertBox');
+  const tabBadge = document.getElementById('tabLogsAlertBadge');
+
+  const devMap = getUserDeviceSummaryMap(adminActivityLogsCache);
+  const multiUsers = [];
+
+  devMap.forEach((devices, username) => {
+    if (username === 'admin') return;
+    if (devices.size >= 2) {
+      const sampleLog = adminActivityLogsCache.find(l => String(l.username || '').toLowerCase() === username);
+      multiUsers.push({
+        username,
+        displayName: (sampleLog && sampleLog.display_name) || username,
+        deviceCount: devices.size
+      });
+    }
+  });
+
+  multiUsers.sort((a, b) => b.deviceCount - a.deviceCount);
+
+  if (tabBadge) {
+    if (multiUsers.length > 0) {
+      tabBadge.style.display = 'inline-flex';
+      tabBadge.innerText = `${multiUsers.length} Multi-Device`;
+    } else {
+      tabBadge.style.display = 'none';
+    }
+  }
+
+  if (!box) return;
+
+  if (multiUsers.length === 0) {
+    box.className = 'multi-device-banner safe';
+    box.innerHTML = `
+      <div class="md-banner-header">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Monitoring Perangkat: Semua akun terpantau aman (maksimal 1 perangkat per akun dari ${adminActivityLogsCache.length} log terbaru).</span>
+      </div>
+    `;
+  } else {
+    box.className = 'multi-device-banner warning';
+    box.innerHTML = `
+      <div class="md-banner-header">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>PERINGATAN MULTI-DEVICE: Terdeteksi ${multiUsers.length} akun aktif di lebih dari 1 perangkat! (Klik nama akun untuk melihat detail perangkat & log-nya)</span>
+      </div>
+      <div class="md-users-chips">
+        ${multiUsers.map(u => `
+          <button type="button" class="md-user-chip" onclick="openUserActivityLogModal('${escapeLogHtml(u.username)}', '${escapeLogHtml(u.displayName)}')">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>${escapeLogHtml(u.displayName)} (@${escapeLogHtml(u.username)})</span>
+            <strong>• ${u.deviceCount} Device</strong>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+function resetActivityLogFilters() {
+  const fUser = document.getElementById('filterLogUser');
+  const fCat = document.getElementById('filterLogCategory');
+  const fDev = document.getElementById('filterLogDeviceAlert');
+  const fSearch = document.getElementById('filterLogSearch');
+  if (fUser) fUser.value = 'ALL';
+  if (fCat) fCat.value = 'ALL';
+  if (fDev) fDev.value = 'ALL';
+  if (fSearch) fSearch.value = '';
+  renderActivityLogsTable();
+}
+
+function renderActivityLogsTable() {
+  const tbody = document.getElementById('activityLogsTableBody');
+  if (!tbody) return;
+
+  const summaryEl = document.getElementById('logsFilterSummary');
+  const resetBtn = document.getElementById('btnResetLogFilters');
+
+  const fUser = (document.getElementById('filterLogUser')?.value || 'ALL').toLowerCase();
+  const fCat = (document.getElementById('filterLogCategory')?.value || 'ALL').toUpperCase();
+  const fDev = (document.getElementById('filterLogDeviceAlert')?.value || 'ALL').toUpperCase();
+  const q = (document.getElementById('filterLogSearch')?.value || '').trim().toLowerCase();
+
+  const devMap = getUserDeviceSummaryMap(adminActivityLogsCache);
+
+  const filtered = adminActivityLogsCache.filter(log => {
+    const u = String(log.username || '').toLowerCase();
+    const cat = String(log.category || 'GENERAL').toUpperCase();
+    const userDevs = devMap.get(u);
+    const isMulti = userDevs && userDevs.size >= 2;
+
+    if (fUser !== 'all' && u !== fUser) return false;
+    if (fCat !== 'ALL' && cat !== fCat) return false;
+    if (fDev === 'MULTI_ONLY' && !isMulti) return false;
+
+    if (q) {
+      const hay = `${u} ${log.display_name || ''} ${log.event_type || ''} ${log.description || ''} ${log.device_label || ''} ${log.device_id || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const hasFilter = (fUser !== 'all' || fCat !== 'ALL' || fDev !== 'ALL' || q !== '');
+  if (summaryEl) {
+    summaryEl.innerHTML = `Menampilkan <strong>${filtered.length}</strong> dari <strong>${adminActivityLogsCache.length}</strong> catatan aktivitas terbaru.`;
+  }
+  if (resetBtn) {
+    resetBtn.style.display = hasFilter ? 'inline-flex' : 'none';
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align: center; padding: 2.5rem 1rem; color: #64748B;">
+          <i class="fa-solid fa-clock-rotate-left" style="font-size: 1.8rem; color: #94A3B8; margin-bottom: 0.5rem; display: block;"></i>
+          <div style="font-weight: 700; color: #334155;">Belum ada catatan log aktivitas yang cocok.</div>
+          <div style="font-size: 0.8rem; margin-top: 0.25rem;">Log akan otomatis masuk setiap kali pengguna login, memulai Try Out, mengubah profil/password, atau beraktivitas di website.</div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = filtered.slice(0, 200).map(log => {
+    const u = String(log.username || '').toLowerCase();
+    const disp = log.display_name || u;
+    const userDevs = devMap.get(u);
+    const devCount = userDevs ? userDevs.size : 1;
+    const isMulti = (u !== 'admin' && devCount >= 2);
+
+    return `
+      <tr>
+        <td style="white-space: nowrap; font-size: 0.78rem; color: #475569; font-family: 'JetBrains Mono', monospace;">
+          ${formatLogTimestamp(log.created_at)}
+        </td>
+        <td>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <a href="javascript:void(0)" onclick="openUserActivityLogModal('${escapeLogHtml(u)}', '${escapeLogHtml(disp)}')" style="font-weight: 700; color: #1E293B; text-decoration: none;" title="Klik untuk lihat log khusus @${escapeLogHtml(u)}">
+              ${escapeLogHtml(disp)}
+            </a>
+            <span style="font-size: 0.74rem; color: #64748B;">@${escapeLogHtml(u)} ${isMulti ? `<span style="color:#DC2626; font-weight:700;">• ⚠️ ${devCount} Dev</span>` : ''}</span>
+          </div>
+        </td>
+        <td>${getCategoryBadgeHtml(log.category, log.event_type)}</td>
+        <td style="font-size: 0.84rem; color: #1E293B; max-width: 340px;">
+          ${escapeLogHtml(log.description)}
+          ${log.page_url ? `<div style="font-size: 0.7rem; color: #94A3B8; margin-top: 2px;">Halaman: ${escapeLogHtml(log.page_url)}</div>` : ''}
+        </td>
+        <td style="font-size: 0.78rem;">
+          <div style="font-weight: 700; color: #334155; display: flex; align-items: center; gap: 0.35rem;">
+            ${getDeviceIconHtml(log.device_type)}
+            <span>${escapeLogHtml(log.device_label || 'Perangkat Tidak Dikenal')}</span>
+          </div>
+          <div style="font-size: 0.7rem; color: #64748B; margin-top: 2px; font-family: 'JetBrains Mono', monospace;">
+            ID: <strong>${escapeLogHtml(log.device_id || '-')}</strong>${log.screen_res ? ` • ${escapeLogHtml(log.screen_res)}` : ''}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// --- MODAL LOG PER AKUN ---
+async function openUserActivityLogModal(username, displayName) {
+  currentModalLogUsername = String(username || '').toLowerCase();
+  currentModalLogDisplayName = displayName || currentModalLogUsername;
+
+  const modal = document.getElementById('userLogsModal');
+  if (!modal) return;
+
+  const titleEl = document.getElementById('userLogsModalTitle');
+  const subEl = document.getElementById('userLogsModalSub');
+  const catSel = document.getElementById('modalUserLogCategory');
+  const searchInp = document.getElementById('modalUserLogSearch');
+
+  if (titleEl) {
+    titleEl.innerHTML = `<i class="fa-solid fa-clock-rotate-left" style="color: #0EA5E9; margin-right: 0.35rem;"></i> Log Aktivitas: ${escapeLogHtml(currentModalLogDisplayName)} (@${escapeLogHtml(currentModalLogUsername)})`;
+  }
+  if (subEl) subEl.innerText = 'Memuat data perangkat & riwayat aktivitas dari database cloud...';
+  if (catSel) catSel.value = 'ALL';
+  if (searchInp) searchInp.value = '';
+
+  modal.style.display = 'flex';
+  await refreshSingleUserLogs();
+}
+
+function closeUserActivityLogModal() {
+  const modal = document.getElementById('userLogsModal');
+  if (modal) modal.style.display = 'none';
+  currentModalLogUsername = null;
+}
+
+let currentModalUserLogs = [];
+
+async function refreshSingleUserLogs() {
+  if (!currentModalLogUsername) return;
+  const tbody = document.getElementById('modalUserLogsTableBody');
+  if (tbody) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 1.5rem; color: #64748B;"><i class="fa-solid fa-spinner fa-spin"></i> Mengambil log akun @${escapeLogHtml(currentModalLogUsername)}...</td></tr>`;
+  }
+
+  let rows = null;
+  if (typeof fetchActivityLogsFromSupabase === 'function') {
+    rows = await fetchActivityLogsFromSupabase({ username: currentModalLogUsername, limit: 250 });
+  }
+  if (Array.isArray(rows)) {
+    currentModalUserLogs = rows;
+  } else {
+    currentModalUserLogs = adminActivityLogsCache.filter(l => String(l.username || '').toLowerCase() === currentModalLogUsername);
+  }
+
+  renderUserActivityLogModalBody();
+}
+
+function renderUserActivityLogModalBody() {
+  const devSection = document.getElementById('userLogsDevicesSection');
+  const subEl = document.getElementById('userLogsModalSub');
+  const tbody = document.getElementById('modalUserLogsTableBody');
+  if (!tbody) return;
+
+  const devMap = getUserDeviceSummaryMap(currentModalUserLogs);
+  const userDevsMap = devMap.get(currentModalLogUsername) || new Map();
+  const devicesArr = Array.from(userDevsMap.values()).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
+  const isMulti = devicesArr.length >= 2;
+
+  if (subEl) {
+    subEl.innerHTML = isMulti
+      ? `<span style="color:#DC2626; font-weight:700;">⚠️ Terdeteksi ${devicesArr.length} perangkat berbeda</span> • Total ${currentModalUserLogs.length} catatan aktivitas`
+      : `<span style="color:#059669; font-weight:700;">✅ ${devicesArr.length || 0} perangkat terdeteksi</span> • Total ${currentModalUserLogs.length} catatan aktivitas`;
+  }
+
+  if (devSection) {
+    if (devicesArr.length === 0) {
+      devSection.innerHTML = `
+        <div class="multi-device-banner safe" style="margin-bottom: 0;">
+          <div class="md-banner-header"><i class="fa-solid fa-circle-info"></i> Belum ada data perangkat tercatat untuk akun ini.</div>
+        </div>
+      `;
+    } else {
+      devSection.innerHTML = `
+        <div class="multi-device-banner ${isMulti ? 'warning' : 'safe'}" style="margin-bottom: 0;">
+          <div class="md-banner-header">
+            <i class="fa-solid ${isMulti ? 'fa-triangle-exclamation' : 'fa-shield-check'}"></i>
+            <span>${isMulti ? `PERINGATAN: Akun ini terdeteksi digunakan di ${devicesArr.length} perangkat berbeda!` : 'Status Perangkat Aman: Akun ini hanya terdeteksi di 1 perangkat.'}</span>
+          </div>
+          <div class="device-cards-grid">
+            ${devicesArr.map((d, idx) => `
+              <div class="device-info-card ${isMulti ? 'multi' : ''}">
+                <div style="font-weight: 800; color: #1E293B; display: flex; align-items: center; gap: 0.4rem;">
+                  ${getDeviceIconHtml(d.deviceType)}
+                  <span>Perangkat #${idx + 1}: ${escapeLogHtml(d.deviceLabel)}</span>
+                </div>
+                <div style="color: #475569; margin-top: 0.3rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;">
+                  ID: <strong>${escapeLogHtml(d.deviceId)}</strong> • Layar: ${escapeLogHtml(d.screenRes)}
+                </div>
+                <div style="color: #64748B; margin-top: 0.25rem; font-size: 0.72rem;">
+                  Aktivitas: <strong>${d.count}x</strong> • Terakhir: ${formatLogTimestamp(d.lastSeen)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  const catFilter = (document.getElementById('modalUserLogCategory')?.value || 'ALL').toUpperCase();
+  const searchQ = (document.getElementById('modalUserLogSearch')?.value || '').trim().toLowerCase();
+
+  const filtered = currentModalUserLogs.filter(log => {
+    const cat = String(log.category || 'GENERAL').toUpperCase();
+    if (catFilter !== 'ALL' && cat !== catFilter) return false;
+    if (searchQ) {
+      const hay = `${log.event_type || ''} ${log.description || ''} ${log.device_label || ''} ${log.device_id || ''}`.toLowerCase();
+      if (!hay.includes(searchQ)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 1.75rem; color: #64748B;">Tidak ada log aktivitas yang cocok untuk akun ini.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(log => `
+    <tr>
+      <td style="white-space: nowrap; font-size: 0.76rem; color: #475569; font-family: 'JetBrains Mono', monospace;">
+        ${formatLogTimestamp(log.created_at)}
+      </td>
+      <td>${getCategoryBadgeHtml(log.category, log.event_type)}</td>
+      <td style="font-size: 0.82rem; color: #1E293B;">
+        ${escapeLogHtml(log.description)}
+      </td>
+      <td style="font-size: 0.75rem;">
+        <div style="font-weight: 700; color: #334155;">${getDeviceIconHtml(log.device_type)} ${escapeLogHtml(log.device_label || '-')}</div>
+        <div style="font-size: 0.68rem; color: #64748B; font-family: 'JetBrains Mono', monospace;">${escapeLogHtml(log.device_id || '-')}</div>
+      </td>
+    </tr>
+  `).join('');
 }
 
 

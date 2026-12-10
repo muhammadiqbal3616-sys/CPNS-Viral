@@ -1740,6 +1740,21 @@ async function handleSaveAccountSettings(event) {
       localStorage.setItem('cpns_user_credentials', JSON.stringify(creds));
     }
 
+    // Catat log perubahan profil / username / password
+    if (typeof logUserActivity === 'function') {
+      const changes = [];
+      if (newDisplayName !== (activeUser.displayName || '')) changes.push(`nama → "${newDisplayName}"`);
+      if (isChangingUsername) changes.push(`username @${currentUsername} → @${newUsername}`);
+      if (isChangingPassword) changes.push('kata sandi diperbarui');
+      const evType = isChangingPassword ? 'PASSWORD_CHANGE' : 'PROFILE_UPDATE';
+      logUserActivity(evType, `Memperbarui pengaturan akun (${changes.join(', ') || 'profil disimpan'})`, {
+        category: 'PROFIL',
+        username: isChangingUsername ? newUsername : currentUsername,
+        displayName: newDisplayName,
+        metadata: { oldUsername: currentUsername, newUsername: isChangingUsername ? newUsername : currentUsername, passwordChanged: !!isChangingPassword }
+      });
+    }
+
     // 4. Migrasi data lokal jika username berubah (pindah + hapus key lama)
     if (isChangingUsername) {
       migrateUserData(currentUsername, newUsername, newDisplayName);
@@ -1869,6 +1884,13 @@ function handleConfirmAvatarSelection() {
   const profileKey = `cpns_profile_${activeUser.username}`;
   localStorage.setItem(profileKey, JSON.stringify(userProfile));
 
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('AVATAR_CHANGE', `Mengganti avatar profil menjadi "${av.name}"`, {
+      category: 'PROFIL',
+      metadata: { avatarId: av.id, avatarName: av.name }
+    });
+  }
+
   renderHeroProfile();
   closeAvatarModal();
   alert(`✅ Avatar "${av.name}" (${av.title}) berhasil dipasang di profil akunmu!`);
@@ -1978,6 +2000,13 @@ async function equipTitle(title) {
   const profileKey = `cpns_profile_${activeUser.username}`;
   localStorage.setItem(profileKey, JSON.stringify(userProfile));
 
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('TITLE_CHANGE', `Menyematkan gelar profil "${title}"`, {
+      category: 'PROFIL',
+      metadata: { title }
+    });
+  }
+
   // Simpan ke Central Server Database & Supabase
   try {
     await fetch('/api/update-profile', {
@@ -2000,6 +2029,12 @@ async function unequipTitle() {
   userProfile.equippedTitle = '🌱 Pejuang Baru';
   const profileKey = `cpns_profile_${activeUser.username}`;
   localStorage.setItem(profileKey, JSON.stringify(userProfile));
+
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('TITLE_CHANGE', 'Melepas gelar profil', {
+      category: 'PROFIL'
+    });
+  }
 
   try {
     await fetch('/api/update-profile', {

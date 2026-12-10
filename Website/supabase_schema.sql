@@ -223,6 +223,31 @@ CREATE TABLE IF NOT EXISTS bank_soal (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+-- 3.1 TABEL AUDIT & LOG AKTIVITAS PENGGUNA (GLOBAL & PER-AKUN + DETEKSI MULTI-DEVICE)
+CREATE TABLE IF NOT EXISTS activity_logs (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  username TEXT NOT NULL,
+  display_name TEXT,
+  event_type TEXT NOT NULL,
+  category TEXT DEFAULT 'GENERAL',
+  description TEXT NOT NULL,
+  metadata JSONB DEFAULT '{}'::jsonb,
+  device_id TEXT,
+  device_type TEXT,
+  device_os TEXT,
+  device_browser TEXT,
+  device_label TEXT,
+  screen_res TEXT,
+  user_agent TEXT,
+  page_url TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_username ON activity_logs (LOWER(username));
+CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON activity_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_activity_logs_event_type ON activity_logs (event_type);
+CREATE INDEX IF NOT EXISTS idx_activity_logs_device_id ON activity_logs (device_id);
+
 -- 4. HAK AKSES RESMI UNTUK ANON & AUTHENTICATED (KUNCI AGAR DATABASE BISA DIBACA & DITULIS CROSS-DEVICE)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
@@ -244,6 +269,7 @@ ALTER TABLE IF EXISTS daily_task_history DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS practice_history DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS friendships DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS social_activity_feed DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS activity_logs DISABLE ROW LEVEL SECURITY;
 
 -- 5. AKUN UTAMA ADMINISTRATOR SISTEM (Satu-Satunya Akun Bawaan)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)

@@ -1162,6 +1162,12 @@
       if (typeof syncProfileToSupabase === 'function' && pData) {
         syncProfileToSupabase(pData);
       }
+      if (typeof logUserActivity === 'function') {
+        logUserActivity('DAILY_TASK_COMPLETE', `Menuntaskan Task Harian 9 Soal (+${awardedExp} EXP, Streak: ${newStreak} hari)`, {
+          category: 'DAILY',
+          metadata: { date: todayStr, awardedExp, streakAfter: newStreak }
+        });
+      }
 
       // 3b. Rekam Granular Question Attempts ke Supabase Super Analytics (Task Harian)
       if (typeof recordQuestionAttemptsToSupabase === 'function' && Array.isArray(dailyQuestions) && dailyQuestions.length > 0) {
