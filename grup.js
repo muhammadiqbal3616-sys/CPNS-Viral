@@ -2983,6 +2983,12 @@ async function joinGroupByCode(code) {
   }
 
   alert(`Selamat datang di "${target.name}"! Kamu bergabung sebagai Siswa Berjuang.`);
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('GROUP_JOIN', `Bergabung ke Grup Belajar "${target.name}" (Kode: ${target.code})`, {
+      category: 'GRUP',
+      metadata: { groupId: target.id, groupCode: target.code, groupName: target.name }
+    });
+  }
   renderApp();
 }
 
@@ -3100,6 +3106,12 @@ async function createNewGroup(name, motto) {
   } catch (e) {}
 
   alert(`✅ Kelompok belajar "${newGroup.name}" berhasil dibuat & tersimpan di database cloud!\n\n• Kode Undangan: ${newCode}\n• Owner (Kepala Sekolah): ${ownerDisplayName} (@${ownerUsername})\n\nTemanmu sekarang bisa langsung bergabung menggunakan kode ${newCode} dari perangkat mana pun!`);
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('GROUP_CREATE', `Membuat Grup Belajar baru "${newGroup.name}" (Kode: ${newCode})`, {
+      category: 'GRUP',
+      metadata: { groupId: newGroup.id, groupCode: newCode, groupName: newGroup.name }
+    });
+  }
   renderApp();
 }
 

@@ -890,6 +890,12 @@ function startNormalMode() {
     document.getElementById('timeAttackIndicators').style.display = 'none';
     enterDrillView();
   }
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('LATIHAN_START', `Memulai Latihan Soal (${targetCount} soal)`, {
+      category: 'LATIHAN',
+      metadata: { mode: 'NORMAL', count: targetCount, timerMode: hubTimerMode }
+    });
+  }
   loadDrillQuestion(0);
 }
 

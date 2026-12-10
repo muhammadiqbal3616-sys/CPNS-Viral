@@ -147,6 +147,11 @@
         <i class="fa-solid fa-users-gear"></i>
         <span>Kelola Akun & Reset Data</span>
       </button>
+      <button type="button" class="admin-tab-btn" id="tabBtnLogs" onclick="switchAdminTab('logs')">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Log Aktivitas & Device</span>
+        <span class="tab-badge-pill tab-badge-alert" id="tabLogsAlertBadge" style="display: none;">0 Alert</span>
+      </button>
       <button type="button" class="admin-tab-btn" id="tabBtnGroups" onclick="switchAdminTab('groups')">
         <i class="fa-solid fa-people-roof"></i>
         <span>Daftar Grup Belajar</span>
@@ -617,6 +622,96 @@
       </div>
     </section>
 
+    <!-- =====================================================================
+         TAB 6: LOG AKTIVITAS GLOBAL & DETEKSI MULTI-DEVICE (AUDIT TRAIL)
+         ===================================================================== -->
+    <section class="admin-tab-pane" id="paneLogs">
+      <div class="pane-header-row">
+        <div>
+          <h2>📜 Log Aktivitas Global & Monitoring Perangkat</h2>
+          <p>Pantau seluruh aktivitas akun secara real-time (login, sesi Try Out, perubahan profil/password, latihan, grup) serta deteksi akun yang login di lebih dari 1 perangkat tanpa mengganggu pengguna.</p>
+        </div>
+        <div class="pane-actions-group">
+          <button type="button" class="btn-admin-primary" onclick="refreshActivityLogsFromCloud(true)" id="btnRefreshLogs">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Segarkan Log Cloud</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan & Deteksi Multi-Device -->
+      <div id="multiDeviceAlertBox" class="multi-device-banner safe">
+        <div class="md-banner-header">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>Memeriksa status perangkat pengguna dari database cloud...</span>
+        </div>
+      </div>
+
+      <!-- Filter Bar Log Aktivitas -->
+      <div class="admin-filter-bar" style="flex-wrap: wrap;">
+        <div class="filter-col">
+          <label for="filterLogUser"><i class="fa-solid fa-user"></i> Filter Akun:</label>
+          <select id="filterLogUser" class="admin-select" onchange="renderActivityLogsTable()">
+            <option value="ALL">Semua Akun</option>
+          </select>
+        </div>
+
+        <div class="filter-col">
+          <label for="filterLogCategory"><i class="fa-solid fa-layer-group"></i> Kategori Aktivitas:</label>
+          <select id="filterLogCategory" class="admin-select" onchange="renderActivityLogsTable()">
+            <option value="ALL">Semua Kategori</option>
+            <option value="AUTH">🔐 Login & Autentikasi</option>
+            <option value="TRYOUT">⏱️ Try Out / Simulasi</option>
+            <option value="PROFIL">👤 Profil, Bio & Password</option>
+            <option value="LATIHAN">🎯 Latihan Soal</option>
+            <option value="QUIZ">🎮 Quiz Arena</option>
+            <option value="DAILY">🔥 Task Harian</option>
+            <option value="GRUP">🏫 Grup Belajar</option>
+            <option value="ADMIN">🛡️ Aksi Admin</option>
+          </select>
+        </div>
+
+        <div class="filter-col">
+          <label for="filterLogDeviceAlert"><i class="fa-solid fa-mobile-screen-button"></i> Status Perangkat:</label>
+          <select id="filterLogDeviceAlert" class="admin-select" onchange="renderActivityLogsTable()">
+            <option value="ALL">Semua Aktivitas</option>
+            <option value="MULTI_ONLY">⚠️ Hanya Akun Multi-Device (&ge; 2 Device)</option>
+          </select>
+        </div>
+
+        <div class="filter-col search-col">
+          <label for="filterLogSearch"><i class="fa-solid fa-magnifying-glass"></i> Cari Log / Device ID:</label>
+          <input type="text" id="filterLogSearch" class="admin-input" placeholder="Cari username, aktivitas, OS, browser, DEV-..." oninput="renderActivityLogsTable()">
+        </div>
+      </div>
+
+      <!-- Counter & Quick Reset Filter Log -->
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin: -0.35rem 0 0.9rem; font-size: 0.82rem; color: #64748B;">
+        <div id="logsFilterSummary">Memuat log aktivitas...</div>
+        <button type="button" id="btnResetLogFilters" class="btn-action-sm btn-sm-edit" style="display: none;" onclick="resetActivityLogFilters()">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Reset Filter
+        </button>
+      </div>
+
+      <!-- Activity Logs Table -->
+      <div class="admin-table-container">
+        <table class="admin-table" id="activityLogsTable">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Pengguna</th>
+              <th>Kategori / Aksi</th>
+              <th>Detail Aktivitas</th>
+              <th>Perangkat & Device ID</th>
+            </tr>
+          </thead>
+          <tbody id="activityLogsTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </div>
 
   <!-- =====================================================================
@@ -809,6 +904,66 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: DETAIL LOG AKTIVITAS & PERANGKAT PER AKUN
+       ===================================================================== -->
+  <div class="admin-modal-overlay" id="userLogsModal" style="display: none;">
+    <div class="admin-modal-card large" style="max-width: 920px; max-height: 88vh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <div>
+          <h3 id="userLogsModalTitle"><i class="fa-solid fa-clock-rotate-left" style="color: #0EA5E9; margin-right: 0.35rem;"></i> Log Aktivitas Akun</h3>
+          <div id="userLogsModalSub" style="font-size: 0.8rem; color: #64748B; margin-top: 0.15rem;">Memuat informasi perangkat dan riwayat aktivitas...</div>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="closeUserActivityLogModal()">&times;</button>
+      </div>
+
+      <div style="overflow-y: auto; flex: 1; padding-right: 0.25rem;">
+        <!-- Daftar Perangkat Terdeteksi pada Akun Ini -->
+        <div id="userLogsDevicesSection" style="margin-bottom: 1.1rem;"></div>
+
+        <!-- Filter Kategori Khusus Modal Per Akun -->
+        <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem;">
+          <select id="modalUserLogCategory" class="admin-select" style="max-width: 240px;" onchange="renderUserActivityLogModalBody()">
+            <option value="ALL">Semua Kategori Aktivitas</option>
+            <option value="AUTH">🔐 Login & Autentikasi</option>
+            <option value="TRYOUT">⏱️ Try Out / Simulasi</option>
+            <option value="PROFIL">👤 Profil, Bio & Password</option>
+            <option value="LATIHAN">🎯 Latihan Soal</option>
+            <option value="QUIZ">🎮 Quiz Arena</option>
+            <option value="DAILY">🔥 Task Harian</option>
+            <option value="GRUP">🏫 Grup Belajar</option>
+            <option value="ADMIN">🛡️ Aksi Admin</option>
+          </select>
+          <input type="text" id="modalUserLogSearch" class="admin-input" style="flex: 1; min-width: 180px;" placeholder="Cari detail aktivitas atau Device ID..." oninput="renderUserActivityLogModalBody()">
+          <button type="button" class="btn-action-sm btn-sm-edit" onclick="refreshSingleUserLogs()">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+          </button>
+        </div>
+
+        <!-- Tabel Log Per Akun -->
+        <div class="admin-table-container" style="margin-bottom: 0;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kategori / Aksi</th>
+                <th>Detail Aktivitas</th>
+                <th>Perangkat</th>
+              </tr>
+            </thead>
+            <tbody id="modalUserLogsTableBody">
+              <!-- Diisi JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button type="button" class="btn-admin-secondary" onclick="closeUserActivityLogModal()">Tutup</button>
+      </div>
     </div>
   </div>
 

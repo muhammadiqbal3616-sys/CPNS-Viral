@@ -125,6 +125,15 @@ async function handleLogin(event) {
     localStorage.setItem('cpns_auth_user', JSON.stringify(adminPayload));
     initUserProfileData('admin', 'Administrator CPNS');
 
+    if (typeof logUserActivity === 'function') {
+      await logUserActivity('LOGIN', 'Administrator login ke Portal Admin', {
+        category: 'AUTH',
+        username: 'admin',
+        displayName: 'Administrator CPNS',
+        metadata: { role: 'Super Admin' }
+      });
+    }
+
     const submitBtn = document.getElementById('btnSubmit');
     submitBtn.disabled = true;
     submitBtn.innerHTML = `<span>Membuka Portal Admin...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
@@ -235,6 +244,17 @@ async function handleLogin(event) {
   };
 
   localStorage.setItem('cpns_auth_user', JSON.stringify(authPayload));
+
+  // Catat Log Login + Info Perangkat ke Cloud Audit Trail
+  if (typeof logUserActivity === 'function') {
+    const devInfo = (typeof getDeviceFingerprintInfo === 'function') ? getDeviceFingerprintInfo() : null;
+    logUserActivity('LOGIN', `Login berhasil dari ${devInfo ? devInfo.deviceLabel : 'perangkat'}`, {
+      category: 'AUTH',
+      username: member.username,
+      displayName: member.displayName,
+      metadata: { accountTier: resolvedTier }
+    });
+  }
 
   // Animasi Tombol
   const submitBtn = document.getElementById('btnSubmit');
