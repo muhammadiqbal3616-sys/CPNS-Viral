@@ -499,7 +499,18 @@
             const profileKey = `cpns_profile_${username}`;
             let localP = {};
             try { localP = JSON.parse(localStorage.getItem(profileKey) || '{}'); } catch (e) {}
-            const mergedStreak = Math.max(Number(cloudProfile.streak_days) || 0, Number(localP.streakDays) || 0);
+
+            // Tentukan tanggal terakhir selesai Task Harian dari cloud, lokal, atau riwayat daily_task_history
+            let lastDailyDate = cloudProfile.last_daily_task_date || localP.lastDailyTaskDate || localP.last_daily_task_date || null;
+            if (!lastDailyDate && typeof fetchLatestCompletedDailyTaskDate === 'function') {
+              lastDailyDate = await fetchLatestCompletedDailyTaskDate(username);
+            }
+
+            const rawStreak = cloudProfile.streak_days !== undefined ? Number(cloudProfile.streak_days) : (Number(localP.streakDays) || 0);
+            const effectiveStreak = (typeof evaluateEffectiveStreak === 'function')
+              ? evaluateEffectiveStreak(rawStreak, lastDailyDate)
+              : rawStreak;
+
             const mergedLevel = Math.max(Number(cloudProfile.level) || 1, Number(localP.level) || 1);
             const mergedExp = cloudProfile.current_exp !== undefined ? Number(cloudProfile.current_exp) : (Number(localP.currentExp) || 0);
             const updatedP = Object.assign({}, localP, {
@@ -508,13 +519,21 @@
               level: mergedLevel,
               currentExp: mergedExp,
               nextLevelExp: cloudProfile.next_level_exp || localP.nextLevelExp || (mergedLevel * 150),
-              streakDays: mergedStreak,
+              streakDays: effectiveStreak,
+              lastDailyTaskDate: lastDailyDate,
+              last_daily_task_date: lastDailyDate,
               lastActiveDate: cloudProfile.last_active_date || localP.lastActiveDate || todayStr
             });
             localStorage.setItem(profileKey, JSON.stringify(updatedP));
+
+            // Jika streak ternyata sudah putus (bolos >= 1 hari) tapi di cloud masih > 0, reset ke 0 di cloud
+            if (effectiveStreak === 0 && rawStreak > 0 && typeof syncProfileToSupabase === 'function') {
+              syncProfileToSupabase(updatedP);
+            }
+
             const streakCount = document.getElementById('streakCount');
             const levelLabel = document.getElementById('levelLabel');
-            if (streakCount) streakCount.innerText = `${mergedStreak}`;
+            if (streakCount) streakCount.innerText = `${effectiveStreak}`;
             if (levelLabel) levelLabel.innerText = `Lv. ${mergedLevel} Pejuang`;
           }
         } catch (e) {
@@ -1069,11 +1088,13 @@
       } catch (e) {}
 
       let cloudStreak = 0;
+      let cloudLastDailyDate = null;
       if (typeof fetchProfileFromSupabase === 'function') {
         try {
           const cp = await fetchProfileFromSupabase(username);
           if (cp) {
             cloudStreak = Number(cp.streak_days) || 0;
+            cloudLastDailyDate = cp.last_daily_task_date || null;
             if (pData) {
               pData.level = Math.max(Number(cp.level) || 1, Number(pData.level) || 1);
               pData.currentExp = Math.max(Number(cp.current_exp) || 0, Number(pData.currentExp) || 0);
@@ -1082,6 +1103,12 @@
               pData.totalCorrect = Math.max(Number(cp.total_correct) || 0, Number(pData.totalCorrect) || 0);
             }
           }
+        } catch (e) {}
+      }
+
+      if (!cloudLastDailyDate && !(pData && pData.lastDailyTaskDate) && typeof fetchLatestCompletedDailyTaskDate === 'function') {
+        try {
+          cloudLastDailyDate = await fetchLatestCompletedDailyTaskDate(username);
         } catch (e) {}
       }
 
@@ -1094,13 +1121,18 @@
 
       let dailyXpResult = null;
       if (pData) {
-        const baseStreak = Math.max(Number(pData.streakDays) || 0, cloudStreak);
-        const lastDailyDate = pData.lastDailyTaskDate || '';
+        const lastDailyDate = cloudLastDailyDate || pData.lastDailyTaskDate || pData.last_daily_task_date || null;
+        const rawStreak = cloudStreak || Number(pData.streakDays) || 0;
+        const computedStreak = (typeof computeNextStreakOnDailyComplete === 'function')
+          ? computeNextStreakOnDailyComplete(rawStreak, lastDailyDate)
+          : (lastDailyDate === getLocalDateStr(-1) ? rawStreak + 1 : 1);
+
         if (lastDailyDate !== todayStr) {
-          pData.streakDays = baseStreak + 1;
+          pData.streakDays = computedStreak;
           pData.totalQuestionsSolved = (pData.totalQuestionsSolved || 0) + (dailyQuestions.length || 9);
           pData.totalCorrect = (pData.totalCorrect || 0) + correctDaily;
           pData.lastDailyTaskDate = todayStr;
+          pData.last_daily_task_date = todayStr;
           pData.lastActiveDate = todayStr;
           localStorage.setItem(profileKey, JSON.stringify(pData));
 
@@ -1130,7 +1162,7 @@
             }
           }
         } else {
-          pData.streakDays = Math.max(baseStreak, 1);
+          pData.streakDays = Math.max(rawStreak, 1);
         }
         newStreak = pData.streakDays || 1;
         localStorage.setItem(profileKey, JSON.stringify(pData));

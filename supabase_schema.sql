@@ -36,6 +36,7 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS daily_absen_date DATE DEFAULT NULL
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS target_config JSONB DEFAULT NULL;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS is_banned BOOLEAN DEFAULT FALSE;
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS account_tier TEXT;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS last_daily_task_date DATE DEFAULT NULL;
 
 -- Backfill akun eksisting menjadi 'spesial' (default akun saat ini), admin menjadi 'admin',
 -- lalu set default untuk akun baru yang dibuat ke depannya menjadi 'biasa'.
@@ -248,6 +249,25 @@ CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON activity_logs (create
 CREATE INDEX IF NOT EXISTS idx_activity_logs_event_type ON activity_logs (event_type);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_device_id ON activity_logs (device_id);
 
+-- 3.2 TABEL TRANSAKSI SERANGAN BOS GRUP BERSAMA (SHARED BOSS HP & ANTI RACE-CONDITION)
+CREATE TABLE IF NOT EXISTS group_boss_attacks (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  group_id TEXT NOT NULL REFERENCES study_groups(id) ON UPDATE CASCADE ON DELETE CASCADE,
+  battle_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  username TEXT NOT NULL REFERENCES profiles(username) ON UPDATE CASCADE ON DELETE CASCADE,
+  display_name TEXT,
+  damage INTEGER NOT NULL DEFAULT 0,
+  correct_count INTEGER NOT NULL DEFAULT 0,
+  total_questions INTEGER NOT NULL DEFAULT 3,
+  is_overkill BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_group_boss_attacks_group_date
+  ON group_boss_attacks (group_id, battle_date);
+CREATE INDEX IF NOT EXISTS idx_group_boss_attacks_user_date
+  ON group_boss_attacks (LOWER(username), battle_date);
+
 -- 4. HAK AKSES RESMI UNTUK ANON & AUTHENTICATED (KUNCI AGAR DATABASE BISA DIBACA & DITULIS CROSS-DEVICE)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
@@ -270,6 +290,7 @@ ALTER TABLE IF EXISTS practice_history DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS friendships DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS social_activity_feed DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS activity_logs DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS group_boss_attacks DISABLE ROW LEVEL SECURITY;
 
 -- 5. AKUN UTAMA ADMINISTRATOR SISTEM (Satu-Satunya Akun Bawaan)
 INSERT INTO profiles (username, display_name, role, avatar_color, avatar_bg, level, current_exp, streak_days)
