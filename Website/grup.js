@@ -512,6 +512,11 @@ async function syncGroupsWithCloud() {
 
     saveStoredGroups(syncedGroups);
     renderApp();
+
+    // Sinkronkan juga Shared HP Bos Grup hari ini dari tabel group_boss_attacks (identik untuk semua anggota 1 grup!)
+    if (currentGroup && currentGroup.id) {
+      await syncSharedBossStateFromCloud(currentGroup);
+    }
   } catch (err) {
     console.warn('Sync groups with cloud notice:', err);
   }
@@ -962,11 +967,12 @@ function formatNumber(n) {
 }
 
 function getBossDailyConfig(group) {
-  const memberCount = Math.max(group.members ? group.members.length : 1, 4);
+  // HP Bos = 30% dari total potensi serangan anggota grup (3 soal x 100 DMG x jumlah anggota x 30%)
+  const memberCount = Math.max(group && Array.isArray(group.members) ? group.members.length : 1, 1);
   const totalQuestions = 3 * memberCount;
   const isWeekend = isWeekendToday();
-  const hpRatio = isWeekend ? 0.65 : 0.50; // 50% weekdays, 65% weekends (disesuaikan agar seimbang)
-  const maxHP = Math.round(totalQuestions * 100 * hpRatio);
+  const hpRatio = 0.30; // 30% anggota grup
+  const maxHP = Math.max(100, Math.round(totalQuestions * 100 * hpRatio));
 
   return {
     name: isWeekend ? "Titan Enraged SKD (Weekend Boss)" : "Titan Silogisme & Logika Analitis",
@@ -978,6 +984,79 @@ function getBossDailyConfig(group) {
     maxHP
   };
 }
+
+// Tarik & agregasi seluruh serangan anggota grup hari ini dari Supabase (Shared Boss HP 100% identik antar akun!)
+async function syncSharedBossStateFromCloud(group) {
+  if (!group || !group.id) return null;
+  if (typeof fetchTodayGroupBossAttacksFromSupabase !== 'function') return null;
+
+  const today = getTodayDateString();
+  const attacks = await fetchTodayGroupBossAttacksFromSupabase(group.id, today);
+  if (!Array.isArray(attacks)) return null;
+
+  const bossConfig = getBossDailyConfig(group);
+  let totalDamage = 0;
+  const contributions = {};
+  let defeatedAt = null;
+
+  attacks.forEach(row => {
+    const dmg = Math.max(0, Number(row.damage) || 0);
+    const qCount = Math.max(1, Number(row.total_questions) || 3);
+    const u = String(row.username || '').toLowerCase();
+    totalDamage += dmg;
+
+    if (!defeatedAt && totalDamage >= bossConfig.maxHP) {
+      defeatedAt = row.created_at || new Date().toISOString();
+    }
+
+    if (u) {
+      if (!contributions[u]) {
+        contributions[u] = {
+          questionsAnswered: 0,
+          damageDone: 0,
+          completedAt: null
+        };
+      }
+      contributions[u].questionsAnswered += qCount;
+      contributions[u].damageDone += dmg;
+      contributions[u].completedAt = row.created_at || contributions[u].completedAt;
+    }
+  });
+
+  const sharedState = {
+    date: today,
+    groupId: group.id,
+    currentDamage: totalDamage,
+    overkillDamage: Math.max(0, totalDamage - bossConfig.maxHP),
+    defeated: totalDamage >= bossConfig.maxHP,
+    defeatedAt: defeatedAt,
+    contributions: contributions
+  };
+
+  try {
+    const store = JSON.parse(localStorage.getItem(KEY_BOSS_BATTLE)) || {};
+    store[`${group.id}_${today}`] = sharedState;
+    localStorage.setItem(KEY_BOSS_BATTLE, JSON.stringify(store));
+  } catch (e) {}
+
+  renderDailyBossUI(group);
+  if (typeof renderBossLogsAndGroupStats === 'function') {
+    renderBossLogsAndGroupStats(group);
+  }
+  return sharedState;
+}
+
+// Auto-refresh Shared HP Bos setiap 25 detik agar serangan teman langsung terlihat bersama
+let _sharedBossPollTimer = null;
+function startSharedBossLivePolling() {
+  if (_sharedBossPollTimer) return;
+  _sharedBossPollTimer = setInterval(() => {
+    if (currentGroup && currentGroup.id && !document.hidden) {
+      syncSharedBossStateFromCloud(currentGroup);
+    }
+  }, 25000);
+}
+startSharedBossLivePolling();
 
 function getTodayBossState(groupId) {
   const today = getTodayDateString();
@@ -1583,6 +1662,30 @@ function finishDailyBattle() {
   bossState.contributions[currentUser.username].completedAt = new Date().toISOString();
 
   saveTodayBossState(g.id, bossState);
+
+  // 1b. Catat transaksi serangan ke tabel group_boss_attacks Supabase (Shared HP bersama & anti race-condition!)
+  if (typeof recordGroupBossAttackToSupabase === 'function') {
+    const todayStr = getTodayDateString();
+    recordGroupBossAttackToSupabase({
+      groupId: g.id,
+      battleDate: todayStr,
+      username: currentUser.username,
+      displayName: currentUser.displayName || currentUser.name || currentUser.username,
+      damage: totalDmg,
+      correctCount: correctCount,
+      totalQuestions: 3,
+      isOverkill: bossState.currentDamage > bossConfig.maxHP
+    }).then(() => {
+      syncSharedBossStateFromCloud(g);
+    });
+  }
+
+  if (typeof logUserActivity === 'function') {
+    logUserActivity('GROUP_BOSS_BATTLE', `Menyerang Bos Grup "${g.name}" • Damage: ${totalDmg} DMG (${correctCount}/3 benar)`, {
+      category: 'GRUP',
+      metadata: { groupId: g.id, groupName: g.name, damage: totalDmg, correctCount }
+    });
+  }
 
   // 2. EXP Reward
   let expReward = Math.round(totalDmg * 0.5) + (correctCount === 3 ? 100 : 25);

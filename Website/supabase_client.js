@@ -193,15 +193,17 @@ async function syncProfileToSupabase(profile) {
     level: profile.level || 1,
     current_exp: profile.currentExp || profile.current_exp || 0,
     next_level_exp: profile.nextLevelExp || profile.next_level_exp || 150,
-    streak_days: profile.streakDays || profile.streak_days || 0,
+    streak_days: profile.streakDays !== undefined ? Number(profile.streakDays) : (profile.streak_days !== undefined ? Number(profile.streak_days) : 0),
+    last_daily_task_date: profile.lastDailyTaskDate || profile.last_daily_task_date || undefined,
     total_questions_solved: profile.totalQuestionsSolved || profile.total_questions_solved || 0,
     total_correct: profile.totalCorrect || profile.total_correct || 0,
     survival_best_streak: profile.survivalBestStreak || profile.survival_best_streak || 0,
     daily_exp_earned: profile.dailyExpEarned !== undefined ? Number(profile.dailyExpEarned) : (profile.daily_exp_earned !== undefined ? Number(profile.daily_exp_earned) : undefined),
     daily_exp_date: profile.dailyExpDate || profile.daily_exp_date || undefined,
     unlocked_rewards: Array.isArray(profile.unlockedRewards) ? profile.unlockedRewards : (Array.isArray(profile.unlocked_rewards) ? profile.unlocked_rewards : undefined),
-    last_active_date: new Date().toISOString().split('T')[0]
+    last_active_date: getLocalDateStr(0)
   };
+  if (payload.last_daily_task_date === undefined) delete payload.last_daily_task_date;
   if (payload.daily_exp_earned === undefined) delete payload.daily_exp_earned;
   if (payload.daily_exp_date === undefined) delete payload.daily_exp_date;
   if (payload.unlocked_rewards === undefined) delete payload.unlocked_rewards;
@@ -532,6 +534,10 @@ async function loadCloudDataForUser(username) {
         pData.role
       );
 
+      const lastDailyDate = pData.last_daily_task_date || existingLocalProfile.lastDailyTaskDate || existingLocalProfile.last_daily_task_date || null;
+      const rawStreak = pData.streak_days !== undefined ? Number(pData.streak_days) : (Number(existingLocalProfile.streakDays) || 0);
+      const effectiveStreak = evaluateEffectiveStreak(rawStreak, lastDailyDate);
+
       const profileObj = Object.assign({}, existingLocalProfile, {
         username: pData.username,
         displayName: pData.display_name,
@@ -543,11 +549,13 @@ async function loadCloudDataForUser(username) {
         level: Math.max(pData.level || 1, existingLocalProfile.level || 1),
         currentExp: pData.current_exp !== undefined ? pData.current_exp : (existingLocalProfile.currentExp || 0),
         nextLevelExp: pData.next_level_exp || existingLocalProfile.nextLevelExp || 150,
-        streakDays: Math.max(Number(pData.streak_days) || 0, Number(existingLocalProfile.streakDays) || 0),
+        streakDays: effectiveStreak,
+        lastDailyTaskDate: lastDailyDate,
+        last_daily_task_date: lastDailyDate,
         totalQuestionsSolved: Math.max(pData.total_questions_solved || 0, existingLocalProfile.totalQuestionsSolved || 0),
         totalCorrect: Math.max(pData.total_correct || 0, existingLocalProfile.totalCorrect || 0),
         survivalBestStreak: Math.max(pData.survival_best_streak || 0, existingLocalProfile.survivalBestStreak || 0),
-        lastActiveDate: pData.last_active_date || existingLocalProfile.lastActiveDate || new Date().toISOString().split('T')[0],
+        lastActiveDate: pData.last_active_date || existingLocalProfile.lastActiveDate || getLocalDateStr(0),
         lastTryout: pData.last_tryout || existingLocalProfile.lastTryout || null,
         studyGroup: pData.study_group !== undefined ? pData.study_group : (existingLocalProfile.studyGroup || null),
         study_group: pData.study_group !== undefined ? pData.study_group : (existingLocalProfile.study_group || null),
@@ -2426,6 +2434,137 @@ if (typeof window !== 'undefined') {
   window.getDeviceFingerprintInfo = getDeviceFingerprintInfo;
   window.logUserActivity = logUserActivity;
   window.fetchActivityLogsFromSupabase = fetchActivityLogsFromSupabase;
+}
+
+// ==========================================================================
+// 12. STREAK VALIDATOR & SHARED GROUP BOSS ATTACKS (SUPABASE SYNC)
+// ==========================================================================
+
+function getLocalDateStr(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function normalizeDateOnlyStr(val) {
+  if (!val) return null;
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  return null;
+}
+
+// Evaluasi streak efektif hari ini: jika terakhir selesai bukan hari ini & bukan kemarin -> PUTUS (0)
+function evaluateEffectiveStreak(storedStreak, lastDailyTaskDate) {
+  const n = Number(storedStreak) || 0;
+  if (n <= 0) return 0;
+  const lastStr = normalizeDateOnlyStr(lastDailyTaskDate);
+  if (!lastStr) return 0;
+  const todayStr = getLocalDateStr(0);
+  const yesterdayStr = getLocalDateStr(-1);
+  if (lastStr === todayStr || lastStr === yesterdayStr) {
+    return n;
+  }
+  return 0;
+}
+
+// Hitung nilai streak baru saat Task Harian tuntas hari ini
+function computeNextStreakOnDailyComplete(storedStreak, lastDailyTaskDate) {
+  const n = Number(storedStreak) || 0;
+  const lastStr = normalizeDateOnlyStr(lastDailyTaskDate);
+  const todayStr = getLocalDateStr(0);
+  const yesterdayStr = getLocalDateStr(-1);
+
+  if (lastStr === todayStr) {
+    return Math.max(n, 1);
+  }
+  if (lastStr === yesterdayStr) {
+    return n + 1;
+  }
+  // Putus (bolos >= 1 hari) atau baru mulai pertama kali -> reset ke 1
+  return 1;
+}
+
+// Fallback cek tanggal terakhir selesai Task Harian dari tabel daily_task_history (untuk backfill akun lama)
+async function fetchLatestCompletedDailyTaskDate(username) {
+  const sb = getSupabase();
+  if (!sb || !username) return null;
+  try {
+    const { data, error } = await sb
+      .from('daily_task_history')
+      .select('task_date')
+      .eq('username', String(username).trim().toLowerCase())
+      .eq('completed', true)
+      .order('task_date', { ascending: false })
+      .limit(1);
+    if (error || !Array.isArray(data) || data.length === 0) return null;
+    return normalizeDateOnlyStr(data[0].task_date);
+  } catch (e) {
+    return null;
+  }
+}
+
+// Catat transaksi serangan Bos Grup bersama ke tabel group_boss_attacks (Anti Race-Condition)
+async function recordGroupBossAttackToSupabase(payload) {
+  const sb = getSupabase();
+  if (!sb || !payload || !payload.groupId || !payload.username) return { ok: false };
+  const battleDate = payload.battleDate || getLocalDateStr(0);
+  try {
+    const row = {
+      group_id: payload.groupId,
+      battle_date: battleDate,
+      username: String(payload.username).trim().toLowerCase(),
+      display_name: payload.displayName || payload.username,
+      damage: Math.max(0, Math.round(Number(payload.damage) || 0)),
+      correct_count: Math.max(0, Math.round(Number(payload.correctCount) || 0)),
+      total_questions: Math.max(1, Math.round(Number(payload.totalQuestions) || 3)),
+      is_overkill: !!payload.isOverkill
+    };
+    const { data, error } = await sb.from('group_boss_attacks').insert([row]).select();
+    if (error) {
+      console.warn('[Supabase Group Boss Attack Insert Error]:', error.message);
+      return { ok: false, error: error.message };
+    }
+    return { ok: true, data: data && data[0] ? data[0] : row };
+  } catch (e) {
+    console.warn('[Supabase Group Boss Attack Exception]:', e);
+    return { ok: false, error: e.message };
+  }
+}
+
+// Tarik seluruh serangan Bos Grup pada hari tertentu untuk menghitung Shared HP Bos secara akurat
+async function fetchTodayGroupBossAttacksFromSupabase(groupId, battleDate = null) {
+  const sb = getSupabase();
+  if (!sb || !groupId) return null;
+  const targetDate = battleDate || getLocalDateStr(0);
+  try {
+    const { data, error } = await sb
+      .from('group_boss_attacks')
+      .select('*')
+      .eq('group_id', groupId)
+      .eq('battle_date', targetDate)
+      .order('created_at', { ascending: true });
+    if (error) {
+      console.warn('[Supabase Fetch Group Boss Attacks Error]:', error.message);
+      return null;
+    }
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.warn('[Supabase Fetch Group Boss Attacks Exception]:', e);
+    return null;
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.getLocalDateStr = getLocalDateStr;
+  window.normalizeDateOnlyStr = normalizeDateOnlyStr;
+  window.evaluateEffectiveStreak = evaluateEffectiveStreak;
+  window.computeNextStreakOnDailyComplete = computeNextStreakOnDailyComplete;
+  window.fetchLatestCompletedDailyTaskDate = fetchLatestCompletedDailyTaskDate;
+  window.recordGroupBossAttackToSupabase = recordGroupBossAttackToSupabase;
+  window.fetchTodayGroupBossAttacksFromSupabase = fetchTodayGroupBossAttacksFromSupabase;
 }
 
 
